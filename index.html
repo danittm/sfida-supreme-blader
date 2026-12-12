@@ -2742,9 +2742,11 @@
     if (rows.length) await sb.from("matches").insert(rows);
   }
   async function onlGenerateNextKO(nextRound){
-    var cur = onlCurrentMatches();
+    var prev = onlMatches.filter(function(m){ return m.phase === "eliminazione" && m.round === nextRound - 1; });
+    if (!prev.length) return;
+    for (var qi=0;qi<prev.length;qi++) if (!prev[qi].winner || !prev[qi].player_a || !prev[qi].player_b) return;
     var seedMap = onlKoSeedMap();
-    var winners = cur.map(function(m){ return m.winner; });
+    var winners = prev.map(function(m){ return m.winner; });
     winners.sort(function(x, y){ return (seedMap[x] != null ? seedMap[x] : 99) - (seedMap[y] != null ? seedMap[y] : 99); });
     var pairs = pairSeeds(winners);
     var rows = pairs.map(function(pr){
@@ -2754,9 +2756,11 @@
     if (rows.length) await sb.from("matches").insert(rows);
   }
   async function onlGenerateFinals(finalRound){
-    var cur = onlCurrentMatches();
+    var semis = onlMatches.filter(function(m){ return m.phase === "eliminazione" && m.round === finalRound - 1; });
+    if (semis.length !== 2) return;
+    for (var si=0;si<semis.length;si++) if (!semis[si].winner || !semis[si].player_a || !semis[si].player_b) return;
     var winners = [], losers = [];
-    cur.forEach(function(m){
+    semis.forEach(function(m){
       winners.push(m.winner);
       losers.push(m.winner === m.player_a ? m.player_b : m.player_a);
     });
