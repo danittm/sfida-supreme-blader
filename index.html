@@ -357,7 +357,7 @@
   <!-- HOME -->
   <section class="screen active" id="screen-home">
     <div class="hero">
-      <div class="over">Sullo stesso telefono o online a distanza</div>
+      <div class="over">Da solo, sullo stesso telefono o online a distanza</div>
       <h1>Supreme<br><span class="blue">Blader</span></h1>
     </div>
 
@@ -410,6 +410,10 @@
         <span class="mname">Sfida rapida</span>
         <span class="mdesc">Due giocatori, un solo match: vince chi arriva primo a <b>4 punti</b>. Scrivete i vostri nomi e si parte.</span>
       </button>
+      <button class="mode-card" id="btn-mode-cpu" type="button">
+        <span class="mname">Contro il computer</span>
+        <span class="mdesc">Gioca <b>da solo</b>: il computer sceglie da solo strategia e lancio dell'avversario. Partita rapida a <b>4 punti</b>, perfetta per allenarti.</span>
+      </button>
       <button class="mode-card" id="btn-mode-tourney" type="button">
         <span class="mname">Torneo</span>
         <span class="mdesc">Da <b>4 a 32 giocatori</b>: fase svizzera come nei tornei ufficiali Beyblade X in Italia, poi eliminazione diretta e podio finale.</span>
@@ -455,6 +459,31 @@
     <div class="setup-actions">
       <button class="btn" id="btn-quick-start" type="button">Inizia la sfida</button>
       <button class="btn ghost" id="btn-quick-back" type="button">Indietro</button>
+    </div>
+  </section>
+
+  <!-- SETUP CONTRO IL COMPUTER -->
+  <section class="screen" id="screen-setup-cpu">
+    <div class="sec-head">
+      <div class="over">Contro il computer · 1 giocatore</div>
+      <h2>Sfida il <span class="gold">computer</span></h2>
+      <p class="hint">Gioca da solo: scrivi il tuo nome e scegli il tipo della tua trottola. Il computer sceglie da solo strategia e lancio. Vince il match chi arriva primo a 4 punti.</p>
+    </div>
+    <div class="setup-card">
+      <div class="p-tag" style="color:#22c8f2">Tu</div>
+      <input class="name-input" id="cpu-name" type="text" maxlength="18" placeholder="Il tuo nome" aria-label="Il tuo nome" autocomplete="nickname" />
+      <div class="type-label">Tipo della trottola</div>
+      <div class="type-picker" id="cpu-types"></div>
+    </div>
+    <div class="setup-card">
+      <div class="p-tag" style="color:#ff8a2a">Avversario</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Computer</div>
+      <div id="cpu-opp-type" style="font-weight:700;font-size:16px;margin-top:5px">—</div>
+      <p class="hint" style="text-align:left;margin-top:8px">Il tipo della trottola del computer viene scelto a caso a ogni partita. Occhio: giocherà spesso la strategia del suo tipo!</p>
+    </div>
+    <div class="setup-actions">
+      <button class="btn" id="btn-cpu-start" type="button">Inizia la sfida</button>
+      <button class="btn ghost" id="btn-cpu-back" type="button">Indietro</button>
     </div>
   </section>
 
@@ -1014,10 +1043,58 @@
     players = quickSetup.map(function(q, i){
       return { name: cleanName(q.input.value, "Blader " + (i+1)), type: q.picker.get(), color: i };
     });
+    onlSaveName(players[0].name);
     T = null;
     tone(660,0.12,"square",0.05);
     startMatch(0, 1, 4, "Sfida rapida", null);
   });
+
+  /* ---- Contro il computer ---- */
+  var cpuPicker = null, cpuType = "attacco";
+  function cpuRandomType(){ return pick(TYPE_KEYS); }
+  function renderCpuOpponent(){
+    var t = TYPES[cpuType];
+    var el = $("cpu-opp-type");
+    el.textContent = "Giocherà con " + t.art + " " + t.top + " · tipo " + t.name;
+    el.style.color = t.color;
+  }
+  $("btn-mode-cpu").addEventListener("click", function(){
+    ensureAudio(); tone(660,0.1,"square",0.05);
+    cpuType = cpuRandomType();
+    if (!cpuPicker) cpuPicker = buildTypePicker($("cpu-types"), "attacco", function(){});
+    var saved = onlSavedName();
+    if (saved && !$("cpu-name").value) $("cpu-name").value = saved;
+    renderCpuOpponent();
+    show("screen-setup-cpu");
+  });
+  $("btn-cpu-back").addEventListener("click", function(){ show("screen-home"); });
+  $("btn-cpu-start").addEventListener("click", function(){
+    var name = cleanName($("cpu-name").value, "Blader");
+    onlSaveName(name);
+    players = [
+      { name: name, type: cpuPicker ? cpuPicker.get() : "attacco", color: 0 },
+      { name: "Computer", type: cpuType, color: 1 }
+    ];
+    T = null;
+    tone(660,0.12,"square",0.05);
+    startMatch(0, 1, 4, "Contro il computer", null, true);
+  });
+
+  /* Il cervello del computer: strategia con preferenza per il suo tipo,
+     lancio con precisione variabile e qualche PERFETTO ogni tanto. */
+  function cpuPickStrategy(){
+    var mine = sidePlayer(1).type;
+    if (Math.random() < 0.55) return mine;
+    var others = TYPE_KEYS.filter(function(k){ return k !== mine; });
+    return pick(others);
+  }
+  function cpuMakeLaunch(){
+    var r = Math.random(), pos;
+    if (r < 0.18) pos = 79 + Math.random() * 12;        // lancio perfetto
+    else if (r < 0.30) pos = 94.5 + Math.random() * 5.5; // troppo forte, sbanda
+    else pos = 42 + Math.random() * 50;                  // da debole a ottimo
+    return scoreLaunch(pos);
+  }
 
   /* ---- Torneo: setup ---- */
   var tourneyRows = [];
@@ -1109,11 +1186,12 @@
   });
 
   /* ---------------- Motore del match ---------------- */
-  function startMatch(aIdx, bIdx, target, label, onEnd){
+  function startMatch(aIdx, bIdx, target, label, onEnd, vsCpu){
     match = {
       sides: [aIdx, bIdx],
       target: target,
       label: label,
+      vsCpu: !!vsCpu,
       scores: [0,0],
       round: 1,
       choices: {},
@@ -1182,6 +1260,11 @@
   function nextChoose(){
     if (!match.chooseQueue.length){ startLaunches(); return; }
     var side = match.chooseQueue.shift();
+    if (match.vsCpu && side === 1){
+      match.choices[1] = cpuPickStrategy();
+      nextChoose();
+      return;
+    }
     match.current = side;
     var p = sidePlayer(side);
     showPass(side,
@@ -1224,6 +1307,12 @@
   function nextLaunch(){
     if (!match.launchQueue.length){ startBattle(); return; }
     var side = match.launchQueue.shift();
+    if (match.vsCpu && side === 1){
+      match.launches[1] = cpuMakeLaunch();
+      if (match.launches[1].perfect) match.stats.perfect[1]++;
+      nextLaunch();
+      return;
+    }
     match.current = side;
     var p = sidePlayer(side);
     showPass(side,
@@ -1487,6 +1576,13 @@
     $("btn-match-continue").style.display = inTourney ? "block" : "none";
     $("btn-rematch").style.display = inTourney ? "none" : "block";
     $("btn-match-home").style.display = inTourney ? "none" : "block";
+    if (match.vsCpu){
+      $("btn-rematch").textContent = "Rigioca";
+      $("btn-match-home").textContent = "Torna alla home";
+    } else {
+      $("btn-rematch").textContent = "Rivincita!";
+      $("btn-match-home").textContent = "Torna all'inizio";
+    }
     show("screen-match-end");
     fanfare();
     buzz([80,50,80,50,200]);
@@ -1498,6 +1594,11 @@
   }
   $("btn-rematch").addEventListener("click", function(){
     tone(660,0.12,"square",0.05);
+    if (match.vsCpu){
+      players[match.sides[1]].type = cpuRandomType();
+      startMatch(match.sides[0], match.sides[1], match.target, match.label, null, true);
+      return;
+    }
     startMatch(match.sides[0], match.sides[1], match.target, match.label, null);
   });
   $("btn-match-home").addEventListener("click", function(){ show("screen-home"); });
