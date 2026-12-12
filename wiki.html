@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki — Sfida Supreme Blader</title>
+<style>
+  :root{ --bg:#F2F2F7; --card:#FFFFFF; --text:#1C1C1E; --muted:#6E6E73; --border:#E5E5EA; --accent:#0071E3; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#000000; --card:#1C1C1E; --text:#F5F5F7; --muted:#98989D; --border:#38383A; --accent:#2997FF; } }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:20px 14px 48px; }
+  .wrap{ max-width:640px; margin:0 auto; }
+  header{ text-align:center; padding:18px 0 8px; }
+  header .logo{ font-size:44px; }
+  h1{ font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  header p{ color:var(--muted); font-size:15px; margin-top:4px; }
+  .cta{ display:block; text-align:center; background:#1C1C1E; color:#fff; text-decoration:none; font-weight:700; font-size:17px; padding:14px; border-radius:14px; margin:16px 0 6px; }
+  @media (prefers-color-scheme: dark){ .cta{ background:#F5F5F7; color:#000; } }
+  .cta2{ display:block; text-align:center; color:var(--accent); text-decoration:none; font-weight:600; font-size:15px; padding:8px; }
+  nav{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px 18px; margin:14px 0; }
+  nav b{ font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  nav ul{ list-style:none; margin-top:8px; columns:2; }
+  nav li{ margin:5px 0; }
+  nav a{ color:var(--accent); text-decoration:none; font-size:15px; font-weight:600; }
+  section{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin:12px 0; }
+  h2{ font-size:19px; font-weight:800; margin-bottom:8px; }
+  h3{ font-size:16px; font-weight:700; margin:12px 0 4px; }
+  p, li{ font-size:15px; }
+  ul{ padding-left:20px; margin:4px 0; }
+  li{ margin:3px 0; }
+  .muted{ color:var(--muted); }
+  table{ width:100%; border-collapse:collapse; margin:8px 0; font-size:15px; }
+  th, td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); }
+  th{ color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td{ border-bottom:none; }
+  .tag{ display:inline-block; background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; margin:2px 2px 2px 0; }
+  .warn{ background:var(--bg); border-radius:12px; padding:10px 12px; font-size:14px; margin-top:8px; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:20px; }
+  footer a{ color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">🌀</div>
+  <h1>Sfida Supreme Blader — Wiki</h1>
+  <p>Tutto quello che c'è da sapere sul gioco, in una pagina.</p>
+</header>
+
+<a class="cta" href="https://tinyurl.com/3w72cu6k">▶ Apri il gioco</a>
+<a class="cta2" href="inizia.html">Nuovo qui? Parti dalla guida veloce →</a>
+
+<nav>
+  <b>Indice</b>
+  <ul>
+    <li><a href="#gioco">Il gioco in breve</a></li>
+    <li><a href="#accesso">Accesso e account</a></li>
+    <li><a href="#profilo">Immagine profilo</a></li>
+    <li><a href="#deck">Il deck</a></li>
+    <li><a href="#battle">Come si vince una battle</a></li>
+    <li><a href="#punti">Punti e finish</a></li>
+    <li><a href="#modalita">Le modalità</a></li>
+    <li><a href="#duello">Duello online 1 contro 1</a></li>
+    <li><a href="#torneo">Tornei</a></li>
+    <li><a href="#notifiche">Notifiche</a></li>
+    <li><a href="#problemi">Problemi frequenti</a></li>
+    <li><a href="#regole">Regole di fair play</a></li>
+  </ul>
+</nav>
+
+<section id="gioco">
+  <h2>🌀 Il gioco in breve</h2>
+  <ul>
+    <li>Costruisci un <b>deck di 3 trottole</b>, ognuna fatta di Lama, Ratchet e Punta.</li>
+    <li>Sfidi gli amici <b>a distanza, a turni</b>: non serve essere online insieme.</li>
+    <li>Ogni partita è <b>al meglio dei 4 punti</b> (7 nelle finali dei tornei).</li>
+    <li>Vincono la <b>combinazione giusta</b>, il <b>tempismo di lancio</b>… e un pizzico di fortuna.</li>
+  </ul>
+</section>
+
+<section id="accesso">
+  <h2>🔑 Accesso e account</h2>
+  <ul>
+    <li>Si entra con <b>nome + email</b>: ti arriva un <b>codice a 6 cifre</b> via email, lo digiti e sei dentro. Niente password.</li>
+    <li>Il codice non arriva? Controlla <b>Spam</b> e <b>Promozioni</b>, è la causa quasi sempre.</li>
+    <li>Al primo accesso scegli il tuo <b>@nome</b>: è unico per tutti, è così che gli amici ti trovano e ti sfidano.</li>
+    <li>La home <b>«Il mio account»</b> mostra: @nome, duelli vinti, partite di torneo vinte, sfide e inviti in attesa, e il pulsante delle notifiche.</li>
+    <li>Le modalità sullo stesso telefono e contro il computer <b>non richiedono account</b>.</li>
+  </ul>
+</section>
+
+<section id="profilo">
+  <h2>🖼️ Immagine profilo</h2>
+  <ul>
+    <li>In «Il mio account» trovi <b>«La tua immagine profilo»</b>: 9 immagini tra cui scegliere.</li>
+    <li>Tocchi un'immagine e si salva subito: la vedono tutti accanto al tuo nome in duelli, tornei e inviti.</li>
+    <li>Con <b>«Solo iniziale»</b> torni alla lettera del tuo nome.</li>
+  </ul>
+</section>
+
+<section id="deck">
+  <h2>🧩 Il deck</h2>
+  <p>Il deck sono le tue <b>3 trottole</b>. Ogni trottola = <b>Lama + Ratchet + Punta</b>. Regola d'oro: <b>nessuna parte può ripetersi</b> tra le 3 trottole.</p>
+  <h3>Le Lame (decidono tipo e carattere)</h3>
+  <table>
+    <tr><th>Lama</th><th>Tipo</th><th>Peso</th></tr>
+    <tr><td>Squalo</td><td>Attacco</td><td>35 g</td></tr>
+    <tr><td>Dran</td><td>Attacco</td><td>34 g</td></tr>
+    <tr><td>Hells</td><td>Attacco</td><td>33 g</td></tr>
+    <tr><td>Mago</td><td>Stamina</td><td>32 g</td></tr>
+    <tr><td>Cavaliere</td><td>Difesa</td><td>36 g</td></tr>
+    <tr><td>Unicorno</td><td>Stamina</td><td>31 g</td></tr>
+  </table>
+  <h3>I Ratchet (altezza e bilanciamento)</h3>
+  <p><span class="tag">3-60</span><span class="tag">4-60</span><span class="tag">5-70</span><span class="tag">9-80</span></p>
+  <h3>Le Punte (movimento nell'arena)</h3>
+  <p><span class="tag">Flat</span><span class="tag">Rush</span><span class="tag">Point</span><span class="tag">Needle</span><span class="tag">Ball</span><span class="tag">Orb</span></p>
+  <h3>I tipi: il triangolo dei vantaggi</h3>
+  <ul>
+    <li><b>Attacco</b> batte <b>Stamina</b></li>
+    <li><b>Stamina</b> batte <b>Difesa</b></li>
+    <li><b>Difesa</b> batte <b>Attacco</b></li>
+  </ul>
+  <p class="muted">Ratchet e Punta spostano i valori della trottola: un buon deck mescola i tipi e copre le debolezze. Puoi cambiare deck a ogni nuova sfida; durante una partita si cambia solo al Reshuffle (vedi sotto).</p>
+</section>
+
+<section id="battle">
+  <h2>⚔️ Come si vince una battle</h2>
+  <ul>
+    <li><b>Ordine segreto</b>: all'inizio decidi l'ordine delle tue 3 trottole senza mostrarlo. L'avversario fa lo stesso. La prima battle è trottola 1 contro trottola 1, e così via a girare.</li>
+    <li><b>Il lancio</b>: quando è il tuo turno, fermi l'indicatore nella <b>fascia verde</b>: più sei preciso, più il lancio è forte.</li>
+    <li><b>Chi conta di più</b>: la combinazione delle parti vale circa il 60%, il lancio il 40%.</li>
+    <li><b>La fortuna</b>: a ogni partita il gioco mescola le carte con una quota di fortuna diversa per ciascun giocatore. Non si vede e non si controlla: serve a rendere ogni sfida incerta. Anche il deck migliore può perdere una battle.</li>
+    <li><b>Reshuffle</b>: se dopo 3 battle nessuno ha vinto la partita, puoi <b>riordinare in segreto</b> le stesse 3 trottole. Poi di nuovo ogni 3 battle.</li>
+  </ul>
+</section>
+
+<section id="punti">
+  <h2>🏆 Punti e finish</h2>
+  <table>
+    <tr><th>Finish</th><th>Punti</th><th>Come succede</th></tr>
+    <tr><td><b>Spin Finish</b></td><td>1</td><td>L'avversario si ferma per primo: battle equilibrata</td></tr>
+    <tr><td><b>Over Finish</b></td><td>2</td><td>L'avversario viene spinto fuori dall'arena</td></tr>
+    <tr><td><b>Burst Finish</b></td><td>2</td><td>L'avversario esplode in pezzi: serve un colpo secco, tipico dell'Attacco contro la Difesa</td></tr>
+    <tr><td><b>Xtreme Finish</b></td><td>3</td><td>Schienata alla Xtreme Line: solo con Lame d'Attacco e un lancio quasi perfetto</td></tr>
+  </table>
+  <p>Primo a <b>4 punti</b> vince la partita. Nelle <b>finali dei tornei</b> si arriva a <b>7 punti</b>.</p>
+</section>
+
+<section id="modalita">
+  <h2>🎮 Le modalità</h2>
+  <h3>Sfida rapida</h3>
+  <ul>
+    <li><b>Sullo stesso telefono</b>: due giocatori, un solo dispositivo, a turno sullo schermo.</li>
+    <li><b>Contro il computer</b>: allena deck e lanci contro l'avversario virtuale.</li>
+    <li><b>Online contro un amico</b>: il duello 1 contro 1 a distanza (vedi sotto).</li>
+  </ul>
+  <h3>Torneo</h3>
+  <ul>
+    <li><b>Sullo stesso telefono</b>: tabellone completo su un dispositivo.</li>
+    <li><b>Online</b>: ognuno gioca dal suo telefono, a turni (vedi sotto).</li>
+  </ul>
+</section>
+
+<section id="duello">
+  <h2>⚔️ Duello online 1 contro 1</h2>
+  <ul>
+    <li>Da «Sfida rapida → Online contro un amico» scrivi l'<b>@nome</b> dell'amico e lanci la sfida.</li>
+    <li>L'amico riceve la <b>notifica</b> e può <b>accettare o rifiutare</b>.</li>
+    <li>Prima di iniziare, entrambi <b>confermano deck e ordine segreto</b>.</li>
+    <li>Si gioca <b>a turni</b>: fai il tuo lancio, poi aspetti il suo. La notifica «È il tuo turno!» ti avvisa.</li>
+    <li>A fine partita puoi chiedere la <b>rivincita</b> con un tocco.</li>
+  </ul>
+</section>
+
+<section id="torneo">
+  <h2>🏟️ Tornei online</h2>
+  <ul>
+    <li>Chi crea il torneo sceglie il <b>numero massimo di giocatori</b> (da 4 a 32).</li>
+    <li>Si entra in due modi: con il <b>codice del torneo</b>, oppure con <b>invito diretto</b> all'@nome (arriva la notifica «Sei stato invitato a un torneo!»).</li>
+    <li>L'organizzatore può avviare con <b>almeno 4 iscritti</b>; se si raggiunge il numero massimo, il torneo <b>parte da solo</b>.</li>
+    <li>Formato <b>svizzero</b>: a ogni turno giochi contro chi ha i tuoi stessi punti circa. Vince chi accumula più vittorie; le finali si giocano a 7 punti.</li>
+    <li>Ogni giocatore deve avere il <b>deck pronto</b> per giocare le sue partite.</li>
+    <li>Chi non gioca può guardare le partite degli altri in modalità <b>spettatore</b>.</li>
+  </ul>
+</section>
+
+<section id="notifiche">
+  <h2>🔔 Notifiche</h2>
+  <ul>
+    <li>Le notifiche avvisano quando: <b>ti sfidano</b>, <b>è il tuo turno</b>, <b>ti invitano a un torneo</b>.</li>
+    <li>Si attivano dal pulsante nella home «Il mio account» e vanno <b>consentite</b> quando il telefono le chiede.</li>
+    <li><b>Su iPhone</b>: apri il link del gioco in Safari, tocca <b>Condividi → «Aggiungi alla schermata Home»</b>, poi apri il gioco dall'icona e attiva le notifiche da lì. Senza questo passaggio, le notifiche su iPhone non possono arrivare.</li>
+  </ul>
+</section>
+
+<section id="problemi">
+  <h2>🛠️ Problemi frequenti</h2>
+  <h3>Il codice di accesso non arriva</h3>
+  <p>Controlla Spam e Promozioni e aspetta qualche minuto. Se proprio non arriva, richiedine uno nuovo dalla schermata di accesso.</p>
+  <h3>Vedo ancora la versione vecchia del gioco</h3>
+  <p>Il gioco si conserva nella memoria del telefono per funzionare con le notifiche: chiudi del tutto l'app e riaprila un paio di volte; se non basta, ricarica la pagina dal browser. La nuova versione arriva comunque da sola entro breve.</p>
+  <h3>Le notifiche non arrivano</h3>
+  <p>Verifica di averle attivate nel profilo e consentite nelle impostazioni del telefono per il gioco. Su iPhone serve il gioco aggiunto alla schermata Home (vedi sopra).</p>
+  <h3>L'@nome risulta già preso</h3>
+  <p>Gli @nomi sono unici: aggiungi un numero o una variante, per esempio @nome10.</p>
+  <h3>Ho cambiato telefono o email</h3>
+  <p>L'account è legato alla email: entra con la stessa email e ritrovi profilo, @nome e deck.</p>
+</section>
+
+<section id="regole">
+  <h2>🤝 Regole di fair play</h2>
+  <ul>
+    <li>Si gioca per divertirsi: niente insulti nelle sfide e nei tornei.</li>
+    <li>Se accetti una sfida o entri in un torneo, <b>porta a termine le partite</b>: l'avversario ti sta aspettando.</li>
+    <li>Un solo account a testa: l'@nome è la tua identità nel gioco.</li>
+    <li>Segnala i problemi nel gruppo <b>Testing feedback</b> della community: aiuta a migliorare il gioco per tutti.</li>
+  </ul>
+</section>
+
+<footer>
+  🌀 Sfida Supreme Blader — <a href="https://tinyurl.com/3w72cu6k">Gioca ora</a> · <a href="inizia.html">Guida veloce</a>
+</footer>
+
+</div>
+</body>
+</html>
