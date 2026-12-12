@@ -331,6 +331,36 @@
   .code-input{ text-transform:uppercase; letter-spacing:.3em; text-align:center; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:28px; }
   .mrow.mine{ border-color:var(--gold); }
   .tourney-row{ cursor:pointer; width:100%; text-align:left; color:var(--ink); font-family:"Barlow",sans-serif; }
+
+  /* ---------- Spettatore ---------- */
+  .spec-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+  @media (max-width:430px){ .spec-grid{ grid-template-columns:1fr; } }
+  .spec-card{
+    display:block; width:100%; text-align:center; cursor:pointer; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:2px solid var(--line); border-radius:16px; padding:12px 10px 14px;
+    font-family:"Barlow",sans-serif;
+    transition:border-color .25s ease, box-shadow .25s ease, opacity .25s ease;
+  }
+  .spec-card.fin{ opacity:.78; }
+  .spec-card.flash{ border-color:var(--gold); box-shadow:0 0 0 2px rgba(255,210,62,.45), 0 0 26px rgba(255,210,62,.35); }
+  .spec-names{ display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:start; }
+  .spec-side{ min-width:0; text-align:left; }
+  .spec-side.r{ text-align:right; }
+  .spec-nm{ display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:18px; line-height:1.05; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .spec-tp{ display:block; font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .spec-vs{ font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:15px; color:var(--gold); padding-top:2px; }
+  .spec-canvas{ width:100%; max-width:260px; height:auto; display:block; margin:2px auto 0; }
+  .spec-score{ display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:36px; line-height:1; margin-top:2px; }
+  .spec-target{ display:block; font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:3px; }
+  .spec-status{ display:block; font-size:14.5px; font-weight:600; line-height:1.4; margin-top:8px; min-height:20px; }
+  .spec-status.hot{ color:var(--gold); }
+  .spec-tap{ display:block; font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-top:6px; }
+
+  /* ---------- Notifiche push ---------- */
+  .push-box{ margin:18px 0 2px; }
+  .push-state{ text-align:center; color:var(--muted); font-size:14.5px; font-weight:600; margin:10px 0 0; line-height:1.4; }
+  .push-box .msg{ margin:10px 0 0; }
 </style>
 </head>
 <body>
@@ -758,6 +788,12 @@
         <span class="mdesc">Tutti i tornei che hai creato o a cui partecipi, per rientrare quando vuoi.</span>
       </button>
     </div>
+    <div class="push-box">
+      <div class="field-label" style="margin-top:0">Notifiche «è il tuo turno»</div>
+      <button class="btn small push-btn" type="button">Attiva notifiche</button>
+      <p class="push-state">Notifiche non attive su questo dispositivo.</p>
+      <div class="msg push-msg" role="status"></div>
+    </div>
     <div class="setup-actions">
       <button class="btn ghost" id="btn-onl-logout" type="button">Esci dall'account</button>
       <button class="btn ghost" id="btn-onl-menu-back" type="button">Torna all'inizio</button>
@@ -835,12 +871,33 @@
       <div class="match-list" id="onl-room-matches"></div>
     </div>
     <div class="msg" id="onl-room-msg" role="status"></div>
+    <div class="push-box">
+      <div class="field-label" style="margin-top:0">Notifiche «è il tuo turno»</div>
+      <button class="btn small push-btn" type="button">Attiva notifiche</button>
+      <p class="push-state">Notifiche non attive su questo dispositivo.</p>
+      <div class="msg push-msg" role="status"></div>
+    </div>
     <div class="setup-actions">
       <button class="btn" id="btn-onl-start" type="button" style="display:none">Avvia il torneo</button>
       <button class="btn" id="btn-onl-mymatch" type="button" style="display:none">Vai alla tua partita</button>
+      <button class="btn" id="btn-onl-spectate" type="button" style="display:none">Guarda le partite</button>
       <button class="btn ghost" id="btn-onl-room-standings" type="button">Classifica del torneo</button>
       <button class="btn ghost" id="btn-onl-room-refresh" type="button">Aggiorna</button>
       <button class="btn ghost" id="btn-onl-room-back" type="button">Torna al menu online</button>
+    </div>
+  </section>
+
+  <!-- ONLINE: SPETTATORE -->
+  <section class="screen" id="screen-online-spectate">
+    <div class="sec-head">
+      <div class="over">Torneo online · Modalità spettatore</div>
+      <h2 id="spec-title">Le partite del turno</h2>
+      <p class="hint">Da qui guardi soltanto: non puoi modificare le partite. Le arene si aggiornano da sole quando arriva una nuova battle. Tocca un'arena con almeno una battle giocata per rivedere l'ultima.</p>
+    </div>
+    <div class="spec-grid" id="spec-grid"></div>
+    <p class="hint" id="spec-empty" style="display:none">Non ci sono partite in questo turno.</p>
+    <div class="setup-actions">
+      <button class="btn" id="btn-onl-spec-back" type="button">Torna alla sala</button>
     </div>
   </section>
 
@@ -904,6 +961,16 @@
   var players = [];   // { name, type, color } — color = indice PALETTE
   var match = null;   // match in corso
   var T = null;       // stato torneo
+
+  /* Registrazione del service worker per le notifiche push «è il tuo turno».
+     Il file sw.js vive accanto a index.html sul sito pubblico: se qui non
+     esiste o la registrazione fallisce, il gioco continua a funzionare
+     esattamente come prima. */
+  try {
+    if ("serviceWorker" in navigator){
+      navigator.serviceWorker.register("sw.js").then(function(){}, function(){});
+    }
+  } catch(e){}
 
   function $(id){ return document.getElementById(id); }
   function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
@@ -2212,6 +2279,154 @@
     return "Fase finale";
   }
 
+  /* ---------------- Notifiche push «è il tuo turno» ----------------
+     La centrale (funzione notify-turn) decide da sola chi deve ricevere
+     la notifica e non manda doppioni: qui ci sono solo il pulsante di
+     attivazione e le chiamate di innesco, sempre fire-and-forget. */
+  var onlLastNotifyAt = 0;
+  function onlNotifyTurn(tid, throttled){
+    try {
+      if (!sb || !tid) return;
+      if (throttled){
+        var now = Date.now();
+        if (now - onlLastNotifyAt < 30000) return;
+        onlLastNotifyAt = now;
+      }
+      var p = sb.functions.invoke("notify-turn", { body: { action: "notify", tournament_id: tid } });
+      if (p && p.catch) p.catch(function(){});
+    } catch(e){}
+  }
+  function pushSupported(){
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+  function pushIsIOS(){
+    var ua = navigator.userAgent || "";
+    return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function pushIsStandalone(){
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch(e){}
+    return window.navigator.standalone === true;
+  }
+  function pushMsg(text, ok){
+    var els = document.querySelectorAll(".push-msg");
+    for (var i=0;i<els.length;i++){
+      els[i].textContent = text || "";
+      els[i].className = "msg push-msg" + (text ? " show " + (ok ? "ok" : "err") : "");
+    }
+  }
+  function pushSetState(active){
+    var states = document.querySelectorAll(".push-state");
+    for (var i=0;i<states.length;i++){
+      states[i].textContent = active
+        ? "Notifiche attive su questo dispositivo: ti avvisiamo quando è il tuo turno!"
+        : "Notifiche non attive su questo dispositivo.";
+    }
+    var btns = document.querySelectorAll(".push-btn");
+    for (var j=0;j<btns.length;j++) btns[j].textContent = active ? "Notifiche attive ✓" : "Attiva notifiche";
+  }
+  async function pushRefreshState(){
+    var active = false;
+    try {
+      if (pushSupported() && Notification.permission === "granted"){
+        var reg = await navigator.serviceWorker.getRegistration();
+        if (reg && reg.pushManager){
+          var sub = await reg.pushManager.getSubscription();
+          active = !!sub;
+        }
+      }
+    } catch(e){ active = false; }
+    pushSetState(active);
+    return active;
+  }
+  function pushKeyToBytes(base64String){
+    var padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = window.atob(base64);
+    var arr = new Uint8Array(raw.length);
+    for (var i=0;i<raw.length;i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+  async function pushActivateInner(){
+    if (pushIsIOS() && !pushIsStandalone()){
+      pushMsg("Su iPhone le notifiche funzionano solo con il gioco aggiunto alla schermata Home: tocca Condividi e poi “Aggiungi a Home”, riapri il gioco da lì e attiva le notifiche.", true);
+      return;
+    }
+    if (!sb || !sbUser){
+      pushMsg("Prima entra nel torneo online con il link via email, poi attiva le notifiche.", false);
+      return;
+    }
+    if (!pushSupported()){
+      pushMsg("Questo browser non supporta le notifiche. Prova ad aprire il gioco con Chrome o con un altro telefono.", false);
+      return;
+    }
+    var perm = "default";
+    try { perm = await Notification.requestPermission(); } catch(e){}
+    if (perm !== "granted"){
+      pushMsg("Le notifiche sono bloccate. Per attivarle, consenti le notifiche per questo sito nelle impostazioni del browser e poi riprova.", false);
+      pushRefreshState();
+      return;
+    }
+    pushMsg("Attivo le notifiche…", true);
+    var publicKey = null;
+    try {
+      var keyRes = await sb.functions.invoke("notify-turn", { body: { action: "key" } });
+      var kd = keyRes ? keyRes.data : null;
+      if (typeof kd === "string"){ try { kd = JSON.parse(kd); } catch(e){ kd = null; } }
+      if (kd && kd.publicKey) publicKey = kd.publicKey;
+    } catch(e){}
+    if (!publicKey){
+      pushMsg("Non sono riuscito a preparare le notifiche. Controlla la connessione e riprova.", false);
+      return;
+    }
+    var reg = null;
+    try { reg = await navigator.serviceWorker.getRegistration(); } catch(e){}
+    if (!reg){
+      try { reg = await navigator.serviceWorker.register("sw.js"); } catch(e){ reg = null; }
+    }
+    if (!reg || !reg.pushManager){
+      pushMsg("Non sono riuscito ad attivare le notifiche su questo dispositivo.", false);
+      return;
+    }
+    var sub = null;
+    try {
+      sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyToBytes(publicKey) });
+    } catch(e){ sub = null; }
+    if (!sub){
+      pushMsg("Non sono riuscito ad attivare le notifiche. Riprova tra un momento.", false);
+      return;
+    }
+    var subKeys = {};
+    try { subKeys = (sub.toJSON() || {}).keys || {}; } catch(e){}
+    var save = null;
+    try {
+      save = await sb.from("push_subscriptions").upsert({
+        profile_id: sbUser.id,
+        endpoint: sub.endpoint,
+        p256dh: subKeys.p256dh || null,
+        auth: subKeys.auth || null
+      }, { onConflict: "endpoint" });
+    } catch(e){}
+    if (!save || save.error){
+      pushMsg("Le notifiche sono quasi pronte, ma non sono riuscito a salvarle. Riprova.", false);
+      return;
+    }
+    tone(660, 0.12, "square", 0.05);
+    pushMsg("Fatto! Ora, quando sarà il tuo turno di giocare, ti arriverà una notifica anche se il gioco è chiuso.", true);
+    pushRefreshState();
+  }
+  async function pushActivate(){
+    var btns = document.querySelectorAll(".push-btn");
+    for (var i=0;i<btns.length;i++) btns[i].disabled = true;
+    try { await pushActivateInner(); } catch(e){}
+    var btns2 = document.querySelectorAll(".push-btn");
+    for (var j=0;j<btns2.length;j++) btns2[j].disabled = false;
+  }
+  var pushBtnEls = document.querySelectorAll(".push-btn");
+  for (var pbi=0; pbi<pushBtnEls.length; pbi++) pushBtnEls[pbi].addEventListener("click", function(){ pushActivate(); });
+
   /* ---------------- Accesso ---------------- */
   async function ensureSbProfile(){
     if (!sb || !sbUser) return null;
@@ -2232,6 +2447,7 @@
   function renderOnlineMenu(){
     var nm = $("onl-menu-name");
     nm.textContent = sbProfile ? sbProfile.display_name : "Blader";
+    pushRefreshState();
   }
 
   async function openOnline(){
@@ -2435,7 +2651,9 @@
     if (!onlT) return;
     if ($("screen-online-room").classList.contains("active")) renderOnlineRoom();
     if ($("screen-online-standings").classList.contains("active")) renderOnlineStandings();
+    if ($("screen-online-spectate").classList.contains("active") && !onlAnimBusy) renderSpectate();
     if ($("screen-online-match").classList.contains("active") && !onlAnimBusy) renderOnlineMatch();
+    if ($("screen-online-room").classList.contains("active")) onlNotifyTurn(onlTid, true);
     onlMaybeProgress();
   }
   function onlScheduleReload(){
@@ -2468,6 +2686,7 @@
     onlPoll = setInterval(function(){
       if ($("screen-online-room").classList.contains("active") ||
           $("screen-online-match").classList.contains("active") ||
+          $("screen-online-spectate").classList.contains("active") ||
           $("screen-online-standings").classList.contains("active")) onlScheduleReload();
     }, 6000);
     onlMaybeProgress();
@@ -2477,6 +2696,7 @@
     if (onlPoll){ clearInterval(onlPoll); onlPoll = null; }
     onlTid = null; onlT = null; onlPlayers = []; onlMatches = [];
     onlMatchId = null; onlMatch = null;
+    specCards = {}; specIdsKey = "";
     if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
   }
   $("btn-onl-room-back").addEventListener("click", function(){
@@ -2574,6 +2794,7 @@
   }
   function renderOnlineRoom(){
     if (!onlT) return;
+    pushRefreshState();
     $("onl-room-over").textContent = "Torneo online · " + (onlIsOrganizer() ? "Sei l'organizzatore" : "Sei un giocatore");
     $("onl-room-title").textContent = onlT.name;
     $("onl-room-status").textContent = ONL_STATUS[onlT.status] || onlT.status;
@@ -2657,6 +2878,9 @@
       myBtn.style.display = "none";
     }
 
+    var specBtn = $("btn-onl-spectate");
+    specBtn.style.display = (onlT.status === "svizzera" || onlT.status === "finale") ? "block" : "none";
+
     var pod = $("onl-room-podium");
     pod.innerHTML = "";
     if (onlT.status === "finito"){
@@ -2682,6 +2906,203 @@
     if (!m) return;
     openOnlineMatch(m.id);
   });
+
+  /* ---------------- Modalità spettatore ----------------
+     Griglia di mini-arene in sola lettura: riusa onlMatches e gli
+     aggiornamenti (Realtime + polling) già attivi nella stanza. */
+  var specCards = {}, specIdsKey = "", specRaf = null, specLastTs = null;
+
+  function specMatchById(mid){
+    for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === mid) return onlMatches[i];
+    return null;
+  }
+  function specStatusText(m){
+    if (!m.player_b) return "Riposa questo turno: vittoria a tavolino";
+    var battles = m.battles || [];
+    if (m.status === "finito"){
+      var w = m.winner ? onlPlayerById(m.winner) : null;
+      return "Partita finita · Vince " + (w ? w.display_name : "—") + "!";
+    }
+    if (battles.length){
+      var b = battles[battles.length - 1];
+      if (b.winner === null || !b.winner) return "Ultima battle: pareggio, nessun punto";
+      var bw = onlPlayerById(b.winner);
+      return "Ultima battle: vince " + (bw ? bw.display_name : "—") + (b.finish ? " con " + b.finish.name : "");
+    }
+    return "In attesa delle mosse";
+  }
+  function specUpdateCard(card, m, allowFlash){
+    card.scoreEl.textContent = m.player_b ? (m.score_a + " – " + m.score_b) : "—";
+    card.statusEl.textContent = specStatusText(m);
+    card.root.classList.toggle("fin", m.status === "finito");
+    var nb = (m.battles || []).length;
+    card.tapEl.style.display = (m.player_b && nb > 0) ? "block" : "none";
+    if (allowFlash && nb > card.battlesSeen){
+      card.clashStart = performance.now();
+      card.root.classList.add("flash");
+      card.statusEl.classList.add("hot");
+      setTimeout(function(){
+        card.root.classList.remove("flash");
+        card.statusEl.classList.remove("hot");
+      }, 2000);
+      tone(520, 0.12, "square", 0.04);
+      buzz(40);
+    }
+    card.battlesSeen = nb;
+  }
+  function specBuildCard(m){
+    var pa = onlPlayerById(m.player_a), pb = m.player_b ? onlPlayerById(m.player_b) : null;
+    var ca = PALETTE[onlColorOf(m.player_a) % PALETTE.length];
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "spec-card";
+    var sideB;
+    if (pb){
+      var cb = PALETTE[onlColorOf(m.player_b) % PALETTE.length];
+      sideB = "<span class=\"spec-side r\"><span class=\"spec-nm\" style=\"color:" + cb.main + "\">" + esc(pb.display_name) + "</span>" +
+        "<span class=\"spec-tp\">" + esc(topLabel({ type: pb.bey_type })) + "</span></span>";
+    } else {
+      sideB = "<span class=\"spec-side r\"><span class=\"spec-nm\">Riposo</span><span class=\"spec-tp\">Nessun avversario</span></span>";
+    }
+    card.innerHTML =
+      "<span class=\"spec-names\">" +
+        "<span class=\"spec-side\"><span class=\"spec-nm\" style=\"color:" + ca.main + "\">" + esc(pa ? pa.display_name : "?") + "</span>" +
+        "<span class=\"spec-tp\">" + esc(pa ? topLabel({ type: pa.bey_type }) : "") + "</span></span>" +
+        "<span class=\"spec-vs\">VS</span>" + sideB +
+      "</span>" +
+      "<canvas class=\"spec-canvas\" width=\"260\" height=\"160\" aria-hidden=\"true\"></canvas>" +
+      "<span class=\"spec-score\">0 – 0</span>" +
+      "<span class=\"spec-target\" style=\"display:block\">Primo a " + m.target + " punti · " + esc(onlMatchLabel(m)) + "</span>" +
+      "<span class=\"spec-status\"></span>" +
+      "<span class=\"spec-tap\" style=\"display:none\">Tocca per rivedere l'ultima battle</span>";
+    var cv = card.querySelector(".spec-canvas");
+    var state = {
+      mid: m.id, root: card, g: cv.getContext("2d"),
+      scoreEl: card.querySelector(".spec-score"),
+      statusEl: card.querySelector(".spec-status"),
+      tapEl: card.querySelector(".spec-tap"),
+      battlesSeen: (m.battles || []).length,
+      angA: Math.random() * 6, angB: Math.random() * 6,
+      orb: Math.random() * 6, clashStart: 0
+    };
+    card.addEventListener("click", function(){
+      var mm = specMatchById(state.mid);
+      if (!mm || !mm.player_b || onlAnimBusy) return;
+      var bs = mm.battles || [];
+      if (!bs.length) return;
+      tone(660, 0.1, "square", 0.05);
+      onlPlayBattleAnim(bs[bs.length - 1], mm, function(){
+        show("screen-online-spectate");
+        renderSpectate();
+        specEnsureLoop();
+      });
+    });
+    specUpdateCard(state, m, false);
+    return state;
+  }
+  function renderSpectate(){
+    if (!onlT) return;
+    $("spec-title").textContent = onlT.status === "svizzera"
+      ? "Turno " + onlT.current_round + " di " + onlT.swiss_rounds + " · Le partite"
+      : "Fase finale · Le partite";
+    var matches = onlCurrentMatches();
+    $("spec-empty").style.display = matches.length ? "none" : "block";
+    var key = matches.map(function(m){ return m.id; }).join(",");
+    var grid = $("spec-grid");
+    if (key !== specIdsKey){
+      specIdsKey = key;
+      specCards = {};
+      grid.innerHTML = "";
+      matches.forEach(function(m){
+        var st = specBuildCard(m);
+        specCards[m.id] = st;
+        grid.appendChild(st.root);
+      });
+    } else {
+      matches.forEach(function(m){
+        var st = specCards[m.id];
+        if (st) specUpdateCard(st, m, true);
+      });
+    }
+  }
+  function openSpectate(){
+    if (!onlT) return;
+    tone(660, 0.1, "square", 0.05);
+    specIdsKey = "";
+    specCards = {};
+    $("spec-grid").innerHTML = "";
+    renderSpectate();
+    show("screen-online-spectate");
+    specEnsureLoop();
+  }
+  $("btn-onl-spectate").addEventListener("click", openSpectate);
+  $("btn-onl-spec-back").addEventListener("click", function(){
+    renderOnlineRoom();
+    show("screen-online-room");
+  });
+
+  function specDrawTop(g, x, y, r, angle, p){
+    var prev = ctx;
+    ctx = g;
+    drawTop(x, y, r, angle, p, 0, 1);
+    ctx = prev;
+  }
+  function specDrawCard(card, ts, dt){
+    var m = specMatchById(card.mid);
+    if (!m) return;
+    var g = card.g;
+    var Wd = 260, Hd = 160, cx = Wd / 2, cy = Hd / 2, R = 74;
+    g.clearRect(0, 0, Wd, Hd);
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2);
+    g.fillStyle = "#101f3d"; g.fill();
+    g.lineWidth = 5; g.strokeStyle = "#2b4a85"; g.stroke();
+    [0.7, 0.45].forEach(function(f){
+      g.beginPath(); g.arc(cx, cy, R * f, 0, Math.PI * 2);
+      g.lineWidth = 2; g.strokeStyle = "rgba(120,170,255,.22)"; g.stroke();
+    });
+    var pa = onlPlayerById(m.player_a), pb = m.player_b ? onlPlayerById(m.player_b) : null;
+    if (!pa) return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var playing = m.status !== "finito";
+    var spin = reduced ? 1.2 : (playing ? 7 : 1.5);
+    card.angA += spin * dt;
+    card.angB -= spin * dt;
+    if (!pb){
+      specDrawTop(g, cx, cy, 30, card.angA, onlAsLocal(pa));
+      return;
+    }
+    card.orb += (reduced ? 0.15 : (playing ? 0.7 : 0.25)) * dt;
+    var rx = 54, ry = 30;
+    if (card.clashStart){
+      var k = (ts - card.clashStart) / 1400;
+      if (k >= 1) card.clashStart = 0;
+      else {
+        var sh = Math.sin(k * Math.PI);
+        rx *= (1 - 0.78 * sh); ry *= (1 - 0.78 * sh);
+        g.beginPath(); g.arc(cx, cy, 8 + 26 * sh, 0, Math.PI * 2);
+        g.lineWidth = 4; g.strokeStyle = "rgba(255,210,62," + (0.85 * sh).toFixed(2) + ")"; g.stroke();
+        if (k > 0.42 && k < 0.58 && !card.clashBuzzed){ card.clashBuzzed = true; clashSound(false); }
+        if (k >= 0.58) card.clashBuzzed = false;
+      }
+    }
+    var ax = cx + Math.cos(card.orb) * rx, ay = cy + Math.sin(card.orb) * ry;
+    var bx = cx - Math.cos(card.orb) * rx, by = cy - Math.sin(card.orb) * ry;
+    specDrawTop(g, bx, by, 25, card.angB, onlAsLocal(pb));
+    specDrawTop(g, ax, ay, 25, card.angA, onlAsLocal(pa));
+  }
+  function specFrame(ts){
+    if (!$("screen-online-spectate").classList.contains("active")){ specRaf = null; specLastTs = null; return; }
+    if (specLastTs === null) specLastTs = ts;
+    var dt = Math.min(0.05, (ts - specLastTs) / 1000);
+    specLastTs = ts;
+    for (var id in specCards) specDrawCard(specCards[id], ts, dt);
+    specRaf = requestAnimationFrame(specFrame);
+  }
+  function specEnsureLoop(){
+    if (specRaf) return;
+    specLastTs = null;
+    specRaf = requestAnimationFrame(specFrame);
+  }
 
   /* ---------------- Avvio e progressione del torneo ---------------- */
   function onlPairKey(a, b){ return a < b ? a + "|" + b : b + "|" + a; }
@@ -2789,6 +3210,7 @@
     if (!ms.length) return;
     for (var i=0;i<ms.length;i++) if (ms[i].status !== "finito") return;
     onlProgressBusy = true;
+    var progressed = false;
     try {
       await onlReloadData();
       ms = onlCurrentMatches();
@@ -2802,10 +3224,12 @@
             await onlGenerateSwiss(next);
             await onlReloadData();
             await onlRecomputeBuchholz();
+            progressed = true;
           }
         } else {
           if (!onlRoundExists("eliminazione", 1) && await onlClaimTournament({ status: "finale", current_round: 1 }, "svizzera", onlT.current_round)){
             await onlGenerateKO();
+            progressed = true;
           }
         }
       } else if (onlT.status === "finale"){
@@ -2814,10 +3238,12 @@
           var nr = onlT.current_round + 1;
           if (!onlRoundExists("eliminazione", nr) && await onlClaimTournament({ current_round: nr }, "finale", onlT.current_round)){
             await onlGenerateNextKO(nr);
+            progressed = true;
           }
         } else if (onlT.current_round === koRounds - 1){
           if (!onlRoundExists("finale", koRounds) && await onlClaimTournament({ current_round: koRounds }, "finale", onlT.current_round)){
             await onlGenerateFinals(koRounds);
+            progressed = true;
           }
         } else {
           await onlClaimTournament({ status: "finito" }, "finale", onlT.current_round);
@@ -2825,6 +3251,7 @@
       }
     } catch(e){}
     onlProgressBusy = false;
+    if (progressed) onlNotifyTurn(onlTid);
     if ($("screen-online-room").classList.contains("active")) { await onlReloadData(); renderOnlineRoom(); }
   }
   $("btn-onl-start").addEventListener("click", async function(){
@@ -2842,6 +3269,7 @@
     this.disabled = false;
     tone(660, 0.12, "square", 0.05);
     renderOnlineRoom();
+    onlNotifyTurn(onlTid);
   });
 
   /* ---------------- Partita a distanza ---------------- */
@@ -2949,6 +3377,7 @@
         for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === onlMatch.id) onlMatches[i] = onlMatch;
       }
       if (finished) await onlAfterMatchFinished(onlMatch);
+      onlNotifyTurn(onlTid);
       onlSeenBattles = battles.length;
       onlResolving = false;
       await onlReloadData();
@@ -3231,6 +3660,7 @@
       } else {
         await onlReloadData();
       }
+      onlNotifyTurn(onlTid);
       setTimeout(function(){
         renderOnlineMatch();
         if (onlMatch && onlMatch.move_a && onlMatch.move_b) onlTryResolve();
