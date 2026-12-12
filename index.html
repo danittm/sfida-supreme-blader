@@ -752,7 +752,7 @@
     <div class="sec-head">
       <div class="over">Torneo online</div>
       <h2>Entra <span class="gold">in gioco</span></h2>
-      <p class="hint">Scrivi il tuo nome da blader e la tua email: ti mandiamo un <b>link di accesso</b>, senza password. Tocca il link nella email e sei dentro.</p>
+      <p class="hint">Scrivi il tuo nome da blader e la tua email: ti mandiamo un <b>codice di 6 cifre</b>, senza password. Leggi il codice nella email e scrivilo qui sotto.</p>
     </div>
     <div class="setup-card">
       <div class="field-label" style="margin-top:0">Il tuo nome da giocatore</div>
@@ -762,8 +762,20 @@
     </div>
     <div class="msg" id="onl-auth-msg" role="status"></div>
     <div class="setup-actions">
-      <button class="btn" id="btn-onl-send" type="button">Inviami il link di accesso</button>
+      <button class="btn" id="btn-onl-send" type="button">Inviami il codice di accesso</button>
       <button class="btn ghost" id="btn-onl-auth-back" type="button">Indietro</button>
+    </div>
+    <div id="onl-code-step" style="display:none">
+      <div class="setup-card">
+        <p class="hint" style="text-align:left;margin:0">Ti ho mandato un <b>codice di 6 cifre</b> via email. Aprilo, leggilo e scrivilo qui: <b>non serve cliccare il link</b> nell'email.</p>
+        <div class="field-label">Il codice di 6 cifre</div>
+        <input class="name-input code-input" id="onl-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-label="Codice di accesso di 6 cifre" />
+      </div>
+      <div class="msg" id="onl-code-msg" role="status"></div>
+      <div class="setup-actions">
+        <button class="btn" id="btn-onl-verify" type="button">Entra con il codice</button>
+        <button class="btn ghost" id="btn-onl-resend" type="button">Invia un nuovo codice</button>
+      </div>
     </div>
   </section>
 
@@ -2230,6 +2242,7 @@
   try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_ANON); } catch(e){ sb = null; }
 
   var sbUser = null, sbProfile = null;
+  var onlPendingEmail = "";
   var onlTid = null, onlT = null, onlPlayers = [], onlMatches = [];
   var onlChannel = null, onlPoll = null, onlReloadTimer = null;
   var onlMatchId = null, onlMatch = null, onlSeenBattles = 0, onlAnimBusy = false, onlResolving = false, onlProgressBusy = false;
@@ -2354,7 +2367,7 @@
       return;
     }
     if (!sb || !sbUser){
-      pushMsg("Prima entra nel torneo online con il link via email, poi attiva le notifiche.", false);
+      pushMsg("Prima entra nel torneo online con il codice via email, poi attiva le notifiche.", false);
       return;
     }
     if (!pushSupported()){
@@ -2469,22 +2482,68 @@
   $("btn-onl-auth-back").addEventListener("click", function(){ show("screen-home"); });
   $("btn-onl-menu-back").addEventListener("click", function(){ show("screen-home"); });
 
+  async function onlSendCode(email, btn, doneMsg){
+    var name = cleanName($("onl-name").value, "") || onlSavedName();
+    btn.disabled = true; btn.textContent = "Invio il codice…";
+    var res = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: onlRedirectUrl(), data: { display_name: name } } });
+    btn.disabled = false;
+    if (res.error){
+      onlMsg("onl-auth-msg", "Non sono riuscito a inviare il codice: " + res.error.message, false);
+      return false;
+    }
+    onlPendingEmail = email;
+    $("onl-code-step").style.display = "block";
+    $("onl-code").value = "";
+    onlMsg("onl-code-msg", "", true);
+    onlMsg("onl-auth-msg", doneMsg, true);
+    try { $("onl-code").focus(); } catch(e){}
+    return true;
+  }
+
   $("btn-onl-send").addEventListener("click", async function(){
     if (!sb) return;
     var name = cleanName($("onl-name").value, "");
     var email = ($("onl-email").value || "").trim();
     if (!name){ onlMsg("onl-auth-msg", "Scrivi il tuo nome da giocatore: è quello che vedranno gli altri blader.", false); return; }
-    if (!email || email.indexOf("@") < 1){ onlMsg("onl-auth-msg", "Scrivi un indirizzo email giusto: lì arriva il link per entrare.", false); return; }
+    if (!email || email.indexOf("@") < 1){ onlMsg("onl-auth-msg", "Scrivi un indirizzo email giusto: lì arriva il codice per entrare.", false); return; }
     onlSaveName(name);
     var btn = this;
-    btn.disabled = true; btn.textContent = "Invio il link…";
-    var res = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: onlRedirectUrl(), data: { display_name: name } } });
-    btn.disabled = false; btn.textContent = "Inviami il link di accesso";
+    await onlSendCode(email, btn, "Fatto! Ti ho mandato il codice via email: leggilo e scrivilo qui sotto.");
+    btn.textContent = "Inviami il codice di accesso";
+  });
+
+  $("btn-onl-resend").addEventListener("click", async function(){
+    if (!sb) return;
+    var email = onlPendingEmail || ($("onl-email").value || "").trim();
+    if (!email || email.indexOf("@") < 1){ onlMsg("onl-code-msg", "Scrivi prima la tua email nel riquadro qui sopra.", false); return; }
+    var btn = this;
+    await onlSendCode(email, btn, "Nuovo codice inviato! Controlla la tua email e scrivi qui sotto le 6 cifre nuove.");
+    btn.textContent = "Invia un nuovo codice";
+  });
+
+  $("onl-code").addEventListener("input", function(){
+    var v = this.value.replace(/[^0-9]/g, "").slice(0, 6);
+    if (v !== this.value) this.value = v;
+  });
+
+  $("btn-onl-verify").addEventListener("click", async function(){
+    if (!sb) return;
+    var email = onlPendingEmail || ($("onl-email").value || "").trim();
+    var code = ($("onl-code").value || "").replace(/[^0-9]/g, "");
+    if (!email){ onlMsg("onl-code-msg", "Scrivi prima la tua email nel riquadro qui sopra e tocca «Inviami il codice di accesso».", false); return; }
+    if (code.length !== 6){ onlMsg("onl-code-msg", "Il codice ha 6 cifre: controlla di averle scritte tutte.", false); return; }
+    var btn = this;
+    btn.disabled = true; btn.textContent = "Controllo il codice…";
+    var res = await sb.auth.verifyOtp({ email: email, token: code, type: "email" });
+    btn.disabled = false; btn.textContent = "Entra con il codice";
     if (res.error){
-      onlMsg("onl-auth-msg", "Non sono riuscito a inviare il link: " + res.error.message, false);
-    } else {
-      onlMsg("onl-auth-msg", "Fatto! Controlla la tua email e tocca il link per entrare: la pagina si aprirà già collegata, con il tuo nome da giocatore.", true);
+      onlMsg("onl-code-msg", "Questo codice non va bene: forse hai sbagliato una cifra, oppure è scaduto. Controlla bene e riprova, oppure tocca «Invia un nuovo codice».", false);
+      return;
     }
+    if (res.data && res.data.user) sbUser = res.data.user;
+    onlMsg("onl-code-msg", "Codice giusto, sei dentro!", true);
+    if (!sbProfile) await ensureSbProfile();
+    if (sbProfile){ renderOnlineMenu(); show("screen-online-menu"); }
   });
 
   $("btn-onl-logout").addEventListener("click", async function(){
@@ -2540,7 +2599,7 @@
   }
 
   $("btn-onl-create").addEventListener("click", async function(){
-    if (!sbUser || !sbProfile){ onlMsg("onl-create-msg", "Devi prima entrare con il link via email.", false); return; }
+    if (!sbUser || !sbProfile){ onlMsg("onl-create-msg", "Devi prima entrare con il codice via email.", false); return; }
     var name = cleanName($("onl-tourney-name").value, "") || "Torneo dei Blader";
     var btn = this;
     btn.disabled = true; btn.textContent = "Creo il torneo…";
@@ -2573,7 +2632,7 @@
   });
 
   $("btn-onl-join").addEventListener("click", async function(){
-    if (!sbUser || !sbProfile){ onlMsg("onl-join-msg", "Devi prima entrare con il link via email.", false); return; }
+    if (!sbUser || !sbProfile){ onlMsg("onl-join-msg", "Devi prima entrare con il codice via email.", false); return; }
     var code = ($("onl-join-code").value || "").trim().toUpperCase();
     if (code.length !== 6){ onlMsg("onl-join-msg", "Il codice ha 6 caratteri: controlla di averlo scritto tutto giusto.", false); return; }
     var btn = this;
