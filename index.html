@@ -2534,7 +2534,15 @@
     if (code.length !== 6){ onlMsg("onl-code-msg", "Il codice ha 6 cifre: controlla di averle scritte tutte.", false); return; }
     var btn = this;
     btn.disabled = true; btn.textContent = "Controllo il codice…";
-    var res = await sb.auth.verifyOtp({ email: email, token: code, type: "email" });
+    // La centrale tratta le richieste per utenti già registrati come flusso
+    // «recovery»: prova i tipi in sequenza e fermati al primo che riesce.
+    // Un tentativo fallito non consuma il codice.
+    var res = null;
+    var otpTypes = ["email", "recovery", "magiclink", "signup"];
+    for (var ti = 0; ti < otpTypes.length; ti++){
+      res = await sb.auth.verifyOtp({ email: email, token: code, type: otpTypes[ti] });
+      if (!res.error) break;
+    }
     btn.disabled = false; btn.textContent = "Entra con il codice";
     if (res.error){
       onlMsg("onl-code-msg", "Questo codice non va bene: forse hai sbagliato una cifra, oppure è scaduto. Controlla bene e riprova, oppure tocca «Invia un nuovo codice».", false);
