@@ -69,6 +69,7 @@ Test (devono passare tutti prima di pubblicare):
 docker exec -i supabase_db_SupremeBlader psql -U postgres -q -t -A < supabase/tests/sicurezza.sql
 bash supabase/tests/notify-turn.sh
 node supabase/tests/gioca.mjs
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/torneo-locale.mjs   # torneo completo a 4 (GIOCATORI=5 per il riposo)
 python3 supabase/scripts/estrai_motore.py --check
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 ```
