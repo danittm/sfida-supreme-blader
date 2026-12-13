@@ -2,7 +2,7 @@
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 
-**Stato:** versione 2.6, 13/12/2026.
+**Stato:** versione 2.7, 13/12/2026.
 
 Questo file descrive solo grafica, layout e flussi visivi già concordati con Daniele.
 Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
@@ -164,6 +164,23 @@ Non toglierle da una delle due.
 - Tabella del round e spiegazione del calcolo (combinazioni, lanci, prestazione, effetto
   Lega) sono nascoste dietro un piccolo **«(\*)»** in basso: si aprono solo al tocco e si
   richiudono; a ogni nuova battle tornano chiuse.
+
+## Guida passo passo (tutorial)
+
+- Guida sulle **schermate vere**, non pagine a parte: ogni passo evidenzia l'elemento da
+  toccare (riquadro chiaro con bordo nel colore d'accento, resto dello schermo scurito) e un
+  fumetto spiega cosa fare. Il passo avanza da solo quando l'azione è fatta; i passi già
+  fatti (account, Lega, combo valide) si saltano.
+- Percorso: benvenuto → come si vince → account (o «Gioca senza account») → profilo e Lega →
+  Le mie combo → SFIDA RAPIDA → contro il computer fino alla fine della partita, oppure
+  online fino alla prima sfida inviata → «Sei dentro!».
+- Fumetto: «Guida passo passo» in piccolo, titolo, testo breve, × per chiudere; pulsanti
+  «Avanti» nei passi da leggere, «Salta questo passo» in quelli da fare. Sta sotto o sopra
+  l'elemento evidenziato; senza elemento sta **in alto** (in basso coprirebbe Salva/Gioca).
+  Durante il lancio sta in alto e non blocca i tocchi.
+- Benvenuto e fine al centro, con fondo scuro: «Iniziamo», «Più tardi», «Non mostrarla più».
+- Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o
+  rifiutata; si riapre sempre da Home → «Come si gioca» → «Guida passo passo».
 
 ## Scelte superate: da NON reintrodurre
 

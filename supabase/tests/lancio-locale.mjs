@@ -32,6 +32,7 @@ const browser = await chromium.launch();
 const errori = [];
 try {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await page.addInitScript(() => { try { localStorage.setItem("ssb_tutorial", JSON.stringify({ never: true })); } catch (e) {} }); // guida passo passo spenta: la prova tutorial-locale.mjs la controlla
   page.on("console", (m) => { if (m.type() === "error") errori.push(m.text()); });
   page.on("pageerror", (e) => errori.push(e.message));
 

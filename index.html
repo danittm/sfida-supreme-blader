@@ -1511,6 +1511,30 @@
     .ring-ov{ transition:none; }
     .ring-num.cd-pop{ animation:none; }
   }
+  /* Guida passo passo: fondo scuro solo attorno all'elemento evidenziato
+     (riquadro «tut-spot»), fumetto con testo e pulsanti. Non blocca i
+     tocchi sullo schermo, tranne nei passi centrali (benvenuto, fine). */
+  .tut-layer{ position:fixed; inset:0; z-index:120; pointer-events:none; display:none; }
+  .tut-layer.show{ display:block; }
+  .tut-layer.modal{ background:rgba(8,12,20,.55); pointer-events:auto; }
+  .tut-spot{ position:fixed; display:none; border-radius:16px; box-shadow:0 0 0 9999px rgba(8,12,20,.55);
+    outline:3px solid var(--accent, #007AFF); outline-offset:2px; pointer-events:none;
+    transition:left .15s ease, top .15s ease, width .15s ease, height .15s ease; }
+  .tut-box{ position:fixed; left:50%; transform:translateX(-50%); width:min(92vw, 380px); pointer-events:auto;
+    background:var(--panel); color:var(--ink); border-radius:18px; padding:16px 16px 14px;
+    box-shadow:0 12px 34px rgba(0,0,0,.28); border:1px solid var(--line); }
+  .tut-box.center{ top:50%; transform:translate(-50%,-50%); }
+  .tut-box.passthru{ pointer-events:none; }
+  .tut-step{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-right:36px; }
+  .tut-title{ font-size:20px; font-weight:800; margin:4px 36px 6px 0; line-height:1.2; }
+  .tut-text{ font-size:15px; line-height:1.45; }
+  .tut-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .tut-actions .btn{ flex:1 1 auto; margin:0; }
+  .tut-actions:empty{ display:none; }
+  .tut-close{ position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; border:0;
+    background:var(--line); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
+  .tut-box.passthru .tut-close{ pointer-events:auto; }
+  @media (prefers-reduced-motion: reduce){ .tut-spot{ transition:none; } }
 
   @keyframes cdPop{
     0%{ transform:scale(1.6); opacity:0; }
@@ -2011,6 +2035,7 @@
           <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="mode-body">
+          <button class="btn mode-enter" id="btn-tutorial-open" type="button" style="margin:0 0 14px">Guida passo passo</button>
           <div class="rules-content">
       <ol>
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
@@ -3321,6 +3346,18 @@
   <button class="ring-tap" id="ring-tap" type="button" aria-label="Ferma il lancio" disabled></button>
 </div>
 
+<!-- Guida passo passo (tutorial): vedi «GUIDA PASSO PASSO» nello script. -->
+<div class="tut-layer" id="tut-layer">
+  <div class="tut-spot" id="tut-spot"></div>
+  <div class="tut-box" id="tut-box" role="dialog" aria-live="polite" aria-labelledby="tut-title">
+    <button class="tut-close" id="tut-close" type="button" aria-label="Chiudi la guida">×</button>
+    <div class="tut-step" id="tut-step"></div>
+    <div class="tut-title" id="tut-title"></div>
+    <div class="tut-text" id="tut-text"></div>
+    <div class="tut-actions" id="tut-actions"></div>
+  </div>
+</div>
+
 <script src="assets/vendor/supabase-2.120.0.min.js"></script>
 <script>
 (function(){
@@ -3329,7 +3366,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.6";
+  var APP_VERSION = "2.7";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -12508,6 +12545,243 @@
     await openClubs();
     onlMsg("club-msg", "Il club «" + clubName + "» è stato sciolto.", true);
   });
+
+  /* ================================================================
+     GUIDA PASSO PASSO (tutorial)
+     Accompagna il giocatore sulle schermate vere: benvenuto e regole,
+     account, Lega, le 3 combo, prima partita contro il computer (fino
+     alla fine) oppure prima sfida a un amico. Ogni passo evidenzia
+     l'elemento da toccare (riquadro chiaro sul fondo scuro) e avanza da
+     solo quando l'azione è fatta; i passi già fatti si saltano.
+     Si propone da sola ai primi 3 accessi (sul dispositivo, chiave
+     localStorage «ssb_tutorial»: opens, done, never), si chiude con ×
+     o «Più tardi», si riapre da «Come si gioca» → «Guida passo passo».
+     ================================================================ */
+  var TUT_KEY = "ssb_tutorial", TUT_AUTO_MAX = 3;
+  function tutGet(){ try { return JSON.parse(localStorage.getItem(TUT_KEY)) || {}; } catch(e){ return {}; } }
+  function tutSet(o){ try { localStorage.setItem(TUT_KEY, JSON.stringify(o)); } catch(e){} }
+  function tutEl(x){ return typeof x === "string" ? document.querySelector(x) : x; }
+  function tutShown(el){
+    if (!el || !el.getClientRects().length) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  // Il primo elemento visibile della lista (selettori o elementi)
+  function tutFirst(list){
+    for (var i = 0; i < list.length; i++){ var el = tutEl(list[i]); if (tutShown(el)) return el; }
+    return null;
+  }
+  // Intestazione della scheda che contiene l'elemento (da aprire prima)
+  function tutHead(sel){
+    var el = tutEl(sel), c = el && el.closest(".mode-card");
+    return c ? c.querySelector(".mode-head") : null;
+  }
+  function tutScreen(){ var a = document.querySelector(".screen.active"); return a ? a.id : ""; }
+  function tutLogged(){ return !!(sbUser && sbProfile); }
+  function tutDeckOk(){ var d = unwrapDeck(myDeck); return !!(d && !validateDeck(d)); }
+  function tutRing(){ var o = $("ring-overlay"); return !!(o && o.classList.contains("show")); }
+  function tutIn(list){ return list.indexOf(tutScreen()) >= 0; }
+
+  var tut = { on: false, i: 0, timer: null, key: "", branch: null, guest: false, manual: false };
+  function tutCpu(){ return tut.branch !== "cpu"; }      // skip: non è il ramo computer
+  function tutOnline(){ return tut.branch !== "online"; } // skip: non è il ramo online
+  function tutNoAccount(){ return !tutLogged(); }
+
+  var TUT_STEPS = [
+    { id: "benvenuto", center: true, kind: "welcome", title: "Benvenuto, Blader!",
+      text: "In pochi passi ti porto dentro il gioco: <b>account</b>, <b>Lega</b>, le tue <b>3 combo</b> e la <b>prima partita</b>. Puoi chiudere la guida quando vuoi e riaprirla da <b>«Come si gioca»</b> in Home." },
+    { id: "regole", center: true, title: "Come si vince",
+      text: "Hai <b>3 combo</b>, ognuna è una trottola: <b>Lama + Ratchet + Punta</b>. A ogni battle scegli in segreto l'<b>ordine</b> delle combo, poi la <b>tattica</b> e il <b>lancio</b>: tocca quando l'anello è nel verde.<br>Vince chi arriva per primo a <b>4 punti</b>: Spin Finish 1, Over e Burst 2, Xtreme 3." },
+    { id: "account", skip: function(){ return tutLogged() || tut.guest; }, done: tutLogged, kind: "account",
+      target: function(){ return tutFirst(["#account-guest .auth-tabs"]); },
+      title: "Il tuo account",
+      text: "Tocca <b>«Crea un account»</b>: nome da giocatore, @nome ed email. Ti arriva un <b>codice di 6 cifre</b>, niente password. Serve per giocare online e salvare combo e progressi." },
+    { id: "profilo", skip: function(){ return tutNoAccount() || !!accountLega(); },
+      done: function(){ return tutScreen() === "screen-profile"; },
+      target: function(){ return tutFirst(["#acct-head"]); },
+      title: "Il tuo profilo", text: "Tocca qui per aprire il <b>profilo</b>: nome, immagine e Lega." },
+    { id: "lega", skip: tutNoAccount, done: function(){ return !!accountLega(); },
+      target: function(){ return tutFirst(["#profile-lega", tutHead("#profile-lega")]); },
+      title: "Scegli la tua Lega",
+      text: "<b style=\"color:var(--red)\">Attacco</b>, <b style=\"color:var(--green)\">Difesa</b> o <b style=\"color:var(--blue, #007AFF)\">Resistenza</b>: la Lega colora l'app e dà un piccolo bonus alle combo del suo tipo. Apri la scheda e scegline una." },
+    { id: "home", skip: tutNoAccount, done: function(){ return tutScreen() === "screen-home"; },
+      target: function(){ return tutFirst(["#btn-profile-back"]); },
+      title: "Torna alla Home", text: "Perfetto! Ora torna alla <b>Home</b>." },
+    { id: "combo", skip: tutNoAccount, done: function(){ return tutDeckOk() || tutScreen() === "screen-deck"; },
+      target: function(){ return tutFirst(["#row-deck", tutHead("#row-deck")]); },
+      title: "Le tue 3 combo", text: "Apri <b>«Le mie combo»</b>: sono le trottole con cui giochi." },
+    { id: "editor", skip: tutNoAccount, done: function(){ return tutDeckOk() && tutScreen() !== "screen-deck"; },
+      title: "Costruisci le combo",
+      text: "Ogni combo è <b>Lama + Ratchet + Punta</b> e nessuna parte si ripete. Tocca una combo per cambiarne le parti, oppure <b>«Combo casuali»</b> per partire subito. Poi <b>«Salva le combo»</b>." },
+    { id: "rapida", done: function(){ return !tutIn(["screen-home", "screen-profile", "screen-deck"]); },
+      target: function(){ return tutScreen() === "screen-home" ? tutFirst(["#btn-home-quick", tutHead("#btn-home-quick")]) : null; },
+      title: "La prima partita", text: "Apri <b>SFIDA RAPIDA</b> e tocca <b>«Entra»</b>." },
+    { id: "avversario",
+      done: function(){
+        var s = tutScreen();
+        if (s === "screen-setup-cpu" || s === "screen-deck" || s === "screen-order" || tutRing()){ tut.branch = "cpu"; return true; }
+        if (s === "screen-online-duels" || s === "screen-online-username"){ tut.branch = "online"; return true; }
+        return false;
+      },
+      target: function(){ return tutScreen() === "screen-quick-menu" ? tutFirst(["#quick-grid"]) : null; },
+      title: "Contro chi giochi?",
+      text: "<b>Contro il computer</b> per allenarti (scegli la difficoltà), oppure <b>Online contro un amico</b> con il suo @nome. Apri una scheda e tocca <b>«Entra»</b>." },
+    { id: "cpu", skip: tutCpu, done: function(){ return tutIn(["screen-deck", "screen-order", "screen-battle"]) || tutRing(); },
+      target: function(){ return tutFirst(["#btn-cpu-start"]); },
+      title: "Pronto?", text: "Il computer ha già le sue combo. Tocca <b>«Inizia la sfida»</b>." },
+    { id: "deck-partita", skip: tutCpu, done: function(){ return tutIn(["screen-order", "screen-battle"]) || tutRing(); },
+      title: "Le combo della partita",
+      text: "Ecco le combo con cui giochi: puoi cambiarle o usare <b>«Combo casuali»</b>. Quando ti piacciono tocca <b>«Scegli l'ordine di lancio»</b>." },
+    { id: "ordine", skip: tutCpu, done: function(){ return tutRing() || tutScreen() === "screen-battle"; },
+      target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
+      title: "L'ordine segreto",
+      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>." },
+    { id: "anello", skip: tutCpu, place: "top", passthru: true,
+      done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
+      title: "Il lancio",
+      text: "1. Scegli la <b>tattica</b> con una freccia (in alto verso l'avversario, in basso si allontana, di lato inclini).<br>2. Dopo il 3-2-1 l'anello accelera: <b>tocca lo schermo</b> quando è nel verde!" },
+    { id: "scontro", skip: tutCpu, place: "top", kind: "ok", done: function(){ return tutScreen() === "screen-match-end"; },
+      title: "Lo scontro",
+      text: "Guarda la telecronaca: alla fine vedi il finish e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a 4 punti." },
+    { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
+    { id: "amico", skip: tutOnline,
+      done: function(){ var m = $("duel-msg"); return !!(m && m.classList.contains("ok") && /Sfida inviata/.test(m.textContent)); },
+      target: function(){ return tutScreen() === "screen-online-duels" ? tutFirst(["#duel-opp-username"]) : null; },
+      title: "Sfida un amico",
+      text: function(){
+        return tutLogged()
+          ? "Scrivi l'@nome del tuo amico, <b>toccalo nella lista</b> e poi <b>«Sfida!»</b>. Il tuo @nome è qui sopra: dallo agli amici per farti sfidare."
+          : "Per giocare online serve l'<b>account</b>: torna alla Home e crealo, poi riapri questa guida da «Come si gioca».";
+      } },
+    { id: "fine", center: true, kind: "end", title: "Sei dentro!",
+      text: function(){
+        return tut.branch === "online"
+          ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella barra <b>«Da finire»</b>: giocate a turni e ti arriva la notifica quando tocca a te."
+          : "Hai giocato la tua prima partita. Ora puoi sfidare gli amici online, entrare in un <b>torneo</b> o in un <b>club</b>. La guida resta in Home, in <b>«Come si gioca»</b>.";
+      } }
+  ];
+
+  function tutStart(manual){
+    if (manual && tutScreen() !== "screen-home") show("screen-home");
+    tut.on = true; tut.i = 0; tut.key = ""; tut.branch = null; tut.guest = false; tut.manual = !!manual;
+    $("tut-layer").classList.add("show");
+    tutTick();
+    if (!tut.timer) tut.timer = setInterval(tutTick, 250);
+  }
+  function tutStop(mode){
+    var s = tutGet();
+    if (mode === "never") s.never = true;
+    if (mode === "done") s.done = true;
+    tutSet(s);
+    tut.on = false;
+    if (tut.timer){ clearInterval(tut.timer); tut.timer = null; }
+    $("tut-layer").classList.remove("show", "modal");
+  }
+  function tutNext(){ tut.i++; tut.key = ""; tutTick(); }
+
+  function tutButtons(st){
+    var b = [];
+    if (st.kind === "welcome"){
+      b.push(["Iniziamo", "next", true]);
+      b.push(["Più tardi", "later"]);
+      if (!tut.manual) b.push(["Non mostrarla più", "never"]);
+    } else if (st.kind === "end"){
+      b.push(["Fine", "done", true]);
+    } else if (st.kind === "account"){
+      b.push(["Gioca senza account", "guest"]);
+    } else if (st.kind === "ok"){
+      b.push(["Ok, ho capito", "next", true]);
+    } else if (!st.done){
+      b.push(["Avanti", "next", true]);
+    } else if (!st.passthru){
+      b.push(["Salta questo passo", "next"]);
+    }
+    return b;
+  }
+
+  function tutTick(){
+    if (!tut.on) return;
+    var st;
+    while (tut.i < TUT_STEPS.length){
+      st = TUT_STEPS[tut.i];
+      if ((st.skip && st.skip()) || (st.done && st.done())){ tut.i++; tut.key = ""; continue; }
+      break;
+    }
+    if (tut.i >= TUT_STEPS.length){ tutStop("done"); return; }
+    st = TUT_STEPS[tut.i];
+    var layer = $("tut-layer"), spot = $("tut-spot"), box = $("tut-box");
+    var el = st.target ? st.target() : null;
+    var key = tut.i + "|" + (el ? "t" : "n");
+    if (tut.key !== key){
+      tut.key = key;
+      $("tut-step").textContent = st.hidden ? "" : "Guida passo passo";
+      $("tut-title").textContent = st.title || "";
+      $("tut-text").innerHTML = typeof st.text === "function" ? st.text() : (st.text || "");
+      var acts = $("tut-actions");
+      acts.innerHTML = "";
+      tutButtons(st).forEach(function(bt){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn small" + (bt[2] ? "" : " ghost");
+        btn.textContent = bt[0];
+        btn.setAttribute("data-tut", bt[1]);
+        acts.appendChild(btn);
+      });
+      if (el && !tutFixed(el)) try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch(e){}
+    }
+    layer.classList.toggle("modal", !!st.center);
+    box.style.display = st.hidden ? "none" : "";
+    box.classList.toggle("passthru", !!st.passthru);
+    box.classList.toggle("center", !!st.center);
+    if (el && !st.center){
+      var r = el.getBoundingClientRect(), pad = 6;
+      spot.style.display = "block";
+      spot.style.left = (r.left - pad) + "px"; spot.style.top = (r.top - pad) + "px";
+      spot.style.width = (r.width + 2 * pad) + "px"; spot.style.height = (r.height + 2 * pad) + "px";
+      var bh = box.offsetHeight, vh = window.innerHeight, top;
+      if (r.bottom + 14 + bh < vh - 8) top = r.bottom + 14;
+      else if (r.top - 14 - bh > 8) top = r.top - 14 - bh;
+      else top = vh - bh - 12;
+      box.style.top = Math.max(8, top) + "px"; box.style.bottom = "auto";
+    } else {
+      spot.style.display = "none";
+      if (st.center){ box.style.top = ""; box.style.bottom = ""; }
+      // Senza elemento da evidenziare il fumetto sta in alto: in basso
+      // coprirebbe i pulsanti delle schermate (Salva, Gioca…)
+      else { box.style.top = "10px"; box.style.bottom = "auto"; }
+    }
+  }
+  function tutFixed(el){
+    for (var n = el; n && n !== document.body; n = n.parentElement){
+      if (getComputedStyle(n).position === "fixed") return true;
+    }
+    return false;
+  }
+
+  $("tut-box").addEventListener("click", function(e){
+    var b = e.target.closest("[data-tut]");
+    if (!b) return;
+    var a = b.getAttribute("data-tut");
+    tone(700, 0.06, "square", 0.04);
+    if (a === "next") tutNext();
+    else if (a === "guest"){ tut.guest = true; tutNext(); }
+    else if (a === "later") tutStop("later");
+    else if (a === "never") tutStop("never");
+    else if (a === "done") tutStop("done");
+  });
+  $("tut-close").addEventListener("click", function(){ tutStop("later"); });
+  $("btn-tutorial-open").addEventListener("click", function(){ tutStart(true); });
+  window.addEventListener("resize", function(){ if (tut.on) tutTick(); });
+
+  // Proposta automatica ai primi 3 accessi (se non completata o rifiutata)
+  setTimeout(function(){
+    var s = tutGet();
+    if (s.done || s.never || (s.opens || 0) >= TUT_AUTO_MAX) return;
+    if (tutScreen() !== "screen-home" || tutRing()) return;
+    s.opens = (s.opens || 0) + 1;
+    tutSet(s);
+    tutStart(false);
+  }, 1500);
 
   /* ---------------- Disegno iniziale dell'arena ---------------- */
   drawArena(0);

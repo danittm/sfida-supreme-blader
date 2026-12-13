@@ -58,6 +58,7 @@ try {
   const page = await (await browser.newContext()).newPage();
   page.on("console", (m) => { if (m.type() === "error") errori.push(m.text()); });
   page.on("pageerror", (e) => errori.push(e.message));
+  await page.addInitScript(() => { try { localStorage.setItem("ssb_tutorial", JSON.stringify({ never: true })); } catch (e) {} }); // guida passo passo spenta: la prova tutorial-locale.mjs la controlla
   await page.addInitScript(() => window.addEventListener("unhandledrejection", (e) => console.error("promessa fallita: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason))));
   await page.goto(SITE);
   await page.waitForFunction(() => window.supabase);

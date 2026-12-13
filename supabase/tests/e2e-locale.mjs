@@ -32,6 +32,7 @@ async function registra(browser, nome, user, email, errori) {
   page.on("console", (m) => { if (m.type() === "error") errori.push(nome + ": " + m.text()); });
   page.on("pageerror", (e) => errori.push(nome + ": " + e.message));
   page.on("response", async (r) => { if (r.status() >= 400 && r.url().includes(":54321")) errori.push(nome + ": HTTP " + r.status() + " " + r.request().method() + " " + r.url().replace(/^.*:54321/, "").slice(0, 140) + " " + (await r.text().catch(() => "")).slice(0, 160)); });
+  await page.addInitScript(() => { try { localStorage.setItem("ssb_tutorial", JSON.stringify({ never: true })); } catch (e) {} }); // guida passo passo spenta: la prova tutorial-locale.mjs la controlla
   await page.addInitScript(() => window.addEventListener("unhandledrejection", (e) => console.error("promessa fallita: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason))));
   await page.goto(SITE);
   await page.waitForFunction(() => window.supabase && document.getElementById("btn-onl-register"));

@@ -78,6 +78,7 @@ bash supabase/tests/notify-turn.sh
 node supabase/tests/gioca.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/torneo-locale.mjs   # torneo completo a 4 (GIOCATORI=5 per il riposo)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs  # anello del lancio contro il computer
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tutorial-locale.mjs  # guida passo passo (ospite, accessi, account)
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/tattica.mjs   # tattica di lancio: regole, limiti ±5%, simulazione di equilibrio
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
