@@ -3302,7 +3302,7 @@
   <div class="cd-label">Preparati a lanciare…</div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/vendor/supabase-2.120.0.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -4315,7 +4315,7 @@
     ocBtn.textContent = orderEdit.confirmLabel || "Conferma l'ordine";
   }
   function esc2(s){
-    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   $("btn-order-reset").addEventListener("click", function(){
     if (!orderEdit) return;
@@ -6957,6 +6957,13 @@
      ================================================================ */
   var SB_URL = "https://mhurjgrusecpkpdvlfvt.supabase.co";
   var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1odXJqZ3J1c2VjcGtwZHZsZnZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODI1MDIsImV4cCI6MjExMjY1ODUwMn0.JcNt7kwUFmPA1HPXPCGXReXtwjhtSaznz5LJm9m4CKM";
+  // Prove in locale: aperto da 127.0.0.1 o localhost il gioco usa la copia
+  // locale di Supabase (supabase start), mai i dati veri. La chiave è quella
+  // dimostrativa pubblica, uguale in ogni installazione locale.
+  if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
+    SB_URL = "http://127.0.0.1:54321";
+    SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0";
+  }
   var SB_PUBLIC_URL = "https://muse.ai/s/sfida-supreme-blader-xhk6xlqxpx0lxxyt/R7wi_e1QgwnIwiBRBhO-g2Y7sXIDEiz36gd-4dCCj2c";
   var ONL_STATUS = { iscrizione:"Iscrizioni aperte", svizzera:"Fase svizzera", finale:"Fase finale", finito:"Torneo finito" };
 
@@ -6964,6 +6971,23 @@
   try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_ANON); } catch(e){ sb = null; }
 
   var sbUser = null, sbProfile = null;
+  // Età e comune stanno in una tabella a parte (profiles_private) che
+  // solo il proprietario può leggere.
+  var sbPrivate = {};
+  async function loadSbPrivate(){
+    sbPrivate = {};
+    if (!sb || !sbUser) return;
+    try {
+      var r = await sb.from("profiles_private").select("eta, citta, provincia, regione").eq("id", sbUser.id).maybeSingle();
+      if (r && r.data) sbPrivate = r.data;
+    } catch(e){}
+  }
+  async function saveSbPrivate(fields){
+    var row = { id: sbUser.id, eta: sbPrivate.eta == null ? null : sbPrivate.eta, citta: sbPrivate.citta || null,
+      provincia: sbPrivate.provincia || null, regione: sbPrivate.regione || null, updated_at: new Date().toISOString() };
+    for (var k in fields) row[k] = fields[k];
+    return await sb.from("profiles_private").upsert(row, { onConflict: "id" });
+  }
 
   /* ---------------- Immagini profilo (avatar) ----------------
      Le 9 immagini sono file serviti accanto alla pagina, in
@@ -7294,8 +7318,8 @@
     var dati = $("prof-sum-dati");
     if (dati && sbProfile){
       var bits = [sbProfile.display_name || "Blader"];
-      if (sbProfile.eta != null) bits.push(sbProfile.eta + " anni");
-      if (sbProfile.citta) bits.push(placeLabel());
+      if (sbPrivate.eta != null) bits.push(sbPrivate.eta + " anni");
+      if (sbPrivate.citta) bits.push(placeLabel());
       dati.textContent = bits.join(" · ");
     }
     var legaEl = $("prof-sum-lega");
@@ -7479,24 +7503,24 @@
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, " ").replace(/\s+/g, " ").trim();
   }
   function placeLabel(){
-    if (!sbProfile || !sbProfile.citta) return "";
+    if (!sbProfile || !sbPrivate.citta) return "";
     var sigla = "";
     if (comuniData){
       for (var i = 0; i < comuniData.length; i++){
-        if (comuniData[i][0] === sbProfile.citta && comuniData[i][1] === sbProfile.provincia){ sigla = comuniData[i][2]; break; }
+        if (comuniData[i][0] === sbPrivate.citta && comuniData[i][1] === sbPrivate.provincia){ sigla = comuniData[i][2]; break; }
       }
     }
-    return sbProfile.citta + (sigla ? " (" + sigla + ")" : "") +
-      (sbProfile.regione ? " · " + sbProfile.regione : (sbProfile.provincia ? " · " + sbProfile.provincia : ""));
+    return sbPrivate.citta + (sigla ? " (" + sigla + ")" : "") +
+      (sbPrivate.regione ? " · " + sbPrivate.regione : (sbPrivate.provincia ? " · " + sbPrivate.provincia : ""));
   }
   function renderProfilePlace(){
     var view = $("profile-place-view"), edit = $("profile-place-edit");
     if (!view || !edit) return;
     var etaInput = $("profile-eta-input");
     if (etaInput && document.activeElement !== etaInput){
-      etaInput.value = (sbProfile && sbProfile.eta != null) ? sbProfile.eta : "";
+      etaInput.value = (sbProfile && sbPrivate.eta != null) ? sbPrivate.eta : "";
     }
-    if (sbProfile && sbProfile.citta){
+    if (sbProfile && sbPrivate.citta){
       view.style.display = "block";
       edit.style.display = "none";
       view.innerHTML = "<div class=\"place-now\"><span class=\"place-now-txt\">" + esc(placeLabel()) + "</span>" +
@@ -7555,13 +7579,13 @@
     var payload = c ? { citta: c[0], provincia: c[1], regione: c[3] } : { citta: null, provincia: null, regione: null };
     var saved = true;
     try {
-      var r = await sb.from("profiles").update(payload).eq("id", sbUser.id);
+      var r = await saveSbPrivate(payload);
       if (r && r.error) saved = false;
     } catch(e){ saved = false; }
     if (!saved){ onlMsg("profile-place-msg", "Non sono riuscito a salvare la città. Controlla la connessione e riprova.", false); return; }
-    sbProfile.citta = payload.citta;
-    sbProfile.provincia = payload.provincia;
-    sbProfile.regione = payload.regione;
+    sbPrivate.citta = payload.citta;
+    sbPrivate.provincia = payload.provincia;
+    sbPrivate.regione = payload.regione;
     tone(660, 0.1, "square", 0.05);
     renderProfilePlace();
     updateProfileSummaries();
@@ -7589,12 +7613,12 @@
     btn.disabled = true; btn.textContent = "Salvo…";
     var saved = true;
     try {
-      var r = await sb.from("profiles").update({ eta: val }).eq("id", sbUser.id);
+      var r = await saveSbPrivate({ eta: val });
       if (r && r.error) saved = false;
     } catch(e){ saved = false; }
     btn.disabled = false; btn.textContent = "Salva età";
     if (!saved){ onlMsg("profile-place-msg", "Non sono riuscito a salvare l'età. Controlla la connessione e riprova.", false); return; }
-    sbProfile.eta = val;
+    sbPrivate.eta = val;
     tone(660, 0.1, "square", 0.05);
     updateProfileSummaries();
     onlMsg("profile-place-msg", val != null ? "Fatto! Età salvata: " + val + " anni." : "Età rimossa dal tuo profilo.", true);
@@ -8100,6 +8124,7 @@
           var fixed = await assignProvisionalUsername(sbProfile);
           if (fixed) sbProfile = fixed;
         }
+        await loadSbPrivate();
         return sbProfile;
       }
       var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
@@ -8141,6 +8166,7 @@
         }
       }
     } catch(e){}
+    await loadSbPrivate();
     return sbProfile;
   }
 
@@ -9189,7 +9215,7 @@
   $("btn-onl-logout").addEventListener("click", async function(){
     onlLeaveRoom();
     if (sb) { try { await sb.auth.signOut(); } catch(e){} }
-    sbUser = null; sbProfile = null;
+    sbUser = null; sbProfile = null; sbPrivate = {};
     updateAccountView();
     show("screen-home");
   });
@@ -9210,7 +9236,7 @@
           }
         });
       } else if (event === "SIGNED_OUT"){
-        sbUser = null; sbProfile = null;
+        sbUser = null; sbProfile = null; sbPrivate = {};
       }
     });
   }

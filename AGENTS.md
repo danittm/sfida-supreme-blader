@@ -1,0 +1,64 @@
+# Sfida Supreme Blader: istruzioni per chi modifica il progetto (AI o persona)
+
+Gioco web statico (`index.html`, `wiki.html`, `inizia.html`, `sw.js`) pubblicato con
+GitHub Pages da `main` su https://danittm.github.io/sfida-supreme-blader/.
+La parte online usa Supabase (progetto `mhurjgrusecpkpdvlfvt`): accesso con email + codice
+a 6 cifre (nessuna password), tabelle per profili, duelli, tornei, club, notifiche push.
+
+Tutto ciò che sta su Supabase è descritto nella cartella `supabase/` di questo repository:
+è la fonte di verità. Non modificare regole o tabelle dal pannello web di Supabase.
+
+## Regole di sicurezza (obbligatorie)
+
+1. **Ogni tabella ha RLS attiva** e regole che danno accesso solo a chi è coinvolto.
+   Mai `USING (true)` o `WITH CHECK (true)` per UPDATE, DELETE o INSERT.
+   Esempi già in uso (vedi `supabase/migrations/20261213000000_sicurezza_a.sql`):
+   - duelli: solo i due sfidanti (`auth.uid() in (challenger_id, opponent_id)`);
+   - tornei, partite, iscritti: solo organizzatore e iscritti (`is_tournament_member(...)`);
+   - club: modifica solo il proprietario (`is_club_owner(...)`), si entra solo con invito;
+   - chi crea una riga deve essere sé stesso (`challenger_id = auth.uid()`, `owner_id = auth.uid()`...).
+2. **Dati personali** (età, comune, e qualsiasi dato nuovo sulla persona) vanno in
+   `profiles_private`, leggibile solo dal proprietario. In `profiles` solo ciò che tutti
+   possono vedere (nome, @nome, avatar, deck). I giocatori possono essere bambini.
+3. **Il ruolo `anon` non ha permessi** sulle tabelle. Nessun permesso TRUNCATE a nessuno.
+4. **Nessun segreto nel repository**: solo la chiave pubblica `anon` va in `index.html`.
+   La chiave `service_role` e le chiavi private delle notifiche restano su Supabase.
+5. **Testo degli utenti** (nomi, @nomi, nomi di club e tornei) va sempre passato per
+   `esc(...)` prima di finire in `innerHTML`.
+6. **Funzione `notify-turn`**: ogni azione nuova deve verificare l'utente con login
+   (`caller`) e che partecipi a ciò che notifica.
+7. Le librerie esterne stanno in `assets/vendor/` con la versione nel nome, non da CDN.
+8. L'accesso deve restare semplice (email + codice): non aggiungere password o passaggi.
+
+## Come si modifica il database
+
+- Ogni cambiamento di tabelle o regole = **un nuovo file** in `supabase/migrations/`
+  (`AAAAMMGGhhmmss_descrizione.sql`). Mai modificare un file di migrazione già applicato online.
+- Si prova **prima in locale**, poi si pubblica (vedi sotto). Mai provare sul database vero.
+
+## Prove in locale (Mac, con OrbStack acceso)
+
+```bash
+cd ~/SupremeBlader
+supabase start                 # copia locale di Supabase con dati finti
+supabase db reset --local      # ricrea il database dalle migrazioni
+python3 -m http.server 8765    # sito su http://127.0.0.1:8765 (usa Supabase locale)
+```
+Le email con i codici arrivano su http://127.0.0.1:54324. Aperto da `127.0.0.1` o
+`localhost` il gioco usa da solo la copia locale, mai i dati veri.
+
+Test (devono passare tutti prima di pubblicare):
+```bash
+docker exec -i supabase_db_SupremeBlader psql -U postgres -q -t -A < supabase/tests/sicurezza.sql
+bash supabase/tests/notify-turn.sh
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
+```
+Per una regola o tabella nuova aggiungi casi a `supabase/tests/sicurezza.sql`:
+almeno uno "estraneo NON può" e uno "chi partecipa può".
+
+## Pubblicazione
+
+Vedi `supabase/PUBBLICAZIONE.md`. In breve: prima il database (solo modifiche compatibili
+con il gioco già online), poi la funzione, poi il sito (`main`), e solo alla fine le
+modifiche che rompono la versione vecchia (togliere colonne, ecc.).
+Chiedi sempre conferma al proprietario prima di ogni passo online.

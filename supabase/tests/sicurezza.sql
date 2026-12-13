@@ -1,0 +1,139 @@
+-- Test di sicurezza (solo copia locale, dati finti).
+-- Uso: docker exec -i supabase_db_SupremeBlader psql -U postgres -q -v ON_ERROR_STOP=0 < supabase/tests/sicurezza.sql
+-- Ogni riga stampa PASS o FAIL. Tutto avviene in una transazione annullata alla fine.
+\set QUIET on
+begin;
+
+-- Utenti finti: A = estraneo (attaccante), B e C = giocatori veri
+insert into auth.users (id, email, aud, role) values
+  ('aaaaaaaa-0000-0000-0000-000000000001','a@test.local','authenticated','authenticated'),
+  ('bbbbbbbb-0000-0000-0000-000000000002','b@test.local','authenticated','authenticated'),
+  ('cccccccc-0000-0000-0000-000000000003','c@test.local','authenticated','authenticated');
+insert into public.profiles (id, display_name, username) values
+  ('aaaaaaaa-0000-0000-0000-000000000001','Attaccante','att'),
+  ('bbbbbbbb-0000-0000-0000-000000000002','Bea','bea'),
+  ('cccccccc-0000-0000-0000-000000000003','Ciro','ciro');
+-- Dati privati di B (prima della correzione stanno in profiles, dopo in profiles_private)
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='eta') then
+    execute $q$update public.profiles set eta = 11, citta = 'Ravenna' where id = 'bbbbbbbb-0000-0000-0000-000000000002'$q$;
+  else
+    execute $q$insert into public.profiles_private (id, eta, citta) values ('bbbbbbbb-0000-0000-0000-000000000002', 11, 'Ravenna')$q$;
+  end if;
+end $$;
+insert into public.tournaments (id, code, name, organizer, status) values
+  ('11111111-0000-0000-0000-000000000001','T1','Torneo B','bbbbbbbb-0000-0000-0000-000000000002','svizzera'),
+  ('11111111-0000-0000-0000-000000000002','T2','Torneo aperto','bbbbbbbb-0000-0000-0000-000000000002','iscrizione');
+insert into public.tournament_players (id, tournament_id, profile_id, display_name) values
+  ('22222222-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','Bea'),
+  ('22222222-0000-0000-0000-000000000002','11111111-0000-0000-0000-000000000001','cccccccc-0000-0000-0000-000000000003','Ciro');
+insert into public.matches (id, tournament_id, player_a, player_b) values
+  ('33333333-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003');
+insert into public.duels (id, challenger_id, opponent_id, challenger_name, opponent_name, challenger_username, opponent_username, status) values
+  ('44444444-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003','Bea','Ciro','bea','ciro','in_corso');
+insert into public.clubs (id, name, owner_id) values
+  ('55555555-0000-0000-0000-000000000001','Club B','bbbbbbbb-0000-0000-0000-000000000002');
+insert into public.club_members (club_id, profile_id, role) values
+  ('55555555-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','owner'),
+  ('55555555-0000-0000-0000-000000000001','cccccccc-0000-0000-0000-000000000003','member');
+insert into public.tournament_invites (id, tournament_id, inviter_id, invitee_id, invitee_username) values
+  ('66666666-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003','ciro');
+
+create temp table esiti (n serial, nome text, ok boolean);
+grant all on esiti to authenticated;
+grant all on sequence esiti_n_seq to authenticated;
+
+-- Prova un comando come utente "uid": ok = (righe toccate = atteso), un errore conta come 0 righe.
+create or replace function pg_temp.prova(nome text, uid uuid, cmd text, atteso int) returns void
+language plpgsql as $$
+declare n int := 0;
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  -- ogni prova viene annullata subito, così non influenza le successive
+  begin
+    execute cmd;
+    get diagnostics n = row_count;
+    raise exception '__annulla__';
+  exception when others then
+    if sqlerrm <> '__annulla__' then n := 0; end if;
+  end;
+  execute 'reset role';
+  insert into esiti (nome, ok) values (nome, n = atteso);
+end $$;
+
+-- L'estraneo A NON deve poter toccare dati altrui
+select pg_temp.prova('A non cambia il vincitore di un duello altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.duels set winner='aaaaaaaa-0000-0000-0000-000000000001', status='finito' where id='44444444-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non cancella un duello altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$delete from public.duels where id='44444444-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non crea un duello a nome di B', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.duels (challenger_id, opponent_id, challenger_name, opponent_name, challenger_username, opponent_username) values ('bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003','x','y','x','y')$$, 0);
+select pg_temp.prova('A non cambia una partita di un torneo altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.matches set winner='bbbbbbbb-0000-0000-0000-000000000002', status='finito' where id='33333333-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non aggiunge partite a un torneo altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.matches (tournament_id, player_a, player_b) values ('11111111-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002')$$, 0);
+select pg_temp.prova('A non cambia le vittorie in un torneo altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.tournament_players set wins=99 where id='22222222-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non cambia lo stato di un torneo altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.tournaments set status='finito' where id='11111111-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non entra in un torneo già iniziato', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.tournament_players (tournament_id, profile_id, display_name) values ('11111111-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001','Att')$$, 0);
+select pg_temp.prova('A non cancella un club altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$delete from public.clubs where id='55555555-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non rinomina un club altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.clubs set name='Hackerato' where id='55555555-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non espelle membri da un club altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$delete from public.club_members where club_id='55555555-0000-0000-0000-000000000001' and profile_id='cccccccc-0000-0000-0000-000000000003'$$, 0);
+select pg_temp.prova('A non entra in un club senza invito', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.club_members (club_id, profile_id) values ('55555555-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001')$$, 0);
+select pg_temp.prova('A non invita gente in un club non suo', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.club_invites (club_id, from_profile, to_profile) values ('55555555-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001','cccccccc-0000-0000-0000-000000000003')$$, 0);
+select pg_temp.prova('A non legge gli inviti di torneo altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.tournament_invites$$, 0);
+select pg_temp.prova('A non accetta/rifiuta inviti altrui', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.tournament_invites set status='declined' where id='66666666-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('A non legge età e comune di B (profili pubblici)', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select 1 from public.profiles where id='bbbbbbbb-0000-0000-0000-000000000002' and (eta is not null or citta is not null)$$, 0);
+select pg_temp.prova('A non legge età e comune di B (dati privati)', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select 1 from public.profiles_private where id='bbbbbbbb-0000-0000-0000-000000000002'$$, 0);
+select pg_temp.prova('A non legge le chiavi delle notifiche', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.push_config$$, 0);
+
+-- I giocatori veri devono continuare a giocare
+select pg_temp.prova('C aggiorna il proprio duello', 'cccccccc-0000-0000-0000-000000000003',
+  $$update public.duels set move_b='{"launch":0.5}' where id='44444444-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('C aggiorna una partita del suo torneo', 'cccccccc-0000-0000-0000-000000000003',
+  $$update public.matches set move_b='{"launch":0.5}' where id='33333333-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('C aggiorna le vittorie dell''avversario nel suo torneo', 'cccccccc-0000-0000-0000-000000000003',
+  $$update public.tournament_players set wins=1 where id='22222222-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('C fa avanzare il suo torneo', 'cccccccc-0000-0000-0000-000000000003',
+  $$update public.tournaments set current_round=2 where id='11111111-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('A si iscrive a un torneo aperto', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.tournament_players (tournament_id, profile_id, display_name) values ('11111111-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001','Att')$$, 1);
+select pg_temp.prova('A sfida B a suo nome', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.duels (challenger_id, opponent_id, challenger_name, opponent_name, challenger_username, opponent_username) values ('aaaaaaaa-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','Att','Bea','att','bea')$$, 1);
+select pg_temp.prova('C legge l''invito ricevuto', 'cccccccc-0000-0000-0000-000000000003',
+  $$select * from public.tournament_invites where invitee_id='cccccccc-0000-0000-0000-000000000003'$$, 1);
+select pg_temp.prova('C accetta l''invito ricevuto', 'cccccccc-0000-0000-0000-000000000003',
+  $$update public.tournament_invites set status='accepted' where id='66666666-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('B rinomina il suo club', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$update public.clubs set name='Club Bea' where id='55555555-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('B invita A nel suo club', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$insert into public.club_invites (club_id, from_profile, to_profile) values ('55555555-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001')$$, 1);
+-- invito vero creato dal proprietario (le prove sono annullate, questo no)
+reset role;
+insert into public.club_invites (club_id, from_profile, to_profile) values ('55555555-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001');
+select pg_temp.prova('A entra nel club dopo l''invito', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.club_members (club_id, profile_id) values ('55555555-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001')$$, 1);
+select pg_temp.prova('C esce dal club', 'cccccccc-0000-0000-0000-000000000003',
+  $$delete from public.club_members where club_id='55555555-0000-0000-0000-000000000001' and profile_id='cccccccc-0000-0000-0000-000000000003'$$, 1);
+select pg_temp.prova('B legge i propri dati privati', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select 1 from public.profiles_private where id='bbbbbbbb-0000-0000-0000-000000000002'$$, 1);
+select pg_temp.prova('B legge i nomi degli altri giocatori', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select id, display_name, username, avatar, deck from public.profiles where id='cccccccc-0000-0000-0000-000000000003'$$, 1);
+
+\set QUIET off
+select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
+select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;
+rollback;
