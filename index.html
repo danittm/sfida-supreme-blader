@@ -918,36 +918,31 @@
 
   /* ---------- Deck a livelli progressivi ---------- */
   .combo-stack{ display:flex; flex-direction:column; margin:14px 0 4px; }
-  /* Pila delle combo: la combo davanti è la scheda grande; le altre
-     due stanno dietro, più piccole e parzialmente coperte, e si
-     intravedono in cima alla pila. Toccandone una, prende il posto
-     della grande (scambio al tocco). Mentre la pagina scorre, le
-     schede dietro si ingrandiscono leggermente avvicinandosi al
-     centro dello schermo, come nella pila dei pezzi (effetto Dock). */
-  .dcombo-peek{
-    position:relative; display:flex; align-items:center; gap:11px;
-    margin:0 12px; padding:11px 14px; min-height:74px;
-    background:var(--panel); border:1px solid var(--line); border-radius:20px;
-    box-shadow:var(--shadow); cursor:pointer; font-family:inherit; color:var(--ink);
-    text-align:left; transform-origin:50% 100%;
-  }
-  .dcombo-peek + .dcombo-peek{ margin-top:-24px; }
-  .dcombo-peek.incomplete{ box-shadow:0 0 0 2.5px var(--red), var(--shadow); }
-  .combo-stack .dcombo{ position:relative; z-index:8; margin-top:-16px; }
-  .peek-cover{
-    position:relative; flex:0 0 46px; width:46px; height:46px; border-radius:13px; overflow:hidden;
+  /* Pila delle combo con effetto Dock IDENTICO a quello della
+     scelta dei pezzi: la combo scelta è la scheda grande; sotto sta
+     la pila delle altre due, schede .dock-card nella stessa
+     .dock-strip dei pezzi — grandi circa la metà, parzialmente
+     sovrapposte una dietro l'altra — che si ingrandiscono scorrendo
+     con la stessa funzione e la stessa intensità (dockMagnify /
+     initDockStrip). Toccandone una, prende il posto della grande.
+     Qui sotto restano solo il contenuto interno delle schede combo
+     della pila: misure, sovrapposizione e ingrandimento sono quelli
+     condivisi delle .dock-card. */
+  .combo-stack .dcombo{ position:relative; z-index:8; }
+  .dock-strip.combo-dock-strip{ margin:6px 0 2px; }
+  .dock-card.combo-dock{ gap:5px; }
+  .dock-card.combo-dock.incomplete{ border-style:dashed; border-color:var(--red); }
+  .combo-dock .cd-cover{
+    position:relative; width:100%; height:44px; border-radius:10px; overflow:hidden;
     background:linear-gradient(135deg,#8E8E93,#48484A);
-    box-shadow:0 0 0 2px var(--aura, transparent), 0 0 14px 1px var(--aura, transparent);
+    box-shadow:0 0 0 2px var(--aura, transparent), 0 0 12px 1px var(--aura, transparent);
     display:flex; align-items:center; justify-content:center;
   }
-  .peek-cover .peek-icon{ font-size:24px; line-height:1; }
-  .peek-cover .peek-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-  .peek-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
-  .peek-name{ font-weight:800; font-size:19px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .peek-sub{ font-size:12.5px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .peek-fix{ flex:0 0 auto; font-weight:800; font-size:12px; color:#fff; background:var(--red); border-radius:999px; padding:5px 9px; }
-  .peek-chev{ flex:0 0 auto; font-size:24px; font-weight:800; color:var(--accent); line-height:1; }
-  @media (prefers-reduced-motion: reduce){ .dcombo-peek{ transform:none !important; } }
+  .combo-dock .cd-icon{ font-size:24px; line-height:1; }
+  .combo-dock .cd-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .combo-dock .cd-name{ font-weight:800; font-size:14.5px; line-height:1.15; word-break:break-word; }
+  .combo-dock .cd-sub{ font-size:11px; font-weight:600; color:var(--muted); line-height:1.3; word-break:break-word; }
+  .combo-dock .cd-fix{ font-weight:800; font-size:11px; color:var(--red); }
   .dcombo{
     background:var(--panel); border-radius:22px; box-shadow:var(--shadow);
     padding:14px 14px 16px;
@@ -1005,12 +1000,19 @@
      dalla ragnatela, dove lettere e valori di ciascun asse hanno
      il colore della loro natura (A rosso, D verde, S blu). */
   .dcombo-detail{ margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
-  .detail-flex{ display:flex; gap:12px; align-items:flex-start; }
+  /* La colonna laterale pareggia l'altezza della ragnatela: il
+     contenitore si stira sull'altezza del grafico e le tre righe
+     dei pezzi si dividono quello spazio in parti uguali (flex:1
+     con base 0), senza spazio vuoto in eccesso né righe
+     schiacciate. Il peso sta sotto, fuori dalla colonna, così non
+     ne altera l'altezza. */
+  .detail-flex{ display:flex; gap:12px; align-items:stretch; }
   .detail-radar{ flex:0 0 148px; text-align:center; }
   .detail-radar .combo-radar-row{ margin-top:0; }
   .detail-radar .radar{ width:148px; height:auto; }
-  .detail-side{ flex:1; min-width:0; }
-  .detail-side .pie-rows{ margin-top:0; }
+  .detail-side{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  .detail-side .pie-rows{ flex:1 1 auto; min-height:0; margin-top:0; gap:6px; }
+  .detail-side .pie-row{ flex:1 1 0; min-height:0; }
   .detail-weight{
     display:flex; align-items:center; gap:6px; margin-top:10px;
     font-weight:800; font-size:15px; color:var(--ink);
@@ -1022,8 +1024,10 @@
   }
   @media (prefers-color-scheme: dark){ .detail-weight .dw-chip{ color:#5ED97E; } }
   @media (max-width:380px){
-    .detail-radar{ flex-basis:124px; }
-    .detail-radar .radar{ width:124px; }
+    .detail-radar{ flex-basis:132px; }
+    .detail-radar .radar{ width:132px; }
+    .detail-side .part-pie{ width:26px; height:26px; }
+    .detail-side .pie-name{ font-size:13px; }
   }
   .pie-rows{ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
   .pie-row{
@@ -1033,10 +1037,14 @@
   .pie-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
   .pie-row .pie-kind{ font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
   .pie-row .pie-name{ font-weight:800; font-size:16px; line-height:1.2; word-break:break-word; }
-  .detail-side .pie-row{ padding:7px 10px; gap:8px; }
-  .detail-side .pie-name{ font-size:15px; }
-  .detail-side .part-pie{ width:40px; height:40px; }
-  .detail-side .pie-vals{ font-size:11.5px; max-width:82px; }
+  /* Righe della colonna laterale scritte in ORIZZONTALE: tipo e
+     nome del pezzo sulla stessa riga, poi la sua torta A/D/S e i
+     valori, tutto in fila accanto alla ragnatela. */
+  .detail-side .pie-row{ padding:3px 9px; gap:7px; }
+  .detail-side .pie-main{ flex-direction:row; align-items:baseline; gap:6px; }
+  .detail-side .pie-name{ font-size:14px; }
+  .detail-side .part-pie{ width:30px; height:30px; }
+  .detail-side .pie-vals{ font-size:11px; line-height:1.35; max-width:74px; }
   .pie-row .pie-name .pie-miss{ color:var(--red); }
   .part-pie{ flex:0 0 auto; width:46px; height:46px; }
   .pie-row .pie-vals{ flex:0 0 auto; max-width:96px; font-size:12.5px; font-weight:800; color:var(--muted); text-align:right; line-height:1.5; }
@@ -2777,7 +2785,7 @@
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-deck" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-deck">
-        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e ogni combinazione ha un <b>nome greco</b> tutto suo. In alto vedi <b>la tua Lega</b>. Le tre combo stanno <b>in una pila</b>: quella davanti è grande, le altre due si intravedono dietro — toccale per portarle davanti. La scheda davanti parte chiusa, con l'<b>aura del colore della sua dominante</b>: con «+» apri la vista ridotta — ragnatela e, di fianco, i pezzi con le loro torte — e con l'altro «+» aggiungi sotto la scelta delle parti, senza chiudere la vista ridotta: le Lame hanno nomi dello <b>spazio</b>, i Ratchet portano il nome di una <b>razza aliena</b> accanto al codice, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.</p>
+        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e ogni combinazione ha un <b>nome greco</b> tutto suo. In alto vedi <b>la tua Lega</b>. La combo scelta è la <b>scheda grande</b>; sotto sta la <b>pila delle altre due</b>, con lo stesso effetto della scelta dei pezzi: schede grandi circa la metà, parzialmente sovrapposte, che si ingrandiscono scorrendo come nella barra del Mac — toccane una e prende il posto della grande. La scheda davanti parte chiusa, con l'<b>aura del colore della sua dominante</b>: con «+» apri la vista ridotta — ragnatela e, di fianco, i pezzi con le loro torte — e con l'altro «+» aggiungi sotto la scelta delle parti, senza chiudere la vista ridotta: le Lame hanno nomi dello <b>spazio</b>, i Ratchet portano il nome di una <b>razza aliena</b> accanto al codice, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.</p>
       </div>
     </div>
     <div id="deck-lega"></div>
@@ -2844,7 +2852,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "1.6";
+  var APP_VERSION = "1.7";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -3308,7 +3316,7 @@
     $("deck-over").textContent = opts.over || "Le mie combo";
     $("deck-title").textContent = opts.title || "Costruisci le tue combo";
     if (opts.hint) $("deck-hint").textContent = opts.hint;
-    else $("deck-hint").innerHTML = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e ogni combinazione ha un <b>nome greco</b> tutto suo. In alto vedi <b>la tua Lega</b>. Le tre combo stanno <b>in una pila</b>: quella davanti è grande, le altre due si intravedono dietro — toccale per portarle davanti. La scheda davanti parte chiusa, con l'<b>aura del colore della sua dominante</b>: con «+» apri la vista ridotta — ragnatela e, di fianco, i pezzi con le loro torte — e con l'altro «+» aggiungi sotto la scelta delle parti, senza chiudere la vista ridotta: le Lame hanno nomi dello <b>spazio</b>, i Ratchet portano il nome di una <b>razza aliena</b> accanto al codice, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.";
+    else $("deck-hint").innerHTML = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e ogni combinazione ha un <b>nome greco</b> tutto suo. In alto vedi <b>la tua Lega</b>. La combo scelta è la <b>scheda grande</b>; sotto sta la <b>pila delle altre due</b>, con lo stesso effetto della scelta dei pezzi: schede grandi circa la metà, parzialmente sovrapposte, che si ingrandiscono scorrendo come nella barra del Mac — toccane una e prende il posto della grande. La scheda davanti parte chiusa, con l'<b>aura del colore della sua dominante</b>: con «+» apri la vista ridotta — ragnatela e, di fianco, i pezzi con le loro torte — e con l'altro «+» aggiungi sotto la scelta delle parti, senza chiudere la vista ridotta: le Lame hanno nomi dello <b>spazio</b>, i Ratchet portano il nome di una <b>razza aliena</b> accanto al codice, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.";
     renderDeckBuilder();
     show("screen-deck");
   }
@@ -3410,11 +3418,13 @@
   }
   /* Livello 1 di una combo aperta (vista ridotta): la ragnatela a
      sinistra e, di fianco, le righe dei tre pezzi con le loro torte
-     A/D/S; sotto le righe, il peso totale della combo indicato dal
-     simbolo del pesetto seguito dal valore. Nessun riepilogo
-     numerico dei totali A/D/S: si leggono dalla ragnatela. Il
-     pulsante per aprire/chiudere il livello 2 sta nella scheda,
-     fuori da qui: i due livelli sono indipendenti. */
+     A/D/S, scritte in orizzontale (nome e torta in riga) e
+     distribuite in modo che insieme occupino in altezza lo stesso
+     spazio della ragnatela; sotto, il peso totale della combo
+     indicato dal simbolo del pesetto seguito dal valore. Nessun
+     riepilogo numerico dei totali A/D/S: si leggono dalla
+     ragnatela. Il pulsante per aprire/chiudere il livello 2 sta
+     nella scheda, fuori da qui: i due livelli sono indipendenti. */
   function renderComboDetail(bey, idx){
     var wrap = document.createElement("div");
     wrap.className = "dcombo-detail";
@@ -3427,10 +3437,9 @@
       var st = beyStats(bey);
       html += "<div class=\"detail-flex\">" +
         "<div class=\"detail-radar\"><span class=\"combo-radar-row\">" + comboRadarSvg(st) + "</span></div>" +
-        "<div class=\"detail-side\"><div class=\"pie-rows\">" + rows + "</div>" +
+        "<div class=\"detail-side\"><div class=\"pie-rows\">" + rows + "</div></div></div>" +
         "<div class=\"detail-weight\">" + weightIco() + "<span>" + st.weight + " g</span>" +
-        (st.coherent ? "<span class=\"dw-chip\">Coerente +8%</span>" : "") + "</div>" +
-        "</div></div>";
+        (st.coherent ? "<span class=\"dw-chip\">Coerente +8%</span>" : "") + "</div>";
     } else {
       html += "<div class=\"pie-rows\">" + rows + "</div>";
     }
@@ -3502,30 +3511,6 @@
     strip.addEventListener("pointerleave", function(){ focalX = null; ask(); });
     ask();
   }
-  /* Stesso principio per la pila delle tre combo: mentre la pagina
-     scorre, le schede combo dietro si ingrandiscono leggermente
-     avvicinandosi al centro dello schermo. */
-  var peekRaf = 0;
-  function deckPeekMagnify(){
-    if (DOCK_REDUCED || peekRaf) return;
-    peekRaf = requestAnimationFrame(function(){
-      peekRaf = 0;
-      var scr = document.getElementById("screen-deck");
-      if (!scr || !scr.classList.contains("active")) return;
-      var peeks = scr.querySelectorAll(".dcombo-peek");
-      if (!peeks.length) return;
-      var mid = (window.innerHeight || 800) * 0.42;
-      for (var i=0;i<peeks.length;i++){
-        var r = peeks[i].getBoundingClientRect();
-        if (!r.height) continue;
-        var d = Math.abs((r.top + r.height / 2) - mid);
-        var s = 0.97 + 0.05 * Math.exp(-(d * d) / (2 * 280 * 280));
-        peeks[i].style.transform = "scale(" + s.toFixed(3) + ")";
-      }
-    });
-  }
-  window.addEventListener("scroll", deckPeekMagnify, { passive:true });
-  window.addEventListener("resize", deckPeekMagnify);
   /* Livello 2 di una combo aperta: la scelta di Lama, Ratchet e
      Punta con effetto Dock. Per ogni tipo di parte: la scheda
      grande è il pezzo scelto; sotto, la pila delle altre opzioni —
@@ -3592,12 +3577,15 @@
     });
     return box;
   }
-  /* Scheda di una combo DIETRO nella pila: più piccola e
-     parzialmente coperta, mostra miniatura con l'aura del colore
-     della dominante, nome greco, pezzi e distintivo (o «Da
-     sistemare»). Toccandola, diventa la combo davanti e prende il
-     posto della scheda grande. */
-  function renderComboPeek(bey, idx, order){
+  /* Scheda di una combo nella pila Dock sotto la grande: è una
+     .dock-card come quelle dei pezzi — stessa misura (circa metà
+     della grande), stessa sovrapposizione parziale, stesso
+     ingrandimento allo scorrimento tramite initDockStrip /
+     dockMagnify. Mostra miniatura con l'aura del colore della
+     dominante, nome greco, pezzi e distintivo (o «Da sistemare»).
+     Toccandola, diventa la combo scelta e prende il posto della
+     grande, esattamente come un pezzo nella sua pila. */
+  function renderComboDockCard(bey, idx){
     var complete = beyComplete(bey);
     var st = complete ? beyStats(bey) : null;
     var vis = complete ? TYPE_VIS[st.dom] : null;
@@ -3606,21 +3594,19 @@
     var coverImg = bey.lama ? lamaImgUrl(bey.lama) : "";
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "dcombo-peek" + (complete ? "" : " incomplete");
-    b.style.zIndex = String(order + 1);
+    b.className = "dock-card combo-dock" + (complete ? "" : " incomplete");
     b.setAttribute("aria-label", "Porta davanti la Combo " + (idx + 1) + ": " + name +
       (complete ? ", dominante " + PART_TYPE_NAME[st.dom] : ", da sistemare"));
     b.innerHTML =
-      "<span class=\"peek-cover\"" + (complete ? " style=\"--aura:" + vis.solid + ";background:linear-gradient(135deg," + vis.c1 + "," + vis.c2 + ")\"" : "") + ">" +
-        "<span class=\"peek-icon\" aria-hidden=\"true\">" + (Lp ? (Lp.icon || "") : "") + "</span>" +
-        (coverImg ? "<img class=\"peek-img\" src=\"" + coverImg + "\" alt=\"\" onerror=\"this.remove()\">" : "") +
+      "<span class=\"cd-cover\"" + (complete ? " style=\"--aura:" + vis.solid + ";background:linear-gradient(135deg," + vis.c1 + "," + vis.c2 + ")\"" : "") + ">" +
+        "<span class=\"cd-icon\" aria-hidden=\"true\">" + (Lp ? (Lp.icon || "") : "") + "</span>" +
+        (coverImg ? "<img class=\"cd-img\" src=\"" + coverImg + "\" alt=\"\" onerror=\"this.remove()\">" : "") +
       "</span>" +
-      "<span class=\"peek-main\"><span class=\"peek-name\">" + esc2(name) + "</span>" +
-      "<span class=\"peek-sub\">" + esc2(complete ? st.name : ("Manca: " + beyMissing(bey).join(", "))) + "</span></span>" +
+      "<span class=\"cd-name\">" + esc2(name) + "</span>" +
+      "<span class=\"cd-sub\">" + esc2(complete ? st.name : ("Manca: " + beyMissing(bey).join(", "))) + "</span>" +
       (complete
         ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>"
-        : "<span class=\"peek-fix\">Da sistemare</span>") +
-      "<span class=\"peek-chev\" aria-hidden=\"true\">›</span>";
+        : "<span class=\"cd-fix\">Da sistemare</span>");
     b.addEventListener("click", function(){
       deckEdit.active = idx;
       renderDeckBuilder();
@@ -3721,33 +3707,39 @@
     wrap.innerHTML = "";
     onlMsg("deck-msg", "", true);
     renderLegaPicker();
-    // Le tre combo stanno in una pila: dietro, le due schede
-    // piccole e parzialmente coperte; davanti, la scheda grande
-    // della combo attiva. Toccando una scheda dietro, scambia il
-    // posto con la grande.
+    // Le tre combo si comportano esattamente come le pile dei
+    // pezzi: la combo scelta è la scheda grande; sotto sta la pila
+    // Dock delle altre due — schede grandi circa la metà,
+    // parzialmente sovrapposte, che si ingrandiscono scorrendo
+    // come nella barra del Mac. Toccandone una, prende il posto
+    // della grande.
     var stack = document.createElement("div");
     stack.className = "combo-stack";
-    var order = 0;
-    deckEdit.deck.forEach(function(bey, idx){
-      if (idx !== deckEdit.active) stack.appendChild(renderComboPeek(bey, idx, order++));
-    });
     stack.appendChild(renderComboCard(deckEdit.deck[deckEdit.active], deckEdit.active));
+    var comboStrip = document.createElement("div");
+    comboStrip.className = "dock-strip combo-dock-strip";
+    comboStrip.setAttribute("data-dock", "deck");
+    comboStrip.setAttribute("role", "group");
+    comboStrip.setAttribute("aria-label", "Pila delle altre combo: scorri di lato e tocca una scheda per portarla davanti");
+    deckEdit.deck.forEach(function(bey, idx){
+      if (idx !== deckEdit.active) comboStrip.appendChild(renderComboDockCard(bey, idx));
+    });
+    stack.appendChild(comboStrip);
     wrap.appendChild(stack);
     var hint = document.createElement("p");
     hint.className = "mode-hint";
     hint.style.marginTop = "10px";
-    hint.textContent = "Tocca una scheda dietro per portarla davanti. La combo davanti si apre con «+»: prima la vista ridotta, poi — con l'altro «+» — la scelta dei pezzi, che si aggiunge sotto senza chiuderla.";
+    hint.textContent = "Nella pila sotto la combo grande, scorri di lato: le schede si ingrandiscono mentre scorri, come nella barra del Mac, e toccandone una prende il posto della grande. La combo davanti si apre con «+»: prima la vista ridotta, poi — con l'altro «+» — la scelta dei pezzi, che si aggiunge sotto senza chiuderla.";
     wrap.appendChild(hint);
     // Ripristina le pile com'erano e attiva l'effetto Dock su
-    // quelle aperte; aggiorna anche l'ingrandimento delle schede
-    // combo dietro nella pila.
+    // tutte quelle presenti: la pila delle combo (data-dock
+    // «deck») e le pile dei pezzi aperte nella scheda grande.
     var strips = wrap.querySelectorAll(".dock-strip");
     for (var sj=0; sj<strips.length; sj++){
       var savedPos = stripPos[strips[sj].getAttribute("data-dock")];
       if (savedPos != null) strips[sj].scrollLeft = savedPos;
       initDockStrip(strips[sj]);
     }
-    deckPeekMagnify();
     // Il salvataggio è SEMPRE possibile: lo stato attuale delle 3
     // combo viene salvato così com'è, anche con combo «da sistemare»,
     // così si può passare alla combo successiva e riprendere dopo.
