@@ -55,7 +55,13 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 |---|---|---|
 | 13/12/2026 | Canali in tempo reale privati (migrazioni `20261215000000`, `20261215000001`, sito `174edf4`) | sconosciuto rifiutato dal canale privato; pagina senza errori |
 | 13/12/2026 | Codice email valido 15 minuti invece di 60 (`supabase config push` con la sola voce `auth.email.otp_expiry`) | impostazioni riscaricate e confrontate: cambiata solo quella voce |
+| 13/12/2026 | Partite decise dal server: backup `~/SupremeBlader-backup/2026-12-13_pre-punto1_*`, migrazione `20261216000000` (parte A), funzione `gioca`, sito `cd3c382` (anche CSP), migrazione `20261216000001` (parte B, blocco) | funzione senza login → 401; sito online senza errori; trigger `*_guardia` e `matches_classifica` presenti |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
 cartella temporanea, modificare solo la voce voluta, `supabase config diff`, poi `config push`.
+
+Annullamento del punto "partite decise dal server": la parte B si toglie con una migrazione
+nuova che fa `drop trigger` di `duels_guardia`, `matches_guardia`, `tournament_players_guardia`,
+`tournaments_guardia` (solo dopo aver rimesso un sito che non usa `gioca`). Il sito si
+annulla con `git revert cd3c382`. Il backup dei dati è nella cartella indicata sopra.
