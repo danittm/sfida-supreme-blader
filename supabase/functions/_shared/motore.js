@@ -1,0 +1,236 @@
+// GENERATO da supabase/scripts/estrai_motore.py a partire da index.html.
+// NON modificare a mano: cambia le regole in index.html e rilancia lo script.
+/* eslint-disable */
+var TYPES = {
+    attacco:    { name:"Attacco",    top:"Supernova", art:"la", beats:"resistenza", color:"#ff5a3c" },
+    difesa:     { name:"Difesa",     top:"Fortezza", art:"la", beats:"attacco",    color:"#3ee08a" },
+    resistenza: { name:"Resistenza", top:"Vortice",  art:"il", beats:"difesa",     color:"#ffd23e" }
+  };
+
+var PARTS = {
+    lame: [
+      { id:"squalo",    name:"Supernova", type:"attacco",    a:9, d:2, s:3, w:35, icon:"💥" },
+      { id:"dran",      name:"Cometa",    type:"attacco",    a:8, d:4, s:3, w:34, icon:"☄️" },
+      { id:"hells",     name:"Meteora",   type:"attacco",    a:6, d:3, s:6, w:33, icon:"🌠" },
+      { id:"mago",      name:"Nebulosa",  type:"resistenza", a:2, d:4, s:9, w:32, icon:"🌌" },
+      { id:"cavaliere", name:"Titano",    type:"difesa",     a:3, d:9, s:3, w:36, icon:"🪐" },
+      { id:"unicorno",  name:"Pulsar",    type:"difesa",     a:5, d:6, s:4, w:34, icon:"💫" }
+    ],
+    ratchet: [
+      { id:"3-60", name:"3-60", race:"Xelion", type:"resistenza", a:2, d:3, s:5, w:6, h:"basso", icon:"👽" },
+      { id:"4-60", name:"4-60", race:"Krynn",  type:"difesa",     a:1, d:5, s:4, w:6, h:"basso", icon:"🛸" },
+      { id:"5-70", name:"5-70", race:"Vorath", type:"attacco",    a:3, d:4, s:3, w:7, h:"medio", icon:"👾" },
+      { id:"9-80", name:"9-80", race:"Zynth",  type:"attacco",    a:5, d:3, s:2, w:7, h:"alto",  icon:"🤖" }
+    ],
+    punte: [
+      { id:"flat",   name:"Fiamma",  type:"attacco",    a:8, d:1, s:3, w:2, icon:"🔥" },
+      { id:"rush",   name:"Fulmine", type:"attacco",    a:7, d:2, s:3, w:2, icon:"⚡" },
+      { id:"point",  name:"Aria",    type:"attacco",    a:5, d:4, s:3, w:2, icon:"🌬️" },
+      { id:"needle", name:"Acqua",   type:"difesa",     a:2, d:8, s:2, w:2, icon:"💧" },
+      { id:"ball",   name:"Terra",   type:"resistenza", a:1, d:5, s:6, w:2, icon:"🌍" },
+      { id:"orb",    name:"Luce",    type:"resistenza", a:2, d:4, s:6, w:2, icon:"☀️" }
+    ]
+  };
+
+function partById(kind, id){
+    var arr = PARTS[kind];
+    for (var i=0;i<arr.length;i++) if (arr[i].id === id) return arr[i];
+    return arr[0];
+  }
+
+function partDisplayName(kind, part){
+    if (kind === "ratchet" && part.race) return part.name + " · " + part.race;
+    return part.name;
+  }
+
+function beyStats(bey){
+    var L = partById("lame", bey.lama), R = partById("ratchet", bey.ratchet), P = partById("punte", bey.punta);
+    var v = { a: L.a + R.a + P.a, d: L.d + R.d + P.d, s: L.s + R.s + P.s };
+    var dom = "attacco", best = v.a;
+    if (v.d > best){ dom = "difesa"; best = v.d; }
+    if (v.s > best){ dom = "resistenza"; best = v.s; }
+    return {
+      v: v, dom: dom, weight: L.w + R.w + P.w,
+      coherent: (L.type === R.type && R.type === P.type),
+      name: L.name + " · " + R.name + " " + (R.race || "") + " · " + P.name,
+      lamaName: L.name,
+      ratchetLabel: partDisplayName("ratchet", R),
+      puntaName: P.name
+    };
+  }
+
+function validLega(k){ return (k === "attacco" || k === "difesa" || k === "resistenza") ? k : null; }
+
+function legaModifier(lega, dom){
+    if (!validLega(lega) || !dom) return 0;
+    if (lega === dom) return 0.04;                 // stesso tipo della Lega
+    if (TYPES[lega].beats === dom) return 0.02;    // tipo che la Lega batte
+    if (TYPES[dom].beats === lega) return -0.03;   // tipo che batte la Lega
+    return 0;
+  }
+
+function beyComboBase(bey){
+    // Valore combinazione grezzo: 0,45 dominante + 0,30 secondo + 0,25 terzo,
+    // con bonus coerenza +8% se le tre parti hanno lo stesso tipo dominante.
+    var st = beyStats(bey);
+    var vals = [st.v.a, st.v.d, st.v.s].sort(function(x, y){ return y - x; });
+    var c = 0.45 * vals[0] + 0.30 * vals[1] + 0.25 * vals[2];
+    if (st.coherent) c *= 1.08;
+    return c;
+  }
+
+function comboNorm(bey, oppBey){
+    var st = beyStats(bey), os = beyStats(oppBey);
+    var c = beyComboBase(bey);
+    if (TYPES[st.dom].beats === os.dom) c *= 1.15;
+    else if (TYPES[os.dom].beats === st.dom) c *= 0.90;
+    var n = (c - COMBO_NORM_MIN) / (COMBO_NORM_MAX - COMBO_NORM_MIN) * 100;
+    return Math.max(0, Math.min(100, Math.round(n * 10) / 10));
+  }
+
+function weightNorm(bey){
+    // Peso normalizzato 0-5 dal catalogo: entra nella "tenuta" anti-Burst
+    // insieme alla Difesa (tenuta = Difesa + peso normalizzato).
+    var w = beyStats(bey).weight;
+    if (BEY_W_MAX <= BEY_W_MIN) return 0;
+    return (w - BEY_W_MIN) / (BEY_W_MAX - BEY_W_MIN) * 5;
+  }
+
+function beyMissing(bey){
+    var miss = [];
+    if (!bey || !bey.lama) miss.push("Lama");
+    if (!bey || !bey.ratchet) miss.push("Ratchet");
+    if (!bey || !bey.punta) miss.push("Punta");
+    return miss;
+  }
+
+function deckProblems(deck){
+    if (!deck || !deck.length || deck.length !== 3) return ["Servono 3 combo."];
+    var problems = [], seen = {};
+    for (var i=0;i<3;i++){
+      var b = deck[i];
+      var miss = beyMissing(b);
+      miss.forEach(function(mn){
+        problems.push("Combo " + (i+1) + ": manca " + (mn === "Lama" ? "la Lama" : (mn === "Ratchet" ? "il Ratchet" : "la Punta")) + ".");
+      });
+      if (!b) continue;
+      var ids = [];
+      if (b.lama) ids.push("lame:" + b.lama);
+      if (b.ratchet) ids.push("ratchet:" + b.ratchet);
+      if (b.punta) ids.push("punte:" + b.punta);
+      for (var j=0;j<ids.length;j++){
+        var knd = ids[j].split(":")[0];
+        if (seen[ids[j]]) problems.push("La parte «" + partDisplayName(knd, partById(knd, ids[j].split(":")[1])) + "» è ripetuta in più combo: nessuna parte può ripetersi.");
+        seen[ids[j]] = true;
+      }
+    }
+    return problems;
+  }
+
+function validateDeck(deck){
+    var p = deckProblems(deck);
+    return p.length ? p[0] : null;
+  }
+
+function cloneDeck(deck){
+    if (!deck) return null;
+    var c = deck.map(function(b){ return { lama: b.lama, ratchet: b.ratchet, punta: b.punta }; });
+    c.lega = validLega(deck.lega);
+    return c;
+  }
+
+function unwrapDeck(data){
+    if (!data) return null;
+    if (Array.isArray(data)) return cloneDeck(data);
+    if (data.combos && Array.isArray(data.combos)){
+      var c = cloneDeck(data.combos);
+      if (c) c.lega = validLega(data.lega);
+      return c;
+    }
+    return null;
+  }
+
+function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB){
+    var cA = comboNorm(beyA, beyB), cB = comboNorm(beyB, beyA);
+    var abA = 0.60 * cA + 0.40 * launchA;
+    var abB = 0.60 * cB + 0.40 * launchB;
+    var pA = (1 - luckA) * abA + luckA * (Math.random() * 100);
+    var pB = (1 - luckB) * abB + luckB * (Math.random() * 100);
+    /* LEGA: aggiustamento finale, dopo combinazione, lancio e fortuna.
+       Dalle prestazioni si ricava la probabilità di vincita di A, la si
+       sposta del bonus/malus Lega di ciascun giocatore (limitandola
+       tra 0,02 e 0,98) e si ridistribuiscono le prestazioni finali
+       nella stessa proporzione, a somma invariata. Senza Lega (o con
+       effetto zero) prestazioni ed esito restano quelli di sempre. */
+    var modA = legaModifier(legaA, beyStats(beyA).dom);
+    var modB = legaModifier(legaB, beyStats(beyB).dom);
+    var sum = pA + pB;
+    var probA = sum > 0 ? pA / sum : 0.5;
+    var adjProbA = Math.max(0.02, Math.min(0.98, probA + modA - modB));
+    if (sum > 0 && (modA !== 0 || modB !== 0)){
+      pA = sum * adjProbA;
+      pB = sum * (1 - adjProbA);
+    }
+    var diff = pA - pB;
+    var winnerSide = null, finish = null;
+    if (Math.abs(diff) >= 0.001){
+      winnerSide = diff > 0 ? 0 : 1;
+      finish = deckFinish(winnerSide, Math.abs(diff), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB);
+    }
+    return {
+      cA: Math.round(cA), cB: Math.round(cB),
+      pA: Math.round(pA * 10) / 10, pB: Math.round(pB * 10) / 10,
+      totals: [Math.round(pA), Math.round(pB)],
+      winnerSide: winnerSide, finish: finish,
+      legaA: validLega(legaA), legaB: validLega(legaB),
+      legaModA: modA, legaModB: modB,
+      probA: Math.round(adjProbA * 100)
+    };
+  }
+
+function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch){
+    var wst = beyStats(winBey), lst = beyStats(loseBey);
+    var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
+    if (delta < 10) return { type:"spin", name:"Spin Finish", pts:1 };
+    if (delta < 22) return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
+    if (wst.dom === "attacco" && winLaunch >= 80) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
+    return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
+  }
+
+function onlineBeyForBattle(deck, orders, battleNum){
+    var group = Math.floor((battleNum - 1) / 3), pos = (battleNum - 1) % 3;
+    var perm = (orders && orders[group]) || [0,1,2];
+    return deck[perm[pos]];
+  }
+
+function randomLuck(){ return Math.round((0.10 + Math.random() * 0.55) * 1000) / 1000; }
+
+function scoreLaunch(pos){
+    var accuracy = Math.max(4, Math.round(100 - Math.abs(pos - 85) * 2.1));
+    var label, sub;
+    if (pos >= 78 && pos <= 92){ label = "PERFETTO!"; sub = "Lancio da campione, potenza " + Math.round(pos) + "%."; accuracy = Math.max(accuracy, 92); }
+    else if (pos > 94){ label = "TROPPO FORTE!"; sub = "Potenza " + Math.round(pos) + "%: la trottola sbanda e perde equilibrio."; accuracy = Math.min(accuracy, 55); }
+    else if (pos >= 62){ label = "Ottimo!"; sub = "Bel lancio, potenza " + Math.round(pos) + "%."; }
+    else if (pos >= 40){ label = "Buono"; sub = "Potenza " + Math.round(pos) + "%. Si può fare di meglio."; }
+    else { label = "Debole…"; sub = "Potenza " + Math.round(pos) + "%. La trottola parte piano."; }
+    return { pos: Math.round(pos), accuracy: accuracy, label: label, sub: sub, perfect: pos >= 78 && pos <= 92 };
+  }
+
+var COMBO_MIN = Infinity, COMBO_MAX = -Infinity, BEY_W_MIN = Infinity, BEY_W_MAX = -Infinity;
+  (function(){
+    PARTS.lame.forEach(function(l){
+      PARTS.ratchet.forEach(function(r){
+        PARTS.punte.forEach(function(p){
+          var bey = { lama: l.id, ratchet: r.id, punta: p.id };
+          var c = beyComboBase(bey), w = beyStats(bey).weight;
+          if (c < COMBO_MIN) COMBO_MIN = c;
+          if (c > COMBO_MAX) COMBO_MAX = c;
+          if (w < BEY_W_MIN) BEY_W_MIN = w;
+          if (w > BEY_W_MAX) BEY_W_MAX = w;
+        });
+      });
+    });
+  })();
+  var COMBO_NORM_MIN = COMBO_MIN * 0.90, COMBO_NORM_MAX = COMBO_MAX * 1.15;
+
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega };

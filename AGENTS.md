@@ -29,6 +29,20 @@ Tutto ciò che sta su Supabase è descritto nella cartella `supabase/` di questo
    (`caller`) e che partecipi a ciò che notifica.
 7. Le librerie esterne stanno in `assets/vendor/` con la versione nel nome, non da CDN.
 8. L'accesso deve restare semplice (email + codice): non aggiungere password o passaggi.
+9. **Partite e duelli li decide il server** (funzione `gioca`): il browser manda solo
+   l'ordine segreto delle combo e la posizione del lancio. Fortuna, battle, punteggi,
+   vincitore e classifica dei tornei li calcolano la funzione e il database; i trigger
+   `*_guardia` ignorano questi campi se li scrive il browser. Non rimettere nel sito
+   scritture dirette di `battles`, `score_*`, `winner`, `luck_*`, `move_*`, `orders_*`,
+   `wins`, `battle_points`, `buchholz`, `eliminated`.
+10. **Motore di gioco in due copie**: le regole delle battle stanno in `index.html` e, copiate,
+   in `supabase/functions/_shared/motore.js` (le usa il server). Se cambi il motore
+   (parti, statistiche, `computeDeckBattle`, `scoreLaunch`...) rigenera la copia con
+   `python3 supabase/scripts/estrai_motore.py` e ripubblica la funzione `gioca`.
+   `python3 supabase/scripts/estrai_motore.py --check` dice se sono allineate.
+11. **CSP**: `index.html` dichiara da dove può caricare script, immagini e connessioni
+   (meta `Content-Security-Policy` in cima). Una risorsa esterna nuova va aggiunta lì,
+   altrimenti il browser la blocca. Niente `eval`/`new Function` nel codice del gioco.
 
 ## Come si modifica il database
 
@@ -51,8 +65,12 @@ Test (devono passare tutti prima di pubblicare):
 ```bash
 docker exec -i supabase_db_SupremeBlader psql -U postgres -q -t -A < supabase/tests/sicurezza.sql
 bash supabase/tests/notify-turn.sh
+node supabase/tests/gioca.mjs
+python3 supabase/scripts/estrai_motore.py --check
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 ```
+Una funzione nuova in `supabase/functions/` la copia locale la vede solo dopo
+`supabase stop && supabase start`; una modificata dopo `docker restart supabase_edge_runtime_SupremeBlader`.
 Per una regola o tabella nuova aggiungi casi a `supabase/tests/sicurezza.sql`:
 almeno uno "estraneo NON può" e uno "chi partecipa può".
 

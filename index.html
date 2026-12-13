@@ -2,6 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8" />
+<!-- Sicurezza (CSP): il browser carica script, immagini e connessioni solo da questo sito
+     e dal Supabase del gioco. Se aggiungi una risorsa esterna, va aggiunta anche qui. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: https://mhurjgrusecpkpdvlfvt.supabase.co wss://mhurjgrusecpkpdvlfvt.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321 http://localhost:54321 ws://localhost:54321; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
@@ -7753,6 +7756,7 @@
   var onlMatchId = null, onlMatch = null, onlSeenBattles = 0, onlAnimBusy = false, onlResolving = false, onlProgressBusy = false;
   var onlStrat = null, onlStratBattle = -1;
   var onlNeedleAnim = null, onlNeedlePos = 0, onlNeedleDir = 1, onlLaunchLocked = false;
+  var onlLaunching = false; // come dLaunching, per le partite di torneo
   var createPicker = null, joinPicker = null;
 
   function esc(s){
@@ -9491,7 +9495,10 @@
     ensurePlayerAvatars(onlPlayers.map(function(p){ return p.profile_id; }));
     ensurePlayerLegas(onlPlayers.map(function(p){ return p.profile_id; }));
     var mr = await sb.from("matches").select("*").eq("tournament_id", onlTid).order("created_at", { ascending: true });
-    if (mr.data) onlMatches = mr.data;
+    if (mr.data){
+      await mergeMieiSegreti("partita", mr.data);
+      onlMatches = mr.data;
+    }
     if (onlMatchId){
       onlMatch = null;
       for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === onlMatchId) onlMatch = onlMatches[i];
@@ -9503,7 +9510,8 @@
     if ($("screen-online-room").classList.contains("active")) renderOnlineRoom();
     if ($("screen-online-standings").classList.contains("active")) renderOnlineStandings();
     if ($("screen-online-spectate").classList.contains("active") && !onlAnimBusy) renderSpectate();
-    if ($("screen-online-match").classList.contains("active") && !onlAnimBusy) renderOnlineMatch();
+    if ($("screen-online-match").classList.contains("active") && !onlAnimBusy && !onlLaunching && !ordineInCorso &&
+        statoPartitaKey(onlMatch) !== onlRenderedKey) renderOnlineMatch();
     if ($("screen-online-room").classList.contains("active")) onlNotifyTurn(onlTid, true);
     onlMaybeProgress();
   }
@@ -9589,15 +9597,50 @@
     });
     return arr;
   }
+  // Vittorie, punti e Buchholz li ricalcola il database a ogni partita
+  // finita: qui basta rileggere la classifica.
   async function onlRecomputeBuchholz(){
-    for (var i=0;i<onlPlayers.length;i++){
-      var p = onlPlayers[i];
-      var bh = onlBuchholz(p.profile_id);
-      if (bh !== p.buchholz){
-        p.buchholz = bh;
-        try { await sb.from("tournament_players").update({ buchholz: bh }).eq("id", p.id); } catch(e){}
+    if (!sb || !onlTid) return;
+    var pr = await sb.from("tournament_players").select("*").eq("tournament_id", onlTid).order("created_at", { ascending: true });
+    if (pr.data) onlPlayers = pr.data;
+  }
+
+  /* ---------------- Partite decise dal server ---------------- */
+  // Ordini e lanci passano dalla funzione "gioca": il server tiene segreti
+  // ordine e lancio, calcola la battle e il risultato.
+  async function giocaServer(tipo, id, dati){
+    var body = { tipo: tipo, id: id };
+    for (var k in dati) body[k] = dati[k];
+    try {
+      var r = await sb.functions.invoke("gioca", { body: body });
+      if (r.error){
+        var msg = "";
+        try { msg = (await r.error.context.json()).error || ""; } catch(e){}
+        return { error: msg || "errore di rete" };
       }
-    }
+      return r.data || {};
+    } catch(e){ return { error: "errore di rete" }; }
+  }
+  // Nella riga l'ordine e il lancio di ognuno sono solo "segni": qui
+  // rimetto i MIEI veri (l'avversario resta nascosto).
+  async function mergeMieiSegreti(tipo, rows){
+    if (!sb || !sbUser || !rows || !rows.length) return;
+    var byId = {};
+    rows.forEach(function(r){ if (r.status !== "finito" && r.status !== "rifiutato") byId[r.id] = r; });
+    if (!Object.keys(byId).length) return;
+    try {
+      var s = await sb.rpc("miei_segreti", { p_tipo: tipo, p_ids: Object.keys(byId) });
+      (s.data || []).forEach(function(x){
+        var r = byId[x.partita_id];
+        if (!r) return;
+        var oc = x.lato === "a" ? "orders_a" : "orders_b";
+        var mc = x.lato === "a" ? "move_a" : "move_b";
+        var ord = (r[oc] || []).slice();
+        (x.ordini || []).forEach(function(p, g){ if (Array.isArray(p)) ord[g] = p; });
+        r[oc] = ord;
+        if (r[mc] && x.mossa && x.mossa_n === (r.battles || []).length + 1) r[mc] = x.mossa;
+      });
+    } catch(e){}
   }
   function renderOnlineStandings(){
     if (!onlT) return;
@@ -10094,8 +10137,7 @@
       pool.splice(pool.indexOf(byeId), 1);
       rows.push({ tournament_id: onlTid, phase: "svizzera", round: roundNum, player_a: byeId, player_b: null,
         score_a: 0, score_b: 0, target: 4, battles: [], status: "finito", winner: byeId });
-      var byeRow = onlPlayerById(byeId);
-      if (byeRow) await sb.from("tournament_players").update({ wins: byeRow.wins + 1 }).eq("id", byeRow.id);
+      // la vittoria a tavolino la conta il database
     }
     var played = onlPlayedPairs();
     while (pool.length >= 2){
@@ -10251,7 +10293,7 @@
 
   /* ---------------- Partita a distanza ---------------- */
   function openOnlineMatch(matchId){
-    onlMatchId = matchId;
+    onlMatchId = matchId; onlLaunching = false;
     onlMatch = null;
     for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === matchId) onlMatch = onlMatches[i];
     onlSeenBattles = onlMatch && onlMatch.battles ? onlMatch.battles.length : 0;
@@ -10288,26 +10330,10 @@
     }
     return { a: da, b: db };
   }
-  function onlMatchLuck(m, side){
-    var v = side === 0 ? m.luck_a : m.luck_b;
-    if (typeof v === "number" && v >= 0.10 && v <= 0.65) return v;
-    try {
-      var raw = localStorage.getItem("ssb_match_luck_" + m.id);
-      var saved = raw ? JSON.parse(raw) : {};
-      var k = side === 0 ? "a" : "b";
-      if (typeof saved[k] === "number") return saved[k];
-      var w = randomLuck();
-      saved[k] = w;
-      localStorage.setItem("ssb_match_luck_" + m.id, JSON.stringify(saved));
-      return w;
-    } catch(e){ return 0.3; }
-  }
   async function saveMatchDeckSnapshot(m, iAmA, deck){
     var col = iAmA ? "deck_a" : "deck_b";
     var upd = {};
     upd[col] = wrapDeck(deck);
-    if (typeof m.luck_a !== "number") upd.luck_a = randomLuck();
-    if (typeof m.luck_b !== "number") upd.luck_b = randomLuck();
     var r = await sb.from("matches").update(upd).eq("id", m.id).select();
     if (r.data && r.data.length){
       onlMatch = r.data[0];
@@ -10324,25 +10350,14 @@
     }
     onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: iAmA ? m.player_b : m.player_a });
   }
+  function onlSetMatchRow(riga){
+    if (!riga) return;
+    onlMatch = riga;
+    for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === riga.id) onlMatches[i] = riga;
+  }
   async function saveMatchOrder(m, iAmA, group, perm){
-    var col = iAmA ? "orders_a" : "orders_b";
-    var orders = ((iAmA ? m.orders_a : m.orders_b) || []).slice();
-    orders[group] = perm;
-    var upd = {};
-    upd[col] = orders;
-    var r = await sb.from("matches").update(upd).eq("id", m.id).select();
-    if (r.data && r.data.length){
-      onlMatch = r.data[0];
-      for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === onlMatch.id) onlMatches[i] = onlMatch;
-    } else {
-      if (iAmA) m.orders_a = orders; else m.orders_b = orders;
-      try {
-        var raw = localStorage.getItem("ssb_match_orders_" + m.id);
-        var saved = raw ? JSON.parse(raw) : {};
-        saved[col] = orders;
-        localStorage.setItem("ssb_match_orders_" + m.id, JSON.stringify(saved));
-      } catch(e){}
-    }
+    var r = await giocaServer("partita", m.id, { azione: "ordine", gruppo: group, perm: perm });
+    if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
     onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: iAmA ? m.player_b : m.player_a });
   }
   function tpDeckOf(tpRow){
@@ -10357,85 +10372,40 @@
   }
 
   async function onlAfterMatchFinished(mRow){
-    var pa = onlPlayerById(mRow.player_a), pb = onlPlayerById(mRow.player_b);
-    if (pa && pb && mRow.winner){
-      var wRow = mRow.winner === pa.profile_id ? pa : pb;
-      var lRow = wRow === pa ? pb : pa;
-      var wScore = wRow === pa ? mRow.score_a : mRow.score_b;
-      var lScore = lRow === pa ? mRow.score_a : mRow.score_b;
-      wRow.wins += 1; wRow.battle_points += wScore;
-      lRow.battle_points += lScore;
-      if (mRow.phase !== "svizzera") lRow.eliminated = true;
-      try {
-        await sb.from("tournament_players").update({ wins: wRow.wins, battle_points: wRow.battle_points }).eq("id", wRow.id);
-        var lu = { battle_points: lRow.battle_points };
-        if (mRow.phase !== "svizzera") lu.eliminated = true;
-        await sb.from("tournament_players").update(lu).eq("id", lRow.id);
-      } catch(e){}
-    }
+    // la classifica la aggiorna il database
     await onlRecomputeBuchholz();
   }
 
+  // Battle risolta dal server: telecronaca, poi notifica all'avversario.
+  async function onlShowResolved(r, m){
+    if (r.riga) onlSetMatchRow(r.riga);
+    var battle = r.battle;
+    if (onlMatch && onlMatch.status === "finito") await onlAfterMatchFinished(onlMatch);
+    onlSeenBattles = (onlMatch && onlMatch.battles ? onlMatch.battles.length : onlSeenBattles);
+    await onlReloadData();
+    onlPlayBattleAnim(battle, onlMatch, function(){
+      // Telecronaca dello scontro conclusa: solo ora parte la
+      // notifica «è il tuo turno» per l'avversario, e solo se non
+      // sta guardando questa partita (controllo presenza).
+      onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: (sbUser && m.player_a === sbUser.id) ? m.player_b : m.player_a });
+      show("screen-online-match");
+      renderOnlineMatch();
+      onlMaybeProgress();
+    });
+  }
+
+  // Di solito la battle la risolve già il server al secondo lancio; questo
+  // serve se quella chiamata si è interrotta (entrambi i lanci in attesa).
   async function onlTryResolve(){
     if (onlResolving || !onlMatch || !sbUser) return;
     var m = onlMatch;
     if (!m.move_a || !m.move_b || m.status === "finito") return;
-    var decksM = onlMatchDecks(m);
-    if (!decksM.a || !decksM.b) return;
     onlResolving = true;
     try {
-      var claim = await sb.from("matches").update({ move_a: null, move_b: null })
-        .eq("id", m.id).not("move_a", "is", null).not("move_b", "is", null).select();
-      if (!claim.data || !claim.data.length){ onlResolving = false; onlScheduleReload(); return; }
-      var battleNumM = (m.battles || []).length + 1;
-      var beyAM = onlineBeyForBattle(decksM.a, m.orders_a, battleNumM);
-      var beyBM = onlineBeyForBattle(decksM.b, m.orders_b, battleNumM);
-      var res = computeDeckBattle(beyAM, beyBM,
-        m.move_a.launch != null ? m.move_a.launch : m.move_a.accuracy,
-        m.move_b.launch != null ? m.move_b.launch : m.move_b.accuracy,
-        onlMatchLuck(m, 0), onlMatchLuck(m, 1),
-        decksM.a.lega, decksM.b.lega);
-      var sA = m.score_a, sB = m.score_b;
-      if (res.winnerSide === 0) sA += res.finish.pts;
-      else if (res.winnerSide === 1) sB += res.finish.pts;
-      var battles = (m.battles || []).slice();
-      var battle = {
-        n: battles.length + 1,
-        bey_a: beyAM, bey_b: beyBM,
-        lega_a: res.legaA, lega_b: res.legaB,
-        lega_mod_a: res.legaModA, lega_mod_b: res.legaModB,
-        c_a: res.cA, c_b: res.cB,
-        launch_a: { pos: m.move_a.pos, accuracy: m.move_a.accuracy, perfect: !!m.move_a.perfect, label: m.move_a.label || "" },
-        launch_b: { pos: m.move_b.pos, accuracy: m.move_b.accuracy, perfect: !!m.move_b.perfect, label: m.move_b.label || "" },
-        totals: res.totals,
-        winner: res.winnerSide === null ? null : (res.winnerSide === 0 ? m.player_a : m.player_b),
-        finish: res.finish,
-        score_a: sA, score_b: sB
-      };
-      battles.push(battle);
-      var finished = sA >= m.target || sB >= m.target;
-      var winner = finished ? (sA >= m.target ? m.player_a : m.player_b) : null;
-      var upd = await sb.from("matches").update({
-        battles: battles, score_a: sA, score_b: sB,
-        status: finished ? "finito" : "in_corso", winner: winner
-      }).eq("id", m.id).select();
-      if (upd.data && upd.data.length){
-        onlMatch = upd.data[0];
-        for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === onlMatch.id) onlMatches[i] = onlMatch;
-      }
-      if (finished) await onlAfterMatchFinished(onlMatch);
-      onlSeenBattles = battles.length;
+      var r = await giocaServer("partita", m.id, { azione: "risolvi" });
       onlResolving = false;
-      await onlReloadData();
-      onlPlayBattleAnim(battle, onlMatch, function(){
-        // Telecronaca dello scontro conclusa: solo ora parte la
-        // notifica «è il tuo turno» per l'avversario, e solo se non
-        // sta guardando questa partita (controllo presenza).
-        onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: (sbUser && m.player_a === sbUser.id) ? m.player_b : m.player_a });
-        show("screen-online-match");
-        renderOnlineMatch();
-        onlMaybeProgress();
-      });
+      if (r.battle) await onlShowResolved(r, m);
+      else onlScheduleReload();
     } catch(e){ onlResolving = false; }
   }
 
@@ -10557,6 +10527,8 @@
 
   function renderOnlineMatch(){
     var m = onlMatch;
+    ordineInCorso = false;
+    onlRenderedKey = statoPartitaKey(m);
     var main = $("onl-match-main");
     $("onl-match-stats").innerHTML = "";
     if (!m || !onlT){
@@ -10743,8 +10715,9 @@
     if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
     prontiBtn.addEventListener("click", function(){
       prontiBtn.style.display = "none";
+      onlLaunching = true;
       runCountdown(function(){
-        if (!$("onl-needle")) return;
+        if (!$("onl-needle")){ onlLaunching = false; return; }
         launchBtn.style.display = "";
         onlLaunchLocked = false;
         onlNeedlePos = 0;
@@ -10784,19 +10757,13 @@
       launchBtn.textContent = "Mossa registrata!";
       tone(result.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, result.perfect ? 1320 : 220);
       buzz(result.perfect ? [40,40,80] : 40);
-      var move = { launch: result.accuracy, pos: result.pos, accuracy: result.accuracy, perfect: !!result.perfect, label: result.label };
-      var col = iAmA ? "move_a" : "move_b";
-      var upd = {};
-      upd[col] = move;
-      upd.status = "in_corso";
-      var r = await sb.from("matches").update(upd).eq("id", m.id).is(col, null).select();
+      // Alla centrale va solo la posizione della barra: precisione,
+      // fortuna e battle le calcola il server.
+      var r = await giocaServer("partita", m.id, { azione: "mossa", pos: result.pos });
+      onlLaunching = false;
       onlStrat = null;
-      if (r.data && r.data.length){
-        onlMatch = r.data[0];
-        for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === onlMatch.id) onlMatches[i] = onlMatch;
-      } else {
-        await onlReloadData();
-      }
+      if (r.battle){ await onlShowResolved(r, m); return; }
+      if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
       // Niente notifica al momento del lancio quando la mia mossa
       // completa lo scontro: parte solo a telecronaca conclusa, dalla
       // callback di fine animazione in onlTryResolve. Se invece
@@ -10821,6 +10788,9 @@
   var duelStrat = null, duelStratBattle = -1;
   var duelPicker = null;
   var dNeedleAnim = null, dNeedlePos = 0, dNeedleDir = 1, dLaunchLocked = false;
+  // true da «Pronti» all'invio del lancio: gli aggiornamenti automatici
+  // non ridisegnano la schermata (azzererebbero conto alla rovescia e barra)
+  var dLaunching = false;
 
   function duelLeave(){
     if (duelChannel && sb){ try { sb.removeChannel(duelChannel); } catch(e){} }
@@ -10853,7 +10823,10 @@
       onlMsg("duel-msg", "Non riesco a caricare i duelli: controlla la connessione e riprova tra un momento.", false);
       return;
     }
-    if (r.data) duelList = r.data;
+    if (r.data){
+      await mergeMieiSegreti("duello", r.data);
+      duelList = r.data;
+    }
     var duelAvIds = [];
     duelList.forEach(function(d){ duelAvIds.push(d.challenger_id, d.opponent_id); });
     ensurePlayerAvatars(duelAvIds);
@@ -10866,12 +10839,17 @@
   async function duelReload(){
     await duelLoadData();
     if ($("screen-online-duels").classList.contains("active")) renderDuels();
-    if ($("screen-online-duel").classList.contains("active") && !duelAnimBusy) renderDuel();
+    if ($("screen-online-duel").classList.contains("active") && !duelAnimBusy && !dLaunching && !ordineInCorso &&
+        statoPartitaKey(duelCurrent) !== duelRenderedKey) renderDuel();
   }
 
   /* UI ordine inline (arena online): tocca le trottole in sequenza 1-2-3 */
+  // true mentre il giocatore sta toccando le combo per l'ordine: gli
+  // aggiornamenti automatici non ridisegnano (azzererebbero la scelta)
+  var ordineInCorso = false;
   function buildInlineOrder(container, deck, confirmText, cb){
     var picks = [];
+    ordineInCorso = false;
     function render(){
       container.innerHTML = "";
       var list = document.createElement("div");
@@ -10889,6 +10867,7 @@
           var p = picks.indexOf(idx);
           if (p >= 0) picks.splice(p, 1);
           else if (picks.length < 3) picks.push(idx);
+          ordineInCorso = picks.length > 0;
           tone(700, 0.07, "square", 0.04);
           render();
         });
@@ -10900,7 +10879,12 @@
       btn.className = "btn";
       btn.textContent = confirmText;
       btn.disabled = picks.length !== 3;
-      btn.addEventListener("click", function(){ cb(picks.slice()); });
+      btn.addEventListener("click", function(){
+        if (btn.disabled) return;
+        btn.disabled = true;
+        ordineInCorso = false;
+        cb(picks.slice());
+      });
       container.appendChild(btn);
     }
     render();
@@ -11153,6 +11137,7 @@
   /* ---------------- Arena del duello ---------------- */
   function openDuel(duelId){
     duelCurrentId = duelId;
+    dLaunching = false;
     duelCurrent = null;
     for (var i=0;i<duelList.length;i++) if (duelList[i].id === duelId) duelCurrent = duelList[i];
     duelSeenBattles = duelCurrent && duelCurrent.battles ? duelCurrent.battles.length : 0;
@@ -11165,21 +11150,6 @@
     renderDuel();
   }
 
-  function duelBattleRecord(m, moveA, moveB, res, sA, sB, beyA, beyB){
-    return {
-      n: (m.battles || []).length + 1,
-      bey_a: beyA, bey_b: beyB,
-      lega_a: res.legaA, lega_b: res.legaB,
-      lega_mod_a: res.legaModA, lega_mod_b: res.legaModB,
-      c_a: res.cA, c_b: res.cB,
-      launch_a: { pos: moveA.pos, accuracy: moveA.accuracy, perfect: !!moveA.perfect, label: moveA.label || "" },
-      launch_b: { pos: moveB.pos, accuracy: moveB.accuracy, perfect: !!moveB.perfect, label: moveB.label || "" },
-      totals: res.totals,
-      winner: res.winnerSide === null ? null : (res.winnerSide === 0 ? m.challenger_id : m.opponent_id),
-      finish: res.finish,
-      score_a: sA, score_b: sB
-    };
-  }
   function duelDecksOf(d){
     var da = unwrapDeck(d.deck_a); if (da && validateDeck(da)) da = null;
     var db = unwrapDeck(d.deck_b); if (db && validateDeck(db)) db = null;
@@ -11199,8 +11169,6 @@
     var col = iAmA ? "deck_a" : "deck_b";
     var upd = {};
     upd[col] = wrapDeck(deck);
-    if (typeof d.luck_a !== "number") upd.luck_a = randomLuck();
-    if (typeof d.luck_b !== "number") upd.luck_b = randomLuck();
     var r = await sb.from("duels").update(upd).eq("id", d.id).select();
     if (r.data && r.data.length){
       duelCurrent = r.data[0];
@@ -11216,82 +11184,42 @@
     }
     onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
   }
+  function duelSetRow(riga){
+    if (!riga) return;
+    duelCurrent = riga;
+    for (var i=0;i<duelList.length;i++) if (duelList[i].id === riga.id) duelList[i] = riga;
+  }
   async function saveDuelOrder(d, iAmA, group, perm){
-    var col = iAmA ? "orders_a" : "orders_b";
-    var orders = ((iAmA ? d.orders_a : d.orders_b) || []).slice();
-    orders[group] = perm;
-    var upd = {};
-    upd[col] = orders;
-    var r = await sb.from("duels").update(upd).eq("id", d.id).select();
-    if (r.data && r.data.length){
-      duelCurrent = r.data[0];
-      for (var i=0;i<duelList.length;i++) if (duelList[i].id === duelCurrent.id) duelList[i] = duelCurrent;
-    } else {
-      if (iAmA) d.orders_a = orders; else d.orders_b = orders;
-    }
+    var r = await giocaServer("duello", d.id, { azione: "ordine", gruppo: group, perm: perm });
+    if (r.riga) duelSetRow(r.riga); else await duelLoadData();
     onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
   }
-  function duelLuckOf(d, side){
-    var v = side === 0 ? d.luck_a : d.luck_b;
-    if (typeof v === "number" && v >= 0.10 && v <= 0.65) return v;
-    try {
-      var raw = localStorage.getItem("ssb_duel_luck_" + d.id);
-      var saved = raw ? JSON.parse(raw) : {};
-      if (typeof saved[side === 0 ? "a" : "b"] === "number") return saved[side === 0 ? "a" : "b"];
-      var w = randomLuck();
-      saved[side === 0 ? "a" : "b"] = w;
-      localStorage.setItem("ssb_duel_luck_" + d.id, JSON.stringify(saved));
-      return w;
-    } catch(e){ return 0.3; }
+  // Battle risolta dal server: telecronaca, poi notifica all'avversario.
+  async function duelShowResolved(r, d){
+    if (r.riga) duelSetRow(r.riga);
+    duelSeenBattles = (duelCurrent && duelCurrent.battles ? duelCurrent.battles.length : duelSeenBattles);
+    await duelLoadData();
+    duelPlayAnim(r.battle, duelCurrent, function(){
+      // Telecronaca dello scontro conclusa: solo ora parte la
+      // notifica «è il tuo turno» per l'avversario, e solo se non
+      // sta guardando questo duello (controllo presenza).
+      onlNotifyDuel(d.id, (sbUser && d.challenger_id === sbUser.id) ? d.opponent_id : d.challenger_id);
+      show("screen-online-duel");
+      renderDuel();
+    });
   }
-
+  // Di solito la battle la risolve già il server al secondo lancio; questo
+  // serve se quella chiamata si è interrotta (entrambi i lanci in attesa).
   async function duelTryResolve(){
     if (duelResolving || !duelCurrent || !sbUser) return;
     var d = duelCurrent;
     if (!d.move_a || !d.move_b || d.status !== "in_corso") return;
-    var decks = duelDecksOf(d);
-    if (!decks.a || !decks.b) return;
     duelResolving = true;
     try {
-      var claim = await sb.from("duels").update({ move_a: null, move_b: null })
-        .eq("id", d.id).not("move_a", "is", null).not("move_b", "is", null).select();
-      if (!claim.data || !claim.data.length){ duelResolving = false; duelScheduleReload(); return; }
-      var battleNum = (d.battles || []).length + 1;
-      var beyA = onlineBeyForBattle(decks.a, d.orders_a, battleNum);
-      var beyB = onlineBeyForBattle(decks.b, d.orders_b, battleNum);
-      var res = computeDeckBattle(beyA, beyB,
-        d.move_a.launch != null ? d.move_a.launch : d.move_a.accuracy,
-        d.move_b.launch != null ? d.move_b.launch : d.move_b.accuracy,
-        duelLuckOf(d, 0), duelLuckOf(d, 1),
-        decks.a.lega, decks.b.lega);
-      var sA = d.score_a, sB = d.score_b;
-      if (res.winnerSide === 0) sA += res.finish.pts;
-      else if (res.winnerSide === 1) sB += res.finish.pts;
-      var battles = (d.battles || []).slice();
-      var battle = duelBattleRecord(d, d.move_a, d.move_b, res, sA, sB, beyA, beyB);
-      battles.push(battle);
-      var target = d.target || 4;
-      var finished = sA >= target || sB >= target;
-      var winner = finished ? (sA >= target ? d.challenger_id : d.opponent_id) : null;
-      var upd = await sb.from("duels").update({
-        battles: battles, score_a: sA, score_b: sB,
-        status: finished ? "finito" : "in_corso", winner: winner
-      }).eq("id", d.id).select();
-      if (upd.data && upd.data.length){
-        duelCurrent = upd.data[0];
-        for (var i=0;i<duelList.length;i++) if (duelList[i].id === duelCurrent.id) duelList[i] = duelCurrent;
-      }
-      duelSeenBattles = battles.length;
+      var r = await giocaServer("duello", d.id, { azione: "risolvi" });
       duelResolving = false;
-      await duelLoadData();
-      duelPlayAnim(battle, duelCurrent, function(){
-        // Telecronaca dello scontro conclusa: solo ora parte la
-        // notifica «è il tuo turno» per l'avversario, e solo se non
-        // sta guardando questo duello (controllo presenza).
-        onlNotifyDuel(d.id, (sbUser && d.challenger_id === sbUser.id) ? d.opponent_id : d.challenger_id);
-        show("screen-online-duel");
-        renderDuel();
-      });
+      if (r.battle) await duelShowResolved(r, d);
+      else duelScheduleReload();
     } catch(e){ duelResolving = false; }
   }
 
@@ -11398,8 +11326,20 @@
     });
   }
 
+  // Riassunto di ciò che cambia la schermata di gioco: gli aggiornamenti
+  // automatici ridisegnano solo se è cambiato (altrimenti azzererebbero la
+  // scelta dell'ordine o il lancio in corso).
+  function statoPartitaKey(r){
+    if (!r) return "";
+    var pres = function(a){ return (a || []).map(function(x){ return x ? 1 : 0; }).join(""); };
+    return [r.id, r.status, (r.battles || []).length, r.score_a, r.score_b, !!r.move_a, !!r.move_b,
+      pres(r.orders_a), pres(r.orders_b), !!r.deck_a, !!r.deck_b, r.winner || ""].join("|");
+  }
+  var duelRenderedKey = "", onlRenderedKey = "";
   function renderDuel(){
     var d = duelCurrent;
+    ordineInCorso = false;
+    duelRenderedKey = statoPartitaKey(d);
     var main = $("duel-main");
     $("duel-stats").innerHTML = "";
     if (!d || !sbUser){
@@ -11625,8 +11565,9 @@
     if (dNeedleAnim) cancelAnimationFrame(dNeedleAnim);
     prontiBtn.addEventListener("click", function(){
       prontiBtn.style.display = "none";
+      dLaunching = true;
       runCountdown(function(){
-        if (!$("duel-needle")) return;
+        if (!$("duel-needle")){ dLaunching = false; return; }
         launchBtn.style.display = "";
         dLaunchLocked = false;
         dNeedlePos = 0;
@@ -11666,18 +11607,13 @@
       launchBtn.textContent = "Mossa registrata!";
       tone(result.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, result.perfect ? 1320 : 220);
       buzz(result.perfect ? [40,40,80] : 40);
-      var move = { launch: result.accuracy, pos: result.pos, accuracy: result.accuracy, perfect: !!result.perfect, label: result.label };
-      var col = iAmA ? "move_a" : "move_b";
-      var upd = {};
-      upd[col] = move;
-      var r = await sb.from("duels").update(upd).eq("id", d.id).is(col, null).select();
+      // Alla centrale va solo la posizione della barra: precisione,
+      // fortuna e battle le calcola il server.
+      var r = await giocaServer("duello", d.id, { azione: "mossa", pos: result.pos });
+      dLaunching = false;
       duelStrat = null;
-      if (r.data && r.data.length){
-        duelCurrent = r.data[0];
-        for (var i=0;i<duelList.length;i++) if (duelList[i].id === duelCurrent.id) duelList[i] = duelCurrent;
-      } else {
-        await duelLoadData();
-      }
+      if (r.battle){ await duelShowResolved(r, d); return; }
+      if (r.riga) duelSetRow(r.riga); else await duelLoadData();
       // Niente notifica al momento del lancio quando la mia mossa
       // completa lo scontro: parte solo a telecronaca conclusa, dalla
       // callback di fine animazione in duelTryResolve. Se invece

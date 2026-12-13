@@ -32,6 +32,7 @@ async function registra(browser, nome, user, email, errori) {
   page.on("console", (m) => { if (m.type() === "error") errori.push(nome + ": " + m.text()); });
   page.on("pageerror", (e) => errori.push(nome + ": " + e.message));
   page.on("response", async (r) => { if (r.status() >= 400 && r.url().includes(":54321")) errori.push(nome + ": HTTP " + r.status() + " " + r.request().method() + " " + r.url().replace(/^.*:54321/, "").slice(0, 140) + " " + (await r.text().catch(() => "")).slice(0, 160)); });
+  await page.addInitScript(() => window.addEventListener("unhandledrejection", (e) => console.error("promessa fallita: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason))));
   await page.goto(SITE);
   await page.waitForFunction(() => window.supabase && document.getElementById("btn-onl-register"));
   await page.evaluate(({ nome, user, email }) => {
@@ -52,12 +53,17 @@ async function registra(browser, nome, user, email, errori) {
   return { ctx, page };
 }
 
-// client Supabase nella pagina, con la sessione dell'utente loggato
-const conSb = (page, fn, arg) => page.evaluate(async ({ src, arg }) => {
-  const sb = window.supabase.createClient("http://127.0.0.1:54321", (document.documentElement.innerHTML.match(/SB_ANON = "(eyJ[^"]+)";\s*\n\s*}/) || [])[1]);
-  const me = (await sb.auth.getUser()).data.user.id;
-  return await (new Function("sb", "me", "arg", "return (async () => {" + src + "})()"))(sb, me, arg);
-}, { src: fn, arg });
+// client Supabase nella pagina, con la sessione dell'utente loggato. Il codice di
+// prova entra come <script> (permesso dalla CSP), non con eval (vietato).
+const conSb = async (page, fn, arg) => {
+  const nome = "__prova" + Math.random().toString(36).slice(2);
+  await page.addScriptTag({ content: "window." + nome + " = async function(sb, me, arg){ " + fn + " };" });
+  return page.evaluate(async ({ nome, arg }) => {
+    const sb = window.supabase.createClient("http://127.0.0.1:54321", (document.documentElement.innerHTML.match(/SB_ANON = "(eyJ[^"]+)";\s*\n\s*}/) || [])[1]);
+    const me = (await sb.auth.getUser()).data.user.id;
+    try { return await window[nome](sb, me, arg); } finally { delete window[nome]; }
+  }, { nome, arg });
+};
 
 const server = spawn("python3", ["-m", "http.server", "8765", "--bind", "127.0.0.1"], { cwd: process.cwd(), stdio: "ignore" });
 await sleep(1000);
@@ -89,11 +95,12 @@ try {
   ok("dopo ricarica il campo età è compilato", (await u1.page.inputValue("#profile-eta-input")) === "12");
   ok("l'altro utente NON vede età e comune", await conSb(u2.page, "const r = await sb.from('profiles_private').select('*').eq('id', arg); return !r.data || r.data.length === 0;", id1));
 
-  // Duello: crea, accetta, mossa; un terzo non può toccarlo
-  const duel = await conSb(u2.page, "const r = await sb.from('duels').insert({ challenger_id: me, opponent_id: arg, challenger_name: 'Due', opponent_name: 'Uno', challenger_username: 'due', opponent_username: 'uno' }).select(); return r.data && r.data[0] && r.data[0].id;", id1);
+  // Duello: crea, accetta; un terzo non può toccarlo
+  const DECK = { combos: [{ lama: "squalo", ratchet: "5-70", punta: "rush" }, { lama: "cavaliere", ratchet: "4-60", punta: "needle" }, { lama: "mago", ratchet: "3-60", punta: "ball" }], lega: null };
+  const duel = await conSb(u2.page, "const r = await sb.from('duels').insert({ challenger_id: me, opponent_id: arg.u, challenger_name: 'Due', opponent_name: 'Uno', challenger_username: 'due', opponent_username: 'uno', deck_a: arg.d }).select(); return r.data && r.data[0] && r.data[0].id;", { u: id1, d: DECK });
   ok("sfida a duello creata", !!duel);
-  ok("lo sfidato accetta il duello", await conSb(u1.page, "const r = await sb.from('duels').update({ status: 'in_corso' }).eq('id', arg).select(); return !!(r.data && r.data.length);", duel));
-  ok("lo sfidato registra la mossa", await conSb(u1.page, "const r = await sb.from('duels').update({ move_b: { launch: 0.8 } }).eq('id', arg).select(); return !!(r.data && r.data.length);", duel));
+  ok("lo sfidato accetta il duello", await conSb(u1.page, "const r = await sb.from('duels').update({ status: 'in_corso', deck_b: arg.d }).eq('id', arg.id).select(); return !!(r.data && r.data.length && r.data[0].status === 'in_corso');", { id: duel, d: DECK }));
+  ok("il browser non scrive la mossa direttamente", await conSb(u1.page, "await sb.from('duels').update({ move_b: { launch: 1 }, winner: me }).eq('id', arg); const r = await sb.from('duels').select('move_b, winner').eq('id', arg).single(); return r.data.move_b === null && r.data.winner === null;", duel));
   ok("lo sfidante non può fingersi un altro", await conSb(u2.page, "const r = await sb.from('duels').insert({ challenger_id: arg, opponent_id: me, challenger_name: 'x', opponent_name: 'y', challenger_username: 'x', opponent_username: 'y' }).select(); return !!r.error;", id1));
 
   // Canali in tempo reale privati (come li apre il gioco)
@@ -111,7 +118,7 @@ try {
     return esito;
   }, { duel, key: await u1.page.evaluate(() => (document.documentElement.innerHTML.match(/SB_ANON = "(eyJ[^"]+)";\s*\n\s*}/) || [])[1]) });
   await sleep(2500);
-  await conSb(u2.page, "await sb.from('duels').update({ move_a: { launch: 0.6 } }).eq('id', arg);", duel);
+  await conSb(u2.page, "await sb.from('duels').update({ challenger_bey: 'attacco' }).eq('id', arg);", duel);
   const rt = await rtAscolto;
   ok("canale privato: chi ha fatto login entra", rt.stato.includes("SUBSCRIBED"), JSON.stringify(rt.stato));
   ok("canale privato: arriva l'aggiornamento del duello", rt.evento);
@@ -128,6 +135,37 @@ try {
   });
   ok("senza login non si entra nei canali privati", anon !== "SUBSCRIBED", anon);
 
+  // Una battle del duello giocata dall'interfaccia vera: ordine, Pronti, Lancia
+  async function giocaDalSito(page) {
+    await page.evaluate(() => document.getElementById("bar-sfide").click());
+    await page.waitForSelector("#duel-mine .duel-open", { timeout: 15000 });
+    await page.click("#duel-mine .duel-open");
+    await page.waitForSelector("#screen-online-duel .order-btn", { timeout: 15000 });
+    for (let i = 0; i < 3; i++) await page.locator("#screen-online-duel .order-btn:not(.picked)").first().click();
+    await page.locator("#screen-online-duel button.btn", { hasText: "Conferma" }).click();
+  }
+  async function lanciaDalSito(page) {
+    await page.waitForSelector("#btn-duel-pronti", { state: "visible", timeout: 20000 });
+    await page.click("#btn-duel-pronti");
+    await page.waitForSelector("#btn-duel-launch", { state: "visible", timeout: 10000 });
+    await sleep(300);
+    await page.click("#btn-duel-launch");
+  }
+  await giocaDalSito(u1.page);
+  await giocaDalSito(u2.page);
+  await lanciaDalSito(u1.page);
+  await sleep(1500);
+  const prima = await conSb(u2.page, "const r = await sb.from('duels').select('move_b, orders_b').eq('id', arg).single(); return r.data;", duel);
+  ok("dopo il lancio l'avversario vede solo 'lanciato', non il valore", JSON.stringify(prima.move_b) === '{"pronto":true}' && prima.orders_b.every((o) => o === true), JSON.stringify(prima));
+  await lanciaDalSito(u2.page);
+  let dopo = null;
+  for (let i = 0; i < 20 && !(dopo && dopo.battles.length); i++) { await sleep(500); dopo = await conSb(u1.page, "const r = await sb.from('duels').select('battles, score_a, score_b').eq('id', arg).single(); return r.data;", duel); }
+  ok("battle risolta dal server dopo i due lanci", dopo && dopo.battles.length === 1 && (dopo.score_a + dopo.score_b) === (dopo.battles[0].finish ? dopo.battles[0].finish.pts : 0) * (dopo.battles[0].winner ? 1 : 0), JSON.stringify(dopo && { n: dopo.battles.length, a: dopo.score_a, b: dopo.score_b }));
+  await sleep(2500);
+  const scherm = async (page) => page.evaluate(() => (document.querySelector(".screen.active") || {}).id);
+  ok("chi lancia per secondo vede lo scontro", (await scherm(u2.page)) === "screen-battle", await scherm(u2.page));
+  ok("l'altro giocatore vede lo scontro senza ricaricare", (await scherm(u1.page)) === "screen-battle", await scherm(u1.page));
+
   // Club: crea, invita, entra, esce
   const club = await conSb(u1.page, "const r = await sb.from('clubs').insert({ name: 'Club prova', owner_id: me }).select(); const c = r.data && r.data[0]; if (c) await sb.from('club_members').insert({ club_id: c.id, profile_id: me, role: 'owner' }); return c && c.id;");
   ok("club creato", !!club);
@@ -138,20 +176,66 @@ try {
   ok("membro esce dal club", await conSb(u2.page, "const r = await sb.from('club_members').delete().eq('club_id', arg).eq('profile_id', me).select(); return !!(r.data && r.data.length);", club));
 
   // Torneo: crea, iscrizione, avvio
-  const torneo = await conSb(u1.page, "const r = await sb.from('tournaments').insert({ code: 'P' + Date.now().toString(36).slice(-5).toUpperCase(), name: 'Torneo prova', organizer: me }).select(); const t = r.data && r.data[0]; if (t) await sb.from('tournament_players').insert({ tournament_id: t.id, profile_id: me, display_name: 'Uno' }); return t && t.id;");
+  const torneo = await conSb(u1.page, "const r = await sb.from('tournaments').insert({ code: 'P' + Date.now().toString(36).slice(-5).toUpperCase(), name: 'Torneo prova', organizer: me }).select(); const t = r.data && r.data[0]; if (t) await sb.from('tournament_players').insert({ tournament_id: t.id, profile_id: me, display_name: 'Uno', bey_type: 'attacco' }); return t && t.id;");
   ok("torneo creato", !!torneo);
-  ok("secondo giocatore si iscrive", await conSb(u2.page, "const r = await sb.from('tournament_players').insert({ tournament_id: arg, profile_id: me, display_name: 'Due' }).select(); return !!(r.data && r.data.length);", torneo));
+  ok("secondo giocatore si iscrive", await conSb(u2.page, "const r = await sb.from('tournament_players').insert({ tournament_id: arg, profile_id: me, display_name: 'Due', bey_type: 'attacco' }).select(); return !!(r.data && r.data.length);", torneo));
   ok("torneo avviato", await conSb(u1.page, "const r = await sb.from('tournaments').update({ status: 'svizzera', current_round: 1 }).eq('id', arg).select(); return !!(r.data && r.data.length);", torneo));
-  ok("partita del turno creata", await conSb(u2.page, "const r = await sb.from('matches').insert({ tournament_id: arg.t, player_a: arg.a, player_b: me }).select(); return !!(r.data && r.data.length);", { t: torneo, a: id1 }));
+  const partita = await conSb(u1.page, "const r = await sb.from('matches').insert({ tournament_id: arg.t, phase: 'svizzera', round: 1, player_a: me, player_b: arg.b }).select(); return r.data && r.data[0] && r.data[0].id;", { t: torneo, b: id2 });
+  ok("partita del turno creata", !!partita);
+  await conSb(u1.page, "await sb.from('matches').update({ deck_a: arg.d }).eq('id', arg.id);", { id: partita, d: DECK });
+  await conSb(u2.page, "await sb.from('matches').update({ deck_b: arg.d }).eq('id', arg.id);", { id: partita, d: DECK });
+  // Una battle della partita giocata dall'interfaccia vera
+  async function apriPartita(page) {
+    await page.reload(); await sleep(3000);
+    await page.evaluate(() => document.getElementById("bar-turno").click());
+    await page.waitForSelector("#waiting-matches .duel-open", { timeout: 15000 });
+    await page.click("#waiting-matches .duel-open");
+    await page.waitForSelector("#screen-online-match .order-btn", { timeout: 15000 }).catch(async (e) => {
+      console.log("DEBUG partite visibili:", JSON.stringify(await conSb(page, "const r = await sb.from('matches').select('id,tournament_id,status,player_a,player_b').or('player_a.eq.' + me + ',player_b.eq.' + me); return [r.error, r.data, me];")));
+      throw new Error("schermata partita: " + (await page.evaluate(() => (document.querySelector(".screen.active") || {}).id + " | " + (document.querySelector(".screen.active") || {}).innerText.slice(0, 3000) + " || MATCH: " + document.getElementById("screen-online-match").innerText.slice(0, 600))));
+    });
+    for (let i = 0; i < 3; i++) await page.locator("#screen-online-match .order-btn:not(.picked)").first().click();
+    await page.locator("#screen-online-match button.btn", { hasText: "Conferma" }).click();
+  }
+  async function lanciaPartita(page) {
+    await page.waitForSelector("#btn-onl-pronti", { state: "visible", timeout: 20000 });
+    await page.click("#btn-onl-pronti");
+    await page.waitForSelector("#btn-onl-launch", { state: "visible", timeout: 10000 });
+    await sleep(300);
+    await page.click("#btn-onl-launch");
+  }
+  await apriPartita(u1.page);
+  await apriPartita(u2.page);
+  await lanciaPartita(u1.page);
+  await sleep(1500);
+  await lanciaPartita(u2.page);
+  let mDopo = null;
+  for (let i = 0; i < 20 && !(mDopo && mDopo.battles.length); i++) { await sleep(500); mDopo = await conSb(u2.page, "const r = await sb.from('matches').select('battles, status').eq('id', arg).single(); return r.data;", partita); }
+  ok("partita di torneo: battle risolta dal server", mDopo && mDopo.battles.length === 1 && mDopo.status === "in_corso", JSON.stringify(mDopo && { n: mDopo.battles.length, s: mDopo.status }));
+  await sleep(2500);
+  ok("partita di torneo: entrambi vedono lo scontro", (await scherm(u1.page)) === "screen-battle" && (await scherm(u2.page)) === "screen-battle",
+    (await scherm(u1.page)) + " / " + (await scherm(u2.page)));
+
+  // CSP: il gioco non può mandare dati a siti estranei; le pagine statiche si aprono senza errori
+  ok("CSP: la pagina non contatta altri domini", await u1.page.evaluate(async () => { try { await fetch("https://example.com/x"); return false; } catch (e) { return true; } }));
+  for (const pag of ["inizia.html", "wiki.html"]) {
+    const p2 = await u1.ctx.newPage(); const err2 = [];
+    p2.on("console", (m) => { if (m.type() === "error") err2.push(m.text()); });
+    await p2.goto(SITE.replace("index.html", pag)); await sleep(800);
+    ok("CSP: " + pag + " si apre senza errori", err2.length === 0, err2.join(" | "));
+    await p2.close();
+  }
 
   // Esclusi: messaggi generici del browser (dettagliati dalle righe HTTP), il 409 preesistente
   // della doppia creazione del profilo all'accesso, e il 403 atteso dal test "fingersi un altro".
   const gravi = errori.filter((e) => !/favicon|Failed to load resource/i.test(e)
     && !/HTTP 409 POST \/rest\/v1\/profiles.*profiles_pkey/.test(e)
-    && !/HTTP 403 POST \/rest\/v1\/(duels|club_members)/.test(e));
+    && !/HTTP 403 POST \/rest\/v1\/(duels|club_members)/.test(e)
+    && !/example\.com/.test(e));
   ok("nessun errore JavaScript nella pagina", gravi.length === 0, gravi.slice(0, 5).join(" | "));
 } catch (e) {
   fail++; console.log("FAIL eccezione: " + e.message);
+  if (errori.length) console.log("Errori nella pagina:\n" + errori.filter((x) => !/409/.test(x)).slice(0, 8).join("\n"));
 } finally {
   await browser.close();
   server.kill();
