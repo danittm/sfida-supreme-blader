@@ -205,6 +205,10 @@
   .hint{ color:var(--muted); font-size:15px; line-height:1.45; text-align:center; }
   .audio-row{ display:flex; justify-content:flex-end; margin-top:10px; }
   .app-version{ color:var(--muted); font-size:12px; font-weight:600; text-align:center; margin:18px 0 4px; }
+  /* Schede Accedi / Crea un account nella sezione account da disconnesso */
+  .auth-tabs{ display:flex; gap:6px; background:var(--input); border-radius:14px; padding:5px; margin:14px 0 6px; }
+  .auth-tab{ flex:1; border:0; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:16px; padding:11px 8px; border-radius:10px; cursor:pointer; min-height:46px; }
+  .auth-tab.sel{ background:var(--panel); color:var(--ink); box-shadow:var(--shadow); }
   .audio-btn{
     background:var(--panel); border:1px solid var(--line); color:var(--muted);
     border-radius:999px; padding:8px 14px; font-family:inherit;
@@ -1233,18 +1237,37 @@
 
     <div id="account-guest">
       <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Le modalità sullo stesso telefono funzionano anche senza account.</p>
-    <div class="setup-card">
-      <div class="field-label" style="margin-top:0">Il tuo nome da giocatore</div>
-      <input class="name-input" id="onl-name" type="text" maxlength="18" placeholder="Esempio: FulmineBlu" aria-label="Il tuo nome da giocatore" autocomplete="nickname" />
-      <div class="field-label">Il tuo nome utente (unico)</div>
-      <input class="name-input" id="onl-username" type="text" maxlength="24" placeholder="@fulmine10" aria-label="Il tuo nome utente unico" autocomplete="username" autocapitalize="none" />
-      <p class="hint info-gated" style="text-align:left;margin-top:8px">È il tuo nome unico per farti sfidare, per esempio <b>@fulmine10</b>. Solo lettere, numeri e _, da 3 a 20 caratteri. Serve solo la prima volta, quando nasce il tuo profilo: se sei già registrato, il gioco te lo chiede dopo l'accesso.</p>
-      <div class="field-label">La tua email</div>
-      <input class="name-input" id="onl-email" type="email" placeholder="nome@esempio.it" aria-label="La tua email" autocomplete="email" />
+    <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
+      <button class="auth-tab sel" id="auth-tab-login" type="button" role="tab" aria-selected="true" aria-controls="auth-panel-login">Accedi</button>
+      <button class="auth-tab" id="auth-tab-register" type="button" role="tab" aria-selected="false" aria-controls="auth-panel-register">Crea un account</button>
+    </div>
+    <div id="auth-panel-login" role="tabpanel" aria-labelledby="auth-tab-login">
+      <p class="hint" style="text-align:left">Hai già un account? Scrivi <b>solo la tua email</b>: ti mando il codice e ritrovi il tuo profilo com'era — nome, @nome, combo e Lega — senza riscrivere niente.</p>
+      <div class="setup-card">
+        <div class="field-label" style="margin-top:0">La tua email</div>
+        <input class="name-input" id="onl-email-login" type="email" placeholder="nome@esempio.it" aria-label="La tua email" autocomplete="email" />
+      </div>
+      <div class="setup-actions">
+        <button class="btn" id="btn-onl-send" type="button">Inviami il codice di accesso</button>
+      </div>
+    </div>
+    <div id="auth-panel-register" role="tabpanel" aria-labelledby="auth-tab-register" style="display:none">
+      <p class="hint" style="text-align:left">Prima volta qui? Crea il tuo profilo: scrivi il tuo nome da giocatore e la tua email, ti mando il codice e il tuo account nasce.</p>
+      <div class="setup-card">
+        <div class="field-label" style="margin-top:0">Il tuo nome da giocatore</div>
+        <input class="name-input" id="onl-name" type="text" maxlength="18" placeholder="Esempio: FulmineBlu" aria-label="Il tuo nome da giocatore" autocomplete="nickname" />
+        <div class="field-label">Il tuo nome utente (unico)</div>
+        <input class="name-input" id="onl-username" type="text" maxlength="24" placeholder="@fulmine10" aria-label="Il tuo nome utente unico" autocomplete="username" autocapitalize="none" />
+        <p class="hint info-gated" style="text-align:left;margin-top:8px">È il tuo nome unico per farti sfidare, per esempio <b>@fulmine10</b>. Solo lettere, numeri e _, da 3 a 20 caratteri. Se non lo scrivi, ne avrai uno <b>provvisorio</b> ricavato dal tuo nome da giocatore, che potrai sostituire dal Profilo.</p>
+        <div class="field-label">La tua email</div>
+        <input class="name-input" id="onl-email" type="email" placeholder="nome@esempio.it" aria-label="La tua email" autocomplete="email" />
+      </div>
+      <div class="setup-actions">
+        <button class="btn" id="btn-onl-register" type="button">Crea il mio account</button>
+      </div>
     </div>
     <div class="msg" id="onl-auth-msg" role="status"></div>
     <div class="setup-actions">
-      <button class="btn" id="btn-onl-send" type="button">Inviami il codice di accesso</button>
       <button class="btn ghost" id="btn-onl-auth-back" type="button">Indietro</button>
     </div>
     <div id="onl-code-step" style="display:none">
@@ -2375,7 +2398,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "1.1";
+  var APP_VERSION = "1.2";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -6163,6 +6186,7 @@
   });
   var myDeck = null; // deck salvato dell'account (profiles.deck + copia locale)
   var onlPendingEmail = "";
+  var onlAuthFlow = "login"; // "login" (solo email, account esistente) o "register" (nuovo profilo)
   var onlTid = null, onlT = null, onlPlayers = [], onlMatches = [];
   var onlChannel = null, onlPoll = null, onlReloadTimer = null;
   var onlMatchId = null, onlMatch = null, onlSeenBattles = 0, onlAnimBusy = false, onlResolving = false, onlProgressBusy = false;
@@ -7276,15 +7300,60 @@
   $("btn-onl-auth-back").addEventListener("click", function(){ show("screen-home"); });
   $("btn-onl-menu-back").addEventListener("click", function(){ show("screen-home"); });
 
-  async function onlSendCode(email, btn, doneMsg){
-    var name = cleanName($("onl-name").value, "") || onlSavedName();
+  /* Schede «Accedi» / «Crea un account»: due strade distinte.
+     Accedi chiede SOLO l'email e non crea mai un account per sbaglio;
+     la registrazione chiede nome + email e crea il nuovo profilo. */
+  function setAuthPanel(which){
+    var reg = which === "register";
+    var lp = $("auth-panel-login"), rp = $("auth-panel-register");
+    var lt = $("auth-tab-login"), rt = $("auth-tab-register");
+    if (lp) lp.style.display = reg ? "none" : "block";
+    if (rp) rp.style.display = reg ? "block" : "none";
+    if (lt){ lt.classList.toggle("sel", !reg); lt.setAttribute("aria-selected", reg ? "false" : "true"); }
+    if (rt){ rt.classList.toggle("sel", reg); rt.setAttribute("aria-selected", reg ? "true" : "false"); }
+  }
+  $("auth-tab-login").addEventListener("click", function(){ setAuthPanel("login"); });
+  $("auth-tab-register").addEventListener("click", function(){ setAuthPanel("register"); });
+  // Porta alla registrazione con l'email già scritta, pronta da completare.
+  function goToRegister(email){
+    setAuthPanel("register");
+    if (email) $("onl-email").value = email;
+    var nm = $("onl-name");
+    if (nm && !nm.value){ try { nm.focus(); } catch(e){} }
+  }
+  // Con la creazione disattivata, Supabase rifiuta il codice per le email
+  // senza account («Signups not allowed for otp» / signup_disabled):
+  // è il segnale che l'account non esiste.
+  function onlOtpNoUserError(err){
+    if (!err) return false;
+    var m = (String(err.message || "") + " " + String(err.code || "")).toLowerCase();
+    return m.indexOf("signup") >= 0 || m.indexOf("signups") >= 0 ||
+           m.indexOf("not allowed") >= 0 || m.indexOf("user_not_found") >= 0 ||
+           m.indexOf("not found") >= 0;
+  }
+
+  async function onlSendCode(email, btn, doneMsg, flow){
+    var isReg = flow === "register";
+    var opts = { emailRedirectTo: onlRedirectUrl(), shouldCreateUser: isReg };
+    if (isReg){
+      var name = cleanName($("onl-name").value, "") || onlSavedName();
+      if (name) opts.data = { display_name: name };
+    }
     btn.disabled = true; btn.textContent = "Invio il codice…";
-    var res = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: onlRedirectUrl(), data: { display_name: name } } });
+    var res = await sb.auth.signInWithOtp({ email: email, options: opts });
     btn.disabled = false;
     if (res.error){
+      if (!isReg && onlOtpNoUserError(res.error)){
+        // Nessun account con questa email: niente codice, niente account
+        // creato per sbaglio. Lo si dice chiaro e si propone la registrazione.
+        onlMsg("onl-auth-msg", "Non esiste un account con questa email: non ho inviato nessun codice e non ho creato nessun account. Se è la tua prima volta, crea un account qui sotto — l'email è già scritta, aggiungi il tuo nome da giocatore.", false);
+        goToRegister(email);
+        return false;
+      }
       onlMsg("onl-auth-msg", "Non sono riuscito a inviare il codice: " + res.error.message, false);
       return false;
     }
+    onlAuthFlow = flow;
     onlPendingEmail = email;
     $("onl-code-step").style.display = "block";
     $("onl-code").value = "";
@@ -7294,24 +7363,42 @@
     return true;
   }
 
+  // ACCESSO: solo email. Il nome non viene mai chiesto a chi rientra:
+  // dopo il codice, il profilo esistente si carica dalla centrale com'è.
   $("btn-onl-send").addEventListener("click", async function(){
+    if (!sb) return;
+    var email = ($("onl-email-login").value || "").trim();
+    if (!email || email.indexOf("@") < 1){ onlMsg("onl-auth-msg", "Scrivi un indirizzo email giusto: lì arriva il codice per entrare.", false); return; }
+    var btn = this;
+    await onlSendCode(email, btn, "Fatto! Ti ho mandato il codice via email: leggilo e scrivilo qui sotto.", "login");
+    btn.textContent = "Inviami il codice di accesso";
+  });
+
+  // REGISTRAZIONE: nome da giocatore + email (l'@nome è facoltativo:
+  // senza, vale la regola del nome utente provvisorio).
+  $("btn-onl-register").addEventListener("click", async function(){
     if (!sb) return;
     var name = cleanName($("onl-name").value, "");
     var email = ($("onl-email").value || "").trim();
     if (!name){ onlMsg("onl-auth-msg", "Scrivi il tuo nome da giocatore: è quello che vedranno gli altri blader.", false); return; }
+    var uname = onlFieldUsername();
+    if (uname){
+      var uerr = usernameError(uname);
+      if (uerr){ onlMsg("onl-auth-msg", uerr, false); return; }
+    }
     if (!email || email.indexOf("@") < 1){ onlMsg("onl-auth-msg", "Scrivi un indirizzo email giusto: lì arriva il codice per entrare.", false); return; }
     onlSaveName(name);
     var btn = this;
-    await onlSendCode(email, btn, "Fatto! Ti ho mandato il codice via email: leggilo e scrivilo qui sotto.");
-    btn.textContent = "Inviami il codice di accesso";
+    await onlSendCode(email, btn, "Fatto! Ti ho mandato il codice via email: leggilo e scrivilo qui sotto, e il tuo account nasce.", "register");
+    btn.textContent = "Crea il mio account";
   });
 
   $("btn-onl-resend").addEventListener("click", async function(){
     if (!sb) return;
-    var email = onlPendingEmail || ($("onl-email").value || "").trim();
+    var email = onlPendingEmail || ($("onl-email").value || "").trim() || ($("onl-email-login").value || "").trim();
     if (!email || email.indexOf("@") < 1){ onlMsg("onl-code-msg", "Scrivi prima la tua email nel riquadro qui sopra.", false); return; }
     var btn = this;
-    await onlSendCode(email, btn, "Nuovo codice inviato! Controlla la tua email e scrivi qui sotto le 6 cifre nuove.");
+    await onlSendCode(email, btn, "Nuovo codice inviato! Controlla la tua email e scrivi qui sotto le 6 cifre nuove.", onlAuthFlow);
     btn.textContent = "Invia un nuovo codice";
   });
 
