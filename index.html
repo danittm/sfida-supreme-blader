@@ -2674,6 +2674,21 @@
     </div>
     <div class="format-info username-banner" id="onl-menu-username" style="display:none"></div>
     <div class="mode-grid" id="tourney-grid">
+      <!-- Inviti per primi: prima ciò che aspetta te, poi il resto -->
+      <div class="mode-card" id="tcard-invites">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Inviti ai tornei</span>
+            <span class="mess" id="tsum-invites">Nessun invito in arrivo</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="msg" id="onl-invites-msg" role="status"></div>
+          <div id="onl-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
+        </div>
+      </div>
       <div class="mode-card" id="tcard-mine">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></span>
@@ -2687,20 +2702,6 @@
           <div id="onl-mine-list-card"><p class="hint" style="text-align:left">Carico i tuoi tornei…</p></div>
           <button class="btn ghost small" id="btn-onl-join-go" type="button" style="margin-top:12px">Entra con un codice</button>
           <button class="btn ghost small" id="btn-onl-mine-go" type="button" style="margin-top:10px">Aggiorna l'elenco</button>
-        </div>
-      </div>
-      <div class="mode-card" id="tcard-invites">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span>
-          <span class="mode-head-txt">
-            <span class="mname">Inviti ai tornei</span>
-            <span class="mess" id="tsum-invites">Nessun invito in arrivo</span>
-          </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="mode-body">
-          <div class="msg" id="onl-invites-msg" role="status"></div>
-          <div id="onl-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
         </div>
       </div>
       <div class="mode-card" id="tcard-active">
@@ -2964,6 +2965,13 @@
       </div>
     </div>
     <div class="format-info username-banner" id="duel-my-username" style="display:none"></div>
+    <!-- Prima ciò che aspetta te (sfide ricevute, duelli in corso), poi la
+         possibilità di lanciare una sfida nuova (GRAFICA.md, «Richieste»). -->
+    <div class="field-label">Sfide ricevute</div>
+    <div id="duel-received"></div>
+    <div class="field-label">I miei duelli</div>
+    <div id="duel-mine"></div>
+    <div class="msg" id="duel-msg" role="status"></div>
     <div class="setup-card">
       <div class="p-tag" style="color:var(--gold)">Sfida un giocatore</div>
       <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
@@ -2975,13 +2983,8 @@
         <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
       </div>
     </div>
-    <div class="msg" id="duel-msg" role="status"></div>
-    <div class="field-label">Sfide ricevute</div>
-    <div id="duel-received"></div>
     <div class="field-label">Sfide inviate</div>
     <div id="duel-sent"></div>
-    <div class="field-label">I miei duelli</div>
-    <div id="duel-mine"></div>
     <div class="push-box">
       <div class="field-label" style="margin-top:0">Notifiche «è il tuo turno»</div>
       <button class="btn small push-btn" type="button">Attiva notifiche</button>
@@ -3065,19 +3068,7 @@
       </div>
     </div>
     <div class="mode-grid" id="clubs-grid">
-      <div class="mode-card" id="ccard-mine">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.6-2.9 7.7-7 9.8-4.1-2.1-7-5.2-7-9.8V5.8L12 3z"/><path d="M9 11.5l2 2 4-4"/></svg></span>
-          <span class="mode-head-txt">
-            <span class="mname">I miei club</span>
-            <span class="mess" id="csum-mine">I club di cui fai parte</span>
-          </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="mode-body">
-          <div id="club-list"><p class="hint" style="text-align:left">Carico i tuoi club…</p></div>
-        </div>
-      </div>
+      <!-- Inviti per primi: prima ciò che aspetta te, poi il resto -->
       <div class="mode-card" id="ccard-invites">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span>
@@ -3091,6 +3082,19 @@
           <p class="club-membership-note" id="club-membership-note" style="display:none"></p>
           <div id="club-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
           <div class="msg" id="club-invites-msg" role="status"></div>
+        </div>
+      </div>
+      <div class="mode-card" id="ccard-mine">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.6-2.9 7.7-7 9.8-4.1-2.1-7-5.2-7-9.8V5.8L12 3z"/><path d="M9 11.5l2 2 4-4"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">I miei club</span>
+            <span class="mess" id="csum-mine">I club di cui fai parte</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div id="club-list"><p class="hint" style="text-align:left">Carico i tuoi club…</p></div>
         </div>
       </div>
     </div>
@@ -3366,7 +3370,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.7";
+  var APP_VERSION = "2.8";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -8965,10 +8969,54 @@
   /* Barra richieste sempre visibile in home: ogni voce porta alla
      sezione giusta (sfide, inviti ai tornei, inviti nei club,
      partite da finire). */
+  // Apre una scheda della pila (chiudendo le altre del gruppo) e la porta in vista
+  function openModeCard(id){
+    var card = $(id);
+    if (!card) return;
+    if (!card.classList.contains("open")){ var h = card.querySelector(".mode-head"); if (h) h.click(); }
+    setTimeout(function(){ try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }, 80);
+  }
+  // Tornei e club dalla barra: si apre subito la scheda degli inviti ricevuti
+  function openTourneyInvites(){ renderOnlineMenu(); show("screen-online-menu"); openModeCard("tcard-invites"); }
+  function openClubInvites(){ openClubsEntry(); openModeCard("ccard-invites"); }
   $("bar-sfide").addEventListener("click", function(){ openDuels(); });
-  $("bar-inviti").addEventListener("click", function(){ renderOnlineMenu(); show("screen-online-menu"); });
-  $("bar-club").addEventListener("click", function(){ openClubsEntry(); });
+  $("bar-inviti").addEventListener("click", function(){ openTourneyInvites(); });
+  $("bar-club").addEventListener("click", function(){ openClubInvites(); });
   $("bar-turno").addEventListener("click", function(){ openWaitingMatches(); });
+
+  /* Apertura da una notifica: la funzione notify-turn mette nell'indirizzo
+     ?apri=sfide | tornei | club | duello&id=… | partita&t=…&id=…
+     Se il gioco era chiuso arriva come indirizzo della pagina; se era già
+     aperto lo manda il service worker (sw.js) con un messaggio. Si apre
+     la schermata appena l'accesso è pronto (al massimo 15 s di attesa). */
+  function apriDaNotifica(p){
+    if (!p || !p.apri) return;
+    var t0 = Date.now();
+    (function prova(){
+      if (!(sbUser && sbProfile)){ if (Date.now() - t0 < 15000) setTimeout(prova, 300); return; }
+      if (p.apri === "sfide") openDuels();
+      else if (p.apri === "tornei") openTourneyInvites();
+      else if (p.apri === "club") openClubInvites();
+      else if (p.apri === "duello" && p.id) openWaitingDuel(p.id);
+      else if (p.apri === "partita" && p.id && p.t) openWaitingTourneyMatch(p.t, p.id);
+      else openWaitingMatches();
+    })();
+  }
+  function notificaDaUrl(u){
+    try {
+      var q = new URL(u, location.href).searchParams;
+      return q.get("apri") ? { apri: q.get("apri"), id: q.get("id"), t: q.get("t") } : null;
+    } catch(e){ return null; }
+  }
+  var notificaIniziale = notificaDaUrl(location.href);
+  if (notificaIniziale){
+    try { history.replaceState(null, "", location.pathname); } catch(e){}
+    apriDaNotifica(notificaIniziale);
+  }
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", function(e){
+    var d = e.data || {};
+    if (d.tipo === "apri") apriDaNotifica(notificaDaUrl(d.url));
+  });
 
   /* ---------------- Inviti dalla stanza del torneo ---------------- */
   var roomInvitesBusy = false;
@@ -12623,7 +12671,9 @@
         if (s === "screen-online-duels" || s === "screen-online-username"){ tut.branch = "online"; return true; }
         return false;
       },
-      target: function(){ return tutScreen() === "screen-quick-menu" ? tutFirst(["#quick-grid"]) : null; },
+      // Con una scheda aperta si evidenzia il suo «Entra» (il fumetto non
+      // deve coprirlo); a schede chiuse tutto l'elenco
+      target: function(){ return tutScreen() === "screen-quick-menu" ? tutFirst(["#btn-qm-cpu", "#btn-qm-online", "#quick-grid"]) : null; },
       title: "Contro chi giochi?",
       text: "<b>Contro il computer</b> per allenarti (scegli la difficoltà), oppure <b>Online contro un amico</b> con il suo @nome. Apri una scheda e tocca <b>«Entra»</b>." },
     { id: "cpu", skip: tutCpu, done: function(){ return tutIn(["screen-deck", "screen-order", "screen-battle"]) || tutRing(); },
@@ -12711,7 +12761,7 @@
     st = TUT_STEPS[tut.i];
     var layer = $("tut-layer"), spot = $("tut-spot"), box = $("tut-box");
     var el = st.target ? st.target() : null;
-    var key = tut.i + "|" + (el ? "t" : "n");
+    var key = tut.i + "|" + (el ? (el.id || "t") : "n");
     if (tut.key !== key){
       tut.key = key;
       $("tut-step").textContent = st.hidden ? "" : "Guida passo passo";
@@ -12741,7 +12791,9 @@
       var bh = box.offsetHeight, vh = window.innerHeight, top;
       if (r.bottom + 14 + bh < vh - 8) top = r.bottom + 14;
       else if (r.top - 14 - bh > 8) top = r.top - 14 - bh;
-      else top = vh - bh - 12;
+      // Né sotto né sopra c'è spazio (elemento alto): il fumetto va dalla
+      // parte opposta a dove sta il centro dell'elemento
+      else top = (r.top + r.bottom) / 2 > vh / 2 ? 10 : vh - bh - 12;
       box.style.top = Math.max(8, top) + "px"; box.style.bottom = "auto";
     } else {
       spot.style.display = "none";
@@ -12777,6 +12829,7 @@
   setTimeout(function(){
     var s = tutGet();
     if (s.done || s.never || (s.opens || 0) >= TUT_AUTO_MAX) return;
+    if (notificaIniziale) return; // aperto da una notifica: niente guida sopra
     if (tutScreen() !== "screen-home" || tutRing()) return;
     s.opens = (s.opens || 0) + 1;
     tutSet(s);

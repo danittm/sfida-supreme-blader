@@ -25,6 +25,11 @@ const evidenzia = async (page, sel) => { await sleep(800); return page.evaluate(
   const a = s.getBoundingClientRect(), b = el.getBoundingClientRect();
   return a.left <= b.left + 1 && a.top <= b.top + 1 && a.right >= b.right - 1 && a.bottom >= b.bottom - 1;
 }, sel); };
+// Il fumetto della guida non copre l'elemento?
+const nonCopre = (page, sel) => page.evaluate((sel) => {
+  const a = document.getElementById("tut-box").getBoundingClientRect(), b = document.querySelector(sel).getBoundingClientRect();
+  return a.bottom <= b.top || a.top >= b.bottom;
+}, sel);
 const scr = (page) => page.evaluate(() => (document.querySelector(".screen.active") || {}).id);
 
 async function nuovaPagina(browser, errori, nome) {
@@ -93,7 +98,7 @@ try {
     await page.click("#btn-home-quick");
     ok("contro chi giochi?", await aspettaTitolo(page, "Contro chi giochi?") && await evidenzia(page, "#quick-grid"));
     await page.evaluate(() => document.querySelector("#qm-card-cpu .mode-head").click());
-    await sleep(300);
+    ok("aperta «Contro il computer»: evidenziato il suo «Entra», non coperto dal fumetto", await evidenzia(page, "#btn-qm-cpu") && await nonCopre(page, "#btn-qm-cpu"));
     await page.click("#btn-qm-cpu");
     ok("ramo computer: «Inizia la sfida» evidenziato", await aspettaTitolo(page, "Pronto?") && await evidenzia(page, "#btn-cpu-start"));
     await page.click("#btn-cpu-start");
@@ -193,7 +198,7 @@ try {
     await page.click("#btn-home-quick");
     await aspettaTitolo(page, "Contro chi giochi?");
     await page.evaluate(() => document.querySelector("#qm-card-online .mode-head").click());
-    await sleep(300);
+    ok("aperta «Online»: evidenziato il suo «Entra», non coperto dal fumetto", await evidenzia(page, "#btn-qm-online") && await nonCopre(page, "#btn-qm-online"));
     await page.click("#btn-qm-online");
     ok("ramo online: sfida un amico, campo @nome evidenziato", await aspettaTitolo(page, "Sfida un amico") && await evidenzia(page, "#duel-opp-username"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-9-amico.png" });

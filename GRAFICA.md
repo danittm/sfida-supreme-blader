@@ -2,7 +2,7 @@
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 
-**Stato:** versione 2.7, 13/12/2026.
+**Stato:** versione 2.8, 13/12/2026.
 
 Questo file descrive solo grafica, layout e flussi visivi già concordati con Daniele.
 Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
@@ -46,6 +46,14 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   vista; il resto è collassato.
 - Sotto Livello/XP una barra sempre visibile: **Sfide · Tornei · Club · Da finire**, con i
   conteggi e lo stato delle richieste (es. «Nessuna richiesta in arrivo»).
+- **Prima ciò che aspetta te, poi il resto:** le pagine aperte dalla barra (o da una
+  notifica) mostrano in cima gli inviti ricevuti e le partite in corso, e solo dopo la
+  possibilità di crearne di nuovi. Duelli: Sfide ricevute → I miei duelli → «Sfida un
+  giocatore» → Sfide inviate. Tornei e Club: la scheda «Inviti» è la prima della pila e si
+  apre da sola quando si arriva da barra o notifica.
+- **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;
+  turno in un duello → quel duello; turno in un torneo → quella partita; invito a un
+  torneo o a un club → scheda Inviti aperta.
 - Le sezioni sono schede impilate con apertura esclusiva: Le mie combo, Statistiche,
   Classifiche, Come si gioca.
 - La sezione «Richieste in arrivo» in Home non esiste più: gli inviti ai tornei si gestiscono

@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       }
       const title = "Sei stato invitato a un torneo!";
       const bodyText = inviterName + ' ti invita al torneo "' + t.name + '" su Sfida Supreme Blader!';
-      const payload = JSON.stringify({ title, body: bodyText, url: "https://danittm.github.io/sfida-supreme-blader/", tag: "invito-" + inviteId });
+      const payload = JSON.stringify({ title, body: bodyText, url: "https://danittm.github.io/sfida-supreme-blader/?apri=tornei", tag: "invito-" + inviteId });
       let sent = 0;
       for (const sub of subs) {
         try {
@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
       if (!clubSubs || clubSubs.length === 0) return Response.json({ ok: true, sent: 0, message: "Nessuna sottoscrizione push per il destinatario" }, { headers: corsHeaders });
       const clubTitle = "Sei stato invitato in un club!";
       const clubBodyText = inviterName + " ti invita nel club " + (club?.name ?? "un club");
-      const clubPayload = JSON.stringify({ title: clubTitle, body: clubBodyText, url: "https://danittm.github.io/sfida-supreme-blader/", tag: "club-invite-" + clubInviteId });
+      const clubPayload = JSON.stringify({ title: clubTitle, body: clubBodyText, url: "https://danittm.github.io/sfida-supreme-blader/?apri=club", tag: "club-invite-" + clubInviteId });
       let clubSent = 0;
       for (const sub of clubSubs) {
         try {
@@ -151,7 +151,7 @@ Deno.serve(async (req) => {
           const payload = JSON.stringify({
             title: "È il tuo turno!",
             body: `${t.name}: tocca a te contro ${nameOf(s.opp)}. Apri il gioco e fai la tua mossa.`,
-            url: "https://danittm.github.io/sfida-supreme-blader/",
+            url: `https://danittm.github.io/sfida-supreme-blader/?apri=partita&t=${encodeURIComponent(tid)}&id=${encodeURIComponent(m.id)}`,
             tag: `turno-${m.id}-${battleN}`,
           });
           let delivered = false;
@@ -207,7 +207,7 @@ Deno.serve(async (req) => {
                                                                                                                                                                                                                                                                                                                             const payload = JSON.stringify({
                                                                                                                                                                                                                                                                                                                                       title: tgt.title,
                                                                                                                                                                                                                                                                                                                                                 body: tgt.body,
-                                                                                                                                                                                                                                                                                                                                                          url: "https://danittm.github.io/sfida-supreme-blader/",
+                                                                                                                                                                                                                                                                                                                                                          url: tgt.kind === "challenge" ? "https://danittm.github.io/sfida-supreme-blader/?apri=sfide" : `https://danittm.github.io/sfida-supreme-blader/?apri=duello&id=${encodeURIComponent(did)}`,
                                                                                                                                                                                                                                                                                                                                                                     tag: `duello-${did}-${battle}-${tgt.kind}`,
                                                                                                                                                                                                                                                                                                                                                                             });
                                                                                                                                                                                                                                                                                                                                                                                     let delivered = false;
