@@ -137,8 +137,12 @@ try {
 
   // Una battle del duello giocata dall'interfaccia vera: ordine, Pronti, Lancia
   // Anello del lancio: durante il 3-2-1 il tocco è disattivato; al via si tocca lo schermo
-  async function tappaAnello(page) {
+  async function tappaAnello(page, incl = "sx", dir = "rovescio") {
     await page.waitForSelector("#ring-overlay.show", { timeout: 10000 });
+    await page.waitForSelector("#ring-tatt.show", { timeout: 5000 });
+    ok("anello: prima si sceglie la tattica, il tocco non vale", await page.evaluate(() => document.getElementById("ring-tap").disabled && document.getElementById("ring-num").textContent === ""));
+    await page.click(`#ring-tatt button[data-incl="${incl}"][data-dir="${dir}"]`);
+    await page.waitForFunction(() => /^[123]$/.test(document.getElementById("ring-num").textContent), null, { timeout: 3000 });
     ok("anello: durante il conto il tocco non vale", await page.evaluate(() => document.getElementById("ring-tap").disabled && /^[123]$/.test(document.getElementById("ring-num").textContent)));
     await page.waitForSelector("#ring-tap:not([disabled])", { timeout: 10000 });
     await sleep(700);
@@ -168,6 +172,9 @@ try {
   await lanciaDalSito(u2.page);
   let dopo = null;
   for (let i = 0; i < 20 && !(dopo && dopo.battles.length); i++) { await sleep(500); dopo = await conSb(u1.page, "const r = await sb.from('duels').select('battles, score_a, score_b').eq('id', arg).single(); return r.data;", duel); }
+  const lA = dopo && dopo.battles[0] && dopo.battles[0].launch_a, lB = dopo && dopo.battles[0] && dopo.battles[0].launch_b;
+  ok("la tattica scelta nel sito arriva al server", lA && lB && lA.incl === "sx" && lA.dir === "rovescio" && lB.incl === "sx" && lB.dir === "rovescio" && dopo.battles[0].urti === 1,
+    JSON.stringify({ lA, lB }));
   ok("battle risolta dal server dopo i due lanci", dopo && dopo.battles.length === 1 && (dopo.score_a + dopo.score_b) === (dopo.battles[0].finish ? dopo.battles[0].finish.pts : 0) * (dopo.battles[0].winner ? 1 : 0), JSON.stringify(dopo && { n: dopo.battles.length, a: dopo.score_a, b: dopo.score_b }));
   await sleep(2500);
   const scherm = async (page) => page.evaluate(() => (document.querySelector(".screen.active") || {}).id);

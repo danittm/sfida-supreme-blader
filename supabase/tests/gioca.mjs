@@ -70,17 +70,23 @@ try {
   ok("ordine non valido: 400", (await gioca(TB, { azione: "ordine", tipo: "duello", id, gruppo: 0, perm: [0, 0, 1] })).status === 400);
   ok("lancio prima degli ordini: 409", (await gioca(TB, { azione: "mossa", tipo: "duello", id, pos: 85 })).status === 409);
 
-  let battaglie = 0, giri = 0, nascosto = true, perfetto = true, provaBaro = null;
+  let battaglie = 0, giri = 0, nascosto = true, perfetto = true, provaBaro = null, tattiche = true, tattMia = null, tattErr = null;
   for (;;) {
     let d = (await rest("duels?id=eq." + id)).data[0];
     if (d.status === "finito" || giri++ > 30) break;
     const g = Math.floor(d.battles.length / 3);
     if (!d.orders_a[g]) await gioca(TB, { azione: "ordine", tipo: "duello", id, gruppo: g, perm: [2, 0, 1] });
     if (!d.orders_b[g]) await gioca(TC, { azione: "ordine", tipo: "duello", id, gruppo: g, perm: [1, 2, 0] });
-    const m1 = await gioca(TB, { azione: "mossa", tipo: "duello", id, pos: 85 });
+    if (!tattErr) tattErr = [
+      (await gioca(TB, { azione: "mossa", tipo: "duello", id, pos: 85, incl: "su" })).status,
+      (await gioca(TB, { azione: "mossa", tipo: "duello", id, pos: 85, dir: "indietro" })).status,
+    ];
+    const m1 = await gioca(TB, { azione: "mossa", tipo: "duello", id, pos: 85, incl: "dx", dir: "rovescio" });
+    if (!tattMia) tattMia = m1.data && m1.data.riga && m1.data.riga.move_a;
     // Ciò che C vede del duello prima di lanciare: niente lancio né ordine di B
     const visto = (await rest("duels?id=eq." + id, {}, TC)).data[0];
     if (JSON.stringify(visto.move_a) !== JSON.stringify({ pronto: true }) || visto.orders_a.some((o) => Array.isArray(o))) nascosto = false;
+    if (JSON.stringify({ ...visto, battles: [] }).includes("rovescio")) nascosto = false; // le battle già risolte sono pubbliche
     if (!provaBaro) {
       provaBaro = {
         doppio: (await gioca(TB, { azione: "mossa", tipo: "duello", id, pos: 85 })).status,
@@ -91,6 +97,9 @@ try {
     if (m2.data && m2.data.battle) {
       battaglie++;
       if (!m2.data.battle.launch_a.perfect || m2.data.battle.launch_b.pos !== 100) perfetto = false;
+      const bt = m2.data.battle;
+      if (bt.launch_a.incl !== "dx" || bt.launch_a.dir !== "rovescio" || bt.launch_b.incl !== "piatto" || bt.launch_b.dir !== "dritto" ||
+          bt.urti !== 0 || typeof bt.tatt_mod_a !== "number" || bt.finish && bt.finish.type === "xtreme" && bt.winner === B) tattiche = false;
     }
   }
   const fine = (await rest("duels?id=eq." + id)).data[0];
@@ -98,7 +107,10 @@ try {
     `stato ${fine.status}, battle ${fine.battles.length}, risolte ${battaglie}`);
   ok("punteggio coerente con il vincitore", Math.max(fine.score_a, fine.score_b) >= 4 &&
     fine.winner === (fine.score_a >= 4 ? B : C));
-  ok("l'avversario non vede lancio e ordine prima della battle", nascosto);
+  ok("l'avversario non vede lancio, tattica e ordine prima della battle", nascosto);
+  ok("tattica non valida: 400 (inclinazione e direzione)", tattErr && tattErr[0] === 400 && tattErr[1] === 400, JSON.stringify(tattErr));
+  ok("chi lancia rivede la SUA tattica", tattMia && tattMia.incl === "dx" && tattMia.dir === "rovescio", JSON.stringify(tattMia));
+  ok("tattica nella battle (mancante = piatto e dritto) e nessun Xtreme di rovescio", tattiche);
   ok("lancio doppio nella stessa battle: 409", provaBaro.doppio === 409, "ricevuto " + provaBaro.doppio);
   ok("chi lancia rivede il SUO lancio vero", provaBaro.mio === 85);
   ok("precisione calcolata dal server (85 = perfetto, oltre 100 ridotto a 100)", perfetto);

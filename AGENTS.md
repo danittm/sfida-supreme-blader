@@ -43,6 +43,10 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    (parti, statistiche, `computeDeckBattle`, `scoreLaunch`...) rigenera la copia con
    `python3 supabase/scripts/estrai_motore.py` e ripubblica la funzione `gioca`.
    `python3 supabase/scripts/estrai_motore.py --check` dice se sono allineate.
+   La tattica di lancio (`incl` sx/piatto/dx, `dir` dritto/rovescio) viaggia nella mossa
+   come la posizione: la funzione `gioca` la controlla, la tiene segreta fino alla
+   risoluzione e la scrive nella battle (`launch_*`, `urti`, `tatt_mod_*`). Se cambi i pesi
+   di `tatticaModifier` rilancia `node supabase/tests/tattica.mjs` (equilibrio tra i tipi).
 11. **CSP**: `index.html` dichiara da dove può caricare script, immagini e connessioni
    (meta `Content-Security-Policy` in cima). Una risorsa esterna nuova va aggiunta lì,
    altrimenti il browser la blocca. Niente `eval`/`new Function` nel codice del gioco.
@@ -73,8 +77,9 @@ docker exec -i supabase_db_SupremeBlader psql -U postgres -q -t -A < supabase/te
 bash supabase/tests/notify-turn.sh
 node supabase/tests/gioca.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/torneo-locale.mjs   # torneo completo a 4 (GIOCATORI=5 per il riposo)
-PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs  # anello del lancio contro il computer (2 s)
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs  # anello del lancio contro il computer
 python3 supabase/scripts/estrai_motore.py --check
+node supabase/tests/tattica.mjs   # tattica di lancio: regole, limiti ±5%, simulazione di equilibrio
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 ```
 Una funzione nuova in `supabase/functions/` la copia locale la vede solo dopo

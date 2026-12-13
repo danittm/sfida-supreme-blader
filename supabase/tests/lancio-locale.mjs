@@ -3,6 +3,7 @@
 // Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs
 import { createRequire } from "module";
 import { spawn } from "child_process";
+import { readFileSync } from "fs";
 const require = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url);
 const { chromium } = require("playwright");
 
@@ -42,9 +43,17 @@ try {
     window.__t = {};
     new MutationObserver(() => { if (!tap.disabled && !window.__t.via) window.__t.via = performance.now(); }).observe(tap, { attributes: true });
     new MutationObserver(() => { if (res.textContent && !window.__t.fine) window.__t.fine = performance.now(); }).observe(res, { childList: true, characterData: true, subtree: true });
+    const fill = document.getElementById("ring-fill"), C = 2 * Math.PI * 120;
+    window.__t.campioni = [];
+    new MutationObserver(() => { if (window.__t.via && !window.__t.fine) window.__t.campioni.push([performance.now() - window.__t.via, parseFloat(fill.getAttribute("stroke-dasharray")) / C * 100]); }).observe(fill, { attributes: true });
   });
-  const inizio = await page.evaluate(() => ({ num: document.getElementById("ring-num").textContent, hint: document.getElementById("ring-hint").textContent, tap: document.getElementById("ring-tap").disabled }));
-  ok("dopo «Gioca» l'anello con il conto al centro", inizio.num === "3" && inizio.hint.length > 10 && inizio.tap, JSON.stringify(inizio));
+  const scelta = await page.evaluate(() => ({ pad: document.getElementById("ring-tatt").classList.contains("show"), bottoni: document.querySelectorAll("#ring-tatt button").length, num: document.getElementById("ring-num").textContent, tap: document.getElementById("ring-tap").disabled, hint: document.getElementById("ring-hint").textContent }));
+  ok("dopo «Gioca» si sceglie la tattica (6 frecce), niente conto", scelta.pad && scelta.bottoni === 6 && scelta.num === "" && scelta.tap && /scegli il lancio/i.test(scelta.hint), JSON.stringify(scelta));
+  await sleep(400); await page.screenshot({ path: "/tmp/sb-e2e/anello-tattica.png" });
+  await page.click('#ring-tatt button[data-incl="dx"][data-dir="rovescio"]');
+  await page.waitForFunction(() => document.getElementById("ring-num").textContent === "3", null, { timeout: 2000 });
+  const inizio = await page.evaluate(() => ({ num: document.getElementById("ring-num").textContent, hint: document.getElementById("ring-hint").textContent, tap: document.getElementById("ring-tap").disabled, pad: document.getElementById("ring-tatt").classList.contains("show") }));
+  ok("scelta la tattica: anello con il conto al centro", inizio.num === "3" && inizio.hint.length > 10 && inizio.tap && !inizio.pad, JSON.stringify(inizio));
   await page.screenshot({ path: "/tmp/sb-e2e/anello-conto.png" });
   await page.mouse.click(200, 700); // un tocco durante il conto non conta
   await page.waitForSelector("#ring-tap:not([disabled])", { timeout: 5000 });
@@ -53,13 +62,19 @@ try {
   // 2. Senza toccare, il tempo dura circa 2 secondi
   await page.waitForFunction(() => window.__t.fine, null, { timeout: 6000 });
   const durata = await page.evaluate(() => (window.__t.fine - window.__t.via) / 1000);
-  ok("tempo per toccare circa 2 secondi", durata > 1.85 && durata < 2.3, durata.toFixed(2) + " s");
+  const atteso = Number(/var LAUNCH_SECONDS = ([\d.]+);/.exec(readFileSync("index.html", "utf8"))[1]);
+  ok("tempo per toccare = LAUNCH_SECONDS (" + atteso + " s)", durata > atteso - 0.15 && durata < atteso + 0.3, durata.toFixed(2) + " s");
   ok("tempo scaduto segnalato", (await page.textContent("#ring-res")) === "Tempo scaduto!");
+  const camp = await page.evaluate(() => window.__t.campioni);
+  const meta = camp.reduce((b, c) => Math.abs(c[0] - atteso * 500) < Math.abs(b[0] - atteso * 500) ? c : b, [1e9, 0]);
+  ok("l'anello accelera (a metà tempo è sotto metà corsa)", meta[1] > 15 && meta[1] < 45, JSON.stringify(meta));
+  ok("l'esito mostra la tattica scelta", /inclinato a destra, di rovescio/.test(await page.textContent("#ring-sub")));
   await page.waitForFunction(() => document.querySelector(".screen.active") && document.querySelector(".screen.active").id === "screen-battle", null, { timeout: 6000 });
   ok("poi parte lo scontro", (await attiva(page)) === "screen-battle");
 
   // 3. Toccando lo schermo in un punto qualsiasi il lancio si ferma
   await finoAllAnello(page);
+  await page.click('#ring-tatt button[data-incl="piatto"][data-dir="dritto"]');
   await page.waitForSelector("#ring-tap:not([disabled])", { timeout: 5000 });
   await sleep(900);
   await page.mouse.click(40, 780);

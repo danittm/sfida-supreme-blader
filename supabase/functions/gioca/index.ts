@@ -6,13 +6,14 @@
 //
 // Azioni (POST JSON, utente con login):
 //   { azione: "ordine", tipo: "duello"|"partita", id, gruppo, perm: [0,1,2] }
-//   { azione: "mossa",  tipo, id, pos: 0-100 }
+//   { azione: "mossa",  tipo, id, pos: 0-100, incl?: "sx"|"piatto"|"dx", dir?: "dritto"|"rovescio" }
+//     (incl e dir = tattica di lancio; se mancano valgono piatto e dritto)
 //   { azione: "risolvi", tipo, id }
 // Risposta: { riga } con la partita aggiornata (e i miei segreti già inseriti),
 // più { battle } se in questa chiamata è stata risolta una battle.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
-  computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, unwrapDeck, validateDeck,
+  computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -46,6 +47,10 @@ function permValida(p: unknown): p is number[] {
 // Mossa "vera" lasciata nella riga da una versione precedente del gioco
 function mossaInRiga(m: any) {
   return m && typeof m === "object" && (typeof m.launch === "number" || typeof m.accuracy === "number") ? m : null;
+}
+// Tattica del lancio salvata nella mossa (le mosse vecchie sono neutre)
+function tatticaDa(m: any) {
+  return validTattica({ incl: m && m.incl, dir: m && m.dir });
 }
 function lanciaDa(m: any): number {
   return typeof m.launch === "number" ? m.launch : m.accuracy;
@@ -122,9 +127,12 @@ async function ordine(tipo: Tipo, r: any, lato: "a" | "b", gruppo: unknown, perm
   if (error) throw new Error(error.message);
 }
 
-async function mossa(tipo: Tipo, r: any, lato: "a" | "b", pos: unknown) {
+async function mossa(tipo: Tipo, r: any, lato: "a" | "b", pos: unknown, incl: unknown, dir: unknown) {
   if (!giocabile(tipo, r)) throw new Errore(409, "la partita non è in corso");
   if (typeof pos !== "number" || !isFinite(pos)) throw new Errore(400, "lancio non valido");
+  if (incl !== undefined && incl !== "sx" && incl !== "piatto" && incl !== "dx") throw new Errore(400, "inclinazione non valida");
+  if (dir !== undefined && dir !== "dritto" && dir !== "rovescio") throw new Errore(400, "direzione non valida");
+  const t = validTattica({ incl, dir });
   const decks = decksDi(r);
   if (!decks.a || !decks.b) throw new Errore(409, "le combo non sono ancora pronte");
   const segreti = await leggiSegreti(tipo, r.id);
@@ -135,7 +143,7 @@ async function mossa(tipo: Tipo, r: any, lato: "a" | "b", pos: unknown) {
   const col = lato === "a" ? "move_a" : "move_b";
   if (r[col]) throw new Errore(409, "hai già lanciato in questa battle");
   const s = scoreLaunch(Math.max(0, Math.min(100, pos)));
-  const m = { launch: s.accuracy, pos: s.pos, accuracy: s.accuracy, perfect: !!s.perfect, label: s.label };
+  const m = { launch: s.accuracy, pos: s.pos, accuracy: s.accuracy, perfect: !!s.perfect, label: s.label, incl: t.incl, dir: t.dir };
   const n = (r.battles || []).length + 1;
   await salvaSegreto(tipo, r.id, lato, { mossa: m, mossa_n: n });
   const upd: Record<string, unknown> = { [col]: { pronto: true } };
@@ -165,7 +173,8 @@ async function risolvi(tipo: Tipo, id: string) {
   const ordA = ordiniDi(r, segreti.a, "a"), ordB = ordiniDi(r, segreti.b, "b");
   const beyA = onlineBeyForBattle(decks.a, ordA, n);
   const beyB = onlineBeyForBattle(decks.b, ordB, n);
-  const res = computeDeckBattle(beyA, beyB, lanciaDa(mA), lanciaDa(mB), r.luck_a, r.luck_b, decks.a.lega, decks.b.lega);
+  const res = computeDeckBattle(beyA, beyB, lanciaDa(mA), lanciaDa(mB), r.luck_a, r.luck_b, decks.a.lega, decks.b.lega,
+    tatticaDa(mA), tatticaDa(mB));
   let sA = r.score_a, sB = r.score_b;
   if (res.winnerSide === 0) sA += res.finish.pts;
   else if (res.winnerSide === 1) sB += res.finish.pts;
@@ -176,8 +185,9 @@ async function risolvi(tipo: Tipo, id: string) {
     lega_a: res.legaA, lega_b: res.legaB,
     lega_mod_a: res.legaModA, lega_mod_b: res.legaModB,
     c_a: res.cA, c_b: res.cB,
-    launch_a: { pos: mA.pos, accuracy: mA.accuracy, perfect: !!mA.perfect, label: mA.label || "" },
-    launch_b: { pos: mB.pos, accuracy: mB.accuracy, perfect: !!mB.perfect, label: mB.label || "" },
+    launch_a: { pos: mA.pos, accuracy: mA.accuracy, perfect: !!mA.perfect, label: mA.label || "", incl: res.tattA.incl, dir: res.tattA.dir },
+    launch_b: { pos: mB.pos, accuracy: mB.accuracy, perfect: !!mB.perfect, label: mB.label || "", incl: res.tattB.incl, dir: res.tattB.dir },
+    urti: res.urti, tatt_mod_a: res.tattModA, tatt_mod_b: res.tattModB,
     totals: res.totals,
     winner: res.winnerSide === null ? null : (res.winnerSide === 0 ? idA : idB),
     finish: res.finish,
@@ -215,7 +225,7 @@ Deno.serve(async (req) => {
     if (!lato) return risposta({ error: "non autorizzato" }, 403);
 
     if (body.azione === "ordine") await ordine(tipo, r, lato, body.gruppo, body.perm);
-    else if (body.azione === "mossa") await mossa(tipo, r, lato, body.pos);
+    else if (body.azione === "mossa") await mossa(tipo, r, lato, body.pos, body.incl, body.dir);
     else if (body.azione !== "risolvi") throw new Errore(400, "azione non valida");
 
     const battle = await risolvi(tipo, body.id);

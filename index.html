@@ -1482,7 +1482,17 @@
     opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s ease, visibility .18s ease;
   }
   .ring-ov.show{ opacity:1; visibility:visible; pointer-events:auto; }
-  .ring-box{ position:relative; width:min(78vw, 320px); aspect-ratio:1 / 1; }
+  .ring-box{ position:relative; z-index:2; pointer-events:none; width:min(78vw, 320px); aspect-ratio:1 / 1; }
+  /* Tattica di lancio: 6 frecce al centro dell'anello (in alto dritto,
+     in basso rovescio; sinistra · piatto · destra), prima del 3-2-1. */
+  .ring-tatt{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:62%;
+    display:none; grid-template-columns:repeat(3, 1fr); gap:6px; pointer-events:auto; }
+  .ring-tatt.show{ display:grid; }
+  .ring-tatt button{ aspect-ratio:1 / 1; min-height:44px; border-radius:14px; border:2px solid var(--line);
+    background:var(--panel); color:var(--ink); font-size:26px; font-weight:800; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; padding:0; }
+  .ring-tatt button.sel{ border-color:var(--green); background:rgba(52,199,89,.18); }
+  .ring-tatt-lbl{ grid-column:1 / -1; font-size:11px; font-weight:700; color:var(--muted); text-align:center; letter-spacing:.04em; text-transform:uppercase; }
   .ring-box svg{ display:block; width:100%; height:100%; }
   .ring-track{ fill:none; stroke:var(--line); stroke-width:26; }
   .ring-perfect{ fill:none; stroke:var(--green); stroke-opacity:.5; stroke-width:26; }
@@ -2008,7 +2018,8 @@
         <li>La tua <b>Lega</b> — <b>Attacco</b>, <b>Difesa</b> o <b>Stamina</b> — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il finish e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
-        <li>A ogni battle conta il <b>lancio</b>: tocca lo schermo quando l'anello che si riempie è nella zona verde <b>PERFETTO</b>. Oltre, nella zona rossa, la trottola sbanda.</li>
+        <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b>. Oltre, nella zona rossa, la trottola sbanda.</li>
+        <li>Tattica: inclinati dallo stesso lato dell'avversario = molti urti (bene l'Attacco); da lati opposti = pochi urti (bene la Resistenza); rovescio contro dritto = contrattacco (bene la Difesa). Effetto massimo ±5%; lo Xtreme Finish solo con lancio dritto.</li>
         <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Pulsar), i <b>Ratchet</b> portano il codice e il nome di una razza aliena (3-60 · Xelion, 4-60 · Krynn, 5-70 · Vorath, 9-80 · Zynth), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
       </ol>
       <table class="finish-table" aria-label="Punti dei finish">
@@ -3290,6 +3301,16 @@
       </g>
       <circle class="ring-knob" id="ring-knob" cx="150" cy="30" r="16"></circle>
     </svg>
+    <div class="ring-tatt" id="ring-tatt" role="group" aria-label="Tattica di lancio">
+      <div class="ring-tatt-lbl">Dritto · verso l'avversario</div>
+      <button type="button" data-incl="sx" data-dir="dritto" aria-label="Inclinato a sinistra, dritto">↖</button>
+      <button type="button" data-incl="piatto" data-dir="dritto" aria-label="Piatto, dritto">↑</button>
+      <button type="button" data-incl="dx" data-dir="dritto" aria-label="Inclinato a destra, dritto">↗</button>
+      <button type="button" data-incl="sx" data-dir="rovescio" aria-label="Inclinato a sinistra, rovescio">↙</button>
+      <button type="button" data-incl="piatto" data-dir="rovescio" aria-label="Piatto, rovescio">↓</button>
+      <button type="button" data-incl="dx" data-dir="rovescio" aria-label="Inclinato a destra, rovescio">↘</button>
+      <div class="ring-tatt-lbl">Rovescio · si allontana</div>
+    </div>
     <div class="ring-center" aria-live="polite">
       <div class="ring-num" id="ring-num"></div>
       <div class="ring-res" id="ring-res"></div>
@@ -3308,7 +3329,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.4";
+  var APP_VERSION = "2.6";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -3555,6 +3576,45 @@
     if (TYPES[lega].beats === dom) return 0.02;    // tipo che la Lega batte
     if (TYPES[dom].beats === lega) return -0.03;   // tipo che batte la Lega
     return 0;
+  }
+  /* ================================================================
+     TATTICA DI LANCIO: a ogni lancio il giocatore sceglie in segreto
+     l'inclinazione (sx / piatto / dx) e la direzione (dritto = verso
+     l'avversario, rovescio = la trottola si allontana). Conta come si
+     incrociano le due scelte, non la scelta da sola:
+     - inclinazione dallo stesso lato ⇒ traiettorie incrociate, molti
+       urti (urti = 1): aiuta l'Attacco; lati opposti ⇒ si sfiorano,
+       pochi urti (urti = -1): aiuta la Resistenza; con un lancio
+       piatto gli urti sono normali (0);
+     - rovescio contro dritto ⇒ contrattacco (bene la Difesa, bene la
+       Resistenza che scappa, male l'Attacco); rovescio contro rovescio
+       ⇒ partita d'attesa (bene la Resistenza, male Attacco e Difesa).
+     L'effetto si somma a quello della Lega (stessa regola di
+     probabilità, alla fine del calcolo) ed è limitato a ±5% per lato,
+     come la Lega. Pesi verificati con supabase/tests/tattica.mjs.
+     Piatto + dritto per entrambi = battle di sempre.
+     ================================================================ */
+  function validTattica(t){
+    t = t || {};
+    return {
+      incl: (t.incl === "sx" || t.incl === "dx" || t.incl === "piatto") ? t.incl : "piatto",
+      dir: (t.dir === "rovescio" || t.dir === "dritto") ? t.dir : "dritto"
+    };
+  }
+  function tatticaUrti(tA, tB){
+    if (tA.incl === "piatto" || tB.incl === "piatto") return 0;
+    return tA.incl === tB.incl ? 1 : -1;
+  }
+  function tatticaModifier(dom, mia, sua, urti){
+    var m = 0;
+    if (urti > 0) m += ({ attacco: 0.03, difesa: 0.01, resistenza: -0.03 })[dom] || 0;
+    else if (urti < 0) m += ({ attacco: -0.03, difesa: 0, resistenza: 0.03 })[dom] || 0;
+    if (mia.dir === "rovescio"){
+      if (sua.dir === "dritto") m += ({ attacco: -0.03, difesa: 0.03, resistenza: 0.01 })[dom] || 0;
+      else m += ({ attacco: -0.02, difesa: -0.02, resistenza: 0.02 })[dom] || 0;
+    }
+    m = Math.max(-0.05, Math.min(0.05, m));
+    return Math.round(m * 1000) / 1000;
   }
   function legaPctText(mod){
     if (!mod) return "0%";
@@ -4331,7 +4391,7 @@
   /* ---------------- Calcolo della battle (combinazione + lancio + fortuna) ----------------
      La fortuna W è estratta una volta per PARTITA, è diversa per giocatore
      e non viene MAI mostrata: qui entra solo nel calcolo di P. */
-  function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB){
+  function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB){
     var cA = comboNorm(beyA, beyB), cB = comboNorm(beyB, beyA);
     var abA = 0.60 * cA + 0.40 * launchA;
     var abB = 0.60 * cB + 0.40 * launchB;
@@ -4345,6 +4405,12 @@
        effetto zero) prestazioni ed esito restano quelli di sempre. */
     var modA = legaModifier(legaA, beyStats(beyA).dom);
     var modB = legaModifier(legaB, beyStats(beyB).dom);
+    // Tattica di lancio: si somma alla Lega (vedi tatticaModifier)
+    var tA = validTattica(tattA), tB = validTattica(tattB), urti = tatticaUrti(tA, tB);
+    var tmA = tatticaModifier(beyStats(beyA).dom, tA, tB, urti);
+    var tmB = tatticaModifier(beyStats(beyB).dom, tB, tA, urti);
+    var legaModA = modA, legaModB = modB;
+    modA += tmA; modB += tmB;
     var sum = pA + pB;
     var probA = sum > 0 ? pA / sum : 0.5;
     var adjProbA = Math.max(0.02, Math.min(0.98, probA + modA - modB));
@@ -4356,7 +4422,8 @@
     var winnerSide = null, finish = null;
     if (Math.abs(diff) >= 0.001){
       winnerSide = diff > 0 ? 0 : 1;
-      finish = deckFinish(winnerSide, Math.abs(diff), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB);
+      // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Spin Finish
+      finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB);
     }
     return {
       cA: Math.round(cA), cB: Math.round(cB),
@@ -4364,16 +4431,18 @@
       totals: [Math.round(pA), Math.round(pB)],
       winnerSide: winnerSide, finish: finish,
       legaA: validLega(legaA), legaB: validLega(legaB),
-      legaModA: modA, legaModB: modB,
+      legaModA: legaModA, legaModB: legaModB,
+      tattA: tA, tattB: tB, urti: urti, tattModA: tmA, tattModB: tmB,
       probA: Math.round(adjProbA * 100)
     };
   }
-  function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch){
+  function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt){
     var wst = beyStats(winBey), lst = beyStats(loseBey);
     var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
     if (delta < 10) return { type:"spin", name:"Spin Finish", pts:1 };
     if (delta < 22) return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
-    if (wst.dom === "attacco" && winLaunch >= 80) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
+    // Xtreme solo con un lancio dritto: di rovescio la trottola scappa
+    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
     return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
   }
   function battleExplain(res, beyA, beyB, launchA, launchB, nameA, nameB){
@@ -4386,6 +4455,11 @@
     if (res.legaA && res.legaModA) seg.push("Lega " + PART_TYPE_NAME[res.legaA] + " di " + nameA + ": " + legaPctText(res.legaModA));
     if (res.legaB && res.legaModB) seg.push("Lega " + PART_TYPE_NAME[res.legaB] + " di " + nameB + ": " + legaPctText(res.legaModB));
     if (seg.length) txt += " Effetto Lega, applicato alla fine: " + seg.join(" · ") + ".";
+    if (res.tattA && res.tattB){
+      txt += " Tattica: " + nameA + " " + tattText(res.tattA) + " · " + nameB + " " + tattText(res.tattB) +
+        (res.urti > 0 ? " (traiettorie incrociate: molti urti)" : (res.urti < 0 ? " (si sfiorano: pochi urti)" : "")) + ".";
+      if (res.tattModA || res.tattModB) txt += " Effetto tattica: " + nameA + " " + legaPctText(res.tattModA) + " · " + nameB + " " + legaPctText(res.tattModB) + ".";
+    }
     return txt;
   }
 
@@ -4623,13 +4697,37 @@
     var others = TYPE_KEYS.filter(function(k){ return k !== mine; });
     return pick(others);
   }
-  function cpuMakeLaunch(){
+  function cpuMakeLaunch(myDom, oppDom){
     var d = CPU_DIFF[cpuDifficulty];
     var r = Math.random(), pos;
     if (r < d.perfect) pos = 79 + Math.random() * 12;        // lancio perfetto
     else if (r < d.over) pos = 94.5 + Math.random() * 5.5;   // troppo forte, sbanda
     else pos = d.lo + Math.random() * (d.hi - d.lo);          // fascia normale della difficoltà
-    return scoreLaunch(pos);
+    var res = scoreLaunch(pos), t = cpuTattica(myDom, oppDom);
+    res.incl = t.incl; res.dir = t.dir;
+    return res;
+  }
+  /* Tattica del computer (non vede quella del giocatore):
+     Facile = a caso; Normale = quella tipica del suo tipo (Attacco
+     dritto, Resistenza rovescio, Difesa a metà) con il lato a caso;
+     Difficile = la direzione che in media rende di più contro il tipo
+     dell'avversario, con il lato a caso. */
+  function cpuTattica(myDom, oppDom){
+    var incl = pick(["sx", "piatto", "dx"]);
+    if (cpuDifficulty === "facile" || !myDom) return { incl: incl, dir: pick(["dritto", "rovescio"]) };
+    if (cpuDifficulty === "normale"){
+      return { incl: incl, dir: myDom === "attacco" ? "dritto" : (myDom === "resistenza" ? "rovescio" : pick(["dritto", "rovescio"])) };
+    }
+    var best = null, bestV = -1;
+    ["dritto", "rovescio"].forEach(function(dir){
+      var v = 0, mia = { incl: "piatto", dir: dir };
+      ["dritto", "rovescio"].forEach(function(sd){
+        var sua = { incl: "piatto", dir: sd };
+        v += tatticaModifier(myDom, mia, sua, 0) - tatticaModifier(oppDom || myDom, sua, mia, 0);
+      });
+      if (v > bestV + 1e-9 || (Math.abs(v - bestV) < 1e-9 && Math.random() < 0.5)){ bestV = v; best = dir; }
+    });
+    return { incl: incl, dir: best };
   }
   /* Ordine segreto del computer: con probabilità «strat» della
      difficoltà, davanti a ogni combo del giocatore mette (se ce
@@ -5111,37 +5209,35 @@
   });
 
   /* ---------------- Lancio ----------------
-     Profilo di velocità di un lancio: 5 tratti di corsa uguali, ognuno
-     con un moltiplicatore casuale; le velocità sono riscalate in modo
-     che la corsa da 0 a 100 duri LAUNCH_SECONDS. Se il tempo passa senza
-     tocco, il lancio vale con la posizione 100 (troppo forte). */
-  function genLaunchSegments(){
-    var n = 5, segLen = 100 / n, mults = [], baseTime = 0, i;
-    for (i = 0; i < n; i++){
-      var m = 0.45 + Math.random() * 1.8;   // da molto lento a molto rapido
-      mults.push(m);
-      baseTime += (segLen / 100) / m;      // secondi del tratto a 100%/s
-    }
-    var scale = baseTime / LAUNCH_SECONDS; // velocità × scala ⇒ corsa totale di LAUNCH_SECONDS
-    var segs = [];
-    for (i = 0; i < n; i++) segs.push({ from: i * segLen, to: (i + 1) * segLen, speed: 100 * mults[i] * scale });
-    return segs;
+     Corsa dell'anello: parte lenta e accelera verso la fine, dove sta la
+     zona verde. Posizione al tempo t: 100 · (a·u + (1−a)·u²) con
+     u = t / LAUNCH_SECONDS; «a» è estratto a ogni lancio (0,20–0,65),
+     così quanto accelera cambia ogni volta e il tempo non si impara a
+     memoria. Se il tempo passa senza tocco, il lancio vale con la
+     posizione 100 (troppo forte). */
+  function genLaunchCurve(){ return { a: 0.20 + Math.random() * 0.45 }; }
+  function launchPosAt(curve, t){
+    var u = Math.max(0, Math.min(1, t / LAUNCH_SECONDS));
+    return 100 * (curve.a * u + (1 - curve.a) * u * u);
   }
   // Tempo per toccare: la corsa completa dell'anello (da 0 a 100) dura
   // LAUNCH_SECONDS. Vale per tutte le modalità (locale, duelli, tornei).
-  var LAUNCH_SECONDS = 2;
+  var LAUNCH_SECONDS = 1.5;
 
-  /* Lancio con l'anello (proposta B dei mockup): schermata vuota, 3-2-1
-     al centro dell'anello già visibile, istruzione sotto; al via l'anello
-     si riempie a velocità variabile e si ferma toccando lo schermo.
-     opts.color: colore del riempimento; opts.hint: istruzione;
+  /* Lancio con l'anello (proposta B dei mockup): schermata vuota; prima
+     si sceglie la tattica con una delle 6 frecce al centro dell'anello,
+     poi 3-2-1 al centro, istruzione sotto; al via l'anello si riempie
+     accelerando e si ferma toccando lo schermo. Il risultato ha anche
+     incl e dir (tattica). opts.who: nome del giocatore (stesso telefono);
+     opts.color: colore del riempimento; opts.hint: istruzione del conto;
      opts.onStop(result, timedOut): subito al tocco (o a fine corsa);
      opts.onClose(result, timedOut): quando l'anello si chiude (~1,4 s dopo). */
   var ringSeq = 0, ringAnim = null;
   function runLaunchRing(opts){
     var ov = $("ring-overlay"), fill = $("ring-fill"), knob = $("ring-knob");
     var num = $("ring-num"), res = $("ring-res"), sub = $("ring-sub"), hint = $("ring-hint"), tap = $("ring-tap");
-    var C = 2 * Math.PI * 120, seq = ++ringSeq, stato = "conto", pos = 0;
+    var C = 2 * Math.PI * 120, seq = ++ringSeq, stato = "tattica", pos = 0, tatt = null;
+    var pad = $("ring-tatt");
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (ringAnim) cancelAnimationFrame(ringAnim);
     $("ring-perfect").setAttribute("stroke-dasharray", (0.14 * C).toFixed(1) + " " + C.toFixed(1));
@@ -5157,10 +5253,28 @@
     }
     disegna(0);
     num.textContent = ""; res.textContent = ""; sub.textContent = "";
-    hint.textContent = opts.hint || "Al via il cerchio si riempie: tocca quando sei nel verde";
+    hint.textContent = (opts.who ? opts.who + ": scegli" : "Scegli") + " il lancio. In alto verso l'avversario, in basso si allontana; le frecce di lato inclinano.";
     tap.disabled = true;
+    pad.querySelectorAll("button").forEach(function(b){ b.classList.remove("sel"); b.disabled = false; });
+    pad.classList.add("show");
     ov.classList.add("show");
     ov.setAttribute("aria-hidden", "false");
+    pad.querySelectorAll("button").forEach(function(b){
+      b.onclick = function(){
+        if (stato !== "tattica" || seq !== ringSeq) return;
+        stato = "conto";
+        tatt = validTattica({ incl: b.getAttribute("data-incl"), dir: b.getAttribute("data-dir") });
+        b.classList.add("sel");
+        pad.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+        tone(700, 0.07, "square", 0.04);
+        setTimeout(function(){
+          if (seq !== ringSeq) return;
+          pad.classList.remove("show");
+          hint.textContent = opts.hint || "Al via il cerchio si riempie: tocca quando sei nel verde";
+          conta();
+        }, 260);
+      };
+    });
 
     function ferma(timedOut){
       if (stato !== "lancio" || seq !== ringSeq) return;
@@ -5168,9 +5282,10 @@
       if (ringAnim) cancelAnimationFrame(ringAnim);
       tap.disabled = true;
       var r = scoreLaunch(pos);
+      r.incl = tatt.incl; r.dir = tatt.dir;
       res.textContent = timedOut ? "Tempo scaduto!" : r.label;
       res.style.color = r.perfect ? "var(--green)" : (r.label === "TROPPO FORTE!" ? "var(--red)" : "var(--gold)");
-      sub.textContent = "Potenza " + r.pos + "%";
+      sub.textContent = "Potenza " + r.pos + "% · " + tattIcon(tatt) + " " + tattText(tatt);
       tone(r.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, r.perfect ? 1320 : 220);
       buzz(r.perfect ? [40,40,80] : 40);
       if (opts.onStop) opts.onStop(r, !!timedOut);
@@ -5185,7 +5300,7 @@
     tap.onclick = function(){ ferma(false); };
 
     var passi = ["3", "2", "1"], i = 0, per = reduced ? 320 : 700;
-    (function conta(){
+    function conta(){
       if (seq !== ringSeq) return;
       if (i >= passi.length){
         // Via: spariscono numero e istruzione, resta solo l'anello
@@ -5193,12 +5308,12 @@
         stato = "lancio";
         tap.disabled = false;
         try { tap.focus({ preventScroll: true }); } catch(e){}
-        var segs = genLaunchSegments(), last = null;
+        var curve = genLaunchCurve(), last = null, t = 0;
         var step = function(ts){
           if (stato !== "lancio" || seq !== ringSeq) return;
           if (last === null) last = ts;
-          var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
-          pos += launchSpeedAt(segs, pos) * dt;
+          t += Math.min(0.05, (ts - last) / 1000); last = ts;
+          pos = launchPosAt(curve, t);
           if (pos >= 100){ pos = 100; disegna(100); ferma(true); return; }
           disegna(pos);
           ringAnim = requestAnimationFrame(step);
@@ -5211,13 +5326,16 @@
       tone(i < 2 ? 520 : 880, 0.12, "square", 0.05);
       i++;
       setTimeout(conta, per);
-    })();
+    }
   }
 
-  function launchSpeedAt(segs, pos){
-    for (var i = 0; i < segs.length; i++) if (pos < segs[i].to) return segs[i].speed;
-    return segs[segs.length - 1].speed;
-  }
+  var TATT_TXT = {
+    sx: "inclinato a sinistra", piatto: "piatto", dx: "inclinato a destra",
+    dritto: "dritto", rovescio: "di rovescio"
+  };
+  var TATT_ICON = { "sx/dritto":"↖", "piatto/dritto":"↑", "dx/dritto":"↗", "sx/rovescio":"↙", "piatto/rovescio":"↓", "dx/rovescio":"↘" };
+  function tattText(t){ t = validTattica(t); return TATT_TXT[t.incl] + ", " + TATT_TXT[t.dir]; }
+  function tattIcon(t){ t = validTattica(t); return TATT_ICON[t.incl + "/" + t.dir]; }
 
   function startRound(){
     match.choices = {};
@@ -5290,7 +5408,7 @@
     if (!match.launchQueue.length){ startBattle(); return; }
     var side = match.launchQueue.shift();
     if (match.vsCpu && side === 1){
-      match.launches[1] = cpuMakeLaunch();
+      match.launches[1] = cpuMakeLaunch(beyStats(currentBey(1)).dom, beyStats(currentBey(0)).dom);
       if (match.launches[1].perfect) match.stats.perfect[1]++;
       nextLaunch();
       return;
@@ -5325,7 +5443,8 @@
     var p = sidePlayer(side), c = pal(p);
     runLaunchRing({
       color: c.main,
-      hint: (match.vsCpu ? "" : p.name + ": ") + "al via il cerchio si riempie, tocca quando sei nel verde",
+      who: match.vsCpu ? "" : p.name,
+      hint: (match.vsCpu ? "" : p.name + ": ") + "al via il cerchio si riempie e accelera, tocca quando sei nel verde",
       onStop: function(result){
         match.launches[side] = result;
         if (result.perfect) match.stats.perfect[side]++;
@@ -5421,6 +5540,9 @@
     tcSay(sidePlayer(1).name + " risponde con " + animBeyNames[1] + "!");
     if (match && match.launches && match.launches[0] && match.launches[1]){
       tcSay("Lanci: " + sidePlayer(0).name + " " + match.launches[0].pos + "% · " + sidePlayer(1).name + " " + match.launches[1].pos + "% — si parte!");
+      var t0 = validTattica(match.launches[0]), t1 = validTattica(match.launches[1]), u = tatticaUrti(t0, t1);
+      tcSay(sidePlayer(0).name + " lancia " + tattText(t0) + ", " + sidePlayer(1).name + " " + tattText(t1) + "." +
+        (u > 0 ? " Traiettorie incrociate: sarà uno scontro durissimo!" : (u < 0 ? " Le trottole si sfiorano: partita di resistenza!" : "")));
     }
     tcSay("3, 2, 1… VIA! Le trottole si lanciano nell'arena!");
   }
@@ -5616,7 +5738,8 @@
     return computeDeckBattle(match.beys[0], match.beys[1],
       match.launches[0].accuracy, match.launches[1].accuracy,
       match.luck[0], match.luck[1],
-      sidePlayer(0).lega, sidePlayer(1).lega);
+      sidePlayer(0).lega, sidePlayer(1).lega,
+      match.launches[0], match.launches[1]);
   }
 
   function startBattle(){
@@ -10416,6 +10539,8 @@
       cA: battle.c_a, cB: battle.c_b,
       legaA: battle.lega_a || null, legaB: battle.lega_b || null,
       legaModA: battle.lega_mod_a || 0, legaModB: battle.lega_mod_b || 0,
+      tattA: validTattica(battle.launch_a), tattB: validTattica(battle.launch_b),
+      urti: battle.urti || 0, tattModA: battle.tatt_mod_a || 0, tattModB: battle.tatt_mod_b || 0,
       winnerSide: battle.winner === null ? null : (battle.winner === mRow.player_a ? 0 : 1),
       finish: battle.finish
     };
@@ -10658,7 +10783,7 @@
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
       "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboGreekName(myBeyNow)) + " · " + esc(myBeySt.name) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
-      "<p class=\"hint\">Parte il conto alla rovescia, poi il cerchio si riempie in " + LAUNCH_SECONDS + " secondi a velocità variabile: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
+      "<p class=\"hint\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-onl-pronti\" type=\"button\">Lancia la combo</button></div>";
     main.innerHTML = html;
     var myC = PALETTE[onlColorOf(sbUser.id) % PALETTE.length];
@@ -10676,7 +10801,7 @@
       runLaunchRing({
         color: myC.main,
         onStop: function(result){
-          invio = giocaServer("partita", m.id, { azione: "mossa", pos: result.pos });
+          invio = giocaServer("partita", m.id, { azione: "mossa", pos: result.pos, incl: result.incl, dir: result.dir });
         },
         onClose: async function(){
           var r = await invio;
@@ -11163,6 +11288,8 @@
       cA: battle.c_a, cB: battle.c_b,
       legaA: battle.lega_a || null, legaB: battle.lega_b || null,
       legaModA: battle.lega_mod_a || 0, legaModB: battle.lega_mod_b || 0,
+      tattA: validTattica(battle.launch_a), tattB: validTattica(battle.launch_b),
+      urti: battle.urti || 0, tattModA: battle.tatt_mod_a || 0, tattModB: battle.tatt_mod_b || 0,
       winnerSide: battle.winner === null ? null : (battle.winner === dRow.challenger_id ? 0 : 1),
       finish: battle.finish
     };
@@ -11455,7 +11582,7 @@
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
       "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboGreekName(dBeyNow)) + " · " + esc(dBeySt.name) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
-      "<p class=\"hint\">Parte il conto alla rovescia, poi il cerchio si riempie in " + LAUNCH_SECONDS + " secondi a velocità variabile: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
+      "<p class=\"hint\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-duel-pronti\" type=\"button\">Lancia la combo</button></div>";
     main.innerHTML = html;
     var myC = PALETTE[iAmA ? 0 : 1];
@@ -11473,7 +11600,7 @@
       runLaunchRing({
         color: myC.main,
         onStop: function(result){
-          invio = giocaServer("duello", d.id, { azione: "mossa", pos: result.pos });
+          invio = giocaServer("duello", d.id, { azione: "mossa", pos: result.pos, incl: result.incl, dir: result.dir });
         },
         onClose: async function(){
           var r = await invio;

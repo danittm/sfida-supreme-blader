@@ -69,6 +69,31 @@ function legaModifier(lega, dom){
     return 0;
   }
 
+function validTattica(t){
+    t = t || {};
+    return {
+      incl: (t.incl === "sx" || t.incl === "dx" || t.incl === "piatto") ? t.incl : "piatto",
+      dir: (t.dir === "rovescio" || t.dir === "dritto") ? t.dir : "dritto"
+    };
+  }
+
+function tatticaUrti(tA, tB){
+    if (tA.incl === "piatto" || tB.incl === "piatto") return 0;
+    return tA.incl === tB.incl ? 1 : -1;
+  }
+
+function tatticaModifier(dom, mia, sua, urti){
+    var m = 0;
+    if (urti > 0) m += ({ attacco: 0.03, difesa: 0.01, resistenza: -0.03 })[dom] || 0;
+    else if (urti < 0) m += ({ attacco: -0.03, difesa: 0, resistenza: 0.03 })[dom] || 0;
+    if (mia.dir === "rovescio"){
+      if (sua.dir === "dritto") m += ({ attacco: -0.03, difesa: 0.03, resistenza: 0.01 })[dom] || 0;
+      else m += ({ attacco: -0.02, difesa: -0.02, resistenza: 0.02 })[dom] || 0;
+    }
+    m = Math.max(-0.05, Math.min(0.05, m));
+    return Math.round(m * 1000) / 1000;
+  }
+
 function beyComboBase(bey){
     // Valore combinazione grezzo: 0,45 dominante + 0,30 secondo + 0,25 terzo,
     // con bonus coerenza +8% se le tre parti hanno lo stesso tipo dominante.
@@ -150,7 +175,7 @@ function unwrapDeck(data){
     return null;
   }
 
-function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB){
+function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB){
     var cA = comboNorm(beyA, beyB), cB = comboNorm(beyB, beyA);
     var abA = 0.60 * cA + 0.40 * launchA;
     var abB = 0.60 * cB + 0.40 * launchB;
@@ -164,6 +189,12 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
        effetto zero) prestazioni ed esito restano quelli di sempre. */
     var modA = legaModifier(legaA, beyStats(beyA).dom);
     var modB = legaModifier(legaB, beyStats(beyB).dom);
+    // Tattica di lancio: si somma alla Lega (vedi tatticaModifier)
+    var tA = validTattica(tattA), tB = validTattica(tattB), urti = tatticaUrti(tA, tB);
+    var tmA = tatticaModifier(beyStats(beyA).dom, tA, tB, urti);
+    var tmB = tatticaModifier(beyStats(beyB).dom, tB, tA, urti);
+    var legaModA = modA, legaModB = modB;
+    modA += tmA; modB += tmB;
     var sum = pA + pB;
     var probA = sum > 0 ? pA / sum : 0.5;
     var adjProbA = Math.max(0.02, Math.min(0.98, probA + modA - modB));
@@ -175,7 +206,8 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
     var winnerSide = null, finish = null;
     if (Math.abs(diff) >= 0.001){
       winnerSide = diff > 0 ? 0 : 1;
-      finish = deckFinish(winnerSide, Math.abs(diff), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB);
+      // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Spin Finish
+      finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB);
     }
     return {
       cA: Math.round(cA), cB: Math.round(cB),
@@ -183,17 +215,19 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
       totals: [Math.round(pA), Math.round(pB)],
       winnerSide: winnerSide, finish: finish,
       legaA: validLega(legaA), legaB: validLega(legaB),
-      legaModA: modA, legaModB: modB,
+      legaModA: legaModA, legaModB: legaModB,
+      tattA: tA, tattB: tB, urti: urti, tattModA: tmA, tattModB: tmB,
       probA: Math.round(adjProbA * 100)
     };
   }
 
-function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch){
+function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt){
     var wst = beyStats(winBey), lst = beyStats(loseBey);
     var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
     if (delta < 10) return { type:"spin", name:"Spin Finish", pts:1 };
     if (delta < 22) return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
-    if (wst.dom === "attacco" && winLaunch >= 80) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
+    // Xtreme solo con un lancio dritto: di rovescio la trottola scappa
+    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
     return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
   }
 
@@ -233,4 +267,4 @@ var COMBO_MIN = Infinity, COMBO_MAX = -Infinity, BEY_W_MIN = Infinity, BEY_W_MAX
   })();
   var COMBO_NORM_MIN = COMBO_MIN * 0.90, COMBO_NORM_MAX = COMBO_MAX * 1.15;
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier };

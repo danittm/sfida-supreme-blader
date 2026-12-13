@@ -20,12 +20,14 @@ DESTINAZIONE = RADICE / "supabase" / "functions" / "_shared" / "motore.js"
 VARIABILI = ["TYPES", "PARTS"]
 FUNZIONI = [
     "partById", "partDisplayName", "beyStats", "validLega", "legaModifier",
+    "validTattica", "tatticaUrti", "tatticaModifier",
     "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems",
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
     "onlineBeyForBattle", "randomLuck", "scoreLaunch",
 ]
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
-           "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega"]
+           "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
+           "validTattica", "tatticaUrti", "tatticaModifier"]
 
 
 def blocco_graffe(testo, inizio):

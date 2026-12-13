@@ -2,7 +2,7 @@
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 
-**Stato:** versione 2.4, 13/12/2026.
+**Stato:** versione 2.6, 13/12/2026.
 
 Questo file descrive solo grafica, layout e flussi visivi già concordati con Daniele.
 Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
@@ -137,14 +137,22 @@ Non toglierle da una delle due.
   info → ordine di lancio → partita. Pulsanti contestuali: «Scegli l'ordine di lancio» dopo
   la conferma del deck e «Gioca» dopo la scelta dell'ordine.
 - **Lancio con l'anello (proposta B):** dopo «Gioca» (o «Lancia la combo» sullo stesso
-  telefono, nei duelli e nei tornei) la schermata è **vuota**: solo un anello al centro con
-  il 3-2-1 dentro e una riga di istruzione sotto. L'anello si vede già durante il conto,
-  così si capisce subito cosa toccare. Al via spariscono numero e istruzione e l'anello si
-  riempie a velocità variabile nel colore del giocatore; si ferma **toccando lo schermo in
-  qualsiasi punto**. La zona verde «PERFETTO» e la zona finale «troppo forte» sono segnate
-  sull'anello. La corsa completa dura **2 secondi** (costante `LAUNCH_SECONDS` in
-  `index.html`): se scade è «Tempo scaduto!». L'esito («Perfetto!», potenza %) resta al
-  centro un istante, poi parte lo scontro.
+  telefono, nei duelli e nei tornei) la schermata è **vuota**: solo un anello al centro e
+  una riga di istruzione sotto.
+  1. **Tattica:** dentro l'anello 6 frecce in griglia 3×2: riga alta = **dritto** (verso
+     l'avversario: ↖ ↑ ↗), riga bassa = **rovescio** (la trottola si allontana: ↙ ↓ ↘);
+     colonne = inclinazione sinistra · piatto · destra. Un tocco sceglie, la freccia si
+     illumina di verde e la griglia sparisce. Si sceglie a ogni lancio, in segreto.
+  2. **Conto:** 3-2-1 al centro dell'anello, già visibile, con l'istruzione sotto; il tocco
+     non vale.
+  3. **Lancio:** al via spariscono numero e istruzione e l'anello si riempie nel colore del
+     giocatore, **partendo lento e accelerando** (quanto accelera cambia a ogni lancio); si
+     ferma **toccando lo schermo in qualsiasi punto**. La zona verde «PERFETTO» e la zona
+     finale «troppo forte» sono segnate sull'anello. La corsa completa dura **1,5 secondi**
+     (costante `LAUNCH_SECONDS` in `index.html`): se scade è «Tempo scaduto!».
+  4. **Esito:** «Perfetto!» e sotto «Potenza X% · freccia + tattica» restano al centro un
+     istante, poi parte lo scontro. Telecronaca e spiegazione «(\*)» citano la tattica dei due
+     giocatori («traiettorie incrociate», «si sfiorano»).
 - A fine scontro la telecronaca collassa in un **pulsante tondo a forma di speaker**
   (altoparlante), in sovrimpressione al centro sotto i nomi dei due giocatori; toccandolo la
   telecronaca si rivede in sovraimpressione.
