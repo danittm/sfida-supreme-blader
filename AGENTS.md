@@ -104,3 +104,12 @@ Vedi `supabase/PUBBLICAZIONE.md`. In breve: prima il database (solo modifiche co
 con il gioco già online), poi la funzione, poi il sito (`main`), e solo alla fine le
 modifiche che rompono la versione vecchia (togliere colonne, ecc.).
 Chiedi sempre conferma al proprietario prima di ogni passo online.
+
+### Wiki e guida allineate al gioco
+
+Quando cambia una logica del gioco (regole delle battle e punti, dati del profilo, notifiche
+e link `?apri=…`, ordine delle schermate Duello/Tornei/Club), **nello stesso commit** si
+aggiornano anche le sezioni toccate di `wiki.html` (Wiki) e `inizia.html` (guida veloce).
+Il messaggio di commit dice quali sezioni di Wiki e guida sono state aggiornate, così
+l'allineamento resta tracciabile da chiunque. Fonti di verità: questo file per sicurezza
+e pubblicazione, `GRAFICA.md` per grafica e UX.
