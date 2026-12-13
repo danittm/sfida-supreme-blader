@@ -1,45 +1,53 @@
 # Pubblicazione della correzione di sicurezza (dicembre 2026)
 
-Ordine pensato per non rompere il gioco online in nessun momento. Gli utenti non devono
-fare nulla: account e accesso restano uguali, età e comune vengono spostati dal database.
-Tutti i comandi si lanciano dal Mac in `~/SupremeBlader`, ramo `sicurezza-locale`.
+## Stato
+| Passo | Stato |
+|---|---|
+| 0. Copia di sicurezza | fatto il 13/12/2026 |
+| 1. Database, parte A | fatto e verificato il 13/12/2026 |
+| 2. Funzione notifiche (versione 7) | fatto e verificato il 13/12/2026 |
+| 3. Sito su `main` (commit 525b37e) | fatto e verificato il 13/12/2026 |
+| 4. Database, parte B | **da fare dal 15/12/2026** |
 
-## 0. Copia di sicurezza (fatta il 13/12/2026)
+Ordine pensato per non rompere il gioco online in nessun momento. Gli utenti non devono
+fare nulla: account e accesso restano uguali. Comandi dal Mac in `~/SupremeBlader`, ramo `main`,
+con `supabase login` già fatto (il collegamento al progetto non chiede la password).
+Lanciati da un assistente AI, i comandi che cambiano il database online vogliono `--yes`:
+va aggiunto solo dopo l'ok del proprietario.
+
+## 0. Copia di sicurezza
 In `~/SupremeBlader-backup/` (fuori dal repository, contiene dati personali):
 `2026-12-13_schema.sql` e `2026-12-13_dati.sql`. Gli account (email) restano su Supabase.
 
-## 1. Database, parte A (compatibile con il gioco attuale)
+## 1. Database, parte A (compatibile con il gioco di prima)
 ```bash
-supabase link --project-ref mhurjgrusecpkpdvlfvt          # chiede la password del database
-supabase migration repair --status applied 20261212000000  # lo schema di partenza è già online
-supabase db push --dry-run                                 # deve elencare SOLO 20261213000000_sicurezza_a.sql
-supabase db push
+supabase link --project-ref mhurjgrusecpkpdvlfvt
+supabase migration repair --status applied 20261212000000   # schema di partenza già online
+supabase db push --remote --dry-run                         # doveva elencare SOLO ..._sicurezza_a.sql
+supabase db push --remote
 ```
-Verifica: sul sito vero (versione attuale) accesso, duello, club, torneo funzionano.
-Effetto atteso: chi ha la pagina vecchia aperta, dopo una ricarica, non vede età e comune
-nel profilo (restano salvati nella tabella privata). Si sistema al passo 3.
-
-Se qualcosa va storto: `supabase/rollback/annulla_parte_a.sql` nel SQL Editor di Supabase
-(rimette le regole di prima e riporta età e comune nei profili).
+Annullamento (solo prima della parte B): `supabase/rollback/annulla_parte_a.sql`.
 
 ## 2. Funzione notifiche
 ```bash
-supabase functions deploy notify-turn
+supabase functions deploy notify-turn --project-ref mhurjgrusecpkpdvlfvt --use-api
 ```
-Verifica: notifica di turno di un duello tra due tuoi account.
-Per tornare indietro: copia `supabase/backup/notify-turn.online.ts` al posto di
+Annullamento: copia `supabase/backup/notify-turn.online.ts` al posto di
 `supabase/functions/notify-turn/index.ts` e rilancia il deploy.
 
 ## 3. Sito (GitHub Pages)
-Unire `sicurezza-locale` in `main` e fare push. Dopo 1-2 minuti il sito è aggiornato.
-Verifica: profilo (età e comune salvati e rivisti dopo ricarica), duello, club, torneo, notifiche.
-Per tornare indietro: `git revert` del merge e push (il database parte A va bene anche col sito vecchio).
+Il ramo con le modifiche è stato unito in `main` e pubblicato.
+Annullamento: `git revert 525b37e` e push (la parte A va bene anche col sito vecchio).
 
-## 4. Database, parte B (dopo 1-2 giorni)
-Toglie le vecchie colonne di età e comune dalla tabella pubblica (sono già vuote).
+## 4. Database, parte B (dal 15/12/2026)
+Toglie dalla tabella pubblica le vecchie colonne di età e comune (già vuote) e il meccanismo
+di transizione. Prima controllare che il sito funzioni e che nessuno abbia segnalato problemi.
 ```bash
-mv supabase/parte_b_dopo/20261214000000_sicurezza_b.sql supabase/migrations/
-supabase db push --dry-run    # deve elencare SOLO 20261214000000_sicurezza_b.sql
-supabase db push
+supabase db query --remote --read-only "select count(*) from public.profiles where eta is not null or citta is not null or provincia is not null or regione is not null"   # deve dare 0
+git mv supabase/parte_b_dopo/20261214000000_sicurezza_b.sql supabase/migrations/
+supabase db push --remote --dry-run    # deve elencare SOLO 20261214000000_sicurezza_b.sql
+supabase db push --remote
 ```
-Dopo questo passo il sito vecchio non va più rimesso online.
+Poi commit e push su `main` del file spostato, aggiornare la tabella "Stato" qui sopra,
+e verificare sul sito: profilo (età e comune), duello, club, torneo, notifiche.
+Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento della parte A non vale più.

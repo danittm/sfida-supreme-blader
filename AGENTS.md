@@ -56,8 +56,16 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 Per una regola o tabella nuova aggiungi casi a `supabase/tests/sicurezza.sql`:
 almeno uno "estraneo NON può" e uno "chi partecipa può".
 
+## Stato attuale (13/12/2026)
+
+La correzione di sicurezza è online (parte A del database, funzione `notify-turn`, sito).
+Manca solo la parte B (`supabase/parte_b_dopo/`), da applicare dal 15/12/2026: fino ad allora
+non modificare tabelle, regole o la cartella `supabase/`. Stato aggiornato in `supabase/PUBBLICAZIONE.md`.
+
 ## Pubblicazione
 
+Si pubblica dal Mac in `~/SupremeBlader` (lì c'è il login alla Supabase CLI), con l'ok del
+proprietario per ogni passo. Comandi verso il database online con `--remote`; prima sempre `--dry-run`.
 Vedi `supabase/PUBBLICAZIONE.md`. In breve: prima il database (solo modifiche compatibili
 con il gioco già online), poi la funzione, poi il sito (`main`), e solo alla fine le
 modifiche che rompono la versione vecchia (togliere colonne, ecc.).
