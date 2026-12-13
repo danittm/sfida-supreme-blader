@@ -2,7 +2,7 @@
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 
-**Stato:** versione 2.3, 13/12/2026.
+**Stato:** versione 2.4, 13/12/2026.
 
 Questo file descrive solo grafica, layout e flussi visivi già concordati con Daniele.
 Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
@@ -136,6 +136,15 @@ Non toglierle da una delle due.
 - Flusso contro il computer: visualizzazione del deck come conferma grafica con tutte le
   info → ordine di lancio → partita. Pulsanti contestuali: «Scegli l'ordine di lancio» dopo
   la conferma del deck e «Gioca» dopo la scelta dell'ordine.
+- **Lancio con l'anello (proposta B):** dopo «Gioca» (o «Lancia la combo» sullo stesso
+  telefono, nei duelli e nei tornei) la schermata è **vuota**: solo un anello al centro con
+  il 3-2-1 dentro e una riga di istruzione sotto. L'anello si vede già durante il conto,
+  così si capisce subito cosa toccare. Al via spariscono numero e istruzione e l'anello si
+  riempie a velocità variabile nel colore del giocatore; si ferma **toccando lo schermo in
+  qualsiasi punto**. La zona verde «PERFETTO» e la zona finale «troppo forte» sono segnate
+  sull'anello. La corsa completa dura **2 secondi** (costante `LAUNCH_SECONDS` in
+  `index.html`): se scade è «Tempo scaduto!». L'esito («Perfetto!», potenza %) resta al
+  centro un istante, poi parte lo scontro.
 - A fine scontro la telecronaca collassa in un **pulsante tondo a forma di speaker**
   (altoparlante), in sovrimpressione al centro sotto i nomi dei due giocatori; toccandolo la
   telecronaca si rivede in sovraimpressione.
@@ -161,6 +170,9 @@ Non toglierle da una delle due.
 - Schermate di privacy/passaggio telefono fuori dalla modalità sullo stesso telefono.
 - Pulsanti «Pronti» generici nei passaggi deck → ordine → partita.
 - Spiegazione del calcolo sempre visibile a fine scontro: sta dietro il «(\*)».
+- Barra orizzontale del lancio con conto alla rovescia a schermo pieno e poco tempo per
+  toccare: sostituita dall'anello (proposta B); scartata anche la proposta A (barra con
+  conto sopra).
 - Colori Lega invertiti (Difesa blu / Stamina verde): i colori giusti sono Difesa verde e
   Stamina blu.
 
@@ -170,6 +182,8 @@ Non toglierle da una delle due.
 - `mockup-sezioni-app-a-schede`: applicazione della logica a schede a Profilo, Sfida rapida,
   Tornei e Club, approvata da Daniele con le correzioni su deck, «+» di Tornei e Club e
   difficoltà sempre visibile.
+- `Partenza del match` (https://claude.ai/artifact/RsmWVa1Mazj55hMuqGzaM2): proposte A
+  (barra con conto sopra) e B (anello); scelta definitiva = B.
 
 **Regola di lavoro concordata:** per i redesign grossi prima i mockup, Daniele decide, poi si
 implementa nel gioco vero.

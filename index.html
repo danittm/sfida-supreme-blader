@@ -1471,28 +1471,41 @@
     .tc-overlay, .tc-ov-card{ transition:none; }
   }
 
-  /* ---------- Conto alla rovescia a tutto schermo (dopo «Pronti») ---------- */
-  .cd-overlay{
-    position:fixed; inset:0; z-index:90; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:10px;
-    background:rgba(6,10,20,.72); padding:20px;
+  /* ---------- Lancio: anello che si riempie (vedi GRAFICA.md) ----------
+     Schermata vuota: solo l'anello. Il 3-2-1 compare al centro dell'anello
+     già visibile, con l'istruzione sotto; al via restano solo l'anello e
+     il tocco, ovunque sullo schermo. */
+  .ring-ov{
+    position:fixed; inset:0; z-index:95; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:28px; padding:20px;
+    background:var(--bg); color:var(--ink);
     opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s ease, visibility .18s ease;
   }
-  .cd-overlay.show{ opacity:1; visibility:visible; pointer-events:auto; }
-  .cd-num{
-    font-weight:800; font-size:clamp(130px,42vw,230px); line-height:1; color:#fff;
-    text-shadow:0 18px 50px rgba(0,0,0,.5); letter-spacing:-.02em;
+  .ring-ov.show{ opacity:1; visibility:visible; pointer-events:auto; }
+  .ring-box{ position:relative; width:min(78vw, 320px); aspect-ratio:1 / 1; }
+  .ring-box svg{ display:block; width:100%; height:100%; }
+  .ring-track{ fill:none; stroke:var(--line); stroke-width:26; }
+  .ring-perfect{ fill:none; stroke:var(--green); stroke-opacity:.5; stroke-width:26; }
+  .ring-over{ fill:none; stroke:var(--red); stroke-opacity:.5; stroke-width:26; }
+  .ring-fill{ fill:none; stroke-width:12; stroke-linecap:round; }
+  .ring-knob{ fill:#fff; stroke:rgba(0,0,0,.35); stroke-width:3; }
+  .ring-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; pointer-events:none; }
+  .ring-num{ font-weight:800; font-size:clamp(88px, 30vw, 128px); line-height:1; }
+  .ring-num.cd-pop{ animation:cdPop .55s ease; }
+  .ring-res{ font-weight:800; font-size:24px; line-height:1.15; max-width:62%; }
+  .ring-sub{ font-size:15px; font-weight:600; color:var(--muted); }
+  .ring-hint{ min-height:50px; max-width:310px; font-weight:700; font-size:18px; line-height:1.35; text-align:center; }
+  .ring-tap{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .ring-tap:disabled{ cursor:default; }
+  @media (prefers-reduced-motion: reduce){
+    .ring-ov{ transition:none; }
+    .ring-num.cd-pop{ animation:none; }
   }
-  .cd-num.cd-pop{ animation:cdPop .55s ease; }
+
   @keyframes cdPop{
     0%{ transform:scale(1.6); opacity:0; }
     35%{ transform:scale(1); opacity:1; }
     100%{ transform:scale(.94); opacity:1; }
-  }
-  .cd-label{ color:#fff; font-weight:700; font-size:19px; opacity:.92; text-align:center; }
-  @media (prefers-reduced-motion: reduce){
-    .cd-overlay{ transition:none; }
-    .cd-num.cd-pop{ animation:none; }
   }
 
   /* ---------- Livello giocatore «XP» ---------- */
@@ -1995,7 +2008,7 @@
         <li>La tua <b>Lega</b> — <b>Attacco</b>, <b>Difesa</b> o <b>Stamina</b> — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il finish e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
-        <li>A ogni battle conta il <b>lancio</b>: ferma la barra nella zona verde <b>PERFETTO</b>. Troppo a destra e la trottola sbanda.</li>
+        <li>A ogni battle conta il <b>lancio</b>: tocca lo schermo quando l'anello che si riempie è nella zona verde <b>PERFETTO</b>. Oltre, nella zona rossa, la trottola sbanda.</li>
         <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Pulsar), i <b>Ratchet</b> portano il codice e il nome di una razza aliena (3-60 · Xelion, 4-60 · Krynn, 5-70 · Vorath, 9-80 · Zynth), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
       </ol>
       <table class="finish-table" aria-label="Punti dei finish">
@@ -2477,41 +2490,6 @@
   </section>
 
   <!-- LAUNCH -->
-  <section class="screen" id="screen-launch">
-    <div class="nav-bar only-home">
-      <button class="nav-btn" id="btn-launch-home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
-    </div>
-    <div class="launch">
-      <div class="over" id="launch-over">Momento del lancio</div>
-      <div class="sec-title-row">
-        <h2 id="launch-title">Lancia!</h2>
-        <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-launch" aria-label="Spiegazione di questa sezione">i</button>
-      </div>
-      <div class="info-panel" id="info-launch">
-        <p class="hint">Hai <b>un secondo</b>: la barra si riempie una sola volta e <b>cambia velocità di continuo</b>, ogni lancio è diverso.<br>Tocca per fermarla nella zona verde <b style="color:var(--green)">PERFETTO</b>: il centro della fascia vale 100, e la qualità del lancio vale il 40% della tua abilità in battle. Se il secondo passa senza toccare, il lancio parte debolissimo. Oltre la zona, la trottola sbanda!</p>
-      </div>
-
-      <div class="bar-zone">
-        <div class="power-bar" id="power-bar" role="img" aria-label="Barra di potenza del lancio">
-          <div class="power-fill" id="power-fill"></div>
-          <div class="zone-perfect"></div>
-          <div class="zone-over"></div>
-          <div class="needle" id="needle"></div>
-        </div>
-        <div class="bar-labels">
-          <span>Debole</span><span>Buono</span><span class="perfect">Perfetto</span><span class="over-l">Troppo!</span>
-        </div>
-      </div>
-
-      <div class="launch-result" aria-live="polite">
-        <div class="big" id="launch-result-big"></div>
-        <div class="sub" id="launch-result-sub"></div>
-      </div>
-
-      <button class="btn" id="btn-launch" type="button">Lancia!</button>
-    </div>
-  </section>
-
   <!-- BATTLE -->
   <section class="screen" id="screen-battle">
     <div class="battle-head">
@@ -3300,11 +3278,26 @@
   </div>
 </div>
 
-<!-- Conto alla rovescia a tutto schermo: parte premendo «Pronti»,
-     poi compare la schermata di lancio con la sua finestra di 1 secondo. -->
-<div class="cd-overlay" id="cd-overlay" aria-hidden="true">
-  <div class="cd-num" id="cd-num">3</div>
-  <div class="cd-label">Preparati a lanciare…</div>
+<!-- Lancio: anello che si riempie, con il 3-2-1 al centro (runLaunchRing). -->
+<div class="ring-ov" id="ring-overlay" aria-hidden="true">
+  <div class="ring-box">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <g transform="rotate(-90 150 150)">
+        <circle class="ring-track" cx="150" cy="150" r="120"></circle>
+        <circle class="ring-perfect" id="ring-perfect" cx="150" cy="150" r="120"></circle>
+        <circle class="ring-over" id="ring-overzone" cx="150" cy="150" r="120"></circle>
+        <circle class="ring-fill" id="ring-fill" cx="150" cy="150" r="120"></circle>
+      </g>
+      <circle class="ring-knob" id="ring-knob" cx="150" cy="30" r="16"></circle>
+    </svg>
+    <div class="ring-center" aria-live="polite">
+      <div class="ring-num" id="ring-num"></div>
+      <div class="ring-res" id="ring-res"></div>
+      <div class="ring-sub" id="ring-sub"></div>
+    </div>
+  </div>
+  <div class="ring-hint" id="ring-hint"></div>
+  <button class="ring-tap" id="ring-tap" type="button" aria-label="Ferma il lancio" disabled></button>
 </div>
 
 <script src="assets/vendor/supabase-2.120.0.min.js"></script>
@@ -3315,7 +3308,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.3";
+  var APP_VERSION = "2.4";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -4396,7 +4389,7 @@
     return txt;
   }
 
-  var MATCH_SCREENS = { "screen-pass":1, "screen-launch":1, "screen-battle":1, "screen-order":1 };
+  var MATCH_SCREENS = { "screen-pass":1, "screen-battle":1, "screen-order":1 };
   function show(screenId){
     var screens = document.querySelectorAll(".screen");
     for (var i=0;i<screens.length;i++) screens[i].classList.remove("active");
@@ -5117,45 +5110,11 @@
     if (passBackCallback) passBackCallback();
   });
 
-  /* ---------------- «Pronti», conto alla rovescia e lancio ----------------
-     Premendo «Pronti» parte il conto alla rovescia a tutto schermo
-     (3, 2, 1, numeri grandi al centro); poi compare la schermata di
-     lancio, che ha una finestra di UN secondo: la barra si riempie una
-     sola volta, ma NON a velocità costante — a ogni lancio viene
-     generato un profilo di velocità casuale (tratti più rapidi e tratti
-     più lenti), normalizzato perché la corsa completa duri comunque
-     circa un secondo. Se il secondo passa senza tocco, l'indicatore è
-     a fine corsa (100) e il lancio vale con quella posizione, la più
-     debole, con la stessa funzione di punteggio di sempre. */
-  var cdSeq = 0;
-  function runCountdown(done){
-    var ov = $("cd-overlay"), num = $("cd-num");
-    if (!ov || !num){ done(); return; }
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var seq = ++cdSeq;
-    ov.classList.add("show");
-    ov.setAttribute("aria-hidden", "false");
-    var steps = ["3", "2", "1"], i = 0, per = reduced ? 320 : 620;
-    (function showStep(){
-      if (seq !== cdSeq) return;
-      if (i >= steps.length){
-        ov.classList.remove("show");
-        ov.setAttribute("aria-hidden", "true");
-        done();
-        return;
-      }
-      num.textContent = steps[i];
-      num.classList.remove("cd-pop");
-      void num.offsetWidth;
-      num.classList.add("cd-pop");
-      tone(i < 2 ? 520 : 880, 0.12, "square", 0.05);
-      i++;
-      setTimeout(showStep, per);
-    })();
-  }
-  /* Profilo di velocità di un lancio: 5 tratti di corsa uguali, ognuno
+  /* ---------------- Lancio ----------------
+     Profilo di velocità di un lancio: 5 tratti di corsa uguali, ognuno
      con un moltiplicatore casuale; le velocità sono riscalate in modo
-     che la corsa totale da 0 a 100 duri esattamente ~1 secondo. */
+     che la corsa da 0 a 100 duri LAUNCH_SECONDS. Se il tempo passa senza
+     tocco, il lancio vale con la posizione 100 (troppo forte). */
   function genLaunchSegments(){
     var n = 5, segLen = 100 / n, mults = [], baseTime = 0, i;
     for (i = 0; i < n; i++){
@@ -5163,11 +5122,98 @@
       mults.push(m);
       baseTime += (segLen / 100) / m;      // secondi del tratto a 100%/s
     }
-    var scale = baseTime;                  // velocità × baseTime ⇒ totale 1s
+    var scale = baseTime / LAUNCH_SECONDS; // velocità × scala ⇒ corsa totale di LAUNCH_SECONDS
     var segs = [];
     for (i = 0; i < n; i++) segs.push({ from: i * segLen, to: (i + 1) * segLen, speed: 100 * mults[i] * scale });
     return segs;
   }
+  // Tempo per toccare: la corsa completa dell'anello (da 0 a 100) dura
+  // LAUNCH_SECONDS. Vale per tutte le modalità (locale, duelli, tornei).
+  var LAUNCH_SECONDS = 2;
+
+  /* Lancio con l'anello (proposta B dei mockup): schermata vuota, 3-2-1
+     al centro dell'anello già visibile, istruzione sotto; al via l'anello
+     si riempie a velocità variabile e si ferma toccando lo schermo.
+     opts.color: colore del riempimento; opts.hint: istruzione;
+     opts.onStop(result, timedOut): subito al tocco (o a fine corsa);
+     opts.onClose(result, timedOut): quando l'anello si chiude (~1,4 s dopo). */
+  var ringSeq = 0, ringAnim = null;
+  function runLaunchRing(opts){
+    var ov = $("ring-overlay"), fill = $("ring-fill"), knob = $("ring-knob");
+    var num = $("ring-num"), res = $("ring-res"), sub = $("ring-sub"), hint = $("ring-hint"), tap = $("ring-tap");
+    var C = 2 * Math.PI * 120, seq = ++ringSeq, stato = "conto", pos = 0;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (ringAnim) cancelAnimationFrame(ringAnim);
+    $("ring-perfect").setAttribute("stroke-dasharray", (0.14 * C).toFixed(1) + " " + C.toFixed(1));
+    $("ring-perfect").setAttribute("stroke-dashoffset", (-0.78 * C).toFixed(1));
+    $("ring-overzone").setAttribute("stroke-dasharray", (0.06 * C).toFixed(1) + " " + C.toFixed(1));
+    $("ring-overzone").setAttribute("stroke-dashoffset", (-0.94 * C).toFixed(1));
+    fill.style.stroke = opts.color || "var(--accent)";
+    function disegna(p){
+      fill.setAttribute("stroke-dasharray", (p / 100 * C).toFixed(1) + " " + C.toFixed(1));
+      var a = p / 100 * 2 * Math.PI - Math.PI / 2;
+      knob.setAttribute("cx", (150 + 120 * Math.cos(a)).toFixed(1));
+      knob.setAttribute("cy", (150 + 120 * Math.sin(a)).toFixed(1));
+    }
+    disegna(0);
+    num.textContent = ""; res.textContent = ""; sub.textContent = "";
+    hint.textContent = opts.hint || "Al via il cerchio si riempie: tocca quando sei nel verde";
+    tap.disabled = true;
+    ov.classList.add("show");
+    ov.setAttribute("aria-hidden", "false");
+
+    function ferma(timedOut){
+      if (stato !== "lancio" || seq !== ringSeq) return;
+      stato = "fine";
+      if (ringAnim) cancelAnimationFrame(ringAnim);
+      tap.disabled = true;
+      var r = scoreLaunch(pos);
+      res.textContent = timedOut ? "Tempo scaduto!" : r.label;
+      res.style.color = r.perfect ? "var(--green)" : (r.label === "TROPPO FORTE!" ? "var(--red)" : "var(--gold)");
+      sub.textContent = "Potenza " + r.pos + "%";
+      tone(r.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, r.perfect ? 1320 : 220);
+      buzz(r.perfect ? [40,40,80] : 40);
+      if (opts.onStop) opts.onStop(r, !!timedOut);
+      setTimeout(function(){
+        if (seq !== ringSeq) return;
+        ov.classList.remove("show");
+        ov.setAttribute("aria-hidden", "true");
+        if (opts.onClose) opts.onClose(r, !!timedOut);
+      }, 1400);
+    }
+    tap.onpointerdown = function(e){ if (e && e.preventDefault) e.preventDefault(); ferma(false); };
+    tap.onclick = function(){ ferma(false); };
+
+    var passi = ["3", "2", "1"], i = 0, per = reduced ? 320 : 700;
+    (function conta(){
+      if (seq !== ringSeq) return;
+      if (i >= passi.length){
+        // Via: spariscono numero e istruzione, resta solo l'anello
+        num.textContent = ""; hint.textContent = "";
+        stato = "lancio";
+        tap.disabled = false;
+        try { tap.focus({ preventScroll: true }); } catch(e){}
+        var segs = genLaunchSegments(), last = null;
+        var step = function(ts){
+          if (stato !== "lancio" || seq !== ringSeq) return;
+          if (last === null) last = ts;
+          var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+          pos += launchSpeedAt(segs, pos) * dt;
+          if (pos >= 100){ pos = 100; disegna(100); ferma(true); return; }
+          disegna(pos);
+          ringAnim = requestAnimationFrame(step);
+        };
+        ringAnim = requestAnimationFrame(step);
+        return;
+      }
+      num.textContent = passi[i];
+      num.classList.remove("cd-pop"); void num.offsetWidth; num.classList.add("cd-pop");
+      tone(i < 2 ? 520 : 880, 0.12, "square", 0.05);
+      i++;
+      setTimeout(conta, per);
+    })();
+  }
+
   function launchSpeedAt(segs, pos){
     for (var i = 0; i < segs.length; i++) if (pos < segs[i].to) return segs[i].speed;
     return segs[segs.length - 1].speed;
@@ -5256,7 +5302,7 @@
     // del lancio: confermato l'ordine con «Gioca», la partita è
     // partita e si va dritti al conto alla rovescia.
     if (match.vsCpu){
-      runCountdown(function(){ showLaunch(side); });
+      showLaunch(side);
       return;
     }
     // Passo precedente: solo alla prima battle di ogni gruppo di 3,
@@ -5270,87 +5316,22 @@
     } : null;
     showPass(side,
       "Battle " + match.round + " · Tocca a " + p.name + " lanciare la sua combo: " + bst.name + " (tipo " + PART_TYPE_NAME[bst.dom] + "). Quando sei pronto, parte il conto alla rovescia!",
-      "Pronti",
-      function(){ runCountdown(function(){ showLaunch(side); }); },
+      "Lancia la combo",
+      function(){ showLaunch(side); },
       launchBack);
   }
 
-  var needleAnim = null, needlePos = 0, launchLocked = false;
   function showLaunch(side){
     var p = sidePlayer(side), c = pal(p);
-    launchLocked = false;
-    $("launch-over").textContent = "Battle " + match.round + " · Momento del lancio";
-    var title = $("launch-title");
-    title.innerHTML = "";
-    var span = document.createElement("span");
-    span.textContent = p.name;
-    span.style.color = c.main;
-    title.appendChild(span);
-    title.appendChild(document.createTextNode(", lancia " + beyStats(currentBey(side)).name));
-    $("launch-result-big").textContent = "";
-    $("launch-result-sub").textContent = "";
-    var btn = $("btn-launch");
-    btn.disabled = false;
-    btn.textContent = "Lancia!";
-    btn.className = "btn";
-    stylePlayerBtn(btn, p);
-    $("power-fill").style.background = "linear-gradient(90deg," + c.deep + "," + c.main + ")";
-    show("screen-launch");
-
-    // Finestra di un secondo: corsa singola da 0 a 100 con il profilo
-    // di velocità casuale di questo lancio. A fine corsa senza tocco,
-    // il lancio si registra da solo con l'indicatore a 100.
-    needlePos = 0;
-    var segs = genLaunchSegments();
-    var last = null;
-    function step(ts){
-      if (launchLocked) return;
-      if (last === null) last = ts;
-      var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
-      needlePos += launchSpeedAt(segs, needlePos) * dt;
-      if (needlePos >= 100){
-        needlePos = 100;
-        $("needle").style.left = "100%";
-        $("power-fill").style.width = "100%";
-        finishLocalLaunch(true);
-        return;
-      }
-      $("needle").style.left = needlePos + "%";
-      $("power-fill").style.width = needlePos + "%";
-      needleAnim = requestAnimationFrame(step);
-    }
-    if (needleAnim) cancelAnimationFrame(needleAnim);
-    needleAnim = requestAnimationFrame(step);
-  }
-  /* Registra il lancio locale: dal tocco del giocatore (timedOut=false)
-     o in automatico a fine corsa (timedOut=true, posizione 100). Il
-     valore risultante passa dalla stessa scoreLaunch di sempre. */
-  function finishLocalLaunch(timedOut){
-    if (launchLocked) return;
-    launchLocked = true;
-    if (needleAnim) cancelAnimationFrame(needleAnim);
-    var side = match.current;
-    var result = scoreLaunch(needlePos);
-    match.launches[side] = result;
-    if (result.perfect) match.stats.perfect[side]++;
-
-    var big = $("launch-result-big");
-    big.textContent = timedOut ? "Tempo scaduto!" : result.label;
-    big.style.color = result.perfect ? "var(--green)" : (result.label === "TROPPO FORTE!" ? "var(--red)" : "var(--gold)");
-    $("launch-result-sub").textContent = timedOut
-      ? "Nessun tocco entro il secondo: il lancio vale come il più debole possibile."
-      : result.sub;
-    var btn = $("btn-launch");
-    btn.disabled = true;
-    btn.textContent = "Lanciata!";
-    tone(result.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, result.perfect ? 1320 : 220);
-    buzz(result.perfect ? [40,40,80] : 40);
-
-    // Se nel frattempo il giocatore è uscito alla home, il flusso non
-    // deve richiamarlo dentro la partita.
-    setTimeout(function(){
-      if ($("screen-launch").classList.contains("active")) nextLaunch();
-    }, 1650);
+    runLaunchRing({
+      color: c.main,
+      hint: (match.vsCpu ? "" : p.name + ": ") + "al via il cerchio si riempie, tocca quando sei nel verde",
+      onStop: function(result){
+        match.launches[side] = result;
+        if (result.perfect) match.stats.perfect[side]++;
+      },
+      onClose: function(){ nextLaunch(); }
+    });
   }
 
   function scoreLaunch(pos){
@@ -5363,18 +5344,6 @@
     else { label = "Debole…"; sub = "Potenza " + Math.round(pos) + "%. La trottola parte piano."; }
     return { pos: Math.round(pos), accuracy: accuracy, label: label, sub: sub, perfect: pos >= 78 && pos <= 92 };
   }
-
-  $("btn-launch").addEventListener("click", function(){ finishLocalLaunch(false); });
-  // «Home» dalla schermata di lancio: ferma l'indicatore e interrompe
-  // il flusso del lancio, poi torna alla home (nelle partite online lo
-  // stato è salvato a turni; in quelle locali la partita si interrompe).
-  $("btn-launch-home").addEventListener("click", function(){
-    launchLocked = true;
-    if (needleAnim) cancelAnimationFrame(needleAnim);
-    show("screen-home");
-  });
-  // Anche toccare la barra ferma l'indicatore, come toccare «Lancia!».
-  $("power-bar").addEventListener("click", function(){ finishLocalLaunch(false); });
 
   /* ---------------- Battle ---------------- */
   var FINISH_LINES = {
@@ -7757,7 +7726,6 @@
   var onlChannel = null, onlPoll = null, onlReloadTimer = null;
   var onlMatchId = null, onlMatch = null, onlSeenBattles = 0, onlAnimBusy = false, onlResolving = false, onlProgressBusy = false;
   var onlStrat = null, onlStratBattle = -1;
-  var onlNeedleAnim = null, onlNeedlePos = 0, onlNeedleDir = 1, onlLaunchLocked = false;
   var onlLaunching = false; // come dLaunching, per le partite di torneo
   var createPicker = null, joinPicker = null;
 
@@ -9559,7 +9527,6 @@
     onlTid = null; onlT = null; onlPlayers = []; onlMatches = [];
     onlMatchId = null; onlMatch = null;
     specCards = {}; specIdsKey = "";
-    if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
   }
   $("btn-onl-room-back").addEventListener("click", function(){
     onlLeaveRoom();
@@ -10307,7 +10274,6 @@
     renderOnlineMatch();
   }
   $("btn-onl-match-back").addEventListener("click", function(){
-    if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
     renderOnlineRoom();
     show("screen-online-room");
   });
@@ -10692,95 +10658,42 @@
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
       "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboGreekName(myBeyNow)) + " · " + esc(myBeySt.name) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
-      "<p class=\"hint\">Quando sei pronto parte il conto alla rovescia, poi hai <b>un secondo</b> per fermare la barra nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>: la barra cambia velocità di continuo e ogni lancio è diverso. Il centro della fascia vale 100 e la qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
-      "<div class=\"bar-zone\"><div class=\"power-bar\" id=\"onl-power-bar\">" +
-      "<div class=\"power-fill\" id=\"onl-power-fill\"></div><div class=\"zone-perfect\"></div><div class=\"zone-over\"></div>" +
-      "<div class=\"needle\" id=\"onl-needle\"></div></div>" +
-      "<div class=\"bar-labels\"><span>Debole</span><span>Buono</span><span class=\"perfect\">Perfetto</span><span class=\"over-l\">Troppo!</span></div></div>" +
-      "<div class=\"launch-result\"><div class=\"big\" id=\"onl-launch-big\"></div><div class=\"sub\" id=\"onl-launch-sub\"></div></div>" +
-      "<button class=\"btn\" id=\"btn-onl-pronti\" type=\"button\">Pronti</button>" +
-      "<button class=\"btn\" id=\"btn-onl-launch\" type=\"button\" style=\"display:none\">Lancia!</button></div>";
+      "<p class=\"hint\">Parte il conto alla rovescia, poi il cerchio si riempie in " + LAUNCH_SECONDS + " secondi a velocità variabile: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
+      "<button class=\"btn\" id=\"btn-onl-pronti\" type=\"button\">Lancia la combo</button></div>";
     main.innerHTML = html;
     var myC = PALETTE[onlColorOf(sbUser.id) % PALETTE.length];
-    $("onl-power-fill").style.background = "linear-gradient(90deg," + myC.deep + "," + myC.main + ")";
-    var launchBtn = $("btn-onl-launch");
-    launchBtn.style.background = "linear-gradient(180deg," + myC.light + "," + myC.main + ")";
-    launchBtn.style.boxShadow = "0 6px 0 " + myC.deep + ", 0 14px 28px rgba(0,0,0,.4)";
     var prontiBtn = $("btn-onl-pronti");
     prontiBtn.style.background = "linear-gradient(180deg," + myC.light + "," + myC.main + ")";
     prontiBtn.style.boxShadow = "0 6px 0 " + myC.deep + ", 0 14px 28px rgba(0,0,0,.4)";
-    // La barra resta ferma finché non si preme «Pronti»: conto alla
-    // rovescia a tutto schermo, poi la finestra di lancio di 1 secondo
-    // con velocità variabile. Tutto sul dispositivo di chi lancia: alla
-    // centrale arriva solo il valore finale, come prima.
-    onlLaunchLocked = true;
-    onlNeedlePos = 0;
-    if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
+    // Anello del lancio (vedi runLaunchRing): alla centrale va solo la
+    // posizione; precisione, fortuna e battle le calcola il server.
+    // La mossa parte subito al tocco; il resto quando l'anello si chiude.
     prontiBtn.addEventListener("click", function(){
-      prontiBtn.style.display = "none";
+      if (prontiBtn.disabled) return;
+      prontiBtn.disabled = true;
       onlLaunching = true;
-      runCountdown(function(){
-        if (!$("onl-needle")){ onlLaunching = false; return; }
-        launchBtn.style.display = "";
-        onlLaunchLocked = false;
-        onlNeedlePos = 0;
-        var segs = genLaunchSegments();
-        var last = null;
-        function step(ts){
-          if (onlLaunchLocked) return;
-          if (!$("onl-needle")) return;
-          if (last === null) last = ts;
-          var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
-          onlNeedlePos += launchSpeedAt(segs, onlNeedlePos) * dt;
-          if (onlNeedlePos >= 100){
-            onlNeedlePos = 100;
-            $("onl-needle").style.left = "100%";
-            $("onl-power-fill").style.width = "100%";
-            stopOnlLaunch(true);
-            return;
-          }
-          $("onl-needle").style.left = onlNeedlePos + "%";
-          $("onl-power-fill").style.width = onlNeedlePos + "%";
-          onlNeedleAnim = requestAnimationFrame(step);
+      var invio = null;
+      runLaunchRing({
+        color: myC.main,
+        onStop: function(result){
+          invio = giocaServer("partita", m.id, { azione: "mossa", pos: result.pos });
+        },
+        onClose: async function(){
+          var r = await invio;
+          onlLaunching = false;
+          onlMsg("onl-play-msg", r.error ? "Il lancio non è stato registrato (" + r.error + "): riprova." : "", false);
+          onlStrat = null;
+          if (r.battle){ await onlShowResolved(r, m); return; }
+          if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
+          // Se l'avversario non ha ancora lanciato, tocca a lui: notifica
+          // ora (non se sta guardando). Se invece la mia mossa completa lo
+          // scontro, la notifica parte a telecronaca conclusa.
+          if (!opMove) onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: oppId });
+          renderOnlineMatch();
+          if (onlMatch && onlMatch.move_a && onlMatch.move_b) onlTryResolve();
         }
-        if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
-        onlNeedleAnim = requestAnimationFrame(step);
       });
     });
-    async function stopOnlLaunch(timedOut){
-      if (onlLaunchLocked) return;
-      onlLaunchLocked = true;
-      if (onlNeedleAnim) cancelAnimationFrame(onlNeedleAnim);
-      var result = scoreLaunch(onlNeedlePos);
-      var big = $("onl-launch-big");
-      big.textContent = timedOut ? "Tempo scaduto!" : result.label;
-      big.style.color = result.perfect ? "var(--green)" : (result.label === "TROPPO FORTE!" ? "var(--red)" : "var(--gold)");
-      $("onl-launch-sub").textContent = (timedOut ? "Nessun tocco entro il secondo: lancio debolissimo. " : result.sub + " ") + "Registro la tua mossa…";
-      launchBtn.disabled = true;
-      launchBtn.textContent = "Mossa registrata!";
-      tone(result.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, result.perfect ? 1320 : 220);
-      buzz(result.perfect ? [40,40,80] : 40);
-      // Alla centrale va solo la posizione della barra: precisione,
-      // fortuna e battle le calcola il server.
-      var r = await giocaServer("partita", m.id, { azione: "mossa", pos: result.pos });
-      onlLaunching = false;
-      onlMsg("onl-play-msg", r.error ? "Il lancio non è stato registrato (" + r.error + "): riprova." : "", false);
-      onlStrat = null;
-      if (r.battle){ await onlShowResolved(r, m); return; }
-      if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
-      // Niente notifica al momento del lancio quando la mia mossa
-      // completa lo scontro: parte solo a telecronaca conclusa, dalla
-      // callback di fine animazione in onlTryResolve. Se invece
-      // l'avversario non ha ancora lanciato, tocca a lui muovere e la
-      // notifica parte ora (ma non se sta guardando questa partita).
-      if (!opMove) onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: oppId });
-      setTimeout(function(){
-        renderOnlineMatch();
-        if (onlMatch && onlMatch.move_a && onlMatch.move_b) onlTryResolve();
-      }, 900);
-    }
-    launchBtn.addEventListener("click", function(){ stopOnlLaunch(false); });
-    $("onl-power-bar").addEventListener("click", function(){ stopOnlLaunch(false); });
   }
 
   /* ================================================================
@@ -10791,16 +10704,14 @@
   var duelSeenBattles = 0, duelAnimBusy = false, duelResolving = false;
   var duelStrat = null, duelStratBattle = -1;
   var duelPicker = null;
-  var dNeedleAnim = null, dNeedlePos = 0, dNeedleDir = 1, dLaunchLocked = false;
-  // true da «Pronti» all'invio del lancio: gli aggiornamenti automatici
-  // non ridisegnano la schermata (azzererebbero conto alla rovescia e barra)
+  // true da «Lancia la combo» all'invio del lancio: gli aggiornamenti automatici
+  // non ridisegnano la schermata sotto l'anello del lancio
   var dLaunching = false;
 
   function duelLeave(){
     if (duelChannel && sb){ try { sb.removeChannel(duelChannel); } catch(e){} }
     duelChannel = null;
     if (duelPoll){ clearInterval(duelPoll); duelPoll = null; }
-    if (dNeedleAnim) cancelAnimationFrame(dNeedleAnim);
     duelCurrent = null; duelCurrentId = null;
   }
   function duelSubscribe(){
@@ -10943,7 +10854,6 @@
   $("btn-duel-refresh").addEventListener("click", function(){ duelReload(); });
   $("btn-duel-arena-refresh").addEventListener("click", function(){ duelReload(); });
   $("btn-duel-arena-back").addEventListener("click", function(){
-    if (dNeedleAnim) cancelAnimationFrame(dNeedleAnim);
     duelCurrent = null; duelCurrentId = null;
     duelLoadData().then(function(){ renderDuels(); });
     show("screen-online-duels");
@@ -11545,94 +11455,42 @@
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
       "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboGreekName(dBeyNow)) + " · " + esc(dBeySt.name) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
-      "<p class=\"hint\">Quando sei pronto parte il conto alla rovescia, poi hai <b>un secondo</b> per fermare la barra nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>: la barra cambia velocità di continuo e ogni lancio è diverso. Il centro della fascia vale 100 e la qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
-      "<div class=\"bar-zone\"><div class=\"power-bar\" id=\"duel-power-bar\">" +
-      "<div class=\"power-fill\" id=\"duel-power-fill\"></div><div class=\"zone-perfect\"></div><div class=\"zone-over\"></div>" +
-      "<div class=\"needle\" id=\"duel-needle\"></div></div>" +
-      "<div class=\"bar-labels\"><span>Debole</span><span>Buono</span><span class=\"perfect\">Perfetto</span><span class=\"over-l\">Troppo!</span></div></div>" +
-      "<div class=\"launch-result\"><div class=\"big\" id=\"duel-launch-big\"></div><div class=\"sub\" id=\"duel-launch-sub\"></div></div>" +
-      "<button class=\"btn\" id=\"btn-duel-pronti\" type=\"button\">Pronti</button>" +
-      "<button class=\"btn\" id=\"btn-duel-launch\" type=\"button\" style=\"display:none\">Lancia!</button></div>";
+      "<p class=\"hint\">Parte il conto alla rovescia, poi il cerchio si riempie in " + LAUNCH_SECONDS + " secondi a velocità variabile: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
+      "<button class=\"btn\" id=\"btn-duel-pronti\" type=\"button\">Lancia la combo</button></div>";
     main.innerHTML = html;
     var myC = PALETTE[iAmA ? 0 : 1];
-    $("duel-power-fill").style.background = "linear-gradient(90deg," + myC.deep + "," + myC.main + ")";
-    var launchBtn = $("btn-duel-launch");
-    launchBtn.style.background = "linear-gradient(180deg," + myC.light + "," + myC.main + ")";
-    launchBtn.style.boxShadow = "0 6px 0 " + myC.deep + ", 0 14px 28px rgba(0,0,0,.4)";
     var prontiBtn = $("btn-duel-pronti");
     prontiBtn.style.background = "linear-gradient(180deg," + myC.light + "," + myC.main + ")";
     prontiBtn.style.boxShadow = "0 6px 0 " + myC.deep + ", 0 14px 28px rgba(0,0,0,.4)";
-    // Come nel torneo online: «Pronti» → conto alla rovescia → finestra
-    // di lancio di 1 secondo a velocità variabile, tutto sul dispositivo
-    // di chi lancia; alla centrale arriva solo il valore finale.
-    dLaunchLocked = true;
-    dNeedlePos = 0;
-    if (dNeedleAnim) cancelAnimationFrame(dNeedleAnim);
+    // Anello del lancio (vedi runLaunchRing): alla centrale va solo la
+    // posizione; precisione, fortuna e battle le calcola il server.
+    // La mossa parte subito al tocco; il resto quando l'anello si chiude.
     prontiBtn.addEventListener("click", function(){
-      prontiBtn.style.display = "none";
+      if (prontiBtn.disabled) return;
+      prontiBtn.disabled = true;
       dLaunching = true;
-      runCountdown(function(){
-        if (!$("duel-needle")){ dLaunching = false; return; }
-        launchBtn.style.display = "";
-        dLaunchLocked = false;
-        dNeedlePos = 0;
-        var segs = genLaunchSegments();
-        var last = null;
-        function step(ts){
-          if (dLaunchLocked) return;
-          if (!$("duel-needle")) return;
-          if (last === null) last = ts;
-          var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
-          dNeedlePos += launchSpeedAt(segs, dNeedlePos) * dt;
-          if (dNeedlePos >= 100){
-            dNeedlePos = 100;
-            $("duel-needle").style.left = "100%";
-            $("duel-power-fill").style.width = "100%";
-            stopDuelLaunch(true);
-            return;
-          }
-          $("duel-needle").style.left = dNeedlePos + "%";
-          $("duel-power-fill").style.width = dNeedlePos + "%";
-          dNeedleAnim = requestAnimationFrame(step);
+      var invio = null;
+      runLaunchRing({
+        color: myC.main,
+        onStop: function(result){
+          invio = giocaServer("duello", d.id, { azione: "mossa", pos: result.pos });
+        },
+        onClose: async function(){
+          var r = await invio;
+          dLaunching = false;
+          onlMsg("duel-play-msg", r.error ? "Il lancio non è stato registrato (" + r.error + "): riprova." : "", false);
+          duelStrat = null;
+          if (r.battle){ await duelShowResolved(r, d); return; }
+          if (r.riga) duelSetRow(r.riga); else await duelLoadData();
+          // Se l'avversario non ha ancora lanciato, tocca a lui: notifica
+          // ora (non se sta guardando). Se invece la mia mossa completa lo
+          // scontro, la notifica parte a telecronaca conclusa.
+          if (!opMove) onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
+          renderDuel();
+          if (duelCurrent && duelCurrent.move_a && duelCurrent.move_b) duelTryResolve();
         }
-        if (dNeedleAnim) cancelAnimationFrame(dNeedleAnim);
-        dNeedleAnim = requestAnimationFrame(step);
       });
     });
-    async function stopDuelLaunch(timedOut){
-      if (dLaunchLocked) return;
-      dLaunchLocked = true;
-      if (dNeedleAnim) cancelAnimationFrame(dNeedleAnim);
-      var result = scoreLaunch(dNeedlePos);
-      var big = $("duel-launch-big");
-      big.textContent = timedOut ? "Tempo scaduto!" : result.label;
-      big.style.color = result.perfect ? "var(--green)" : (result.label === "TROPPO FORTE!" ? "var(--red)" : "var(--gold)");
-      $("duel-launch-sub").textContent = (timedOut ? "Nessun tocco entro il secondo: lancio debolissimo. " : result.sub + " ") + "Registro la tua mossa…";
-      launchBtn.disabled = true;
-      launchBtn.textContent = "Mossa registrata!";
-      tone(result.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, result.perfect ? 1320 : 220);
-      buzz(result.perfect ? [40,40,80] : 40);
-      // Alla centrale va solo la posizione della barra: precisione,
-      // fortuna e battle le calcola il server.
-      var r = await giocaServer("duello", d.id, { azione: "mossa", pos: result.pos });
-      dLaunching = false;
-      onlMsg("duel-play-msg", r.error ? "Il lancio non è stato registrato (" + r.error + "): riprova." : "", false);
-      duelStrat = null;
-      if (r.battle){ await duelShowResolved(r, d); return; }
-      if (r.riga) duelSetRow(r.riga); else await duelLoadData();
-      // Niente notifica al momento del lancio quando la mia mossa
-      // completa lo scontro: parte solo a telecronaca conclusa, dalla
-      // callback di fine animazione in duelTryResolve. Se invece
-      // l'avversario non ha ancora lanciato, tocca a lui muovere e la
-      // notifica parte ora (ma non se sta guardando questo duello).
-      if (!opMove) onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
-      setTimeout(function(){
-        renderDuel();
-        if (duelCurrent && duelCurrent.move_a && duelCurrent.move_b) duelTryResolve();
-      }, 900);
-    }
-    launchBtn.addEventListener("click", function(){ stopDuelLaunch(false); });
-    $("duel-power-bar").addEventListener("click", function(){ stopDuelLaunch(false); });
   }
 
   /* ================================================================

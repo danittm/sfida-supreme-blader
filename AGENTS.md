@@ -73,6 +73,7 @@ docker exec -i supabase_db_SupremeBlader psql -U postgres -q -t -A < supabase/te
 bash supabase/tests/notify-turn.sh
 node supabase/tests/gioca.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/torneo-locale.mjs   # torneo completo a 4 (GIOCATORI=5 per il riposo)
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs  # anello del lancio contro il computer (2 s)
 python3 supabase/scripts/estrai_motore.py --check
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 ```

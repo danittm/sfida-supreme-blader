@@ -136,6 +136,16 @@ try {
   ok("senza login non si entra nei canali privati", anon !== "SUBSCRIBED", anon);
 
   // Una battle del duello giocata dall'interfaccia vera: ordine, Pronti, Lancia
+  // Anello del lancio: durante il 3-2-1 il tocco è disattivato; al via si tocca lo schermo
+  async function tappaAnello(page) {
+    await page.waitForSelector("#ring-overlay.show", { timeout: 10000 });
+    ok("anello: durante il conto il tocco non vale", await page.evaluate(() => document.getElementById("ring-tap").disabled && /^[123]$/.test(document.getElementById("ring-num").textContent)));
+    await page.waitForSelector("#ring-tap:not([disabled])", { timeout: 10000 });
+    await sleep(700);
+    await page.click("#ring-tap", { position: { x: 30, y: 60 } });
+    await page.waitForFunction(() => document.getElementById("ring-res").textContent !== "", null, { timeout: 5000 });
+    await page.waitForSelector("#ring-overlay:not(.show)", { state: "attached", timeout: 5000 });
+  }
   async function giocaDalSito(page) {
     await page.evaluate(() => document.getElementById("bar-sfide").click());
     await page.waitForSelector("#duel-mine .duel-open", { timeout: 15000 });
@@ -147,9 +157,7 @@ try {
   async function lanciaDalSito(page) {
     await page.waitForSelector("#btn-duel-pronti", { state: "visible", timeout: 20000 });
     await page.click("#btn-duel-pronti");
-    await page.waitForSelector("#btn-duel-launch", { state: "visible", timeout: 10000 });
-    await sleep(300);
-    await page.click("#btn-duel-launch");
+    await tappaAnello(page);
   }
   await giocaDalSito(u1.page);
   await giocaDalSito(u2.page);
@@ -200,9 +208,7 @@ try {
   async function lanciaPartita(page) {
     await page.waitForSelector("#btn-onl-pronti", { state: "visible", timeout: 20000 });
     await page.click("#btn-onl-pronti");
-    await page.waitForSelector("#btn-onl-launch", { state: "visible", timeout: 10000 });
-    await sleep(300);
-    await page.click("#btn-onl-launch");
+    await tappaAnello(page);
   }
   await apriPartita(u1.page);
   await apriPartita(u2.page);
