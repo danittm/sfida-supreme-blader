@@ -1104,6 +1104,16 @@
   }
   .scope-btn:active{ transform:scale(.985); }
   .scope-btn.sel{ background:var(--accent-solid, var(--accent)); border-color:transparent; color:#fff; }
+  .scope-btn:disabled{ opacity:.42; cursor:default; }
+  .scope-btn:disabled:active{ transform:none; }
+  .scope-btn.sel:disabled{ background:var(--input); border-color:var(--line); color:var(--muted); }
+  /* Limiti club: avviso nel modulo di creazione e nota discreta inviti */
+  .club-limit-note{
+    background:rgba(255,149,0,.13); border:1px solid rgba(255,149,0,.45); border-radius:14px;
+    padding:11px 13px; font-size:14.5px; line-height:1.45; font-weight:600; color:var(--ink); margin:10px 0 4px;
+  }
+  .club-membership-note{ color:var(--muted); font-size:13.5px; font-weight:600; line-height:1.4; margin:0 0 10px; }
+  #club-create-collapsed .btn{ margin-top:0; }
   /* Zone (regioni e province) come pulsanti multipli a scelta */
   .zone-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
   .zone-chips:empty{ display:none; }
@@ -1366,6 +1376,14 @@
           <div class="acct-user" id="profile-username">@nome</div>
         </div>
       </div>
+    </div>
+    <div class="setup-card" id="profile-username-card" style="display:none">
+      <div class="field-label" style="margin-top:0">Il tuo @nome è provvisorio</div>
+      <p class="hint" style="text-align:left">Per ora il tuo @nome è <b id="profile-username-cur">@nome</b>: è <b>provvisorio, generato dal tuo nome</b>. Funziona già per farti sfidare e per gli inviti a tornei e club, ma se vuoi puoi sceglierne uno tuo: da quel momento resta fisso e non si può più cambiare da qui.</p>
+      <input class="name-input" id="profile-username-input" type="text" maxlength="24" placeholder="@fulmine10" aria-label="Scegli il tuo nome utente" autocomplete="username" autocapitalize="none" />
+      <p class="hint info-gated" style="text-align:left;margin-top:8px">Solo lettere (senza accenti), numeri e _, da 3 a 20 caratteri, diverso da quello di tutti gli altri giocatori. La @ davanti non serve: la aggiungiamo noi.</p>
+      <button class="btn small" id="btn-profile-username-save" type="button" style="margin-top:10px">Salva il mio @nome</button>
+      <div class="msg" id="profile-username-msg" role="status"></div>
     </div>
     <div class="setup-card">
       <div class="field-label" style="margin-top:0">Il tuo nome mostrato</div>
@@ -2169,12 +2187,19 @@
       </div>
     </div>
     <div class="field-label">Inviti ricevuti</div>
+    <p class="club-membership-note" id="club-membership-note" style="display:none"></p>
     <div id="club-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
     <div class="msg" id="club-invites-msg" role="status"></div>
     <div class="field-label">I miei club</div>
     <div id="club-list"><p class="hint" style="text-align:left">Carico i tuoi club…</p></div>
-    <div class="setup-card">
+    <div class="setup-card" id="club-create-card">
+      <div id="club-create-collapsed" style="display:none">
+        <button class="btn ghost small" id="btn-club-create-expand" type="button">Crea un altro club</button>
+      </div>
+      <div id="club-create-body">
       <div class="p-tag" style="color:var(--gold)">Crea un club</div>
+      <div class="club-limit-note" id="club-ownership-note" style="display:none" role="status"></div>
+      <div id="club-create-fields">
       <div class="field-label" style="margin-top:0">Nome del club</div>
       <input class="name-input" id="club-new-name" type="text" maxlength="30" placeholder="Esempio: Blader del Sabato" aria-label="Nome del nuovo club" />
       <p class="hint info-gated" style="text-align:left;margin-top:8px">Diventi tu il proprietario del club: poi inviti gli amici dalla pagina del club.</p>
@@ -2194,8 +2219,10 @@
         <div class="zone-chips" id="club-zone-prov-sel"></div>
         <p class="hint" style="text-align:left;margin-top:8px">Per un club locale scegli <b>almeno una regione o una provincia</b>: le zone scelte compaiono nella pagina del club, accanto all'etichetta LOCAL.</p>
       </div>
-      <div class="duel-actions">
+      </div>
+      <div class="duel-actions" id="club-create-actions">
         <button class="btn small" id="btn-club-create" type="button">Crea un club</button>
+      </div>
       </div>
     </div>
     <div class="msg" id="club-msg" role="status"></div>
@@ -5656,6 +5683,7 @@
     if (pd && ad) pd.textContent = ad.textContent;
     var pu = $("profile-username"), au = $("acct-username");
     if (pu && au) pu.textContent = au.textContent;
+    renderProfileUsername();
     renderAvatarPicker();
     renderProfileLega();
     renderProfileName();
@@ -5735,6 +5763,58 @@
     applyLegaTheme();
     renderAccountAvatar();
   }
+
+  /* ---------------- Scelta del proprio @nome (da provvisorio) ----------------
+     Nel Profilo, chi ha ancora l'@nome provvisorio (username_default
+     = true) lo vede segnalato e può sceglierne uno proprio con le
+     stesse regole della registrazione; salvato, username_default
+     diventa false e l'@nome resta fisso, come per chi lo ha scelto
+     subito. Chi ha già un @nome scelto non vede questa scheda: il suo
+     @nome compare solo nell'intestazione, non modificabile da qui. */
+  function renderProfileUsername(){
+    var card = $("profile-username-card");
+    if (!card) return;
+    var prov = !!(sbProfile && sbProfile.username && sbProfile.username_default === true);
+    card.style.display = prov ? "" : "none";
+    if (!prov) return;
+    var cur = $("profile-username-cur");
+    if (cur) cur.textContent = "@" + sbProfile.username;
+    var inp = $("profile-username-input");
+    if (inp && document.activeElement !== inp) inp.value = "";
+    onlMsg("profile-username-msg", "", true);
+  }
+  var profileUsernameSaveBtn = $("btn-profile-username-save");
+  if (profileUsernameSaveBtn) profileUsernameSaveBtn.addEventListener("click", async function(){
+    if (!sb || !sbUser || !sbProfile){ onlMsg("profile-username-msg", "Devi prima entrare con il codice via email.", false); return; }
+    var u = normalizeUsername($("profile-username-input").value);
+    var err = usernameError(u);
+    if (err){ onlMsg("profile-username-msg", err, false); return; }
+    if (u === sbProfile.username){
+      onlMsg("profile-username-msg", "Questo è già il tuo @nome attuale: scrivine uno diverso per sceglierlo come definitivo.", false);
+      return;
+    }
+    var btn = this;
+    btn.disabled = true; btn.textContent = "Salvo il mio @nome…";
+    var res = null;
+    try {
+      res = await sb.from("profiles").update({ username: u, username_default: false }).eq("id", sbUser.id).select();
+    } catch(e){ res = null; }
+    btn.disabled = false; btn.textContent = "Salva il mio @nome";
+    if (!res || res.error || !res.data || !res.data.length){
+      if (res && usernameTakenError(res.error)){
+        onlMsg("profile-username-msg", "Questo nome è già preso, provane un altro.", false);
+      } else {
+        onlMsg("profile-username-msg", "Non sono riuscito a salvare il nome utente. Controlla la connessione e riprova.", false);
+      }
+      return;
+    }
+    sbProfile = res.data[0];
+    tone(660, 0.12, "square", 0.05);
+    updateAccountView();
+    var pu2 = $("profile-username");
+    if (pu2) pu2.textContent = "@" + sbProfile.username;
+    renderProfileUsername();
+  });
 
   /* ---------------- Cambio del nome mostrato ----------------
      Solo il nome mostrato (display_name), mai l'@nome. Regole: minimo
@@ -6314,6 +6394,59 @@
     var m = String(err.message || "") + " " + String(err.code || "") + " " + String(err.details || "");
     return m.indexOf("23505") >= 0 || /duplicate|unique/i.test(m);
   }
+  /* ---------------- Nome utente provvisorio (@nome di default) ----------------
+     Finché un giocatore non sceglie il suo @nome, ne ha uno provvisorio
+     ricavato dal nome dato alla registrazione (nome mostrato
+     normalizzato: minuscolo, solo lettere/numeri/_, da 3 a 20 caratteri;
+     se è troppo corto si aggiunge «blader»). Se è già preso da un altro
+     profilo, si aggiunge un numero finale (nome1, nome2, ...). Il
+     provvisorio è un @nome a tutti gli effetti — si può usare per
+     sfidare, invitare a tornei e club — e il profilo lo porta salvato
+     con username_default = true, finché dal Profilo non se ne sceglie
+     uno proprio (username_default = false). */
+  function defaultUsernameBase(name){
+    var base = normalizeUsername(name || "");
+    if (base.length < 3) base = base + "blader";
+    if (base.length > 20) base = base.slice(0, 20);
+    return base;
+  }
+  async function findFreeUsername(base){
+    var n = 0;
+    while (n < 200){
+      var cand = base;
+      if (n > 0){
+        var suf = String(n);
+        cand = base.slice(0, 20 - suf.length) + suf;
+      }
+      var taken = false;
+      try {
+        var r = await sb.from("profiles").select("id").eq("username", cand).limit(1);
+        if (r && r.error) return null;
+        taken = !!(r && r.data && r.data.length);
+      } catch(e){ return null; }
+      if (!taken) return cand;
+      n++;
+    }
+    return null;
+  }
+  // Assegna (e salva) l'@nome provvisorio a un profilo che non ne ha
+  // uno. Ritorna il profilo aggiornato, o null se non è riuscito.
+  async function assignProvisionalUsername(profile){
+    if (!sb || !sbUser || !profile || profile.username) return null;
+    var base = defaultUsernameBase(profile.display_name || "");
+    for (var i = 0; i < 12; i++){
+      var cand = await findFreeUsername(base);
+      if (!cand) return null;
+      var res = null;
+      try {
+        res = await sb.from("profiles").update({ username: cand, username_default: true }).eq("id", profile.id).select();
+      } catch(e){ res = null; }
+      if (res && !res.error && res.data && res.data.length) return res.data[0];
+      if (res && usernameTakenError(res.error)) continue; // preso nel frattempo: numero successivo
+      return null;
+    }
+    return null;
+  }
   function onlFieldUsername(){
     var el = $("onl-username");
     return el ? normalizeUsername(el.value) : "";
@@ -6324,12 +6457,33 @@
     if (!sb || !sbUser) return null;
     try {
       var r = await sb.from("profiles").select("*").eq("id", sbUser.id).maybeSingle();
-      if (r.data){ sbProfile = r.data; return sbProfile; }
+      if (r.data){
+        sbProfile = r.data;
+        // Profilo esistente senza @nome: gliene assegna uno provvisorio
+        // ricavato dal nome mostrato, così può essere sfidato e
+        // invitato come tutti gli altri. (Se in questa sessione il
+        // giocatore ne aveva scelto uno già preso, resta il percorso di
+        // sempre: gli si chiede di sceglierne un altro.)
+        if (!sbProfile.username && !onlUsernameTaken){
+          var fixed = await assignProvisionalUsername(sbProfile);
+          if (fixed) sbProfile = fixed;
+        }
+        return sbProfile;
+      }
       var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
       var uname = onlFieldUsername();
       if (uname && usernameError(uname)) uname = "";
       var payload = { id: sbUser.id, display_name: nm };
-      if (uname) payload.username = uname;
+      if (uname){
+        // @nome scelto alla registrazione: è quello definitivo.
+        payload.username = uname;
+        payload.username_default = false;
+      } else {
+        // Nessun @nome scritto: il profilo nasce con quello provvisorio
+        // ricavato dal nome del giocatore.
+        var gen = await findFreeUsername(defaultUsernameBase(nm));
+        if (gen){ payload.username = gen; payload.username_default = true; }
+      }
       var ins = await sb.from("profiles").insert(payload).select();
       if (ins.data && ins.data.length) sbProfile = ins.data[0];
       else {
@@ -6340,6 +6494,14 @@
           onlUsernameTaken = true;
           var ins2 = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm }).select();
           if (ins2.data && ins2.data.length) sbProfile = ins2.data[0];
+        } else if (!uname && usernameTakenError(ins.error)){
+          // Il provvisorio generato è stato preso da un altro profilo
+          // proprio in questo momento: riprova con il numero successivo.
+          var gen2 = await findFreeUsername(defaultUsernameBase(nm));
+          if (gen2){
+            var ins3 = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm, username: gen2, username_default: true }).select();
+            if (ins3.data && ins3.data.length) sbProfile = ins3.data[0];
+          }
         }
         if (!sbProfile){
           var r2 = await sb.from("profiles").select("*").eq("id", sbUser.id).maybeSingle();
@@ -6471,10 +6633,10 @@
     var res = null;
     try {
       if (sbProfile){
-        res = await sb.from("profiles").update({ username: u }).eq("id", sbUser.id).select();
+        res = await sb.from("profiles").update({ username: u, username_default: false }).eq("id", sbUser.id).select();
       } else {
         var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
-        res = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm, username: u }).select();
+        res = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm, username: u, username_default: false }).select();
       }
     } catch(e){ res = null; }
     btn.disabled = false; btn.textContent = "Salva il nome utente";
@@ -9540,6 +9702,86 @@
   var myClubs = [], clubInvitesReceived = [];
   var currentClubId = null, currentClub = null, currentClubMembers = [], currentClubProfiles = {};
   var clubChannel = null, clubReloadTimer = null;
+  /* Limiti club: al massimo 2 club propri locali e 2 mondiali (🌍),
+     e al massimo 5 club di altri giocatori (i propri non contano). */
+  var CLUB_OWN_LOCAL_MAX = 2, CLUB_OWN_WORLD_MAX = 2, CLUB_OTHER_MAX = 5;
+  var clubCreateExpanded = false;
+  function clubOwnershipCounts(){
+    var local = 0, world = 0;
+    if (!sbUser) return { local: 0, world: 0, total: 0 };
+    myClubs.forEach(function(e){
+      if (e.club && e.club.owner_id === sbUser.id){
+        if (clubAmbito(e.club) === "locale") local++; else world++;
+      }
+    });
+    return { local: local, world: world, total: local + world };
+  }
+  function clubOtherCount(){
+    var n = 0;
+    if (!sbUser) return 0;
+    myClubs.forEach(function(e){
+      if (e.club && e.club.owner_id !== sbUser.id) n++;
+    });
+    return n;
+  }
+  function updateClubMembershipNote(){
+    var mNote = $("club-membership-note");
+    if (!mNote) return;
+    if (clubInvitesReceived.length){
+      var other = clubOtherCount();
+      mNote.textContent = "Fai già parte di " + other + " club di altri giocatori su un massimo di " + CLUB_OTHER_MAX + ": i tuoi club non contano in questo limite.";
+      mNote.style.display = "block";
+    } else {
+      mNote.style.display = "none";
+      mNote.textContent = "";
+    }
+  }
+  function updateClubCreateUI(){
+    var collapsedEl = $("club-create-collapsed");
+    var bodyEl = $("club-create-body");
+    if (collapsedEl && bodyEl){
+      var hasAny = myClubs.length > 0;
+      if (hasAny && !clubCreateExpanded){
+        collapsedEl.style.display = "block";
+        bodyEl.style.display = "none";
+      } else {
+        collapsedEl.style.display = "none";
+        bodyEl.style.display = "block";
+      }
+    }
+    var counts = clubOwnershipCounts();
+    var localFull = counts.local >= CLUB_OWN_LOCAL_MAX;
+    var worldFull = counts.world >= CLUB_OWN_WORLD_MAX;
+    var bothFull = localFull && worldFull;
+    var bn = $("club-scope-naz"), bl = $("club-scope-loc");
+    if (bn) bn.disabled = worldFull;
+    if (bl) bl.disabled = localFull;
+    if (!bothFull){
+      if (clubFormAmbito === "nazionale" && worldFull) setClubFormAmbito("locale");
+      else if (clubFormAmbito === "locale" && localFull) setClubFormAmbito("nazionale");
+    }
+    var note = $("club-ownership-note");
+    if (note){
+      if (bothFull){
+        note.innerHTML = "<b>Hai raggiunto il limite di club tuoi:</b> hai già 2 club locali e 2 club mondiali (🌍), il massimo per un giocatore. Per crearne un altro devi prima sciogliere uno dei tuoi club.";
+        note.style.display = "block";
+      } else if (worldFull){
+        note.textContent = "Hai già 2 club mondiali (🌍), il massimo per un giocatore: puoi ancora creare un club locale.";
+        note.style.display = "block";
+      } else if (localFull){
+        note.textContent = "Hai già 2 club locali, il massimo per un giocatore: puoi ancora creare un club mondiale (🌍).";
+        note.style.display = "block";
+      } else {
+        note.style.display = "none";
+        note.textContent = "";
+      }
+    }
+    var fields = $("club-create-fields");
+    var actions = $("club-create-actions");
+    if (fields) fields.style.display = bothFull ? "none" : "block";
+    if (actions) actions.style.display = bothFull ? "none" : "flex";
+    updateClubMembershipNote();
+  }
 
   function clubProfileName(pid){
     var p = currentClubProfiles[pid];
@@ -9586,6 +9828,9 @@
   var clubFormProvince = [];
   var clubZonesBuilt = false;
   function setClubFormAmbito(a){
+    var counts0 = clubOwnershipCounts();
+    if (a === "nazionale" && counts0.world >= CLUB_OWN_WORLD_MAX) return;
+    if (a === "locale" && counts0.local >= CLUB_OWN_LOCAL_MAX) return;
     clubFormAmbito = a;
     var bn = $("club-scope-naz"), bl = $("club-scope-loc"), zones = $("club-scope-zones");
     if (bn) bn.classList.toggle("sel", a === "nazionale");
@@ -9760,6 +10005,7 @@
     renderClubInvites();
   }
   function renderClubInvites(){
+    updateClubMembershipNote();
     var box = $("club-invites-list");
     if (!box) return;
     box.innerHTML = "";
@@ -9792,6 +10038,14 @@
   async function clubInviteAccept(entry, btn){
     if (!sb || !sbUser) return;
     if (btn){ btn.disabled = true; btn.textContent = "Entro nel club…"; }
+    try { await loadMyClubs(); } catch(e){}
+    var isOwnClub = !!(entry.club && entry.club.owner_id === sbUser.id);
+    var alreadyMember = myClubs.some(function(e){ return e.club && e.club.id === entry.inv.club_id; });
+    if (!isOwnClub && !alreadyMember && clubOtherCount() >= CLUB_OTHER_MAX){
+      if (btn){ btn.disabled = false; btn.textContent = "Accetta"; }
+      onlMsg("club-invites-msg", "Fai già parte di 5 club: per entrare in questo devi prima lasciarne uno.", false);
+      return;
+    }
     try {
       var ins = await sb.from("club_members").insert({
         club_id: entry.inv.club_id, profile_id: sbUser.id, role: "member"
@@ -9848,6 +10102,7 @@
   }
   function renderClubs(){
     renderClubInvites();
+    updateClubCreateUI();
     var box = $("club-list");
     if (!box) return;
     box.innerHTML = "";
@@ -9873,6 +10128,7 @@
     if (!sbProfile.username){ showUsernameScreen(false); return; }
     tone(660, 0.1, "square", 0.05);
     clubSubscribe();
+    clubCreateExpanded = false;
     show("screen-clubs");
     onlMsg("club-msg", "", true);
     onlMsg("club-invites-msg", "", true);
@@ -9901,13 +10157,35 @@
   });
   $("club-scope-naz").addEventListener("click", function(){ setClubFormAmbito("nazionale"); });
   $("club-scope-loc").addEventListener("click", function(){ setClubFormAmbito("locale"); });
+  var clubCreateExpandBtn = $("btn-club-create-expand");
+  if (clubCreateExpandBtn) clubCreateExpandBtn.addEventListener("click", function(){
+    clubCreateExpanded = true;
+    updateClubCreateUI();
+  });
   var clubProvSearch = $("club-prov-search");
   if (clubProvSearch) clubProvSearch.addEventListener("input", function(){ renderClubProvResults(); });
   $("btn-club-create").addEventListener("click", async function(){
     if (!sb || !sbUser || !sbProfile){ onlMsg("club-msg", "Devi prima entrare con il codice via email.", false); return; }
     var name = ($("club-new-name").value || "").replace(/\s+/g, " ").trim().slice(0, 30);
     if (!name){ onlMsg("club-msg", "Scrivi un nome per il club: è l'unica cosa che serve!", false); return; }
+    try { await loadMyClubs(); } catch(e){}
+    var ownCounts = clubOwnershipCounts();
+    if (ownCounts.world >= CLUB_OWN_WORLD_MAX && ownCounts.local >= CLUB_OWN_LOCAL_MAX){
+      updateClubCreateUI();
+      onlMsg("club-msg", "Hai già 2 club locali e 2 club mondiali (🌍), il massimo per un giocatore: per crearne un altro devi prima sciogliere uno dei tuoi club.", false);
+      return;
+    }
     var ambito = clubFormAmbito;
+    if (ambito === "nazionale" && ownCounts.world >= CLUB_OWN_WORLD_MAX){
+      updateClubCreateUI();
+      onlMsg("club-msg", "Hai già 2 club mondiali (🌍), il massimo per un giocatore.", false);
+      return;
+    }
+    if (ambito === "locale" && ownCounts.local >= CLUB_OWN_LOCAL_MAX){
+      updateClubCreateUI();
+      onlMsg("club-msg", "Hai già 2 club locali, il massimo per un giocatore.", false);
+      return;
+    }
     var regioni = [], province = [];
     if (ambito === "locale"){
       regioni = clubFormRegioni.slice();
