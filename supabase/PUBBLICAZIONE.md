@@ -49,3 +49,13 @@ supabase db push --remote
 ```
 Poi verificare sul sito: profilo (età e comune), duello, club, torneo, notifiche.
 Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento della parte A non vale più.
+
+## Pubblicazioni successive
+| Data | Cosa | Verifica |
+|---|---|---|
+| 13/12/2026 | Canali in tempo reale privati (migrazioni `20261215000000`, `20261215000001`, sito `174edf4`) | sconosciuto rifiutato dal canale privato; pagina senza errori |
+| 13/12/2026 | Codice email valido 15 minuti invece di 60 (`supabase config push` con la sola voce `auth.email.otp_expiry`) | impostazioni riscaricate e confrontate: cambiata solo quella voce |
+
+Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
+la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
+cartella temporanea, modificare solo la voce voluta, `supabase config diff`, poi `config push`.
