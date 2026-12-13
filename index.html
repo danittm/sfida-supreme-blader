@@ -289,6 +289,28 @@
     .req-item{ min-width:46px; padding:4px 5px; }
   }
 
+  /* ---------- Home: barra richieste SEMPRE visibile ----------
+     Sta nella scheda del giocatore, subito sotto Livello/XP, fuori da
+     ogni sezione collassata: inviti a duelli, tornei e club più le
+     partite iniziate da finire, con i conteggi per tipo. Ogni voce è
+     un pulsante e porta alla sezione o alla partita giusta. Quando
+     non c'è nulla mostra solo lo stato discreto «Nessuna richiesta
+     in arrivo». */
+  .home-req-bar{
+    background:var(--input); border-radius:14px; padding:8px 6px; margin-top:10px;
+  }
+  .home-req-bar .hrb-items{ display:flex; align-items:stretch; justify-content:space-between; gap:2px; }
+  .home-req-bar .req-item{ flex:1 1 0; min-width:0; border-radius:10px; }
+  .home-req-bar .req-item .req-num{ color:var(--muted); }
+  .home-req-bar .req-item.on{ background:var(--panel); }
+  .home-req-bar .req-item.on .req-num{ color:var(--accent); }
+  .home-req-bar .req-item.on .req-lbl{ color:var(--ink); }
+  .hrb-empty{
+    text-align:center; font-size:13px; font-weight:600; color:var(--muted);
+    padding:2px 6px 4px;
+  }
+  .home-req-bar:not(.is-empty) .hrb-empty{ display:none; }
+
   /* ---------- Home / mode cards ---------- */
   .hero{ text-align:center; padding:26px 0 6px; }
   .hero .over{ font-weight:700; font-size:13px; color:var(--accent); }
@@ -1322,6 +1344,15 @@
           <span class="acct-chev" aria-hidden="true">›</span>
         </div>
         <div id="acct-xp"></div>
+        <div class="home-req-bar is-empty" id="home-req-bar">
+          <div class="hrb-items">
+            <button class="req-item" id="bar-sfide" type="button" aria-label="Sfide a duello ricevute: apri l'elenco"><span class="req-lbl">Sfide</span><span class="req-num" id="bar-count-sfide">0</span></button>
+            <button class="req-item" id="bar-inviti" type="button" aria-label="Inviti ai tornei ricevuti: apri l'elenco"><span class="req-lbl">Tornei</span><span class="req-num" id="bar-count-inviti">0</span></button>
+            <button class="req-item" id="bar-club" type="button" aria-label="Inviti nei club in attesa: apri l'elenco"><span class="req-lbl">Club</span><span class="req-num" id="bar-count-club">0</span></button>
+            <button class="req-item" id="bar-turno" type="button" aria-label="Partite iniziate da finire: apri la prima in attesa della tua mossa"><span class="req-lbl">Da finire</span><span class="req-num" id="bar-count-turno">0</span></button>
+          </div>
+          <div class="hrb-empty" id="bar-empty">Nessuna richiesta in arrivo</div>
+        </div>
         <div class="fold mini-fold">
           <button class="fold-head" type="button" aria-expanded="false">
             <span class="fold-title">Le mie combo</span>
@@ -2580,7 +2611,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "1.3";
+  var APP_VERSION = "1.4";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -3432,6 +3463,10 @@
     // Fuori dalla schermata della battle le schede restano sempre
     // aperte (preparazione, ordine segreto, lancio, home…).
     if (screenId !== "screen-battle") sbForceExpand();
+    // Presenza sulle pagine partita: restando sulla partita (o sulla
+    // sua arena) la presenza resta attiva; cambiando schermata si
+    // esce, così le notifiche «è il tuo turno» tornano a partire.
+    try { if (typeof onScreenShownForPresence === "function") onScreenShownForPresence(screenId); } catch(e){}
     window.scrollTo(0,0);
     if (screenId === "screen-home" && typeof updateAccountView === "function") updateAccountView();
   }
@@ -6483,14 +6518,71 @@
     return "Fase finale";
   }
 
+  /* ---------------- Presenza in tempo reale sulle pagine partita ----------------
+     Chi sta guardando una partita (duello o partita di torneo) si
+     annuncia presente su un canale Realtime Presence dedicato a
+     quella partita, con chiave = il proprio id. Chi sta per mandare
+     la notifica «è il tuo turno» controlla prima la presenza sullo
+     stesso canale: se l'avversario è su quella pagina la sta già
+     guardando e la push non parte. La presenza resta attiva finché
+     si resta sulla pagina della partita o sulla sua arena (vedi il
+     richiamo in show()); cambiando schermata si esce dal canale. */
+  var viewPresence = {};
+  function joinViewPresence(kind, id){
+    if (!sb || !sbUser || !id) return;
+    var key = kind + ":" + id;
+    if (viewPresence[key]) return;
+    try {
+      var ch = sb.channel("viewing-" + kind + "-" + id, { config: { presence: { key: sbUser.id } } });
+      viewPresence[key] = ch;
+      ch.subscribe(function(status){
+        if (status === "SUBSCRIBED"){
+          try { ch.track({ user_id: sbUser.id }); } catch(e){}
+        }
+      });
+    } catch(e){}
+  }
+  function leaveAllViewPresence(){
+    if (!viewPresence) return;
+    for (var key in viewPresence){
+      var ch = viewPresence[key];
+      try { ch.untrack(); } catch(e){}
+      if (sb){ try { sb.removeChannel(ch); } catch(e){} }
+    }
+    viewPresence = {};
+  }
+  function onScreenShownForPresence(screenId){
+    if (screenId === "screen-online-match" || screenId === "screen-online-duel" || screenId === "screen-battle") return;
+    leaveAllViewPresence();
+  }
+  function opponentViewing(kind, id, opponentId){
+    if (!viewPresence || !id || !opponentId) return false;
+    var ch = viewPresence[kind + ":" + id];
+    if (!ch) return false;
+    try {
+      var st = ch.presenceState();
+      var lst = st ? st[opponentId] : null;
+      return !!(lst && lst.length);
+    } catch(e){ return false; }
+  }
+
   /* ---------------- Notifiche push «è il tuo turno» ----------------
      La centrale (funzione notify-turn) decide da sola chi deve ricevere
      la notifica e non manda doppioni: qui ci sono solo il pulsante di
-     attivazione e le chiamate di innesco, sempre fire-and-forget. */
+     attivazione e le chiamate di innesco, sempre fire-and-forget.
+     Due regole sulle chiamate legate a una partita:
+     - TEMPISTICA: la notifica scattata da una mossa parte solo a
+       telecronaca dello scontro conclusa (mai al momento del lancio):
+       i punti di innesco sono le callback di fine animazione.
+     - PRESENZA: se l'avversario sta guardando quella partita (è
+       presente sul suo canale Presence) la chiamata non parte.
+     Gli inviti (duello, torneo, club) e gli altri innesci restano
+     invariati: non passano contesto partita e non vengono filtrati. */
   var onlLastNotifyAt = 0;
-  function onlNotifyTurn(tid, throttled){
+  function onlNotifyTurn(tid, throttled, matchCtx){
     try {
       if (!sb || !tid) return;
+      if (matchCtx && matchCtx.matchId && opponentViewing("match", matchCtx.matchId, matchCtx.opponentId)) return;
       if (throttled){
         var now = Date.now();
         if (now - onlLastNotifyAt < 30000) return;
@@ -6507,9 +6599,11 @@
       if (p && p.catch) p.catch(function(){});
     } catch(e){}
   }
-  function onlNotifyDuel(duelId){
+  function onlNotifyDuel(duelId, opponentId){
     try {
       if (!sb || !duelId) return;
+      // Se l'avversario sta guardando questo duello, la push non parte.
+      if (opponentId && opponentViewing("duel", duelId, opponentId)) return;
       var p = sb.functions.invoke("notify-turn", { body: { action: "notify_duel", duel_id: duelId } });
       if (p && p.catch) p.catch(function(){});
     } catch(e){}
@@ -7120,6 +7214,32 @@
     pushRefreshState();
   }
 
+  /* Barra richieste sempre visibile in home (sotto Livello/XP):
+     rispecchia gli stessi conteggi delle sezioni collassate (Sfide,
+     Tornei, Club, partite in attesa della tua mossa) e mostra lo
+     stato «Nessuna richiesta in arrivo» quando il totale è zero.
+     Va richiamata ogni volta che uno dei conteggi sorgente cambia. */
+  function syncHomeBar(){
+    var pairs = [
+      ["count-sfide", "bar-count-sfide"],
+      ["count-inviti", "bar-count-inviti"],
+      ["count-club", "bar-count-club"],
+      ["count-turno", "bar-count-turno"]
+    ];
+    var total = 0;
+    pairs.forEach(function(p){
+      var src = $(p[0]), dst = $(p[1]);
+      if (!dst) return;
+      var v = src ? (parseInt(src.textContent, 10) || 0) : 0;
+      dst.textContent = v;
+      total += v;
+      var item = dst.parentNode;
+      if (item && item.classList) item.classList.toggle("on", v > 0);
+    });
+    var bar = $("home-req-bar");
+    if (bar) bar.classList.toggle("is-empty", total === 0);
+  }
+
   async function refreshAccountCounts(){
     if (!sb || !sbUser || acctCountsBusy) return;
     acctCountsBusy = true;
@@ -7150,6 +7270,7 @@
       });
       $("count-turno").textContent = turn;
     } catch(e){}
+    syncHomeBar();
     acctCountsBusy = false;
   }
 
@@ -7185,6 +7306,7 @@
     renderInviteCards();
     var ci = $("count-inviti");
     if (ci && sbUser) ci.textContent = myInvites.length;
+    syncHomeBar();
   }
 
   function renderInviteCards(){
@@ -7297,6 +7419,16 @@
     openClubsEntry();
   });
   $("row-turno").addEventListener("click", function(){
+    if (acctTurnTid && !acctTurnDuel){ enterOnlineRoom(acctTurnTid); return; }
+    openDuels();
+  });
+  /* Barra richieste sempre visibile in home: ogni voce porta alla
+     stessa destinazione della voce corrispondente nelle sezioni
+     collassate qui sopra. */
+  $("bar-sfide").addEventListener("click", function(){ openDuels(); });
+  $("bar-inviti").addEventListener("click", function(){ renderOnlineMenu(); show("screen-online-menu"); });
+  $("bar-club").addEventListener("click", function(){ openClubsEntry(); });
+  $("bar-turno").addEventListener("click", function(){
     if (acctTurnTid && !acctTurnDuel){ enterOnlineRoom(acctTurnTid); return; }
     openDuels();
   });
@@ -8626,6 +8758,9 @@
     for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === matchId) onlMatch = onlMatches[i];
     onlSeenBattles = onlMatch && onlMatch.battles ? onlMatch.battles.length : 0;
     onlStrat = null; onlStratBattle = -1;
+    // Mi annuncio presente su questa partita: finché la guardo,
+    // l'avversario non mi manda la push «è il tuo turno».
+    joinViewPresence("match", matchId);
     show("screen-online-match");
     renderOnlineMatch();
   }
@@ -8689,7 +8824,7 @@
         if (iAmA) m.deck_a = cloneDeck(deck); else m.deck_b = cloneDeck(deck);
       } catch(e){}
     }
-    onlNotifyTurn(onlTid);
+    onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: iAmA ? m.player_b : m.player_a });
   }
   async function saveMatchOrder(m, iAmA, group, perm){
     var col = iAmA ? "orders_a" : "orders_b";
@@ -8710,7 +8845,7 @@
         localStorage.setItem("ssb_match_orders_" + m.id, JSON.stringify(saved));
       } catch(e){}
     }
-    onlNotifyTurn(onlTid);
+    onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: iAmA ? m.player_b : m.player_a });
   }
   function tpDeckOf(tpRow){
     if (!tpRow) return null;
@@ -8791,11 +8926,14 @@
         for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === onlMatch.id) onlMatches[i] = onlMatch;
       }
       if (finished) await onlAfterMatchFinished(onlMatch);
-      onlNotifyTurn(onlTid);
       onlSeenBattles = battles.length;
       onlResolving = false;
       await onlReloadData();
       onlPlayBattleAnim(battle, onlMatch, function(){
+        // Telecronaca dello scontro conclusa: solo ora parte la
+        // notifica «è il tuo turno» per l'avversario, e solo se non
+        // sta guardando questa partita (controllo presenza).
+        onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: (sbUser && m.player_a === sbUser.id) ? m.player_b : m.player_a });
         show("screen-online-match");
         renderOnlineMatch();
         onlMaybeProgress();
@@ -8974,6 +9112,9 @@
       onlSeenBattles = battles.length;
       main.innerHTML = "<div class=\"wait-box\"><div class=\"pulse\">VS</div><p class=\"hint\">La battle è finita: guarda lo scontro!</p></div>";
       onlPlayBattleAnim(latest0, m, function(){
+        // Ho finito di guardare la telecronaca: se ora tocca
+        // all'avversario, la notifica parte da qui (mai prima).
+        onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: oppId });
         show("screen-online-match");
         renderOnlineMatch();
         onlMaybeProgress();
@@ -9159,7 +9300,12 @@
       } else {
         await onlReloadData();
       }
-      onlNotifyTurn(onlTid);
+      // Niente notifica al momento del lancio quando la mia mossa
+      // completa lo scontro: parte solo a telecronaca conclusa, dalla
+      // callback di fine animazione in onlTryResolve. Se invece
+      // l'avversario non ha ancora lanciato, tocca a lui muovere e la
+      // notifica parte ora (ma non se sta guardando questa partita).
+      if (!opMove) onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: oppId });
       setTimeout(function(){
         renderOnlineMatch();
         if (onlMatch && onlMatch.move_a && onlMatch.move_b) onlTryResolve();
@@ -9514,6 +9660,9 @@
     duelSeenBattles = duelCurrent && duelCurrent.battles ? duelCurrent.battles.length : 0;
     duelStrat = null; duelStratBattle = -1;
     tone(660, 0.1, "square", 0.05);
+    // Mi annuncio presente su questo duello: finché lo guardo,
+    // l'avversario non mi manda la push «è il tuo turno».
+    joinViewPresence("duel", duelId);
     show("screen-online-duel");
     renderDuel();
   }
@@ -9567,7 +9716,7 @@
         if (iAmA) d.deck_a = cloneDeck(deck); else d.deck_b = cloneDeck(deck);
       } catch(e){}
     }
-    onlNotifyDuel(d.id);
+    onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
   }
   async function saveDuelOrder(d, iAmA, group, perm){
     var col = iAmA ? "orders_a" : "orders_b";
@@ -9582,7 +9731,7 @@
     } else {
       if (iAmA) d.orders_a = orders; else d.orders_b = orders;
     }
-    onlNotifyDuel(d.id);
+    onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
   }
   function duelLuckOf(d, side){
     var v = side === 0 ? d.luck_a : d.luck_b;
@@ -9634,11 +9783,14 @@
         duelCurrent = upd.data[0];
         for (var i=0;i<duelList.length;i++) if (duelList[i].id === duelCurrent.id) duelList[i] = duelCurrent;
       }
-      onlNotifyDuel(d.id);
       duelSeenBattles = battles.length;
       duelResolving = false;
       await duelLoadData();
       duelPlayAnim(battle, duelCurrent, function(){
+        // Telecronaca dello scontro conclusa: solo ora parte la
+        // notifica «è il tuo turno» per l'avversario, e solo se non
+        // sta guardando questo duello (controllo presenza).
+        onlNotifyDuel(d.id, (sbUser && d.challenger_id === sbUser.id) ? d.opponent_id : d.challenger_id);
         show("screen-online-duel");
         renderDuel();
       });
@@ -9797,6 +9949,9 @@
       duelSeenBattles = battles.length;
       main.innerHTML = "<div class=\"wait-box\"><div class=\"pulse\">VS</div><p class=\"hint\">La battle è finita: guarda lo scontro!</p></div>";
       duelPlayAnim(latest, d, function(){
+        // Ho finito di guardare la telecronaca: se ora tocca
+        // all'avversario, la notifica parte da qui (mai prima).
+        onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
         show("screen-online-duel");
         renderDuel();
       });
@@ -10026,7 +10181,12 @@
       } else {
         await duelLoadData();
       }
-      onlNotifyDuel(d.id);
+      // Niente notifica al momento del lancio quando la mia mossa
+      // completa lo scontro: parte solo a telecronaca conclusa, dalla
+      // callback di fine animazione in duelTryResolve. Se invece
+      // l'avversario non ha ancora lanciato, tocca a lui muovere e la
+      // notifica parte ora (ma non se sta guardando questo duello).
+      if (!opMove) onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
       setTimeout(function(){
         renderDuel();
         if (duelCurrent && duelCurrent.move_a && duelCurrent.move_b) duelTryResolve();
@@ -10296,6 +10456,7 @@
       b.textContent = n;
       b.style.display = n ? "inline-flex" : "none";
     }
+    syncHomeBar();
   }
   function clubSubscribe(){
     if (clubChannel || !sb || !sbUser) return;
