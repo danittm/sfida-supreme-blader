@@ -359,6 +359,18 @@
   /* Contenuto «Come si gioca» dentro la sua scheda della pila home */
   .rules-content ol,.rules-content ul{ margin:0; padding-left:22px; color:var(--ink); font-size:15.5px; line-height:1.55; }
   .rules-content li{ margin:5px 0; }
+  /* Collegamenti alle pagine di aiuto in fondo a «Come si gioca» */
+  .help-links{ margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .help-link{
+    display:flex; align-items:center; gap:12px; min-height:56px;
+    background:var(--input); border:1px solid var(--line); border-radius:16px;
+    padding:13px 16px; text-decoration:none; color:var(--ink);
+  }
+  .help-link:active{ transform:scale(.99); }
+  .help-link-txt{ flex:1 1 auto; min-width:0; }
+  .help-link .hname{ display:block; font-weight:800; font-size:17.5px; line-height:1.2; color:var(--accent); }
+  .help-link .hdesc{ display:block; color:var(--muted); font-size:13.5px; font-weight:600; line-height:1.4; margin-top:2px; }
+  .help-link .hchev{ flex:0 0 auto; color:var(--accent); font-size:26px; font-weight:700; line-height:1; }
   /* Pila delle sezioni account in home: subito sotto la scheda del
      giocatore, con la stessa logica delle schede modalità. */
   #home-sections{ margin-top:2px; }
@@ -1910,6 +1922,22 @@
       </table>
       <div class="triangle" aria-label="Chi batte chi">
         <span>Attacco</span><span class="arr">batte →</span><span>Stamina</span><span class="arr">batte →</span><span>Difesa</span><span class="arr">batte →</span><span>Attacco</span>
+      </div>
+      <div class="help-links">
+        <a class="help-link" href="inizia.html" target="_blank" rel="noopener">
+          <span class="help-link-txt">
+            <span class="hname">Guida veloce</span>
+            <span class="hdesc">Per iniziare in pochi passi: crea le tue combo e gioca la prima sfida.</span>
+          </span>
+          <span class="hchev" aria-hidden="true">›</span>
+        </a>
+        <a class="help-link" href="wiki.html" target="_blank" rel="noopener">
+          <span class="help-link-txt">
+            <span class="hname">Wiki completa</span>
+            <span class="hdesc">Regole e dettagli completi: finish, punti, combo, Lega, tornei e club.</span>
+          </span>
+          <span class="hchev" aria-hidden="true">›</span>
+        </a>
       </div>
           </div>
         </div>
