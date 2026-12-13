@@ -96,6 +96,38 @@ try {
   ok("lo sfidato registra la mossa", await conSb(u1.page, "const r = await sb.from('duels').update({ move_b: { launch: 0.8 } }).eq('id', arg).select(); return !!(r.data && r.data.length);", duel));
   ok("lo sfidante non può fingersi un altro", await conSb(u2.page, "const r = await sb.from('duels').insert({ challenger_id: arg, opponent_id: me, challenger_name: 'x', opponent_name: 'y', challenger_username: 'x', opponent_username: 'y' }).select(); return !!r.error;", id1));
 
+  // Canali in tempo reale privati (come li apre il gioco)
+  const rtAscolto = u1.page.evaluate(async ({ duel, key }) => {
+    const sb = window.supabase.createClient("http://127.0.0.1:54321", key);
+    const esito = { stato: [], evento: false };
+    await sb.auth.getSession(); await sb.realtime.setAuth();
+    await new Promise((res) => {
+      const ch = sb.channel("duels-prova", { config: { private: true } })
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "duels", filter: "id=eq." + duel }, () => { esito.evento = true; })
+        .subscribe((st) => { esito.stato.push(st); });
+      setTimeout(res, 6000);
+    });
+    await sb.removeAllChannels();
+    return esito;
+  }, { duel, key: await u1.page.evaluate(() => (document.documentElement.innerHTML.match(/SB_ANON = "(eyJ[^"]+)";\s*\n\s*}/) || [])[1]) });
+  await sleep(2500);
+  await conSb(u2.page, "await sb.from('duels').update({ move_a: { launch: 0.6 } }).eq('id', arg);", duel);
+  const rt = await rtAscolto;
+  ok("canale privato: chi ha fatto login entra", rt.stato.includes("SUBSCRIBED"), JSON.stringify(rt.stato));
+  ok("canale privato: arriva l'aggiornamento del duello", rt.evento);
+  const pres = await conSb(u1.page, `
+    const ch = sb.channel("viewing-duel-" + arg, { config: { private: true, presence: { key: me } } });
+    const r = await new Promise((res) => { ch.subscribe(async (st) => { if (st === "SUBSCRIBED") res(await ch.track({ user_id: me })); else if (st !== "CLOSED") res(st); }); setTimeout(() => res("timeout"), 6000); });
+    await sb.removeChannel(ch); return r;`, duel);
+  ok("presenza 'sta guardando' con login", pres === "ok", pres);
+  const anon = await u1.page.evaluate(async () => {
+    const key = (document.documentElement.innerHTML.match(/SB_ANON = "(eyJ[^"]+)";\s*\n\s*}/) || [])[1];
+    const sb = window.supabase.createClient("http://127.0.0.1:54321", key, { auth: { persistSession: false, storageKey: "anonimo-prova" } });
+    const st = await new Promise((res) => { sb.channel("viewing-duel-x", { config: { private: true, presence: { key: "finto" } } }).subscribe((s) => { if (s !== "CLOSED") res(s); }); setTimeout(() => res("timeout"), 6000); });
+    await sb.removeAllChannels(); return st;
+  });
+  ok("senza login non si entra nei canali privati", anon !== "SUBSCRIBED", anon);
+
   // Club: crea, invita, entra, esce
   const club = await conSb(u1.page, "const r = await sb.from('clubs').insert({ name: 'Club prova', owner_id: me }).select(); const c = r.data && r.data[0]; if (c) await sb.from('club_members').insert({ club_id: c.id, profile_id: me, role: 'owner' }); return c && c.id;");
   ok("club creato", !!club);

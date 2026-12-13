@@ -7817,7 +7817,7 @@
     var key = kind + ":" + id;
     if (viewPresence[key]) return;
     try {
-      var ch = sb.channel("viewing-" + kind + "-" + id, { config: { presence: { key: sbUser.id } } });
+      var ch = sb.channel("viewing-" + kind + "-" + id, { config: { private: true, presence: { key: sbUser.id } } });
       viewPresence[key] = ch;
       ch.subscribe(function(status){
         if (status === "SUBSCRIBED"){
@@ -9515,7 +9515,7 @@
     onlUnsubscribe();
     if (!sb || !onlTid) return;
     try {
-      onlChannel = sb.channel("onl-room-" + onlTid)
+      onlChannel = sb.channel("onl-room-" + onlTid, { config: { private: true } })
         .on("postgres_changes", { event: "*", schema: "public", table: "tournaments", filter: "id=eq." + onlTid }, onlScheduleReload)
         .on("postgres_changes", { event: "*", schema: "public", table: "tournament_players", filter: "tournament_id=eq." + onlTid }, onlScheduleReload)
         .on("postgres_changes", { event: "*", schema: "public", table: "matches", filter: "tournament_id=eq." + onlTid }, onlScheduleReload)
@@ -10834,7 +10834,7 @@
     duelChannel = null;
     if (!sb || !sbUser) return;
     try {
-      duelChannel = sb.channel("duels-" + sbUser.id)
+      duelChannel = sb.channel("duels-" + sbUser.id, { config: { private: true } })
         .on("postgres_changes", { event: "*", schema: "public", table: "duels", filter: "challenger_id=eq." + sbUser.id }, duelScheduleReload)
         .on("postgres_changes", { event: "*", schema: "public", table: "duels", filter: "opponent_id=eq." + sbUser.id }, duelScheduleReload)
         .subscribe();
@@ -11959,7 +11959,7 @@
   function clubSubscribe(){
     if (clubChannel || !sb || !sbUser) return;
     try {
-      clubChannel = sb.channel("club-invites-" + sbUser.id)
+      clubChannel = sb.channel("club-invites-" + sbUser.id, { config: { private: true } })
         .on("postgres_changes", { event: "*", schema: "public", table: "club_invites", filter: "to_profile=eq." + sbUser.id }, clubScheduleReload)
         .subscribe();
     } catch(e){ clubChannel = null; }
