@@ -130,6 +130,23 @@
   .pip{ width:16px; height:6px; border-radius:3px; background:var(--line); }
   .sb-score{ font-weight:800; font-size:46px; line-height:1; white-space:nowrap; letter-spacing:-.01em; }
   .sb-round{ font-size:11px; font-weight:700; color:var(--accent); margin-top:5px; max-width:170px; line-height:1.3; }
+  /* Pulsante speaker della telecronaca: quando la telecronaca di
+     fine battle si chiude, collassa in questo pulsante tondo al
+     centro della fascia punteggio, sotto i nomi dei due giocatori,
+     con un segnapunti a destra e uno a sinistra. Toccandolo la
+     telecronaca dell'ultima battle si rivede in sovraimpressione. */
+  .sb-speaker{
+    width:48px; height:48px; border-radius:50%; margin:1px auto 0;
+    border:1px solid var(--line); background:var(--panel); color:var(--accent);
+    box-shadow:0 4px 14px rgba(0,0,0,.20);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    padding:0; -webkit-tap-highlight-color:transparent;
+  }
+  .sb-speaker svg{ width:25px; height:25px; display:block; }
+  .sb-speaker:active{ transform:scale(.93); }
+  .sb-speaker.pop-in{ animation:spkIn .45s ease; }
+  @keyframes spkIn{ 0%{ transform:scale(.4); opacity:0; } 60%{ transform:scale(1.12); opacity:1; } 100%{ transform:scale(1); opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .sb-speaker.pop-in{ animation:none; } .sb-speaker:active{ transform:none; } }
   /* ---------- Striscia compatta durante la battle ----------
      Quando la battle parte, schede e fascia punteggio collassano e
      resta solo questa striscia: avatar, nome breve, indicatore della
@@ -492,6 +509,9 @@
     margin-top:14px; background:var(--panel); border:1px solid var(--line);
     border-radius:20px; box-shadow:var(--shadow); padding:14px 16px 16px; text-align:left;
   }
+  /* A battle finita la telecronaca collassa: il riquadro sparisce e
+     resta solo il pulsante speaker nella fascia punteggio. */
+  .telecronaca.tc-collapsed{ display:none; }
   .tc-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
   .tc-live{
     display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:12px; letter-spacing:.06em;
@@ -533,6 +553,16 @@
   .breakdown td:last-child,.breakdown th:last-child{ text-align:right; }
   .breakdown .win-row td{ font-weight:700; }
   .round-result .btn{ margin-top:16px; }
+  /* Spiegazione del calcolo dietro «(*)»: tabella del round e testo
+     esplicativo stanno nascosti; in basso resta solo il piccolo
+     pulsante «(*)» che li apre e li richiude. */
+  .rr-details-toggle{ text-align:center; margin-top:12px; }
+  .rr-star{
+    background:none; border:0; color:var(--muted); font-family:inherit;
+    font-size:16px; font-weight:700; cursor:pointer; padding:10px 16px; min-height:44px;
+  }
+  .rr-star:active{ transform:scale(.94); }
+  .rr-details{ margin-top:2px; }
 
   /* ---------- Hub / standings ---------- */
   .match-list{ display:flex; flex-direction:column; gap:10px; margin:18px 0; }
@@ -1726,7 +1756,8 @@
         <div class="pips" id="pips-0"></div>
       </div>
       <div class="sb-band-mid">
-        <div class="sb-sep" aria-hidden="true">–</div>
+        <div class="sb-sep" id="sb-sep" aria-hidden="true">–</div>
+        <button class="sb-speaker" id="sb-speaker" type="button" style="display:none" aria-label="Rivedi la telecronaca dell'ultima battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
         <div class="sb-round" id="round-label">Primo a 4</div>
       </div>
       <div class="sb-side right">
@@ -2488,7 +2519,7 @@
       <canvas id="arena" width="920" height="920" aria-label="Arena con le due trottole che si scontrano"></canvas>
     </div>
 
-    <div class="telecronaca" aria-label="Telecronaca della battle">
+    <div class="telecronaca" id="tc-box" aria-label="Telecronaca della battle">
       <div class="tc-head"><span class="tc-live"><span class="tc-dot" aria-hidden="true"></span>IN DIRETTA</span><span class="tc-title">Telecronaca</span></div>
       <div class="tc-feed" id="tc-feed">
         <div class="tc-line tc-current" id="commentary" aria-live="polite">Le trottole entrano nell'arena…</div>
@@ -2500,16 +2531,20 @@
         <div class="ko" id="rr-ko" style="display:none">Finish</div>
         <h2 id="rr-title">Battle finita!</h2>
         <div class="pts" id="rr-pts"></div>
-        <p class="quote" id="rr-quote"></p>
       </div>
-      <table class="breakdown" aria-label="Dettaglio del round">
-        <thead><tr><th>Giocatore</th><th>Combo</th><th>Lancio</th><th>Prestazione</th></tr></thead>
-        <tbody id="breakdown-body"></tbody>
-      </table>
-      <p class="explain-line" id="rr-explain"></p>
       <button class="btn" id="btn-next" type="button">Prossimo round</button>
       <button class="btn" id="btn-online-battle-continue" type="button" style="display:none">Continua</button>
       <button class="btn" id="btn-battle-home" type="button">Torna alla home</button>
+      <div class="rr-details-toggle">
+        <button class="rr-star" id="btn-rr-details" type="button" aria-expanded="false" aria-controls="rr-details" aria-label="Mostra o nascondi la spiegazione del calcolo della battle">(*)</button>
+      </div>
+      <div class="rr-details" id="rr-details" hidden>
+        <table class="breakdown" aria-label="Dettaglio del round">
+          <thead><tr><th>Giocatore</th><th>Combo</th><th>Lancio</th><th>Prestazione</th></tr></thead>
+          <tbody id="breakdown-body"></tbody>
+        </table>
+        <p class="explain-line" id="rr-explain"></p>
+      </div>
     </div>
   </section>
 
@@ -3256,7 +3291,7 @@
     <div class="tc-ov-finish" id="tc-ov-finish">Finish!</div>
     <p class="tc-ov-quote" id="tc-ov-quote"></p>
     <div class="tc-ov-lines" id="tc-ov-lines"></div>
-    <div class="tc-ov-tap">Tocca per continuare</div>
+    <div class="tc-ov-tap" id="tc-ov-tap">Tocca per continuare</div>
   </div>
 </div>
 
@@ -3275,7 +3310,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.2";
+  var APP_VERSION = "2.3";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -3745,6 +3780,7 @@
       wizStep: 0,
       titleText: opts.title || "Costruisci le tue combo",
       legaNav: !!opts.legaNav,
+      saveLabel: opts.saveLabel || null,
       onSave: opts.onSave || null,
       onCancel: opts.onCancel || null
     };
@@ -4096,7 +4132,7 @@
     var note = document.createElement("p");
     note.className = "hint";
     note.style.cssText = "text-align:left;margin:10px 0 0";
-    note.textContent = "Con «Salva» salvi tutto il deck così com'è, anche con una combo da sistemare: il controllo si fa quando la partita sta per iniziare. Con «Indietro» torni ai passi per ritoccare i pezzi.";
+    note.textContent = "Con «" + (deckEdit.saveLabel || "Salva") + "» salvi tutto il deck così com'è, anche con una combo da sistemare: il controllo si fa quando la partita sta per iniziare. Con «Indietro» torni ai passi per ritoccare i pezzi.";
     box.appendChild(note);
     return box;
   }
@@ -4145,8 +4181,10 @@
       var save = document.createElement("button");
       save.type = "button";
       save.className = "btn";
-      save.textContent = "Salva";
-      save.setAttribute("aria-label", "Salva tutto il deck con le combo così come sono");
+      save.textContent = deckEdit.saveLabel || "Salva";
+      save.setAttribute("aria-label", deckEdit.saveLabel
+        ? deckEdit.saveLabel + " (salva tutto il deck con le combo così come sono)"
+        : "Salva tutto il deck con le combo così come sono");
       save.addEventListener("click", function(){ saveDeckEdit(); });
       bar.appendChild(save);
     }
@@ -4198,7 +4236,13 @@
     // ripetute) si fa quando si sta per giocare. Qui resta solo un
     // piccolo riepilogo: quante combo sono pronte, quante da sistemare.
     var saveBtn = $("btn-deck-save");
-    if (saveBtn) saveBtn.disabled = false;
+    if (saveBtn){
+      saveBtn.disabled = false;
+      // Nel flusso di partita contro il computer il pulsante dice
+      // dove porta («Scegli l'ordine di lancio»); altrove resta
+      // «Salva le combo».
+      saveBtn.textContent = deckEdit.saveLabel || "Salva le combo";
+    }
     var sumEl = $("deck-summary");
     if (sumEl){
       var readyN = deckReadyCount(deckEdit.deck), fixN = 3 - readyN;
@@ -4238,7 +4282,7 @@
   /* ---------------- Schermata ordine (1-2-3 in segreto) ---------------- */
   var orderEdit = null; // { deck, picks, onDone }
   function openOrderPicker(opts){
-    orderEdit = { deck: opts.deck, picks: [], onDone: opts.onDone, onBack: opts.onBack || null };
+    orderEdit = { deck: opts.deck, picks: [], onDone: opts.onDone, onBack: opts.onBack || null, confirmLabel: opts.confirmLabel || null };
     $("order-over").textContent = opts.over || "Ordine segreto";
     $("order-title").textContent = opts.title || "In che ordine lanci?";
     if (opts.hint) $("order-hint").textContent = opts.hint;
@@ -4266,7 +4310,9 @@
       });
       list.appendChild(b);
     });
-    $("btn-order-confirm").disabled = orderEdit.picks.length !== 3;
+    var ocBtn = $("btn-order-confirm");
+    ocBtn.disabled = orderEdit.picks.length !== 3;
+    ocBtn.textContent = orderEdit.confirmLabel || "Conferma l'ordine";
   }
   function esc2(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -4795,6 +4841,11 @@
       orders: [[], []],
       beys: [null, null]
     };
+    // Nuova partita: niente replay pendente dalla partita prima —
+    // il pulsante speaker parte nascosto e il separatore al suo
+    // posto, finché la prima battle non finisce.
+    lastTcReplay = null;
+    tcRestoreBox();
     renderScoreboard();
     // A ogni sfida si può cambiare deck: prima della partita ognuno
     // costruisce o conferma il suo, in segreto. Dalla schermata «Passa
@@ -4836,6 +4887,12 @@
         (deckStorageGet("ssb_deck_slot" + match.sides[side]) || deckStorageGet("ssb_my_deck"));
     }
     function showPassScreen(){
+      // Contro il computer l'avversario non è sullo stesso
+      // dispositivo: niente schermata «Passa il telefono», si va
+      // dritti alla visualizzazione del deck, che fa da conferma
+      // grafica con tutte le info. La schermata di privacy resta
+      // solo per il gioco sullo stesso telefono.
+      if (match.vsCpu){ openPrepEditor(); return; }
       showPass(side,
         match.label + " · Prima della partita tocca a " + p.name + " costruire o confermare le sue 3 combo.",
         "Pronti",
@@ -4849,6 +4906,9 @@
       openDeckBuilder({
         over: match.label + " · Combo",
         title: "Le combo di " + p.name,
+        // Contro il computer il pulsante che conferma il deck porta
+        // alla scelta dell'ordine: si chiama come la sua azione.
+        saveLabel: match.vsCpu ? "Scegli l'ordine di lancio" : null,
         deck: savedDeck(),
         onSave: function(d){
           p.deck = cloneDeck(d);
@@ -4862,6 +4922,15 @@
           done();
         },
         onCancel: function(){
+          // Contro il computer l'editor del deck è la prima
+          // schermata del flusso (niente «Passa il telefono» prima):
+          // annullare significa non giocare e tornare alla schermata
+          // da cui la sfida era partita.
+          if (match.vsCpu){
+            if (matchOriginScreen === "screen-hub") renderHub();
+            show(matchOriginScreen || "screen-home");
+            return;
+          }
           var fb = savedDeck();
           if (fb && !validateDeck(fb)){
             p.deck = cloneDeck(fb);
@@ -5136,18 +5205,28 @@
       openOrderPicker({
         over: (reshuffle ? "Reshuffle" : "Ordine segreto") + " · Battle " + (group * 3 + 1) + "-" + (group * 3 + 3),
         title: reshuffle ? "Reshuffle: riordina le combo" : "In che ordine lanci?",
-        hint: "Tocca le combo di " + p.name + " nell'ordine in cui vuoi lanciarle (1, 2, 3). L'avversario non deve vedere!",
+        hint: "Tocca le combo di " + p.name + " nell'ordine in cui vuoi lanciarle (1, 2, 3)." + (match.vsCpu ? "" : " L'avversario non deve vedere!"),
         deck: (p.deck && !validateDeck(p.deck)) ? p.deck : defaultDeck(),
+        // Contro il computer la conferma dell'ordine fa partire la
+        // partita: il pulsante si chiama «Gioca», non «Pronti».
+        confirmLabel: match.vsCpu ? "Gioca" : null,
         onDone: function(perm){
           match.orders[side][group] = perm;
           done();
         },
         onBack: function(){
-          showPass(side, passHint, "Pronti", askOrder, onBack);
+          // Contro il computer niente schermata «Passa il
+          // telefono» nemmeno tornando indietro: si segue la stessa
+          // catena dei passi del flusso.
+          if (match.vsCpu){ if (onBack) onBack(); else askOrder(); }
+          else showPass(side, passHint, "Pronti", askOrder, onBack);
         }
       });
     }
-    showPass(side, passHint, "Pronti", askOrder, onBack);
+    // Contro il computer si va dritti alla scelta dell'ordine: la
+    // schermata «Passa il telefono» resta solo sullo stesso telefono.
+    if (match.vsCpu) askOrder();
+    else showPass(side, passHint, "Pronti", askOrder, onBack);
   }
 
   /* ---------------- Lancio ---------------- */
@@ -5168,6 +5247,13 @@
     match.current = side;
     var p = sidePlayer(side);
     var bst = beyStats(currentBey(side));
+    // Contro il computer niente schermata «Passa il telefono» prima
+    // del lancio: confermato l'ordine con «Gioca», la partita è
+    // partita e si va dritti al conto alla rovescia.
+    if (match.vsCpu){
+      runCountdown(function(){ showLaunch(side); });
+      return;
+    }
     // Passo precedente: solo alla prima battle di ogni gruppo di 3,
     // quando l'ordine segreto è appena stato scelto, «‹ Indietro»
     // torna a sceglierlo (startRound azzera lanci e ordini del gruppo).
@@ -5346,6 +5432,12 @@
   function tcReset(){
     tcHistory = [];
     tcCurrent = "";
+    // Nuova battle: il riquadro della telecronaca torna vivo, il
+    // pulsante speaker si nasconde (torna il separatore tra i due
+    // segnapunti) e i dettagli «(*)» del risultato precedente
+    // tornano chiusi.
+    tcRestoreBox();
+    setRrDetails(false);
   }
   /* Apertura di ogni battle: presentazione delle combo, riepilogo dei
      lanci e partenza — in quest'ordine, come in una vera telecronaca. */
@@ -5371,17 +5463,23 @@
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     tcSay(announce);
     if (quote) tcSay(quote);
-    var ov = $("tc-overlay");
-    if (!ov){
-      setTimeout(function(){ sbExpandAfterBattle(); if (applyScore) applyScore(); }, reduced ? 200 : 750);
-      setTimeout(function(){ if (showResult) showResult(); }, reduced ? 450 : 1450);
-      return;
-    }
     // Frasi chiave: le ultime battute della cronaca prima del finish.
+    // La battle appena finita resta richiamabile dal pulsante
+    // speaker: quando la telecronaca si chiude, collassa in quel
+    // pulsante e il testo non viene ripetuto nel riepilogo sotto.
     var keyLines = [];
     for (var i = tcHistory.length - 1; i >= 0 && keyLines.length < 2; i--){
       if (tcHistory[i] && tcHistory[i] !== announce) keyLines.unshift(tcHistory[i]);
     }
+    lastTcReplay = { finish: announce, quote: quote || "", lines: keyLines.slice() };
+    var ov = $("tc-overlay");
+    if (!ov){
+      setTimeout(function(){ sbExpandAfterBattle(); tcCollapseToSpeaker(); if (applyScore) applyScore(); }, reduced ? 200 : 750);
+      setTimeout(function(){ if (showResult) showResult(); }, reduced ? 450 : 1450);
+      return;
+    }
+    var tapEl = $("tc-ov-tap");
+    if (tapEl) tapEl.textContent = "Tocca per continuare";
     $("tc-ov-finish").textContent = announce;
     $("tc-ov-quote").textContent = quote || "";
     $("tc-ov-quote").style.display = quote ? "" : "none";
@@ -5405,8 +5503,10 @@
       ov.classList.remove("show");
       ov.setAttribute("aria-hidden", "true");
       // La battle è finita e il punteggio sta per aggiornarsi con la
-      // sua animazione: le schede giocatore si riaprono complete.
+      // sua animazione: le schede giocatore si riaprono complete e
+      // la telecronaca collassa nel pulsante speaker.
       sbExpandAfterBattle();
+      tcCollapseToSpeaker();
       if (applyScore) applyScore();
       setTimeout(function(){ if (showResult) showResult(); }, reduced ? 150 : 550);
     };
@@ -5420,6 +5520,101 @@
     if (!ov) return;
     ov.addEventListener("click", function(){
       if (tcOvProceed) tcOvProceed();
+    });
+  })();
+
+  /* ---------- Telecronaca richiamabile: il pulsante speaker ----------
+     Quando la telecronaca di fine battle si chiude, il riquadro
+     sotto l'arena collassa e nella fascia punteggio — al centro,
+     sotto i nomi dei due giocatori, tra il segnapunti di sinistra e
+     quello di destra — resta solo un pulsante tondo con lo speaker:
+     toccandolo, la telecronaca dell'ultima battle si rivede in
+     sovraimpressione, senza toccare punteggi né partita. Alla
+     battle successiva (tcReset) il riquadro torna vivo e il
+     pulsante sparisce. */
+  var lastTcReplay = null;
+  function tcCollapseToSpeaker(){
+    var box = $("tc-box");
+    if (box) box.classList.add("tc-collapsed");
+    var sep = $("sb-sep");
+    if (sep) sep.style.display = "none";
+    var spk = $("sb-speaker");
+    if (spk && lastTcReplay){
+      spk.style.display = "flex";
+      spk.classList.remove("pop-in"); void spk.offsetWidth; spk.classList.add("pop-in");
+    }
+  }
+  function tcRestoreBox(){
+    var box = $("tc-box");
+    if (box) box.classList.remove("tc-collapsed");
+    var spk = $("sb-speaker");
+    if (spk) spk.style.display = "none";
+    var sep = $("sb-sep");
+    if (sep) sep.style.display = "";
+  }
+  function showTcReplay(){
+    if (!lastTcReplay) return;
+    var ov = $("tc-overlay");
+    if (!ov) return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("tc-ov-finish").textContent = lastTcReplay.finish;
+    $("tc-ov-quote").textContent = lastTcReplay.quote;
+    $("tc-ov-quote").style.display = lastTcReplay.quote ? "" : "none";
+    var tapEl = $("tc-ov-tap");
+    if (tapEl) tapEl.textContent = "Tocca per chiudere";
+    var ll = $("tc-ov-lines");
+    ll.innerHTML = "";
+    lastTcReplay.lines.forEach(function(l){
+      var d = document.createElement("div");
+      d.className = "tc-ov-line";
+      d.textContent = l;
+      ll.appendChild(d);
+    });
+    var seq = ++tcOvSeq;
+    ov.classList.add("show");
+    ov.setAttribute("aria-hidden", "false");
+    var proceeded = false;
+    var close = function(){
+      if (proceeded || seq !== tcOvSeq) return;
+      proceeded = true;
+      if (tcOvTimer){ clearTimeout(tcOvTimer); tcOvTimer = null; }
+      tcOvProceed = null;
+      ov.classList.remove("show");
+      ov.setAttribute("aria-hidden", "true");
+    };
+    tcOvProceed = close;
+    tcOvTimer = setTimeout(close, reduced ? 3000 : 7000);
+    tone(700, 0.07, "square", 0.04);
+  }
+  (function(){
+    var spk = $("sb-speaker");
+    if (!spk) return;
+    spk.addEventListener("click", function(e){
+      // Non deve far scattare il tocco sulla scoreboard (che durante
+      // la battle apre/chiude le schede giocatore).
+      e.stopPropagation();
+      showTcReplay();
+    });
+  })();
+
+  /* ---------- Spiegazione del calcolo dietro «(*)» ----------
+     A fine battle si vedono solo tipo di vittoria, nome del
+     vincitore e punteggio guadagnato (più speaker e segnapunti):
+     tabella del round e spiegazione del calcolo stanno nascosti e
+     si aprono — e si richiudono — dal piccolo «(*)» in basso. */
+  function setRrDetails(open){
+    var d = $("rr-details"), b = $("btn-rr-details");
+    if (!d || !b) return;
+    d.hidden = !open;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  (function(){
+    var b = $("btn-rr-details");
+    if (!b) return;
+    b.addEventListener("click", function(){
+      var d = $("rr-details");
+      setRrDetails(!!(d && d.hidden));
+      tone(700, 0.06, "square", 0.03);
     });
   })();
   /* Punteggio PRIMA di una battle già registrata (arene online): dai
@@ -5511,7 +5706,6 @@
         $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
           " · Punteggio " + match.scores[0] + " – " + match.scores[1];
       }
-      $("rr-quote").textContent = quote;
 
       var rows = "";
       for (var s=0;s<2;s++){
@@ -10303,7 +10497,6 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        $("rr-quote").textContent = quote;
         var rows = "";
         for (var s2=0;s2<2;s2++){
           var bst4 = beyStats(match.beys[s2]);
@@ -11147,7 +11340,6 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        $("rr-quote").textContent = quote;
         var rows = "";
         for (var s2=0;s2<2;s2++){
           var bst4 = beyStats(match.beys[s2]);
