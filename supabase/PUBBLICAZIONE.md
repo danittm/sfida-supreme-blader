@@ -61,6 +61,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 | 13/12/2026 | Tattica di lancio (inclinazione e direzione), anello che accelera in 1,5 s: funzione `gioca` e sito (versione 2.6). Nessuna modifica al database: la tattica sta nei JSON di mossa e battle | funzione senza login → 401; prova anello sul sito online |
 | 13/12/2026 | Guida passo passo (sito `c542499`, versione 2.7) | prova guida da ospite sul sito online 23/23 |
 | 13/12/2026 | Notifiche che portano alla schermata giusta (funzione `notify-turn` con `?apri=…`, `sw.js`), inviti prima di «crea» nelle pagine Duelli, Tornei e Club (versione 2.8) | funzione senza login → 401; sito online senza errori |
+| 13/12/2026 | Correzioni grafiche: selezioni nel colore Lega, focus visibile sui select, guida «Gioca!» a punti, indice Wiki a una colonna sotto 400px, tolto CSS delle vecchie pile (versione 2.9) | sito online senza errori |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una

@@ -2,7 +2,7 @@
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 
-**Stato:** versione 2.8, 13/12/2026.
+**Stato:** versione 2.9, 13/12/2026.
 
 Questo file descrive solo grafica, layout e flussi visivi già concordati con Daniele.
 Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
@@ -27,6 +27,10 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - Il colore della Lega del giocatore tinge sfondo e parti salienti di tutta l'app (chiaro e
   dark mode). L'appartenenza a una Lega è sempre visibile con un **anello nel colore della
   Lega** attorno all'immagine profilo, anche in Home, Profilo, partite, club, ricerche e inviti.
+- Anche i fondi e gli aloni delle selezioni (parti, opzioni, avatar, riquadri informativi)
+  sono tinte di `--accent` (`color-mix`), mai un azzurro fisso. Le tinte blu fisse restano
+  solo dove indicano proprio la Lega Stamina.
+- **Focus da tastiera** sempre visibile: campi e select mostrano bordo + anello nel colore Lega.
 - Gli stessi colori tornano nella ragnatela delle combo: lettere, valori e vertici colorati
   per natura (A rosso, D verde, S blu).
 - Nomi mostrati originali, id interni invariati:
