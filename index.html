@@ -204,6 +204,7 @@
   .btn + .btn{ margin-top:10px; }
   .hint{ color:var(--muted); font-size:15px; line-height:1.45; text-align:center; }
   .audio-row{ display:flex; justify-content:flex-end; margin-top:10px; }
+  .app-version{ color:var(--muted); font-size:12px; font-weight:600; text-align:center; margin:18px 0 4px; }
   .audio-btn{
     background:var(--panel); border:1px solid var(--line); color:var(--muted);
     border-radius:999px; padding:8px 14px; font-family:inherit;
@@ -1350,6 +1351,7 @@
     <div class="audio-row">
       <button class="audio-btn" id="btn-audio" type="button" aria-pressed="true">Audio: ON</button>
     </div>
+    <p class="app-version"></p>
   </section>
 
   <!-- PROFILO: PERSONALIZZAZIONI DELL'ACCOUNT -->
@@ -1450,6 +1452,7 @@
       <button class="btn ghost" id="btn-account-logout" type="button">Esci</button>
       <button class="btn ghost" id="btn-profile-back" type="button">Indietro</button>
     </div>
+    <p class="app-version"></p>
   </section>
 
   <!-- SFIDA RAPIDA: SCELTA -->
@@ -2368,6 +2371,15 @@
 <script>
 (function(){
   "use strict";
+
+  /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
+     basta cambiare questo valore: compare in fondo alla home e in fondo
+     alla schermata Profilo (elementi .app-version). */
+  var APP_VERSION = "1.1";
+  (function(){
+    var els = document.querySelectorAll(".app-version");
+    for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
+  })();
 
   var TYPES = {
     attacco:    { name:"Attacco",    top:"Supernova", art:"la", beats:"resistenza", color:"#ff5a3c" },
