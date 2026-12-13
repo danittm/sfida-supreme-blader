@@ -2923,6 +2923,7 @@
       </div>
     </div>
     <div id="onl-match-board"></div>
+    <div class="msg" id="onl-play-msg" role="status"></div>
     <div id="onl-match-main"></div>
     <div id="onl-match-history"></div>
     <div id="onl-match-stats"></div>
@@ -3022,6 +3023,7 @@
       </div>
     </div>
     <div id="duel-board"></div>
+    <div class="msg" id="duel-play-msg" role="status"></div>
     <div id="duel-main"></div>
     <div id="duel-history"></div>
     <div id="duel-stats"></div>
@@ -10293,7 +10295,7 @@
 
   /* ---------------- Partita a distanza ---------------- */
   function openOnlineMatch(matchId){
-    onlMatchId = matchId; onlLaunching = false;
+    onlMatchId = matchId; onlLaunching = false; onlMsg("onl-play-msg", "", false);
     onlMatch = null;
     for (var i=0;i<onlMatches.length;i++) if (onlMatches[i].id === matchId) onlMatch = onlMatches[i];
     onlSeenBattles = onlMatch && onlMatch.battles ? onlMatch.battles.length : 0;
@@ -10357,6 +10359,7 @@
   }
   async function saveMatchOrder(m, iAmA, group, perm){
     var r = await giocaServer("partita", m.id, { azione: "ordine", gruppo: group, perm: perm });
+    onlMsg("onl-play-msg", r.error ? "Non sono riuscito a salvare l'ordine (" + r.error + "): riprova tra un momento." : "", false);
     if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
     onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: iAmA ? m.player_b : m.player_a });
   }
@@ -10761,6 +10764,7 @@
       // fortuna e battle le calcola il server.
       var r = await giocaServer("partita", m.id, { azione: "mossa", pos: result.pos });
       onlLaunching = false;
+      onlMsg("onl-play-msg", r.error ? "Il lancio non è stato registrato (" + r.error + "): riprova." : "", false);
       onlStrat = null;
       if (r.battle){ await onlShowResolved(r, m); return; }
       if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
@@ -11137,7 +11141,7 @@
   /* ---------------- Arena del duello ---------------- */
   function openDuel(duelId){
     duelCurrentId = duelId;
-    dLaunching = false;
+    dLaunching = false; onlMsg("duel-play-msg", "", false);
     duelCurrent = null;
     for (var i=0;i<duelList.length;i++) if (duelList[i].id === duelId) duelCurrent = duelList[i];
     duelSeenBattles = duelCurrent && duelCurrent.battles ? duelCurrent.battles.length : 0;
@@ -11191,6 +11195,7 @@
   }
   async function saveDuelOrder(d, iAmA, group, perm){
     var r = await giocaServer("duello", d.id, { azione: "ordine", gruppo: group, perm: perm });
+    onlMsg("duel-play-msg", r.error ? "Non sono riuscito a salvare l'ordine (" + r.error + "): riprova tra un momento." : "", false);
     if (r.riga) duelSetRow(r.riga); else await duelLoadData();
     onlNotifyDuel(d.id, iAmA ? d.opponent_id : d.challenger_id);
   }
@@ -11611,6 +11616,7 @@
       // fortuna e battle le calcola il server.
       var r = await giocaServer("duello", d.id, { azione: "mossa", pos: result.pos });
       dLaunching = false;
+      onlMsg("duel-play-msg", r.error ? "Il lancio non è stato registrato (" + r.error + "): riprova." : "", false);
       duelStrat = null;
       if (r.battle){ await duelShowResolved(r, d); return; }
       if (r.riga) duelSetRow(r.riga); else await duelLoadData();
