@@ -1637,6 +1637,56 @@
   .nav-btn:active{ transform:scale(.97); }
   .nav-btn .nav-arr{ color:var(--accent); font-size:19px; line-height:1; font-weight:800; }
   .nav-btn svg{ width:16px; height:16px; flex:0 0 16px; display:block; }
+
+  /* ---------- Pacchetto «sezioni a schede»: elementi nuovi ----------
+     Pulsante «+» in alto a destra (creazione torneo/club), scelta
+     della difficoltà del computer, riepilogo del deck con rimando
+     all'editor e sotto-tab dei tornei in corso. */
+  .plus-btn{
+    flex:0 0 auto; width:48px; height:48px; margin-top:2px; border-radius:50%;
+    border:0; background:var(--accent-solid, var(--accent)); color:#fff;
+    font-family:inherit; font-size:30px; font-weight:800; line-height:1;
+    cursor:pointer; box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .plus-btn:active{ transform:scale(.94); }
+  .diff-picker{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .diff-btn{
+    cursor:pointer; border:1px solid var(--line); background:var(--input); color:var(--muted);
+    border-radius:12px; padding:11px 4px; text-align:center; font-family:inherit;
+    font-weight:800; font-size:15px; min-height:50px; line-height:1.2;
+  }
+  .diff-btn:active{ transform:scale(.98); }
+  .diff-btn.sel{ background:var(--accent-solid, var(--accent)); border-color:transparent; color:#fff; }
+  .diff-note{ font-size:14px; line-height:1.45; color:var(--ink); margin:10px 0 0; text-align:left; }
+  .deck-box{
+    background:var(--input); border:1px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin-top:14px; text-align:left;
+  }
+  .deck-box .deck-head{ font-weight:800; font-size:17px; line-height:1.3; }
+  .deck-box .deck-title{ font-weight:600; font-size:14.5px; line-height:1.4; margin-top:2px; }
+  .deck-box .deck-list{ margin:8px 0 0; padding:0; list-style:none; }
+  .deck-box .deck-list li{ line-height:1.4; padding:5px 0; border-bottom:1px solid var(--line); }
+  .deck-box .deck-list li:last-child{ border-bottom:0; }
+  .deck-box .deck-combo-name{ display:block; font-weight:800; font-size:15px; }
+  .deck-box .deck-combo-parts{ display:block; color:var(--muted); font-weight:600; font-size:13.5px; margin-top:1px; }
+  .deck-box .deck-todo{ display:block; color:var(--muted); font-weight:700; font-size:14px; margin-top:1px; }
+  .deck-box .deck-empty{ color:var(--muted); font-weight:600; font-size:14.5px; line-height:1.45; margin-top:6px; }
+  .deck-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:10px;
+    background:none; border:0; padding:6px 2px; min-height:44px; cursor:pointer;
+    font-family:inherit; font-weight:800; font-size:16px; color:var(--accent); text-align:left;
+  }
+  .deck-link:active{ transform:scale(.98); }
+  .subtabs{ display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 12px; }
+  .subtab{
+    cursor:pointer; border:1px solid var(--line); background:var(--input); color:var(--muted);
+    border-radius:999px; padding:9px 14px; font-family:inherit; font-weight:800; font-size:14.5px;
+    min-height:44px; line-height:1.2;
+  }
+  .subtab:active{ transform:scale(.97); }
+  .subtab.sel{ background:var(--accent-solid, var(--accent)); border-color:transparent; color:#fff; }
+  @media (prefers-reduced-motion: reduce){ .plus-btn:active,.diff-btn:active,.deck-link:active,.subtab:active{ transform:none; } }
 </style>
 </head>
 <body>
@@ -1967,18 +2017,24 @@
         <p class="hint">Ogni sezione ha il suo titolo sempre visibile: toccala per aprirla e richiuderla.</p>
       </div>
     </div>
-    <div class="setup-card fold">
-      <button class="fold-head" type="button" aria-expanded="false" aria-label="Apri o chiudi la sezione con nome, età e città">
-        <span class="acct-head">
+    <div class="mode-grid" id="profile-sections">
+    <div class="mode-card open">
+      <button class="mode-head" type="button" aria-expanded="true">
+        <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></span>
+        <span class="mode-head-txt">
+          <span class="mname">Dati del giocatore</span>
+          <span class="mess" id="prof-sum-dati">Nome mostrato, età e città</span>
+        </span>
+        <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div class="mode-body">
+        <div class="acct-head" style="margin-bottom:6px">
           <span class="avatar-circle" id="profile-avatar">?</span>
           <span style="min-width:0">
             <span class="acct-name" id="profile-displayname">Blader</span>
             <span class="acct-user" id="profile-username">@nome</span>
           </span>
-        </span>
-        <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      </button>
-      <div class="fold-body">
+        </div>
         <div class="field-label" style="margin-top:0">Il tuo nome mostrato</div>
         <p class="hint info-gated" style="text-align:left">È il nome che vedono gli altri giocatori. Deve essere solo tuo: nessun altro può avere lo stesso nome. Puoi cambiarlo <b>al massimo una volta ogni 30 giorni</b>. Il tuo @nome non cambia.</p>
         <input class="name-input" id="profile-name-input" type="text" maxlength="30" placeholder="Il tuo nome mostrato" aria-label="Il tuo nome mostrato" autocomplete="nickname" />
@@ -2002,64 +2058,90 @@
         <div class="msg" id="profile-place-msg" role="status"></div>
       </div>
     </div>
-    <div class="setup-card fold" id="profile-username-card" style="display:none">
-      <button class="fold-head" type="button" aria-expanded="false">
-        <span class="field-label">Il tuo @nome è provvisorio</span>
-        <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    <div class="mode-card">
+      <button class="mode-head" type="button" aria-expanded="false">
+        <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.6-2.9 7.7-7 9.8-4.1-2.1-7-5.2-7-9.8V5.8L12 3z"/><path d="M9 11.5l2 2 4-4"/></svg></span>
+        <span class="mode-head-txt">
+          <span class="mname">La mia Lega</span>
+          <span class="mess" id="prof-sum-lega">Nessuna Lega scelta</span>
+        </span>
+        <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
-      <div class="fold-body">
-        <p class="hint" style="text-align:left">Per ora il tuo @nome è <b id="profile-username-cur">@nome</b>: è <b>provvisorio, generato dal tuo nome</b>. Funziona già per farti sfidare e per gli inviti a tornei e club, ma se vuoi puoi sceglierne uno tuo: da quel momento resta fisso e non si può più cambiare da qui.</p>
-        <input class="name-input" id="profile-username-input" type="text" maxlength="24" placeholder="@fulmine10" aria-label="Scegli il tuo nome utente" autocomplete="username" autocapitalize="none" />
-        <p class="hint info-gated" style="text-align:left;margin-top:8px">Solo lettere (senza accenti), numeri e _, da 3 a 20 caratteri, diverso da quello di tutti gli altri giocatori. La @ davanti non serve: la aggiungiamo noi.</p>
-        <button class="btn small" id="btn-profile-username-save" type="button" style="margin-top:10px">Salva il mio @nome</button>
-        <div class="msg" id="profile-username-msg" role="status"></div>
-      </div>
-    </div>
-    <div class="setup-card fold">
-      <button class="fold-head" type="button" aria-expanded="false">
-        <span class="field-label">La tua Lega</span>
-        <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      </button>
-      <div class="fold-body">
+      <div class="mode-body">
         <p class="hint info-gated" style="text-align:left">La Lega è la tua appartenenza da giocatore: dà un piccolo bonus o malus alle tue combo, applicato solo alla fine di ogni battle — combo dello stesso tipo della Lega <b>+4%</b>, del tipo che la Lega batte <b>+2%</b>, del tipo che batte la Lega <b>−3%</b>. Si salva insieme alle tue combo.</p>
         <div id="profile-lega"></div>
         <div class="msg" id="lega-msg" role="status"></div>
       </div>
     </div>
-    <div class="setup-card fold">
-      <button class="fold-head" type="button" aria-expanded="false">
-        <span class="field-label">Le mie statistiche</span>
-        <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    <div class="mode-card" id="profile-username-card">
+      <button class="mode-head" type="button" aria-expanded="false">
+        <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8.5c.6 1 .9 2.2.9 3.5 0 2 .9 3 2.1 3 1.4 0 2.4-1.3 2.4-3.2C21.4 6.6 17.3 3 12 3a9 9 0 1 0 3.4 17.4"/></svg></span>
+        <span class="mode-head-txt">
+          <span class="mname">Il mio @nome</span>
+          <span class="mess" id="prof-sum-username">@nome</span>
+        </span>
+        <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
-      <div class="fold-body">
-        <div id="profile-xp"></div>
-        <div id="profile-stats"><p class="stats-empty">Carico le tue statistiche…</p></div>
+      <div class="mode-body">
+        <div id="profile-username-fixed" style="display:none">
+          <p class="hint" style="text-align:left">Il tuo @nome è <b id="profile-username-fixed-name">@nome</b>: è quello che gli amici scrivono per sfidarti e invitarti a tornei e club. È stato scelto ed è fisso.</p>
+        </div>
+        <div id="profile-username-prov">
+        <p class="hint" style="text-align:left">Per ora il tuo @nome è <b id="profile-username-cur">@nome</b>: è <b>provvisorio, generato dal tuo nome</b>. Funziona già per farti sfidare e per gli inviti a tornei e club, ma se vuoi puoi sceglierne uno tuo: da quel momento resta fisso e non si può più cambiare da qui.</p>
+        <input class="name-input" id="profile-username-input" type="text" maxlength="24" placeholder="@fulmine10" aria-label="Scegli il tuo nome utente" autocomplete="username" autocapitalize="none" />
+        <p class="hint info-gated" style="text-align:left;margin-top:8px">Solo lettere (senza accenti), numeri e _, da 3 a 20 caratteri, diverso da quello di tutti gli altri giocatori. La @ davanti non serve: la aggiungiamo noi.</p>
+        <button class="btn small" id="btn-profile-username-save" type="button" style="margin-top:10px">Salva il mio @nome</button>
+        <div class="msg" id="profile-username-msg" role="status"></div>
+        </div>
       </div>
     </div>
-    <div class="setup-card fold">
-      <button class="fold-head" type="button" aria-expanded="false">
-        <span class="field-label">La tua immagine profilo</span>
-        <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    <div class="mode-card">
+      <button class="mode-head" type="button" aria-expanded="false">
+        <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5.5-5 3.5 3.5L17 12l3 3.5"/></svg></span>
+        <span class="mode-head-txt">
+          <span class="mname">Immagine profilo</span>
+          <span class="mess">La foto che vedono gli altri giocatori</span>
+        </span>
+        <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
-      <div class="fold-body">
+      <div class="mode-body">
         <p class="hint" style="text-align:left">Scegli un'immagine per il tuo profilo: la vedono anche gli altri giocatori nelle sfide, nei duelli e nei tornei. Tocca un'immagine per usarla subito.</p>
         <div class="avatar-grid" id="avatar-grid"></div>
         <button class="btn ghost small" id="btn-avatar-none" type="button" style="margin-top:12px">Solo iniziale</button>
         <div class="msg" id="avatar-msg" role="status"></div>
       </div>
     </div>
-    <div class="setup-card fold">
-      <button class="fold-head" type="button" aria-expanded="false">
-        <span class="field-label">Notifiche «è il tuo turno»</span>
-        <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    <div class="mode-card">
+      <button class="mode-head" type="button" aria-expanded="false">
+        <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-9"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M2.5 20h19"/></svg></span>
+        <span class="mode-head-txt">
+          <span class="mname">Le mie statistiche</span>
+          <span class="mess">Livello, vittorie, finish e combo più usate</span>
+        </span>
+        <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
-      <div class="fold-body">
+      <div class="mode-body">
+        <div id="profile-xp"></div>
+        <div id="profile-stats"><p class="stats-empty">Carico le tue statistiche…</p></div>
+      </div>
+    </div>
+    <div class="mode-card">
+      <button class="mode-head" type="button" aria-expanded="false">
+        <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+        <span class="mode-head-txt">
+          <span class="mname">Notifiche</span>
+          <span class="mess" id="prof-sum-push">Avvisi «è il tuo turno» su questo dispositivo</span>
+        </span>
+        <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div class="mode-body">
         <div class="push-box" style="margin-top:0">
           <button class="btn small push-btn" type="button">Attiva notifiche</button>
           <p class="push-state">Notifiche non attive su questo dispositivo.</p>
           <div class="msg push-msg" role="status"></div>
         </div>
       </div>
+    </div>
     </div>
     <div class="setup-actions">
       <button class="btn ghost" id="btn-account-logout" type="button">Esci</button>
@@ -2084,7 +2166,44 @@
         <p class="hint">Tocca una scheda per aprirla: trovi la descrizione completa e il pulsante per scegliere.</p>
       </div>
     </div>
-    <div class="mode-grid">
+    <div class="mode-grid" id="quick-grid">
+      <div class="mode-card" id="qm-card-cpu">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Contro il computer</span>
+            <span class="mess">Da solo · perfetta per allenarti</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <span class="mdesc">Gioca da solo: il computer genera le sue 3 combo a caso e lancia da solo. Perfetta per allenarti.</span>
+          <div class="field-label">Difficoltà</div>
+          <div class="diff-picker" role="group" aria-label="Difficoltà del computer">
+            <button class="diff-btn" type="button" data-diff="facile" aria-pressed="false">Facile</button>
+            <button class="diff-btn sel" type="button" data-diff="normale" aria-pressed="true">Normale</button>
+            <button class="diff-btn" type="button" data-diff="difficile" aria-pressed="false">Difficile</button>
+          </div>
+          <p class="diff-note" data-diff-note></p>
+          <div class="deck-box" data-deck-box></div>
+          <button class="btn mode-enter" id="btn-qm-cpu" type="button">Entra</button>
+        </div>
+      </div>
+      <div class="mode-card" id="qm-card-online">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Online contro un amico</span>
+            <span class="mess">Duello 1 contro 1 · primo a 4 punti</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <span class="mdesc">Sfida un amico a distanza con il suo <b>@nome</b>: duello 1 contro 1, primo a <b>4 punti</b>. Serve l'account.</span>
+          <div class="deck-box" data-deck-box></div>
+          <button class="btn mode-enter" id="btn-qm-online" type="button">Entra</button>
+        </div>
+      </div>
       <div class="mode-card">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/></svg></span>
@@ -2099,33 +2218,15 @@
           <button class="btn mode-enter" id="btn-qm-local" type="button">Entra</button>
         </div>
       </div>
-      <div class="mode-card">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span>
+      <div class="mode-card mode-nav">
+        <button class="mode-head" id="card-qm-waiting-head" type="button" aria-label="Partite in attesa: apri l'elenco e scegli quale partita riprendere">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
           <span class="mode-head-txt">
-            <span class="mname">Contro il computer</span>
-            <span class="mess">Da solo · perfetta per allenarti</span>
+            <span class="mname">Partite in attesa</span>
+            <span class="mess">Tocca per scegliere quale partita riprendere</span>
           </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <div class="mode-body">
-          <span class="mdesc">Gioca da solo: il computer genera le sue 3 combo a caso e lancia da solo. Perfetta per allenarti.</span>
-          <button class="btn mode-enter" id="btn-qm-cpu" type="button">Entra</button>
-        </div>
-      </div>
-      <div class="mode-card">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></span>
-          <span class="mode-head-txt">
-            <span class="mname">Online contro un amico</span>
-            <span class="mess">Duello 1 contro 1 · primo a 4 punti</span>
-          </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="mode-body">
-          <span class="mdesc">Sfida un amico a distanza con il suo <b>@nome</b>: duello 1 contro 1, primo a <b>4 punti</b>. Serve l'account.</span>
-          <button class="btn mode-enter" id="btn-qm-online" type="button">Entra</button>
-        </div>
       </div>
     </div>
     <div class="setup-actions">
@@ -2228,6 +2329,15 @@
       <input class="name-input" id="cpu-name" type="text" maxlength="18" placeholder="Il tuo nome" aria-label="Il tuo nome" autocomplete="nickname" />
       <div class="type-label">Tipo della trottola</div>
       <div class="type-picker" id="cpu-types"></div>
+    </div>
+    <div class="setup-card">
+      <div class="p-tag">Difficoltà del computer</div>
+      <div class="diff-picker" role="group" aria-label="Difficoltà del computer">
+        <button class="diff-btn" type="button" data-diff="facile" aria-pressed="false">Facile</button>
+        <button class="diff-btn sel" type="button" data-diff="normale" aria-pressed="true">Normale</button>
+        <button class="diff-btn" type="button" data-diff="difficile" aria-pressed="false">Difficile</button>
+      </div>
+      <p class="diff-note" data-diff-note></p>
     </div>
     <div class="setup-card">
       <div class="p-tag" style="color:#ff8a2a">Avversario</div>
@@ -2503,6 +2613,7 @@
       <div class="sec-title-row">
         <h2>Ciao, <span class="gold" id="onl-menu-name">Blader</span>!</h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-online-menu" aria-label="Spiegazione di questa sezione">i</button>
+        <button class="plus-btn" id="btn-onl-create-go" type="button" aria-label="Crea un nuovo torneo">+</button>
       </div>
       <div class="info-panel" id="info-online-menu">
         <p class="hint">Crea un torneo e invita gli amici con il loro @nome (o con il codice), oppure entra in un torneo con il codice che hai ricevuto. Ognuno gioca dal suo telefono.</p>
@@ -2510,53 +2621,51 @@
       </div>
     </div>
     <div class="format-info username-banner" id="onl-menu-username" style="display:none"></div>
-    <div class="mode-grid">
-      <div class="mode-card">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
-          <span class="mode-head-txt">
-            <span class="mname">Crea un torneo</span>
-            <span class="mess">Ricevi un codice di 6 lettere per gli amici</span>
-          </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="mode-body">
-          <span class="mdesc">Scegli il nome del torneo e le tue combo: ricevi un <b>codice di 6 lettere</b> da mandare agli amici.</span>
-          <button class="btn mode-enter" id="btn-onl-create-go" type="button">Entra</button>
-        </div>
-      </div>
-      <div class="mode-card">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.5 9.5l2.5 2.5"/></svg></span>
-          <span class="mode-head-txt">
-            <span class="mname">Entra con un codice</span>
-            <span class="mess">Hai un codice? Entri nella sala di attesa</span>
-          </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="mode-body">
-          <span class="mdesc">Hai ricevuto un codice? Scrivila qui, conferma le tue combo ed entri nella sala di attesa.</span>
-          <button class="btn mode-enter" id="btn-onl-join-go" type="button">Entra</button>
-        </div>
-      </div>
-      <div class="mode-card">
+    <div class="mode-grid" id="tourney-grid">
+      <div class="mode-card" id="tcard-mine">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></span>
           <span class="mode-head-txt">
             <span class="mname">I miei tornei</span>
-            <span class="mess">I tornei creati da te o a cui partecipi</span>
+            <span class="mess" id="tsum-mine">I tornei creati da te o a cui partecipi</span>
           </span>
           <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="mode-body">
-          <span class="mdesc">Tutti i tornei che hai creato o a cui partecipi, per rientrare quando vuoi.</span>
-          <button class="btn mode-enter" id="btn-onl-mine-go" type="button">Entra</button>
+          <div id="onl-mine-list-card"><p class="hint" style="text-align:left">Carico i tuoi tornei…</p></div>
+          <button class="btn ghost small" id="btn-onl-join-go" type="button" style="margin-top:12px">Entra con un codice</button>
+          <button class="btn ghost small" id="btn-onl-mine-go" type="button" style="margin-top:10px">Aggiorna l'elenco</button>
+        </div>
+      </div>
+      <div class="mode-card" id="tcard-invites">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Inviti ai tornei</span>
+            <span class="mess" id="tsum-invites">Nessun invito in arrivo</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="msg" id="onl-invites-msg" role="status"></div>
+          <div id="onl-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
+        </div>
+      </div>
+      <div class="mode-card" id="tcard-active">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4.5M17 5h3a3 3 0 0 1-3 4.5"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Tornei in corso</span>
+            <span class="mess" id="tsum-active">I tornei attivi, uno per sotto-tab</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="subtabs" id="onl-active-tabs" role="tablist" aria-label="Tornei in corso"></div>
+          <div id="onl-active-panel"><p class="hint" style="text-align:left">Carico i tornei in corso…</p></div>
         </div>
       </div>
     </div>
-    <div class="field-label">Inviti ai tornei</div>
-    <div class="msg" id="onl-invites-msg" role="status"></div>
-    <div id="onl-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
     <div class="push-box">
       <div class="field-label" style="margin-top:0">Notifiche «è il tuo turno»</div>
       <button class="btn small push-btn" type="button">Attiva notifiche</button>
@@ -2895,18 +3004,43 @@
       <div class="sec-title-row">
         <h2>I miei <span class="gold">club</span></h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-clubs" aria-label="Spiegazione di questa sezione">i</button>
+        <button class="plus-btn" id="btn-club-plus" type="button" aria-label="Crea un nuovo club">+</button>
       </div>
       <div class="info-panel" id="info-clubs">
         <p class="hint">Un club è una piccola lega privata tra amici: chi è dentro può invitare altri blader con il loro @nome, sfidarli in duelli online e scalare la classifica interna del club.</p>
       </div>
     </div>
-    <div class="field-label">Inviti ricevuti</div>
-    <p class="club-membership-note" id="club-membership-note" style="display:none"></p>
-    <div id="club-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
-    <div class="msg" id="club-invites-msg" role="status"></div>
-    <div class="field-label">I miei club</div>
-    <div id="club-list"><p class="hint" style="text-align:left">Carico i tuoi club…</p></div>
-    <div class="setup-card" id="club-create-card">
+    <div class="mode-grid" id="clubs-grid">
+      <div class="mode-card" id="ccard-mine">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.6-2.9 7.7-7 9.8-4.1-2.1-7-5.2-7-9.8V5.8L12 3z"/><path d="M9 11.5l2 2 4-4"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">I miei club</span>
+            <span class="mess" id="csum-mine">I club di cui fai parte</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div id="club-list"><p class="hint" style="text-align:left">Carico i tuoi club…</p></div>
+        </div>
+      </div>
+      <div class="mode-card" id="ccard-invites">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Inviti ai club</span>
+            <span class="mess" id="csum-invites">Nessun invito in arrivo</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <p class="club-membership-note" id="club-membership-note" style="display:none"></p>
+          <div id="club-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
+          <div class="msg" id="club-invites-msg" role="status"></div>
+        </div>
+      </div>
+    </div>
+    <div class="setup-card" id="club-create-card" style="display:none">
       <div id="club-create-collapsed" style="display:none">
         <button class="btn ghost small" id="btn-club-create-expand" type="button">Crea un altro club</button>
       </div>
@@ -2958,17 +3092,19 @@
         <h2 id="club-title">Club</h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-label="Spiegazione di questa sezione">i</button>
       </div>
-      <p class="hint" id="club-hint"></p>
-      <p class="hint" id="club-zones" style="display:none;text-align:left"></p>
     </div>
-    <div class="field-label">Membri</div>
-    <div id="club-members"><p class="hint" style="text-align:left">Carico i membri…</p></div>
-    <div class="field-label">Classifica del club</div>
-    <table class="standings" aria-label="Classifica interna del club">
-      <thead><tr><th class="n">#</th><th>Giocatore</th><th class="n">Partite</th><th class="n">Vinte</th></tr></thead>
-      <tbody id="club-standings-body"></tbody>
-    </table>
-    <p class="hint info-gated" style="text-align:left">Contano solo i duelli online finiti in cui hanno giocato due membri di questo club.</p>
+    <div class="mode-grid" id="club-grid">
+      <div class="mode-card">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.2 3.4-5 6.5-5s5.6 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M18.5 15.3c1.7.8 2.7 2.3 3.1 4.7"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Membri</span>
+            <span class="mess">Chi fa parte del club</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div id="club-members"><p class="hint" style="text-align:left">Carico i membri…</p></div>
     <div class="setup-card">
       <div class="p-tag" style="color:var(--gold)">Invita un blader</div>
       <div class="field-label" style="margin-top:0">Cerca il blader da invitare</div>
@@ -2988,7 +3124,52 @@
         <div id="club-sent-invites"><p class="hint" style="text-align:left">Nessun invito in sospeso.</p></div>
       </div>
     </div>
-    <div class="msg" id="club-detail-msg" role="status"></div>
+        </div>
+      </div>
+      <div class="mode-card">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.4 7 21l5-2.6L17 21l-1.8-7.6"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Classifica del club</span>
+            <span class="mess">Vittorie nei duelli tra membri</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <table class="standings" aria-label="Classifica interna del club">
+            <thead><tr><th class="n">#</th><th>Giocatore</th><th class="n">Partite</th><th class="n">Vinte</th></tr></thead>
+            <tbody id="club-standings-body"></tbody>
+          </table>
+          <p class="hint info-gated" style="text-align:left">Contano solo i duelli online finiti in cui hanno giocato due membri di questo club.</p>
+        </div>
+      </div>
+      <div class="mode-card">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12L13 2z"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Sfide tra membri</span>
+            <span class="mess">Sfida un membro in un duello online</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <p class="hint" style="text-align:left;margin-top:0">Tocca «Sfida» accanto a un membro: parte il normale duello online 1 contro 1, primo a 4 punti. La sfida arriva all'altro giocatore nelle sue «Sfide ricevute».</p>
+          <div id="club-challenges"><p class="hint" style="text-align:left">Carico i membri…</p></div>
+        </div>
+      </div>
+      <div class="mode-card">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01" stroke-width="2.6"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Dettagli e ambito</span>
+            <span class="mess">Proprietario, zone e azioni sul club</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <p class="hint" id="club-hint" style="text-align:left;margin-top:0"></p>
+          <p class="hint" id="club-zones" style="display:none;text-align:left"></p>
+          <div class="msg" id="club-detail-msg" role="status"></div>
     <div id="club-dissolve-confirm" style="display:none">
       <div class="setup-card">
         <p class="hint" style="text-align:left;margin:0">Sei sicuro? Il club verrà <b>cancellato per tutti i membri</b> e non si potrà tornare indietro.</p>
@@ -2998,9 +3179,14 @@
         </div>
       </div>
     </div>
+          <div class="setup-actions" style="margin-top:12px">
+            <button class="btn ghost" id="btn-club-leave" type="button" style="display:none">Lascia il club</button>
+            <button class="btn ghost" id="btn-club-dissolve" type="button" style="display:none">Sciogli il club</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="setup-actions">
-      <button class="btn ghost" id="btn-club-leave" type="button" style="display:none">Lascia il club</button>
-      <button class="btn ghost" id="btn-club-dissolve" type="button" style="display:none">Sciogli il club</button>
       <button class="btn ghost" id="btn-club-refresh" type="button">Aggiorna</button>
       <button class="btn ghost" id="btn-club-back" type="button">Torna ai miei club</button>
     </div>
@@ -3089,7 +3275,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.1";
+  var APP_VERSION = "2.2";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -4288,6 +4474,7 @@
 
   $("btn-home-quick").addEventListener("click", function(){
     ensureAudio(); tone(660,0.1,"square",0.05);
+    renderQuickDeckSummaries();
     show("screen-quick-menu");
   });
   $("btn-qm-back").addEventListener("click", function(){ show("screen-home"); });
@@ -4296,7 +4483,7 @@
     buildQuickSetup();
     show("screen-setup-quick");
   });
-  $("btn-quick-back").addEventListener("click", function(){ show("screen-quick-menu"); });
+  $("btn-quick-back").addEventListener("click", function(){ renderQuickDeckSummaries(); show("screen-quick-menu"); });
   $("btn-quick-start").addEventListener("click", function(){
     players = quickSetup.map(function(q, i){
       return { name: cleanName(q.input.value, "Blader " + (i+1)), type: q.picker.get(), color: i };
@@ -4326,7 +4513,7 @@
     renderCpuOpponent();
     show("screen-setup-cpu");
   });
-  $("btn-cpu-back").addEventListener("click", function(){ show("screen-quick-menu"); });
+  $("btn-cpu-back").addEventListener("click", function(){ renderQuickDeckSummaries(); show("screen-quick-menu"); });
   $("btn-cpu-start").addEventListener("click", function(){
     var name = cleanName($("cpu-name").value, "Blader");
     onlSaveName(name);
@@ -4340,21 +4527,154 @@
     startMatch(0, 1, 4, "Contro il computer", null, true);
   });
 
+  /* ---------------- Difficoltà del computer ----------------
+     Si sceglie nella scheda «Contro il computer» di Sfida rapida
+     (e nella schermata di preparazione della sfida) ed è SEMPRE
+     visibile prima di giocare. Ha effetti REALI sul computer:
+     - regola la distribuzione dei suoi lanci: quanto spesso centra
+       la zona verde/ottima (pos 79–91) e quanto spesso sbanda oltre
+       la zona (pos oltre 94);
+     - regola quanto spesso, nell'ordine segreto delle sue combo,
+       schiera contro ogni tua combo un tipo che la contrasta
+       (strategia), invece di ordinare a caso.
+     «Normale» è il comportamento di sempre, invariato: lanci con
+     le probabilità storiche (18% perfetti, 12% sbandate, resto tra
+     debole e ottimo) e scelta del tipo strategico poco più di metà
+     delle volte. */
+  var cpuDifficulty = "normale";
+  var CPU_DIFF = {
+    facile:    { perfect: 0.05, over: 0.24, lo: 26, hi: 78, strat: 0.10,
+                 note: "Facile: il computer lancia debole e sbanda spesso, e schiera i tipi quasi a caso. Perfetta per imparare." },
+    normale:   { perfect: 0.18, over: 0.30, lo: 42, hi: 92, strat: 0.55,
+                 note: "Normale: il computer gioca come sempre — lanci variabili, qualche lancio perfetto e tipo scelto con un po' di strategia." },
+    difficile: { perfect: 0.46, over: 0.52, lo: 58, hi: 93, strat: 0.90,
+                 note: "Difficile: il computer lancia preciso molto più spesso e schiera quasi sempre il tipo che contrasta il tuo." }
+  };
+  function renderDifficulty(){
+    document.querySelectorAll(".diff-btn").forEach(function(b){
+      var on = b.getAttribute("data-diff") === cpuDifficulty;
+      b.classList.toggle("sel", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-diff-note]").forEach(function(el){
+      el.textContent = CPU_DIFF[cpuDifficulty].note;
+    });
+  }
+  document.querySelectorAll(".diff-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      cpuDifficulty = b.getAttribute("data-diff") || "normale";
+      if (!CPU_DIFF[cpuDifficulty]) cpuDifficulty = "normale";
+      tone(700, 0.07, "square", 0.04);
+      renderDifficulty();
+    });
+  });
+  renderDifficulty();
+
   /* Il cervello del computer: strategia con preferenza per il suo tipo,
-     lancio con precisione variabile e qualche PERFETTO ogni tanto. */
+     lancio con precisione variabile e qualche PERFETTO ogni tanto.
+     Entrambi seguono la difficoltà scelta (vedi CPU_DIFF). */
   function cpuPickStrategy(){
     var mine = sidePlayer(1).type;
-    if (Math.random() < 0.55) return mine;
+    if (Math.random() < CPU_DIFF[cpuDifficulty].strat) return mine;
     var others = TYPE_KEYS.filter(function(k){ return k !== mine; });
     return pick(others);
   }
   function cpuMakeLaunch(){
+    var d = CPU_DIFF[cpuDifficulty];
     var r = Math.random(), pos;
-    if (r < 0.18) pos = 79 + Math.random() * 12;        // lancio perfetto
-    else if (r < 0.30) pos = 94.5 + Math.random() * 5.5; // troppo forte, sbanda
-    else pos = 42 + Math.random() * 50;                  // da debole a ottimo
+    if (r < d.perfect) pos = 79 + Math.random() * 12;        // lancio perfetto
+    else if (r < d.over) pos = 94.5 + Math.random() * 5.5;   // troppo forte, sbanda
+    else pos = d.lo + Math.random() * (d.hi - d.lo);          // fascia normale della difficoltà
     return scoreLaunch(pos);
   }
+  /* Ordine segreto del computer: con probabilità «strat» della
+     difficoltà, davanti a ogni combo del giocatore mette (se ce
+     l'ha) una combo il cui tipo dominante batte quello della combo
+     avversaria in quella posizione; altrimenti pesca a caso tra le
+     sue combo rimaste. A «Facile» l'ordine è quasi casuale, a
+     «Difficile» contrasta quasi sempre. */
+  function cpuOrderForGroup(group){
+    var strat = CPU_DIFF[cpuDifficulty].strat;
+    var pDeck = sidePlayer(0).deck, pOrder = match.orders[0][group];
+    var cDeck = sidePlayer(1).deck;
+    if (!pDeck || !cDeck || !pOrder) return randomPerm();
+    var remaining = [0, 1, 2], perm = [];
+    for (var i = 0; i < 3; i++){
+      var pBey = pDeck[pOrder[i]];
+      var pDom = pBey ? beyStats(pBey).dom : null;
+      var pickIdx = -1;
+      if (pDom && Math.random() < strat){
+        for (var j = 0; j < remaining.length; j++){
+          var cb = cDeck[remaining[j]];
+          if (cb && TYPES[beyStats(cb).dom].beats === pDom){ pickIdx = j; break; }
+        }
+      }
+      if (pickIdx < 0) pickIdx = Math.floor(Math.random() * remaining.length);
+      perm.push(remaining.splice(pickIdx, 1)[0]);
+    }
+    return perm;
+  }
+
+  /* ---------------- Sfida rapida: deck e ritorno dall'editor ----------------
+     Nelle schede «Contro il computer» e «Online contro un amico» il
+     deck è quello salvato in «Le mie combo»: le 3 combo insieme, non
+     una scelta a partita. Il riepilogo le elenca e il collegamento
+     «Modifica il deck →» apre l'editor; salvando o tornando indietro
+     dall'editor si rientra qui, alla scheda esatta di partenza,
+     riaperta. */
+  function renderQuickDeckSummaries(){
+    document.querySelectorAll("#quick-grid [data-deck-box]").forEach(function(box){
+      var deck = unwrapDeck(myDeck);
+      var html = "<div class=\"deck-head\">Il tuo deck</div>";
+      html += "<div class=\"deck-title\">Giochi con il tuo deck: le 3 combo salvate in «Le mie combo»</div>";
+      html += "<ul class=\"deck-list\">";
+      for (var i = 0; i < 3; i++){
+        var b = (deck && deck.length === 3) ? deck[i] : null;
+        if (b && beyComplete(b)){
+          var st = beyStats(b);
+          html += "<li><span class=\"deck-combo-name\">" + esc(comboGreekName(b)) + "</span>" +
+            "<span class=\"deck-combo-parts\">" + esc(st.lamaName) + " · " + esc(st.ratchetLabel) + " · " + esc(st.puntaName) + "</span></li>";
+        } else {
+          html += "<li><span class=\"deck-combo-name\">Combo " + (i + 1) + "</span>" +
+            "<span class=\"deck-todo\">Da costruire</span></li>";
+        }
+      }
+      html += "</ul>";
+      html += "<button class=\"deck-link\" type=\"button\" data-edit-deck>Modifica il deck <span aria-hidden=\"true\">→</span></button>";
+      box.innerHTML = html;
+      var link = box.querySelector("[data-edit-deck]");
+      if (link) link.addEventListener("click", function(){
+        var card = box.closest ? box.closest(".mode-card") : null;
+        openDeckFromQuick(card ? card.id : "qm-card-cpu");
+      });
+    });
+  }
+  function backToQuick(cardId){
+    show("screen-quick-menu");
+    renderQuickDeckSummaries();
+    var grid = $("quick-grid");
+    if (!grid) return;
+    grid.querySelectorAll(".mode-card").forEach(function(c){
+      var on = c.id === cardId;
+      c.classList.toggle("open", on);
+      var h = c.querySelector(".mode-head");
+      if (h) h.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
+  function openDeckFromQuick(cardId){
+    openDeckBuilder({
+      over: "Sfida rapida",
+      title: "Le mie combo",
+      deck: myDeck,
+      onSave: function(d){
+        saveMyDeck(d);
+        backToQuick(cardId);
+      },
+      onCancel: function(){ backToQuick(cardId); }
+    });
+  }
+  var qmWaitingHead = $("card-qm-waiting-head");
+  if (qmWaitingHead) qmWaitingHead.addEventListener("click", function(){ openWaitingMatches(); });
 
   /* ---- Torneo: setup ---- */
   var tourneyRows = [];
@@ -4804,7 +5124,7 @@
   /* Ordine segreto del deck: vale 3 battle, poi Reshuffle e si riordina. */
   function orderSide(side, group, done, onBack){
     if (match.vsCpu && side === 1){
-      match.orders[1][group] = randomPerm();
+      match.orders[1][group] = cpuOrderForGroup(group);
       done();
       return;
     }
@@ -6667,6 +6987,7 @@
     renderProfileStats();
     loadMyCareer();
     pushRefreshState();
+    updateProfileSummaries();
     tone(660, 0.08, "square", 0.04);
     show("screen-profile");
   }
@@ -6737,6 +7058,7 @@
     }
     applyLegaTheme();
     renderAccountAvatar();
+    updateProfileSummaries();
   }
 
   /* ---------------- Scelta del proprio @nome (da provvisorio) ----------------
@@ -6749,14 +7071,50 @@
   function renderProfileUsername(){
     var card = $("profile-username-card");
     if (!card) return;
+    // La scheda «Il mio @nome» sta sempre nella pila del Profilo: da
+    // chiusa mostra l'@nome come riepilogo. Se l'@nome è provvisorio
+    // il corpo mostra il flusso di scelta di sempre; se è già stato
+    // scelto, il corpo lo mostra come fisso.
     var prov = !!(sbProfile && sbProfile.username && sbProfile.username_default === true);
-    card.style.display = prov ? "" : "none";
+    var provBox = $("profile-username-prov"), fixedBox = $("profile-username-fixed");
+    if (provBox) provBox.style.display = prov ? "" : "none";
+    if (fixedBox) fixedBox.style.display = prov ? "none" : "";
+    var sum = $("prof-sum-username");
+    if (sum) sum.textContent = sbProfile && sbProfile.username
+      ? "@" + sbProfile.username + (prov ? " · provvisorio" : "")
+      : "Da scegliere";
+    var fixedName = $("profile-username-fixed-name");
+    if (fixedName && sbProfile && sbProfile.username) fixedName.textContent = "@" + sbProfile.username;
     if (!prov) return;
     var cur = $("profile-username-cur");
     if (cur) cur.textContent = "@" + sbProfile.username;
     var inp = $("profile-username-input");
     if (inp && document.activeElement !== inp) inp.value = "";
     onlMsg("profile-username-msg", "", true);
+  }
+  /* Riepiloghi delle schede chiuse del Profilo: nome/età/città nella
+     scheda «Dati del giocatore», Lega attuale nella sua scheda e
+     stato delle notifiche nella sua. Si aggiornano a ogni apertura
+     del Profilo e quando la Lega cambia. */
+  function updateProfileSummaries(){
+    var dati = $("prof-sum-dati");
+    if (dati && sbProfile){
+      var bits = [sbProfile.display_name || "Blader"];
+      if (sbProfile.eta != null) bits.push(sbProfile.eta + " anni");
+      if (sbProfile.citta) bits.push(placeLabel());
+      dati.textContent = bits.join(" · ");
+    }
+    var legaEl = $("prof-sum-lega");
+    if (legaEl){
+      var lg = accountLega();
+      legaEl.textContent = lg ? "La tua Lega: " + PART_TYPE_NAME[lg] : "Nessuna Lega scelta";
+    }
+    var pushEl = $("prof-sum-push");
+    if (pushEl){
+      var card = pushEl.closest ? pushEl.closest(".mode-card") : null;
+      var st = card ? card.querySelector(".push-state") : null;
+      if (st && st.textContent) pushEl.textContent = st.textContent;
+    }
   }
   var profileUsernameSaveBtn = $("btn-profile-username-save");
   if (profileUsernameSaveBtn) profileUsernameSaveBtn.addEventListener("click", async function(){
@@ -7012,6 +7370,7 @@
     sbProfile.regione = payload.regione;
     tone(660, 0.1, "square", 0.05);
     renderProfilePlace();
+    updateProfileSummaries();
     onlMsg("profile-place-msg", c ? "Fatto! La tua città è " + placeLabel() + "." : "Città rimossa dal tuo profilo.", true);
   }
   var cityInput = $("profile-city-input");
@@ -7043,6 +7402,7 @@
     if (!saved){ onlMsg("profile-place-msg", "Non sono riuscito a salvare l'età. Controlla la connessione e riprova.", false); return; }
     sbProfile.eta = val;
     tone(660, 0.1, "square", 0.05);
+    updateProfileSummaries();
     onlMsg("profile-place-msg", val != null ? "Fatto! Età salvata: " + val + " anni." : "Età rimossa dal tuo profilo.", true);
   });
 
@@ -7733,6 +8093,8 @@
 
   function renderOnlineMenu(){
     loadMyInvites();
+    activePlayersCache = {};
+    loadTourneyHub();
     var nm = $("onl-menu-name");
     nm.textContent = sbProfile ? sbProfile.display_name : "Blader";
     var banner = $("onl-menu-username");
@@ -8143,6 +8505,10 @@
   }
 
   function renderInviteCards(){
+    var tsum = $("tsum-invites");
+    if (tsum) tsum.textContent = myInvites.length
+      ? myInvites.length + (myInvites.length === 1 ? " invito in arrivo" : " inviti in arrivo")
+      : "Nessun invito in arrivo";
     ["account-invites-list", "onl-invites-list"].forEach(function(cid){
       var box = $(cid);
       if (!box) return;
@@ -8767,11 +9133,16 @@
     enterOnlineRoom(t.id);
   });
 
-  $("btn-onl-mine-go").addEventListener("click", async function(){
-    var list = $("onl-mine-list");
-    list.innerHTML = "<p class=\"hint\">Cerco i tuoi tornei…</p>";
-    show("screen-online-mine");
-    if (!sbUser) return;
+  /* ---------------- Menu Tornei a schede ----------------
+     «I miei tornei» elenca nella sua scheda i tornei creati da me
+     o a cui partecipo; «Tornei in corso» mostra i tornei attivi
+     (iscrizione, svizzera o finale) come SOTTO-TAB, una per
+     torneo: ogni sotto-tab ha la sua sala — stato, codice, iscritti
+     e il pulsante per entrare nella sala vera. La creazione NON è
+     una scheda: si apre dal «+» in alto a destra (btn-onl-create-go). */
+  var tourneyHubBusy = false, tourneyHubCache = [], activeTabId = null, activePlayersCache = {};
+  async function fetchMyTournaments(){
+    if (!sbUser) return [];
     var mine = {};
     var org = await sb.from("tournaments").select("*").eq("organizer", sbUser.id);
     (org.data || []).forEach(function(t){ mine[t.id] = t; });
@@ -8783,21 +9154,111 @@
     }
     var arr = Object.keys(mine).map(function(k){ return mine[k]; });
     arr.sort(function(a, b){ return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
-    list.innerHTML = "";
-    if (!arr.length){
-      list.innerHTML = "<p class=\"hint\">Non hai ancora tornei: creane uno tu, oppure entra con il codice di un amico!</p>";
-      return;
+    return arr;
+  }
+  function tourneyRowHtml(t){
+    return "<div class=\"pinfo\"><div class=\"pname2\">" + esc(t.name) + "</div>" +
+      "<div class=\"psub\">Codice " + esc(t.code) + (t.organizer === sbUser.id ? " · Sei l'organizzatore" : "") + "</div></div>" +
+      "<div class=\"pstat\">" + esc(ONL_STATUS[t.status] || t.status) + "</div>";
+  }
+  async function loadTourneyHub(){
+    var listBox = $("onl-mine-list-card"), tabsBox = $("onl-active-tabs"), panel = $("onl-active-panel");
+    if (!listBox || !sb || !sbUser || tourneyHubBusy) return;
+    tourneyHubBusy = true;
+    try {
+      var arr = await fetchMyTournaments();
+      tourneyHubCache = arr;
+      listBox.innerHTML = "";
+      if (!arr.length){
+        listBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non hai ancora tornei: creane uno tu con il «+» in alto a destra, oppure entra con il codice di un amico!</p>";
+      }
+      arr.forEach(function(t){
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "prow tourney-row";
+        row.innerHTML = tourneyRowHtml(t);
+        row.addEventListener("click", function(){ enterOnlineRoom(t.id); });
+        listBox.appendChild(row);
+      });
+      var sumMine = $("tsum-mine");
+      if (sumMine) sumMine.textContent = arr.length
+        ? arr.length + (arr.length === 1 ? " torneo" : " tornei") + " · creati da te o a cui partecipi"
+        : "Nessun torneo: creane uno con il «+»";
+      var active = arr.filter(function(t){ return t.status === "iscrizione" || t.status === "svizzera" || t.status === "finale"; });
+      var sumAct = $("tsum-active");
+      if (sumAct) sumAct.textContent = active.length
+        ? active.length + (active.length === 1 ? " torneo attivo" : " tornei attivi")
+        : "Nessun torneo attivo";
+      if (tabsBox){
+        tabsBox.innerHTML = "";
+        if (!active.length){
+          if (panel) panel.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessun torneo in corso: quando un tuo torneo è in iscrizione o in gioco, lo trovi qui con la sua sala.</p>";
+        } else {
+          if (!activeTabId || !active.some(function(t){ return t.id === activeTabId; })) activeTabId = active[0].id;
+          active.forEach(function(t){
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "subtab" + (t.id === activeTabId ? " sel" : "");
+            b.textContent = t.name;
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", t.id === activeTabId ? "true" : "false");
+            b.addEventListener("click", function(){
+              activeTabId = t.id;
+              tabsBox.querySelectorAll(".subtab").forEach(function(x){
+                var on = x === b;
+                x.classList.toggle("sel", on);
+                x.setAttribute("aria-selected", on ? "true" : "false");
+              });
+              renderActiveTourneyPanel(t);
+            });
+            tabsBox.appendChild(b);
+          });
+          var cur = active.filter(function(t){ return t.id === activeTabId; })[0] || active[0];
+          renderActiveTourneyPanel(cur);
+        }
+      }
+    } catch(e){
+      listBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non sono riuscito a caricare i tuoi tornei. Controlla la connessione e riprova.</p>";
     }
-    arr.forEach(function(t){
-      var row = document.createElement("button");
-      row.type = "button";
-      row.className = "prow tourney-row";
-      row.innerHTML = "<div class=\"pinfo\"><div class=\"pname2\">" + esc(t.name) + "</div>" +
-        "<div class=\"psub\">Codice " + esc(t.code) + (t.organizer === sbUser.id ? " · Sei l'organizzatore" : "") + "</div></div>" +
-        "<div class=\"pstat\">" + esc(ONL_STATUS[t.status] || t.status) + "</div>";
-      row.addEventListener("click", function(){ enterOnlineRoom(t.id); });
-      list.appendChild(row);
-    });
+    tourneyHubBusy = false;
+  }
+  async function renderActiveTourneyPanel(t){
+    var panel = $("onl-active-panel");
+    if (!panel || !t) return;
+    var players = activePlayersCache[t.id];
+    if (!players){
+      panel.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Carico la sala di «" + esc(t.name) + "»…</p>";
+      try {
+        var pr = await sb.from("tournament_players").select("*").eq("tournament_id", t.id).order("created_at", { ascending: true });
+        players = pr.data || [];
+        activePlayersCache[t.id] = players;
+      } catch(e){ players = []; }
+      if (activeTabId !== t.id) return;
+    }
+    var html = "<div style=\"font-weight:800;font-size:21px;line-height:1.15\">" + esc(t.name) + "</div>" +
+      "<p class=\"hint\" style=\"text-align:left;margin:6px 0 0\">Stato: <b>" + esc(ONL_STATUS[t.status] || t.status) + "</b> · Codice <b>" + esc(t.code) + "</b>" +
+      (t.organizer === sbUser.id ? " · Sei l'organizzatore" : "") + "<br>Giocatori iscritti: <b>" + players.length + (t.max_players ? " / " + t.max_players : "") + "</b></p>";
+    if (players.length){
+      html += "<div class=\"field-label\">Iscritti</div>";
+      players.forEach(function(pl){
+        html += "<div class=\"prow\">" + avatarChipHtml(pl.profile_id, pl.display_name) +
+          "<div class=\"pinfo\"><div class=\"pname2\">" + esc(pl.display_name) + (sbUser && pl.profile_id === sbUser.id ? " (tu)" : "") + "</div>" +
+          "<div class=\"psub\">" + esc(tpLabel(pl)) + (pl.profile_id === t.organizer ? " · Organizzatore" : "") + "</div></div>" +
+          "<div class=\"pstat\">" + (t.status === "iscrizione" ? "Pronto!" : pl.wins + " V · " + pl.battle_points + " pt") + "</div></div>";
+      });
+    }
+    panel.innerHTML = html;
+    var go = document.createElement("button");
+    go.type = "button";
+    go.className = "btn small";
+    go.style.marginTop = "12px";
+    go.textContent = "Apri la sala del torneo";
+    go.addEventListener("click", function(){ enterOnlineRoom(t.id); });
+    panel.appendChild(go);
+  }
+  $("btn-onl-mine-go").addEventListener("click", function(){
+    activePlayersCache = {};
+    loadTourneyHub();
   });
 
   /* ---------------- Sala: caricamento e tempo reale ---------------- */
@@ -10269,6 +10730,7 @@
   });
   $("btn-duel-back").addEventListener("click", function(){
     duelLeave();
+    renderQuickDeckSummaries();
     show("screen-quick-menu");
   });
   $("btn-duel-refresh").addEventListener("click", function(){ duelReload(); });
@@ -11024,6 +11486,7 @@
      e al massimo 5 club di altri giocatori (i propri non contano). */
   var CLUB_OWN_LOCAL_MAX = 2, CLUB_OWN_WORLD_MAX = 2, CLUB_OTHER_MAX = 5;
   var clubCreateExpanded = false;
+  var clubCreateOpen = false; // il modulo di creazione si apre solo dal «+» in alto a destra
   function clubOwnershipCounts(){
     var local = 0, world = 0;
     if (!sbUser) return { local: 0, world: 0, total: 0 };
@@ -11325,6 +11788,10 @@
   }
   function renderClubInvites(){
     updateClubMembershipNote();
+    var csumI = $("csum-invites");
+    if (csumI) csumI.textContent = clubInvitesReceived.length
+      ? clubInvitesReceived.length + (clubInvitesReceived.length === 1 ? " invito in arrivo" : " inviti in arrivo")
+      : "Nessun invito in arrivo";
     var box = $("club-invites-list");
     if (!box) return;
     box.innerHTML = "";
@@ -11422,11 +11889,15 @@
   function renderClubs(){
     renderClubInvites();
     updateClubCreateUI();
+    var csum = $("csum-mine");
+    if (csum) csum.textContent = myClubs.length
+      ? myClubs.length + (myClubs.length === 1 ? " club" : " club") + " · tuoi o di cui sei membro"
+      : "Non fai ancora parte di nessun club";
     var box = $("club-list");
     if (!box) return;
     box.innerHTML = "";
     if (!myClubs.length){
-      box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non fai ancora parte di nessun club: creane uno tu con il riquadro qui sotto, oppure aspetta l'invito di un amico!</p>";
+      box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non fai ancora parte di nessun club: creane uno tu con il «+» in alto a destra, oppure aspetta l'invito di un amico!</p>";
       return;
     }
     myClubs.forEach(function(entry){
@@ -11448,6 +11919,9 @@
     tone(660, 0.1, "square", 0.05);
     clubSubscribe();
     clubCreateExpanded = false;
+    clubCreateOpen = false;
+    var ccCard = $("club-create-card");
+    if (ccCard) ccCard.style.display = "none";
     show("screen-clubs");
     onlMsg("club-msg", "", true);
     onlMsg("club-invites-msg", "", true);
@@ -11479,6 +11953,25 @@
   if (clubCreateExpandBtn) clubCreateExpandBtn.addEventListener("click", function(){
     clubCreateExpanded = true;
     updateClubCreateUI();
+  });
+  /* Creazione del club dal «+» in alto a destra della schermata
+     Club: il modulo non sta più nella pila delle schede, si apre e
+     si chiude da lì — più difficile da toccare per sbaglio. Le
+     regole di sempre restano: modulo collassato se hai già club,
+     limiti 2 locali + 2 mondiali da proprietario. */
+  var clubPlusBtn = $("btn-club-plus");
+  if (clubPlusBtn) clubPlusBtn.addEventListener("click", function(){
+    var card = $("club-create-card");
+    if (!card) return;
+    clubCreateOpen = !clubCreateOpen;
+    card.style.display = clubCreateOpen ? "" : "none";
+    clubPlusBtn.setAttribute("aria-expanded", clubCreateOpen ? "true" : "false");
+    if (clubCreateOpen){
+      clubCreateExpanded = true;
+      updateClubCreateUI();
+      tone(660, 0.1, "square", 0.05);
+      setTimeout(function(){ card.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+    }
   });
   var clubProvSearch = $("club-prov-search");
   if (clubProvSearch) clubProvSearch.addEventListener("input", function(){ renderClubProvResults(); });
@@ -11612,6 +12105,11 @@
     }
     var box = $("club-members");
     box.innerHTML = "";
+    // Le sfide vivono nella loro scheda «Sfide tra membri»: qui si
+    // raccolgono le righe degli altri membri con il pulsante Sfida.
+    var chBox = $("club-challenges");
+    if (chBox) chBox.innerHTML = "";
+    var chCount = 0;
     if (!currentClubMembers.length){
       box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessun membro da mostrare.</p>";
     }
@@ -11626,11 +12124,18 @@
       row.innerHTML = avatarChipHtml(m.profile_id, p ? p.display_name : "?") +
         "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p ? (p.display_name || "Blader") : "Blader") + (isMe ? " (tu)" : "") + "</div>" +
         "<div class=\"psub\">" + (p && p.username ? "@" + esc(p.username) : "Senza @nome") + " · " + (isOwnerRow ? "Proprietario" : "Membro") + "</div></div>";
-      if (!isMe && p){
+      if (!isMe && p && chBox){
+        chCount++;
+        var crow = document.createElement("div");
+        crow.className = "prow";
+        crow.innerHTML = avatarChipHtml(m.profile_id, p.display_name) +
+          "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p.display_name || "Blader") + "</div>" +
+          "<div class=\"psub\">" + (p.username ? "@" + esc(p.username) : "Senza @nome") + "</div></div>";
         var sf = document.createElement("button");
         sf.type = "button"; sf.className = "btn small"; sf.style.width = "auto"; sf.textContent = "Sfida";
         sf.addEventListener("click", function(){ clubChallengeMember(p, sf); });
-        row.appendChild(sf);
+        crow.appendChild(sf);
+        chBox.appendChild(crow);
       }
       if (iAmOwner && !isMe){
         var rm = document.createElement("button");
@@ -11644,6 +12149,9 @@
       }
       box.appendChild(row);
     });
+    if (chBox && !chCount){
+      chBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Sei l'unico membro per ora: invita un blader dalla scheda «Membri» e potrai sfidarlo da qui.</p>";
+    }
     $("btn-club-leave").style.display = (role === "member") ? "block" : "none";
     $("btn-club-dissolve").style.display = iAmOwner ? "block" : "none";
   }
