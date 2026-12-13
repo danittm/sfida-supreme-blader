@@ -83,6 +83,30 @@ Presupposto invariato per qualsiasi passo pubblico/commerciale: prima la **puliz
 
 Strategia annotata: per ora il gioco resta volutamente «ancorato» al mondo di riferimento, perché è quell'ancoraggio che attrae il tipo di giocatore a cui è rivolto; la pulizia completa si fa solo al momento dell'eventuale release pubblica/commerciale.
 
+## 6. Community a costo zero
+
+Idea del 13/12/2026, stato: **da valutare**.
+
+Fuori dal gioco:
+- **WhatsApp Community** (già esistente) organizzata meglio: canale annunci (scrivi solo tu) +
+  sottogruppi (generale, tornei, uno per club). Primo passo consigliato: costo zero, la gente c'è già;
+- **Canale WhatsApp** per le novità, a senso unico;
+- **Discord** solo se la community cresce e WhatsApp diventa caotico (dai 13 anni; un bot può
+  pubblicare i risultati in automatico);
+- **GitHub Discussions** solo per Daniele e chi aiuta a sviluppare (serve un account GitHub);
+- **Telegram**: alternativa più ordinata, ma è un'app in più.
+
+Dentro il gioco (con GitHub Pages e Supabase gratuito), da preferire perché tiene la community a casa propria:
+1. **Bacheca novità**: «Cosa c'è di nuovo» all'apertura dopo un aggiornamento, da un file nel repository;
+2. **Torneo della settimana**: torneo aperto che parte da solo ogni lunedì, titolo al vincitore;
+3. **Albo d'oro**: pagina pubblica con vincitori dei tornei e club migliori;
+4. **Combo della settimana**: la combo più usata o più vincente, in Home;
+5. **Sfide tra club**: club contro club con punteggio di squadra;
+6. **Proposte dei giocatori**: modulo «Suggerisci un'idea» che arriva solo a Daniele (niente da moderare).
+
+Attenzione ai minori: le chat aperte tra sconosciuti vanno moderate; gli strumenti nel gioco
+(bacheca, tornei, albo) non hanno chat libera e sono più sicuri.
+
 ## Decisioni aperte collegate
 
 - **Ambito club: etichetta o regola vera?** Per ora l'ambito (🌍 nazionale o LOCAL con regioni/province) è solo un'etichetta informativa e gli inviti non sono bloccati per zona. Da decidere più avanti se i club locali devono accettare solo giocatori con città nelle zone scelte, e cosa fare per chi non ha impostato la città.
