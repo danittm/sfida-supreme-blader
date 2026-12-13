@@ -1,0 +1,175 @@
+# Sfida Supreme Blader: scelte grafiche e UX concordate
+
+Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
+
+**Stato:** versione 2.3, 13/12/2026.
+
+Questo file descrive solo grafica, layout e flussi visivi già concordati con Daniele.
+Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
+[`supabase/PUBBLICAZIONE.md`](supabase/PUBBLICAZIONE.md), che hanno la precedenza.
+
+## Principio generale
+
+- App mobile-first, pensata per essere usata da telefono.
+- Il linguaggio visivo dominante è quello delle **schede impilate e leggermente sovrapposte**:
+  da chiusa ogni scheda mostra icona/titolo e una riga di riepilogo; al tocco si svela;
+  aprirne una chiude le altre.
+- Le schermate devono restare pulite e leggibili: niente viste affollate, niente testo
+  spezzato, niente controlli ambigui. Se manca spazio si riducono gli elementi decorativi
+  (es. la ragnatela), non il testo.
+- Le etichette dei pulsanti devono dire cosa succede davvero (niente «Pronti» generici ripetuti).
+- Numero di versione visibile in fondo a Home e Profilo (costante `APP_VERSION` in
+  `index.html`): a ogni modifica pubblicata si sale di +0,1.
+
+## Colori e identità visiva
+
+- **Colori Lega definitivi:** Attacco = rosso, Difesa = verde, Stamina = blu. Non invertirli mai.
+- Il colore della Lega del giocatore tinge sfondo e parti salienti di tutta l'app (chiaro e
+  dark mode). L'appartenenza a una Lega è sempre visibile con un **anello nel colore della
+  Lega** attorno all'immagine profilo, anche in Home, Profilo, partite, club, ricerche e inviti.
+- Gli stessi colori tornano nella ragnatela delle combo: lettere, valori e vertici colorati
+  per natura (A rosso, D verde, S blu).
+- Nomi mostrati originali, id interni invariati:
+  - **Lame:** Supernova, Cometa, Meteora, Titano, Nebulosa, Pulsar
+  - **Ratchet:** 3-60·Xelion, 4-60·Krynn, 5-70·Vorath, 9-80·Zynth
+  - **Punte:** Fiamma, Fulmine, Aria, Acqua, Terra, Luce
+- La parola «Beyblade» non deve comparire nel gioco.
+- Asset da usare, mai reinventare:
+  - illustrazioni Lame in `assets/lama-*.jpg` (supernova, cometa, meteora, titano, nebulosa, pulsar);
+  - 9 avatar in `assets/avatars/avatar-1.jpg … avatar-9.jpg`.
+- La scheda di una combo ha come copertina l'illustrazione della sua Lama, con anello
+  luminoso nel colore dell'elemento della Punta e distintivo del Ratchet.
+
+## Home
+
+- In alto la scheda giocatore snella: avatar (con anello Lega), nome, @nome, Livello/XP in
+  vista; il resto è collassato.
+- Sotto Livello/XP una barra sempre visibile: **Sfide · Tornei · Club · Da finire**, con i
+  conteggi e lo stato delle richieste (es. «Nessuna richiesta in arrivo»).
+- Le sezioni sono schede impilate con apertura esclusiva: Le mie combo, Statistiche,
+  Classifiche, Come si gioca.
+- La sezione «Richieste in arrivo» in Home non esiste più: gli inviti ai tornei si gestiscono
+  dal menu Tornei e quelli ai club dal menu Club.
+- «Partite in attesa» è una scheda di navigazione: porta alla schermata con l'elenco delle
+  partite da riprendere, con ingresso diretto a ciascuna.
+- In fondo alla scheda «Come si gioca» ci sono i link «Guida veloce» (`inizia.html`) e
+  «Wiki completa» (`wiki.html`), che si aprono in una nuova scheda.
+
+## Profilo
+
+Il Profilo è una pila di schede impilate, stessa logica della Home, con riepilogo vivo da chiuse:
+
+1. **Dati del giocatore**, aperta di partenza: nome mostrato, età, città (provincia e
+   regione derivate dal comune scelto).
+2. **La mia Lega**: scelta tra Attacco/Difesa/Stamina.
+3. **Il mio @nome**: incluso il flusso del @nome provvisorio assegnato dal gioco,
+   sostituibile da qui.
+4. **Immagine profilo**: scelta tra i 9 avatar o «Solo iniziale».
+5. **Le mie statistiche**.
+6. **Notifiche**: attivazione e stato.
+
+Le statistiche stanno in entrambe le viste: scheda nel Profilo e sezione Statistiche in Home.
+Non toglierle da una delle due.
+
+## Le mie combo (editor del deck)
+
+- Scelta definitiva di Daniele: **Proposta C «Modifica guidata»** (dai mockup A/B/C).
+- **Panoramica:** tre schede combo pulite in colonna. Ogni scheda mostra aura/tipo dominante,
+  nome greco della combinazione, badge, i tre pezzi, lo stato (completa / «Da sistemare») e
+  il pulsante «Modifica». Restano i pulsanti Salva, Combo casuali, Annulla.
+- **Modifica guidata a passi:** 1 Lama · 2 Ratchet · 3 Punta, con schede grandi in elenco
+  verticale. Sui pezzi già occupati compare «In uso nella Combo N».
+- Durante la modifica, nome greco, tipo dominante e valori si ricalcolano in tempo reale.
+- **Riepilogo finale** della combo prima del salvataggio: ragnatela colorata per natura,
+  torte dei valori di fianco alla ragnatela, peso indicato solo con il simbolo del pesetto
+  (niente riepilogo totali separato).
+- Il deck si può salvare anche incompleto o «Da sistemare»; il controllo «deck completo e
+  senza doppioni» avviene a inizio partita, per tutte le modalità.
+- Le 3 combo insieme sono il deck. Non esiste e non va disegnata nessuna scelta di una
+  singola combo per partita.
+
+## Sfida rapida
+
+- Menu a schede impilate: Contro il computer, Online contro un amico, Sullo stesso telefono,
+  Partite in attesa (navigazione all'elenco delle partite da riprendere).
+- Nella scheda «Contro il computer» la **difficoltà è sempre da scegliere e sempre visibile**:
+  Facile / Normale / Difficile, con una riga che spiega cosa cambia. Non è solo grafica: ha
+  effetti reali sul computer.
+  - **Facile:** lanci deboli e tipo scelto quasi a caso.
+  - **Normale:** comportamento storico del computer (lanci variabili, qualche lancio
+    perfetto, tipo scelto con un po' di strategia).
+  - **Difficile:** lanci precisi molto più spesso e tipo scelto per contrastare il giocatore.
+- Nelle schede «Contro il computer» e «Online contro un amico» c'è il riquadro
+  **«Il tuo deck»**: frase «Giochi con il tuo deck: le 3 combo salvate in "Le mie combo"»,
+  elenco non interattivo delle 3 combo (nome greco e pezzi; «Da costruire» se il deck non è
+  salvato) e collegamento attivo «Modifica il deck →».
+- Il collegamento al deck deve chiudere il giro: apre l'editor combo e, salvando o
+  annullando, si rientra esattamente alla schermata e alla scheda di partenza, con l'elenco
+  aggiornato. Andata e ritorno devono essere chiari e univoci.
+
+## Tornei
+
+- Menu Tornei a schede impilate: I miei tornei, Inviti ai tornei, Tornei in corso.
+- Dentro «Tornei in corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
+  torneo, con lo stesso stile visivo; ogni sotto-tab ha la sua sala d'attesa/iscritti e le
+  sue azioni.
+- La creazione di un torneo non è una scheda: si apre dal pulsante **«+» in alto a destra**
+  nella schermata Tornei, stesso stile del «+» dei Club.
+
+## Club
+
+- Menu Club a schede impilate: I miei club, Inviti ai club.
+- La creazione di un club si apre dal pulsante **«+» in alto a destra** nella schermata Club
+  (stesso stile degli altri «+»), in posizione meno facile da toccare per sbaglio. Non va
+  rimessa come scheda/modulo nella pila.
+- La pagina di un club usa la stessa logica a schede: Membri, Classifica del club, Sfide tra
+  membri, Dettagli e ambito (con lascia/rimuovi/sciogli dove previsti).
+- Etichetta ambito del club: 🌍 nazionale oppure LOCAL con regioni/province scelte; per ora
+  è solo un'etichetta informativa, nessun blocco grafico o funzionale agli ingressi basato
+  sulla zona.
+
+## Flusso di partita e schermata di battle
+
+- Le schermate «Passa il telefono» con occhio sbarrato e frasi tipo «gli altri non devono
+  guardare lo schermo» esistono **solo** nella modalità «Sullo stesso telefono». Contro il
+  computer e online non devono comparire.
+- Flusso contro il computer: visualizzazione del deck come conferma grafica con tutte le
+  info → ordine di lancio → partita. Pulsanti contestuali: «Scegli l'ordine di lancio» dopo
+  la conferma del deck e «Gioca» dopo la scelta dell'ordine.
+- A fine scontro la telecronaca collassa in un **pulsante tondo a forma di speaker**
+  (altoparlante), in sovrimpressione al centro sotto i nomi dei due giocatori; toccandolo la
+  telecronaca si rivede in sovraimpressione.
+- Contemporaneamente i segnapunti si dividono in due: uno a sinistra e uno a destra dello speaker.
+- A fine scontro si vedono in chiaro solo: **tipo di vittoria** (es. «Over Finish»), **nome
+  del vincitore** e **punteggio guadagnato**. Questi tre elementi vanno bene così e non vanno
+  ridisegnati.
+- Niente ripetizione testuale della cronaca nel riepilogo di fine scontro.
+- Tabella del round e spiegazione del calcolo (combinazioni, lanci, prestazione, effetto
+  Lega) sono nascoste dietro un piccolo **«(\*)»** in basso: si aprono solo al tocco e si
+  richiudono; a ogni nuova battle tornano chiuse.
+
+## Scelte superate: da NON reintrodurre
+
+- Editor combo con pile/Dock e combo in linea a posizioni fisse: giudicato «troppo
+  incasinato» da Daniele; vale la Proposta C.
+- Scheda «Crea un torneo» o modulo di creazione club dentro le pile: la creazione sta sul
+  «+» in alto a destra.
+- Sezione «Richieste in arrivo» in Home e dicitura «Tocca a te»: sostituite dalla barra
+  sempre visibile.
+- Qualsiasi selettore che lasci intendere la scelta di una combo singola per la partita: si
+  gioca con il deck intero.
+- Schermate di privacy/passaggio telefono fuori dalla modalità sullo stesso telefono.
+- Pulsanti «Pronti» generici nei passaggi deck → ordine → partita.
+- Spiegazione del calcolo sempre visibile a fine scontro: sta dietro il «(\*)».
+- Colori Lega invertiti (Difesa blu / Stamina verde): i colori giusti sono Difesa verde e
+  Stamina blu.
+
+## Mockup di riferimento
+
+- `mockup-le-mie-combo`: tre proposte per l'editor combo; scelta definitiva = C «Modifica guidata».
+- `mockup-sezioni-app-a-schede`: applicazione della logica a schede a Profilo, Sfida rapida,
+  Tornei e Club, approvata da Daniele con le correzioni su deck, «+» di Tornei e Club e
+  difficoltà sempre visibile.
+
+**Regola di lavoro concordata:** per i redesign grossi prima i mockup, Daniele decide, poi si
+implementa nel gioco vero.

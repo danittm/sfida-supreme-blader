@@ -8,6 +8,9 @@ a 6 cifre (nessuna password), tabelle per profili, duelli, tornei, club, notific
 Tutto ciò che sta su Supabase è descritto nella cartella `supabase/` di questo repository:
 è la fonte di verità. Non modificare regole o tabelle dal pannello web di Supabase.
 
+Grafica, layout e flussi visivi concordati: vedi [`GRAFICA.md`](GRAFICA.md). Va letto prima
+di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
+
 ## Regole di sicurezza (obbligatorie)
 
 1. **Ogni tabella ha RLS attiva** e regole che danno accesso solo a chi è coinvolto.
