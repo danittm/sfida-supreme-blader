@@ -21,18 +21,37 @@ Avvertenze annotate:
 - la posizione legale cambia in base alla distanza: skin vendute su siti terzi senza coinvolgimento = distanza massima e nessun ricavo dalle skin; marketplace proprio con commissioni = ricavi ma obblighi (moderazione, segnalazione/rimozione su richiesta dei titolari) e la commissione su skin «di marca» è il punto fragile (conoscenza + profitto). In mezzo: supporto ufficiale alle skin con sistema di segnalazione e rimozione rapida;
 - nota tecnica: la ristrutturazione conviene farla presto se si decide, perché ogni funzione nuova aggiunge testi nel codice.
 
-## 2. Contatto WhatsApp nel profilo
+## 2. Inviti e condivisione via WhatsApp
 
-Versione leggera, approvata come idea:
-- numero WhatsApp **facoltativo** nella schermata Profilo, con visibilità consigliata **«solo membri dei miei club»**;
-- pulsante «Invita su WhatsApp» accanto agli inviti (duello, torneo, club) che apre `wa.me` con messaggio precompilato e link al gioco;
-- pulsante «Condividi su WhatsApp» su statistiche e classifica club, con testo già composto.
+Aggiornata il 13/12/2026 (approvata come idea da Daniele). Sostituisce la versione precedente
+con il numero WhatsApp nel profilo, **scartata**: è un dato personale da proteggere e non serve,
+perché chi invita ha già i contatti in WhatsApp.
 
-Scopo: raggiungere chi non ha attivato le notifiche push (specie iPhone senza gioco aggiunto alla schermata Home) e far crescere la community con le condivisioni.
+Come funziona: link `wa.me` o menu «Condividi» del telefono con messaggio già scritto e link al
+gioco. Sceglie chi invita, dai suoi contatti; il gioco non legge contatti e non manda nulla da solo.
+Gratis, nessun dato nuovo salvato.
 
-Scartata per ora la versione automatica via WhatsApp Business API (numero business dedicato, modelli approvati da Meta, costi): da rivalutare solo con una community molto più grande.
+A cosa serve:
+- **portare gente nuova** (punto principale): oggi si invita solo chi è già iscritto, per @nome;
+- **sveglia manuale** a chi non riceve le notifiche push (es. iPhone senza gioco nella Home);
+- **passaparola** nei gruppi: vittorie, classifica club, tornei aperti.
 
-Privacy: il numero è un dato personale, **mai mostrarlo in chiaro in app**; il link `wa.me` lo rivela a chi invita, da qui la visibilità limitata.
+Giro di crescita: sfida su WhatsApp → l'amico tocca il link → si iscrive → trova la sfida che lo
+aspetta → gioca → sfida altri. Il link porta dritto alla sfida (stesso meccanismo `?apri=…` delle notifiche).
+
+Fasi:
+1. «Sfida un amico su WhatsApp»: sfida aperta con link; il primo che accetta diventa l'avversario
+   (è il lavoro vero: invito a chi non ha ancora un account);
+2. «Invita su WhatsApp» per tornei e club, con link all'invito pronto;
+3. «Condividi» su risultati, classifiche e tornei aperti.
+
+Rischi da gestire:
+- link inoltrati a sconosciuti: link valido una sola volta e con scadenza (es. 7 giorni);
+- minori: nessun numero salvato, nessun contatto tra sconosciuti; solo inviti tra persone che si conoscono;
+- testo del messaggio: solo nomi originali del gioco (vedi idea 1 e 5).
+
+Scartata per ora la versione automatica via WhatsApp Business API (numero business dedicato,
+modelli approvati da Meta, costi): da rivalutare solo con una community molto più grande.
 
 ## 3. Classifiche geografiche
 
