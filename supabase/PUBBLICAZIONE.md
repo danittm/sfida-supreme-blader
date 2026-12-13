@@ -56,6 +56,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 | 13/12/2026 | Canali in tempo reale privati (migrazioni `20261215000000`, `20261215000001`, sito `174edf4`) | sconosciuto rifiutato dal canale privato; pagina senza errori |
 | 13/12/2026 | Codice email valido 15 minuti invece di 60 (`supabase config push` con la sola voce `auth.email.otp_expiry`) | impostazioni riscaricate e confrontate: cambiata solo quella voce |
 | 13/12/2026 | Partite decise dal server: backup `~/SupremeBlader-backup/2026-12-13_pre-punto1_*`, migrazione `20261216000000` (parte A), funzione `gioca`, sito `cd3c382` (anche CSP), migrazione `20261216000001` (parte B, blocco) | funzione senza login → 401; sito online senza errori; trigger `*_guardia` e `matches_classifica` presenti |
+| 13/12/2026 | Correzione: permesso a `service_role` su `segreti_partita` (migrazione `20261216000002`; online le tabelle nuove non lo ricevono da sole) e messaggio d'errore nel sito (`79476fe`) | `has_table_privilege` = true; sito senza errori |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una

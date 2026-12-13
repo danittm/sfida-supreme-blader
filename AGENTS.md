@@ -46,6 +46,9 @@ Tutto ciò che sta su Supabase è descritto nella cartella `supabase/` di questo
 
 ## Come si modifica il database
 
+- Su Supabase online le tabelle nuove NON danno permessi in automatico (in locale sì):
+  ogni tabella nuova usata dalle funzioni deve avere il suo `grant ... to service_role`.
+
 - Ogni cambiamento di tabelle o regole = **un nuovo file** in `supabase/migrations/`
   (`AAAAMMGGhhmmss_descrizione.sql`). Mai modificare un file di migrazione già applicato online.
 - Si prova **prima in locale**, poi si pubblica (vedi sotto). Mai provare sul database vero.
