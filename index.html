@@ -356,20 +356,12 @@
   .mode-enter{ margin-top:16px; }
   @media (prefers-reduced-motion: reduce){ .mode-chev{ transition:none; } .mode-head:active{ transform:none; } }
   .mode-hint{ color:var(--muted); font-size:13px; font-weight:600; margin:2px 0 0; }
-  .rules{ background:var(--panel); border-radius:22px; box-shadow:var(--shadow); padding:0; margin:20px 0; overflow:hidden; }
-  .rules-toggle{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    width:100%; background:none; border:0; cursor:pointer; text-align:left;
-    font-family:inherit; color:var(--ink); padding:18px 20px; min-height:60px;
-  }
-  .rules-toggle h2{ font-size:20px; margin:0; }
-  .rules-chev{ flex:0 0 auto; color:var(--accent); transition:transform .2s ease; display:flex; }
-  .rules.open .rules-chev{ transform:rotate(180deg); }
-  .rules-body{ display:none; padding:0 20px 18px; }
-  .rules.open .rules-body{ display:block; }
-  .rules h2{ font-size:20px; }
-  .rules ol,.rules ul{ margin:0; padding-left:22px; color:var(--ink); font-size:15.5px; line-height:1.55; }
-  .rules li{ margin:5px 0; }
+  /* Contenuto «Come si gioca» dentro la sua scheda della pila home */
+  .rules-content ol,.rules-content ul{ margin:0; padding-left:22px; color:var(--ink); font-size:15.5px; line-height:1.55; }
+  .rules-content li{ margin:5px 0; }
+  /* Pila delle sezioni account in home: subito sotto la scheda del
+     giocatore, con la stessa logica delle schede modalità. */
+  #home-sections{ margin-top:2px; }
   .finish-table{ width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:15px; }
   .finish-table td{ padding:7px 4px; border-bottom:1px solid var(--line); color:var(--ink); }
   .finish-table td:last-child{ text-align:right; font-weight:800; color:var(--accent); font-size:16px; }
@@ -1781,76 +1773,68 @@
             <button class="req-item" id="bar-sfide" type="button" aria-label="Sfide a duello ricevute: apri l'elenco"><span class="req-lbl">Sfide</span><span class="req-num" id="bar-count-sfide">0</span></button>
             <button class="req-item" id="bar-inviti" type="button" aria-label="Inviti ai tornei ricevuti: apri l'elenco"><span class="req-lbl">Tornei</span><span class="req-num" id="bar-count-inviti">0</span></button>
             <button class="req-item" id="bar-club" type="button" aria-label="Inviti nei club in attesa: apri l'elenco"><span class="req-lbl">Club</span><span class="req-num" id="bar-count-club">0</span></button>
-            <button class="req-item" id="bar-turno" type="button" aria-label="Partite iniziate da finire: apri la prima in attesa della tua mossa"><span class="req-lbl">Da finire</span><span class="req-num" id="bar-count-turno">0</span></button>
+            <button class="req-item" id="bar-turno" type="button" aria-label="Partite iniziate da finire: apri l'elenco e scegli quale riprendere"><span class="req-lbl">Da finire</span><span class="req-num" id="bar-count-turno">0</span></button>
           </div>
           <div class="hrb-empty" id="bar-empty">Nessuna richiesta in arrivo</div>
         </div>
-        <div class="fold mini-fold">
-          <button class="fold-head" type="button" aria-expanded="false">
-            <span class="fold-title">Le mie combo</span>
-            <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="fold-body">
-            <button class="acct-row" id="row-deck" type="button"><span>Le mie combo</span><span id="acct-deck-state" style="color:var(--muted);font-size:14px">Da costruire</span></button>
-          </div>
-        </div>
-        <div class="fold mini-fold">
-          <button class="fold-head" type="button" aria-expanded="false">
-            <span class="fold-title">Richieste in arrivo</span>
-            <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="fold-body">
-            <div class="acct-row req-row" id="row-richieste" role="group" aria-label="Richieste in arrivo">
-              <span class="req-items">
-                <button class="req-item" id="req-sfide" type="button" aria-label="Sfide a duello ricevute: apri l'elenco"><span class="req-lbl">Sfide</span><span class="req-num" id="count-sfide">0</span></button>
-                <button class="req-item" id="req-inviti" type="button" aria-label="Inviti ai tornei ricevuti: apri l'elenco"><span class="req-lbl">Tornei</span><span class="req-num" id="count-inviti">0</span></button>
-                <button class="req-item" id="req-club" type="button" aria-label="Inviti nei club in attesa: apri l'elenco"><span class="req-lbl">Club</span><span class="req-num" id="count-club">0</span></button>
-              </span>
-            </div>
-            <div class="msg" id="acct-invites-msg" role="status"></div>
-            <div id="account-invites-list"></div>
-          </div>
-        </div>
-        <div class="fold mini-fold">
-          <button class="fold-head" type="button" aria-expanded="false">
-            <span class="fold-title">Le tue partite in attesa</span>
-            <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="fold-body">
-            <button class="acct-row" id="row-turno" type="button"><span>In attesa della tua mossa</span><span class="badge-count" id="count-turno">0</span></button>
-          </div>
-        </div>
       </div>
-      <div class="setup-card fold" id="stats-fold">
-        <button class="fold-head" type="button" aria-expanded="false">
-          <span class="field-label">Statistiche</span>
-          <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="fold-body">
-          <div class="fold mini-fold">
-            <button class="fold-head" type="button" aria-expanded="false">
-              <span class="fold-title">Vittorie</span>
-              <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </button>
-            <div class="fold-body">
-              <div class="acct-stats">
-                <div class="stat"><div class="n" id="acct-duels-won">–</div><div class="l">Duelli vinti</div></div>
-                <div class="stat"><div class="n" id="acct-matches-won">–</div><div class="l">Partite di torneo vinte</div></div>
-              </div>
-            </div>
+      <div class="mode-grid" id="home-sections">
+        <div class="mode-card">
+          <button class="mode-head" type="button" aria-expanded="false">
+            <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
+            <span class="mode-head-txt">
+              <span class="mname">Le mie combo</span>
+              <span class="mess" id="acct-deck-state">Da costruire</span>
+            </span>
+            <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="mode-body">
+            <span class="mdesc">Le 3 combo con cui giochi online: <b>Lama, Ratchet e Punta</b>, senza parti ripetute tra una combo e l'altra.</span>
+            <button class="btn mode-enter" id="row-deck" type="button">Apri le mie combo</button>
           </div>
-          <div id="home-stats"><p class="stats-empty">Carico le tue statistiche…</p></div>
         </div>
-      </div>
-      <div class="setup-card fold" id="rank-fold">
-        <button class="fold-head" id="rank-fold-head" type="button" aria-expanded="false">
-          <span class="field-label">Classifiche</span>
-          <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="fold-body">
-          <p class="hint" style="text-align:left;margin:0 0 4px">Globale e per Lega contano gli <b>XP</b> delle partite online finite (duelli e tornei); quelle dei club contano le <b>vittorie</b> nei duelli tra membri.</p>
-          <div id="rankings-box"><p class="stats-empty">Carico le classifiche…</p></div>
-          <button class="btn ghost small" id="btn-rank-refresh" type="button" style="margin-top:12px">Aggiorna le classifiche</button>
+        <div class="mode-card mode-nav">
+          <button class="mode-head" id="card-waiting-head" type="button" aria-label="Partite in attesa: apri l'elenco e scegli quale partita riprendere">
+            <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <span class="mode-head-txt">
+              <span class="mname">Partite in attesa</span>
+              <span class="mess">Tocca per scegliere quale partita riprendere</span>
+            </span>
+            <span class="badge-count" id="count-turno">0</span>
+            <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+        </div>
+        <div class="mode-card">
+          <button class="mode-head" type="button" aria-expanded="false">
+            <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-9"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M2.5 20h19"/></svg></span>
+            <span class="mode-head-txt">
+              <span class="mname">Statistiche</span>
+              <span class="mess">Vittorie, finish e le tue combo più usate</span>
+            </span>
+            <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="mode-body">
+            <div class="acct-stats" style="margin-top:0">
+              <div class="stat"><div class="n" id="acct-duels-won">–</div><div class="l">Duelli vinti</div></div>
+              <div class="stat"><div class="n" id="acct-matches-won">–</div><div class="l">Partite di torneo vinte</div></div>
+            </div>
+            <div id="home-stats"><p class="stats-empty">Carico le tue statistiche…</p></div>
+          </div>
+        </div>
+        <div class="mode-card" id="rank-fold">
+          <button class="mode-head" id="rank-fold-head" type="button" aria-expanded="false">
+            <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.4 7 21l5-2.6L17 21l-1.8-7.6"/></svg></span>
+            <span class="mode-head-txt">
+              <span class="mname">Classifiche</span>
+              <span class="mess">Globale, per Lega e dei club</span>
+            </span>
+            <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="mode-body">
+            <p class="hint" style="text-align:left;margin:0 0 4px">Globale e per Lega contano gli <b>XP</b> delle partite online finite (duelli e tornei); quelle dei club contano le <b>vittorie</b> nei duelli tra membri.</p>
+            <div id="rankings-box"><p class="stats-empty">Carico le classifiche…</p></div>
+            <button class="btn ghost small" id="btn-rank-refresh" type="button" style="margin-top:12px">Aggiorna le classifiche</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1898,14 +1882,17 @@
           <button class="btn mode-enter" id="btn-home-club" type="button">Entra</button>
         </div>
       </div>
-    </div>
-
-    <div class="rules" id="rules-box">
-      <button class="rules-toggle" id="rules-toggle" type="button" aria-expanded="false" aria-controls="rules-body">
-        <h2>Come si gioca</h2>
-        <span class="rules-chev" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      </button>
-      <div class="rules-body" id="rules-body">
+      <div class="mode-card">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Come si gioca</span>
+            <span class="mess">Regole, punti dei finish e chi batte chi</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="rules-content">
       <ol>
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Ogni combinazione esatta di Lama, Ratchet e Punta ha un <b>nome greco</b> tutto suo, scelto tra divinità, titani ed eroi: la stessa combinazione ha sempre lo stesso nome, per tutti i giocatori, e la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
@@ -1924,6 +1911,8 @@
       <div class="triangle" aria-label="Chi batte chi">
         <span>Attacco</span><span class="arr">batte →</span><span>Stamina</span><span class="arr">batte →</span><span>Difesa</span><span class="arr">batte →</span><span>Attacco</span>
       </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2815,6 +2804,32 @@
     </div>
   </section>
 
+  <!-- HOME: PARTITE IN ATTESA (ELENCO DI SCELTA) -->
+  <section class="screen" id="screen-waiting">
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" data-nav-back="btn-waiting-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
+      <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
+    </div>
+    <div class="sec-head">
+      <div class="over">Home</div>
+      <div class="sec-title-row">
+        <h2>Partite <span class="gold">in attesa</span></h2>
+        <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-waiting" aria-label="Spiegazione di questa sezione">i</button>
+      </div>
+      <div class="info-panel" id="info-waiting">
+        <p class="hint">Qui trovi le partite già iniziate che aspettano la tua mossa, duelli e partite di torneo: toccane una per entrarci subito e giocare.</p>
+      </div>
+    </div>
+    <div class="field-label">Duelli da riprendere</div>
+    <div id="waiting-duels"><p class="stats-empty">Carico le partite in attesa…</p></div>
+    <div class="field-label">Partite di torneo</div>
+    <div id="waiting-matches"><p class="stats-empty">Carico le partite in attesa…</p></div>
+    <div class="setup-actions">
+      <button class="btn ghost" id="btn-waiting-refresh" type="button">Aggiorna</button>
+      <button class="btn ghost" id="btn-waiting-back" type="button">Torna alla home</button>
+    </div>
+  </section>
+
   <!-- ONLINE: ARENA DEL DUELLO -->
   <section class="screen" id="screen-online-duel">
     <div class="nav-bar">
@@ -3046,7 +3061,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "1.9";
+  var APP_VERSION = "2.0";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -7003,14 +7018,6 @@
     onlMsg("profile-place-msg", val != null ? "Fatto! Età salvata: " + val + " anni." : "Età rimossa dal tuo profilo.", true);
   });
 
-  /* ---------------- «Come si gioca» a scomparsa ---------------- */
-  var rulesToggle = $("rules-toggle");
-  if (rulesToggle) rulesToggle.addEventListener("click", function(){
-    var box = $("rules-box");
-    var open = box.classList.toggle("open");
-    rulesToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-
   /* ---------------- Compattazione: pannelli «i» e sezioni collassabili ----------------
      La «i» accanto al titolo apre/chiude il pannello con la spiegazione
      della sezione e rivela i testi di aiuto dentro le schede della
@@ -7098,6 +7105,9 @@
     var head = card.querySelector(".mode-head");
     if (!head) return;
     head.addEventListener("click", function(){
+      // Le schede «mode-nav» non si aprono sul posto: la testata porta
+      // dritto alla sua schermata (in home è «Partite in attesa»).
+      if (card.classList.contains("mode-nav")) return;
       var open = card.classList.toggle("open");
       var grid = card.parentNode;
       if (grid){
@@ -7883,15 +7893,17 @@
   }
 
   /* Barra richieste sempre visibile in home (sotto Livello/XP):
-     rispecchia gli stessi conteggi delle sezioni collassate (Sfide,
-     Tornei, Club, partite in attesa della tua mossa) e mostra lo
-     stato «Nessuna richiesta in arrivo» quando il totale è zero.
-     Va richiamata ogni volta che uno dei conteggi sorgente cambia. */
+     è l'unico punto dove vivono i conteggi delle richieste (Sfide,
+     Tornei, Club); quello delle partite in attesa della tua mossa
+     sta nel badge della scheda «Partite in attesa» e viene copiato
+     qui. La barra mostra lo stato «Nessuna richiesta in arrivo»
+     quando il totale è zero. Va richiamata ogni volta che uno dei
+     conteggi sorgente cambia. */
   function syncHomeBar(){
     var pairs = [
-      ["count-sfide", "bar-count-sfide"],
-      ["count-inviti", "bar-count-inviti"],
-      ["count-club", "bar-count-club"],
+      ["bar-count-sfide", "bar-count-sfide"],
+      ["bar-count-inviti", "bar-count-inviti"],
+      ["bar-count-club", "bar-count-club"],
       ["count-turno", "bar-count-turno"]
     ];
     var total = 0;
@@ -7918,9 +7930,9 @@
       var mw = await sb.from("matches").select("id", { count: "exact", head: true }).eq("winner", me).eq("status", "finito");
       if (mw.count != null) $("acct-matches-won").textContent = mw.count;
       var sr = await sb.from("duels").select("id", { count: "exact", head: true }).eq("opponent_id", me).eq("status", "pending");
-      if (sr.count != null) $("count-sfide").textContent = sr.count;
+      if (sr.count != null){ var csf = $("bar-count-sfide"); if (csf) csf.textContent = sr.count; }
       await loadMyInvites();
-      $("count-inviti").textContent = myInvites.length;
+      var cin = $("bar-count-inviti"); if (cin) cin.textContent = myInvites.length;
       await loadClubInvitesReceived();
       var turn = 0; acctTurnDuel = false; acctTurnTid = null;
       var dl = await sb.from("duels").select("*").eq("status", "in_corso")
@@ -7941,6 +7953,131 @@
     syncHomeBar();
     acctCountsBusy = false;
   }
+
+  /* ---------------- Partite in attesa: elenco di scelta ----------------
+     La scheda «Partite in attesa» della home (e la voce «Da finire»
+     della barra) portano qui: l'elenco delle partite già iniziate
+     che aspettano la mia mossa, duelli e partite di torneo, con le
+     stesse regole di conteggio del badge in home. Toccando una riga
+     si entra dritto in quella partita, senza passaggi intermedi. */
+  var waitingBusy = false;
+  function openWaitingMatches(){
+    if (!sbUser || !sbProfile){ show("screen-home"); return; }
+    tone(660, 0.1, "square", 0.05);
+    show("screen-waiting");
+    loadWaitingMatches();
+  }
+  async function loadWaitingMatches(){
+    var dBox = $("waiting-duels"), mBox = $("waiting-matches");
+    if (!dBox || !mBox || !sb || !sbUser) return;
+    if (waitingBusy) return;
+    waitingBusy = true;
+    var me = sbUser.id;
+    dBox.innerHTML = "<p class=\"stats-empty\">Carico le partite in attesa…</p>";
+    try {
+      var dl = await sb.from("duels").select("*").eq("status", "in_corso")
+        .or("challenger_id.eq." + me + ",opponent_id.eq." + me)
+        .order("created_at", { ascending: false });
+      var duels = (dl.data || []).filter(function(d){
+        var mine = d.challenger_id === me ? d.move_a : d.move_b;
+        return !mine;
+      });
+      var avIds = [];
+      duels.forEach(function(d){ avIds.push(d.challenger_id, d.opponent_id); });
+      ensurePlayerAvatars(avIds);
+      ensurePlayerLegas(avIds);
+      dBox.innerHTML = "";
+      if (!duels.length) dBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessun duello da riprendere: quando una sfida viene accettata, la partita in corso la ritrovi qui.</p>";
+      duels.forEach(function(d){
+        var opp = duelOppOf(d);
+        var iAmA = d.challenger_id === me;
+        var myScore = iAmA ? (d.score_a || 0) : (d.score_b || 0);
+        var opScore = iAmA ? (d.score_b || 0) : (d.score_a || 0);
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "prow duel-open";
+        row.innerHTML = avatarChipHtml(iAmA ? d.opponent_id : d.challenger_id, opp.name) + "<div class=\"pinfo\"><div class=\"pname2\">" + esc(opp.name) + "</div>" +
+          "<div class=\"psub\">@" + esc(opp.username) + " · Tocca a te: riprendi il duello</div></div>" +
+          "<div class=\"pstat\">" + myScore + " – " + opScore + "</div>";
+        row.addEventListener("click", function(){ openWaitingDuel(d.id); });
+        dBox.appendChild(row);
+      });
+    } catch(e){
+      dBox.innerHTML = "<p class=\"stats-empty\">Non sono riuscito a caricare i duelli in attesa. Controlla la connessione e riprova.</p>";
+    }
+    mBox.innerHTML = "<p class=\"stats-empty\">Carico le partite in attesa…</p>";
+    try {
+      var ml = await sb.from("matches").select("*").in("status", ["da_giocare", "in_corso"])
+        .or("player_a.eq." + me + ",player_b.eq." + me)
+        .order("created_at", { ascending: true });
+      var matches = (ml.data || []).filter(function(m){
+        if (!m.player_b) return false;
+        var mine = m.player_a === me ? m.move_a : m.move_b;
+        return !mine;
+      });
+      var tIds = {}, oIds = {};
+      matches.forEach(function(m){
+        tIds[m.tournament_id] = true;
+        oIds[m.player_a === me ? m.player_b : m.player_a] = true;
+      });
+      var tours = {}, profs = {};
+      var tKeys = Object.keys(tIds), oKeys = Object.keys(oIds);
+      if (tKeys.length){
+        var tr = await sb.from("tournaments").select("id, name").in("id", tKeys);
+        (tr.data || []).forEach(function(t){ tours[t.id] = t; });
+      }
+      if (oKeys.length){
+        var pr = await sb.from("profiles").select("id, display_name, username, avatar").in("id", oKeys);
+        (pr.data || []).forEach(function(p){
+          profs[p.id] = p;
+          avatarCache[p.id] = validAvatarId(p.avatar);
+        });
+        ensurePlayerLegas(oKeys);
+      }
+      mBox.innerHTML = "";
+      if (!matches.length) mBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessuna partita di torneo in attesa della tua mossa.</p>";
+      matches.forEach(function(m){
+        var oppId = m.player_a === me ? m.player_b : m.player_a;
+        var prof = profs[oppId];
+        var oppName = prof ? (prof.display_name || "Giocatore") : "Giocatore";
+        var oppUser = prof ? (prof.username || "") : "";
+        var iAmA = m.player_a === me;
+        var myScore = iAmA ? (m.score_a || 0) : (m.score_b || 0);
+        var opScore = iAmA ? (m.score_b || 0) : (m.score_a || 0);
+        var tName = tours[m.tournament_id] ? tours[m.tournament_id].name : "Torneo";
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "prow duel-open";
+        row.innerHTML = avatarChipHtml(oppId, oppName) + "<div class=\"pinfo\"><div class=\"pname2\">" + esc(oppName) + "</div>" +
+          "<div class=\"psub\">" + esc(tName) + (oppUser ? " · @" + esc(oppUser) : "") + " · Tocca a te: gioca la partita</div></div>" +
+          "<div class=\"pstat\">" + myScore + " – " + opScore + "</div>";
+        row.addEventListener("click", function(){ openWaitingTourneyMatch(m.tournament_id, m.id); });
+        mBox.appendChild(row);
+      });
+    } catch(e){
+      mBox.innerHTML = "<p class=\"stats-empty\">Non sono riuscito a caricare le partite di torneo in attesa. Controlla la connessione e riprova.</p>";
+    }
+    waitingBusy = false;
+  }
+  async function openWaitingDuel(id){
+    syncMyDeckFromProfile();
+    await duelLoadData();
+    duelSubscribe();
+    if (duelPoll) clearInterval(duelPoll);
+    duelPoll = setInterval(function(){
+      if ($("screen-online-duels").classList.contains("active") ||
+          $("screen-online-duel").classList.contains("active")) duelScheduleReload();
+    }, 6000);
+    openDuel(id);
+  }
+  async function openWaitingTourneyMatch(tid, matchId){
+    await enterOnlineRoom(tid);
+    for (var i = 0; i < onlMatches.length; i++){
+      if (onlMatches[i].id === matchId){ openOnlineMatch(matchId); return; }
+    }
+  }
+  $("btn-waiting-back").addEventListener("click", function(){ show("screen-home"); });
+  $("btn-waiting-refresh").addEventListener("click", function(){ loadWaitingMatches(); refreshAccountCounts(); });
 
   async function loadMyInvites(){
     myInvites = [];
@@ -7972,7 +8109,7 @@
     } catch(e){ myInvites = []; }
     ensurePlayerLegas(myInvites.map(function(e){ return e.inv.inviter_id; }));
     renderInviteCards();
-    var ci = $("count-inviti");
+    var ci = $("bar-count-inviti");
     if (ci && sbUser) ci.textContent = myInvites.length;
     syncHomeBar();
   }
@@ -8072,34 +8209,18 @@
     refreshAccountCounts();
   }
 
-  $("req-sfide").addEventListener("click", function(){ openDuels(); });
-  $("req-inviti").addEventListener("click", function(){ renderOnlineMenu(); show("screen-online-menu"); });
-  // Riga «Richieste in arrivo»: toccando il titolo o lo spazio libero
-  // si apre la prima voce con qualcosa in arrivo (Sfide, poi Tornei,
-  // poi Club); le singole voci hanno i loro pulsanti qui sopra e in
-  // Club. Se non c'è nulla in arrivo, si aprono comunque le Sfide.
-  $("row-richieste").addEventListener("click", function(e){
-    if (e.target && e.target.closest && e.target.closest(".req-item")) return;
-    var ns = parseInt($("count-sfide").textContent, 10) || 0;
-    var ni = parseInt($("count-inviti").textContent, 10) || 0;
-    if (ns > 0){ openDuels(); return; }
-    if (ni > 0){ renderOnlineMenu(); show("screen-online-menu"); return; }
-    openClubsEntry();
-  });
-  $("row-turno").addEventListener("click", function(){
-    if (acctTurnTid && !acctTurnDuel){ enterOnlineRoom(acctTurnTid); return; }
-    openDuels();
-  });
+  /* «Partite in attesa»: la scheda in home non si apre sul posto e
+     non mostra un riepilogo: porta dritto all'elenco delle partite
+     da riprendere, dove si sceglie quale giocare. Stessa meta per
+     la voce «Da finire» della barra sempre visibile. */
+  $("card-waiting-head").addEventListener("click", function(){ openWaitingMatches(); });
   /* Barra richieste sempre visibile in home: ogni voce porta alla
-     stessa destinazione della voce corrispondente nelle sezioni
-     collassate qui sopra. */
+     sezione giusta (sfide, inviti ai tornei, inviti nei club,
+     partite da finire). */
   $("bar-sfide").addEventListener("click", function(){ openDuels(); });
   $("bar-inviti").addEventListener("click", function(){ renderOnlineMenu(); show("screen-online-menu"); });
   $("bar-club").addEventListener("click", function(){ openClubsEntry(); });
-  $("bar-turno").addEventListener("click", function(){
-    if (acctTurnTid && !acctTurnDuel){ enterOnlineRoom(acctTurnTid); return; }
-    openDuels();
-  });
+  $("bar-turno").addEventListener("click", function(){ openWaitingMatches(); });
 
   /* ---------------- Inviti dalla stanza del torneo ---------------- */
   var roomInvitesBusy = false;
@@ -11117,7 +11238,7 @@
   }
   function setClubBadges(){
     var n = clubInvitesReceived.length;
-    var a = $("count-club");
+    var a = $("bar-count-club");
     if (a) a.textContent = n;
     var b = $("count-club-home");
     if (b){
@@ -11318,7 +11439,6 @@
     openClubs();
   }
   $("btn-home-club").addEventListener("click", function(){ openClubsEntry(); });
-  $("req-club").addEventListener("click", function(){ openClubsEntry(); });
   $("btn-clubs-back").addEventListener("click", function(){ show("screen-home"); });
   $("btn-clubs-refresh").addEventListener("click", async function(){
     await loadClubInvitesReceived();
