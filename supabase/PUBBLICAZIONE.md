@@ -7,7 +7,7 @@
 | 1. Database, parte A | fatto e verificato il 13/12/2026 |
 | 2. Funzione notifiche (versione 7) | fatto e verificato il 13/12/2026 |
 | 3. Sito su `main` (commit 525b37e) | fatto e verificato il 13/12/2026 |
-| 4. Database, parte B | **da fare dal 15/12/2026** |
+| 4. Database, parte B | fatto il 13/12/2026 (anticipato su richiesta del proprietario) |
 
 Ordine pensato per non rompere il gioco online in nessun momento. Gli utenti non devono
 fare nulla: account e accesso restano uguali. Comandi dal Mac in `~/SupremeBlader`, ramo `main`,
@@ -39,15 +39,13 @@ Annullamento: copia `supabase/backup/notify-turn.online.ts` al posto di
 Il ramo con le modifiche è stato unito in `main` e pubblicato.
 Annullamento: `git revert 525b37e` e push (la parte A va bene anche col sito vecchio).
 
-## 4. Database, parte B (dal 15/12/2026)
-Toglie dalla tabella pubblica le vecchie colonne di età e comune (già vuote) e il meccanismo
+## 4. Database, parte B
+Il file ora è in `supabase/migrations/`. Toglie dalla tabella pubblica le vecchie colonne di età e comune (già vuote) e il meccanismo
 di transizione. Prima controllare che il sito funzioni e che nessuno abbia segnalato problemi.
 ```bash
 supabase db query --remote --read-only "select count(*) from public.profiles where eta is not null or citta is not null or provincia is not null or regione is not null"   # deve dare 0
-git mv supabase/parte_b_dopo/20261214000000_sicurezza_b.sql supabase/migrations/
 supabase db push --remote --dry-run    # deve elencare SOLO 20261214000000_sicurezza_b.sql
 supabase db push --remote
 ```
-Poi commit e push su `main` del file spostato, aggiornare la tabella "Stato" qui sopra,
-e verificare sul sito: profilo (età e comune), duello, club, torneo, notifiche.
+Poi verificare sul sito: profilo (età e comune), duello, club, torneo, notifiche.
 Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento della parte A non vale più.

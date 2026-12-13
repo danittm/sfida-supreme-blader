@@ -58,9 +58,9 @@ almeno uno "estraneo NON può" e uno "chi partecipa può".
 
 ## Stato attuale (13/12/2026)
 
-La correzione di sicurezza è online (parte A del database, funzione `notify-turn`, sito).
-Manca solo la parte B (`supabase/parte_b_dopo/`), da applicare dal 15/12/2026: fino ad allora
-non modificare tabelle, regole o la cartella `supabase/`. Stato aggiornato in `supabase/PUBBLICAZIONE.md`.
+La correzione di sicurezza è completamente online (parti A e B del database, funzione
+`notify-turn`, sito). Dettagli in `supabase/PUBBLICAZIONE.md`. Le prossime modifiche al
+database partono da `supabase/migrations/` come descritto sopra.
 
 ## Pubblicazione
 

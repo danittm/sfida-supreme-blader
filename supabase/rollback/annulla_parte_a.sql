@@ -1,4 +1,4 @@
--- ANNULLA PARTE A (solo emergenza, e solo PRIMA della parte B).
+-- ANNULLA PARTE A: NON PIÙ UTILIZZABILE (la parte B è stata applicata il 13/12/2026). Tenuto solo come storico.
 -- Rimette le regole di accesso com'erano il 13/12/2026 e riporta età e comune
 -- nella tabella dei profili. Lascia tolti i permessi inutili (TRUNCATE ecc.):
 -- il gioco non li usa. La tabella privata resta, come copia dei dati.
