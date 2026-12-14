@@ -12,7 +12,11 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
 
 - 14/12/2026 · **Far capire XP e Punti del mese** · segnalata da Daniele provando il cantiere. Oggi i Punti del mese si
   vedono solo dentro «Premi» e non si capisce da quali partite arrivano. Da fare insieme agli sblocchi veri:
-  1. in Home, sotto il Livello, i Punti del mese con il prossimo premio e quanto manca (un tocco apre Premi);
+  1. in Home **una sola barra, quella del Livello, in due colori** (proposta di Daniele del 14/12): prima la parte
+     guadagnata nei mesi passati, nel colore di sempre, poi quella di questo mese in ambra (colore non usato dalle
+     Leghe). Al cambio di mese l'ambra prende il colore del resto e i punti nuovi ripartono in ambra. Se nel mese si
+     è saliti di livello, la parte piena è tutta ambra. Sotto, una riga con Punti del mese, prossimo premio e quanto
+     manca (un tocco apre Premi): la barra misura il livello, non il premio. Stessa barra nel Profilo;
   2. in Premi, «Come li hai guadagnati»: le partite del mese una per una, con i punti di ciascuna e il perché;
   3. a fine partita online, quanto si è guadagnato e quanto manca al prossimo premio;
   4. spiegazione breve: XP = tutta la carriera, Punti del mese = solo questo mese; computer e stesso telefono non valgono.
