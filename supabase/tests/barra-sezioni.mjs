@@ -41,7 +41,7 @@ try {
   await tab(p, "tornei");
   ok("Tornei: subito gli aperti con «Iscriviti» in vista", await aperta(p, "tcard-open") && !(await aperta(p, "tcard-mine")) && await p.evaluate(() => { const r = [...document.querySelectorAll("#onl-open-list button")].find((x) => x.textContent === "Iscriviti").getBoundingClientRect(); return r.bottom < document.getElementById("tabbar").getBoundingClientRect().top; }));
   await seg(p, "screen-online-menu", "tcard-mine"); ok("I miei: in corso ed elenco", await aperta(p, "tcard-mine") && !(await aperta(p, "tcard-open")) && await p.locator("#onl-active-box").isVisible()); await foto(p, "b-miei");
-  await seg(p, "screen-online-menu", "tcard-invites"); ok("Inviti: l'invito ricevuto", await aperta(p, "tcard-invites") && /Coppa dei cugini/.test(await p.textContent("#onl-invites-list")) && (await p.textContent("#seg-n-tornei")) === "1"); await foto(p, "b-inviti");
+  await seg(p, "screen-online-menu", "tcard-invites"); ok("Inviti: l'invito ricevuto", await aperta(p, "tcard-invites") && /Coppa dei cugini/.test(await p.textContent("#onl-invites-list")) && (await p.textContent("#seg-n-tornei")) === "1", (await p.textContent("#onl-invites-list")).slice(0, 120) + " | " + (await p.textContent("#seg-n-tornei"))); await foto(p, "b-inviti");
   await tab(p, "tornei"); ok("tornando su Tornei si riparte dagli aperti", await aperta(p, "tcard-open"));
   await p.click("#card-tm-local-head"); await sleep(400); ok("torneo sullo stesso telefono con un tocco", (await schermo(p)) === "screen-setup-tourney");
   await p.evaluate(() => document.getElementById("btn-tourney-back").click()); await sleep(400); ok("Indietro torna a Tornei", (await schermo(p)) === "screen-online-menu");

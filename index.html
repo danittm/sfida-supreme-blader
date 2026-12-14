@@ -8487,6 +8487,17 @@
   }
 
   /* ---------------- Accesso ---------------- */
+  // Crea il profilo. Il nome da giocatore è unico: se è già di un altro si entra
+  // lo stesso con un numero accanto («Daniele 2»), poi si cambia dal Profilo.
+  async function nuovoProfilo(riga){
+    var nome = riga.display_name, r = null;
+    for (var n = 1; n <= 50; n++){
+      riga.display_name = n === 1 ? nome : nome.slice(0, 17 - String(n).length).trim() + " " + n;
+      r = await sb.from("profiles").insert(riga).select();
+      if (!r.error || !/display_name_unique/.test(r.error.message || "")) break;
+    }
+    return r;
+  }
   async function ensureSbProfile(){
     if (!sb || !sbUser) return null;
     try {
@@ -8520,7 +8531,7 @@
         var gen = await findFreeUsername(defaultUsernameBase(nm));
         if (gen){ payload.username = gen; payload.username_default = true; }
       }
-      var ins = await sb.from("profiles").insert(payload).select();
+      var ins = await nuovoProfilo(payload);
       if (ins.data && ins.data.length) sbProfile = ins.data[0];
       else {
         if (uname && usernameTakenError(ins.error)){
@@ -8528,14 +8539,14 @@
           // senza username, così l'accesso non si perde; il gioco chiederà
           // di sceglierne un altro prima di entrare nel menu online.
           onlUsernameTaken = true;
-          var ins2 = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm }).select();
+          var ins2 = await nuovoProfilo({ id: sbUser.id, display_name: nm });
           if (ins2.data && ins2.data.length) sbProfile = ins2.data[0];
         } else if (!uname && usernameTakenError(ins.error)){
           // Il provvisorio generato è stato preso da un altro profilo
           // proprio in questo momento: riprova con il numero successivo.
           var gen2 = await findFreeUsername(defaultUsernameBase(nm));
           if (gen2){
-            var ins3 = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm, username: gen2, username_default: true }).select();
+            var ins3 = await nuovoProfilo({ id: sbUser.id, display_name: nm, username: gen2, username_default: true });
             if (ins3.data && ins3.data.length) sbProfile = ins3.data[0];
           }
         }
@@ -8752,7 +8763,7 @@
         res = await sb.from("profiles").update({ username: u, username_default: false }).eq("id", sbUser.id).select();
       } else {
         var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
-        res = await sb.from("profiles").insert({ id: sbUser.id, display_name: nm, username: u, username_default: false }).select();
+        res = await nuovoProfilo({ id: sbUser.id, display_name: nm, username: u, username_default: false });
       }
     } catch(e){ res = null; }
     btn.disabled = false; btn.textContent = "Salva il nome utente";
@@ -9141,8 +9152,9 @@
   $("btn-waiting-refresh").addEventListener("click", function(){ loadWaitingMatches(); refreshAccountCounts(); });
 
   async function loadMyInvites(){
-    myInvites = [];
-    if (!sb || !sbUser){ renderInviteCards(); return; }
+    // Elenco a parte: due caricamenti insieme non devono sommarsi
+    var trovati = [];
+    if (!sb || !sbUser){ myInvites = []; renderInviteCards(); return; }
     try {
       var r = await sb.from("tournament_invites").select("*")
         .eq("invitee_id", sbUser.id).eq("status", "pending")
@@ -9165,9 +9177,10 @@
           var cr = await sb.from("tournament_players").select("id", { count: "exact", head: true }).eq("tournament_id", inv.tournament_id);
           if (cr.count != null) cnt = cr.count;
         } catch(e){}
-        myInvites.push({ inv: inv, tourney: t, inviterName: inviterName, count: cnt });
+        trovati.push({ inv: inv, tourney: t, inviterName: inviterName, count: cnt });
       }
-    } catch(e){ myInvites = []; }
+    } catch(e){ trovati = []; }
+    myInvites = trovati;
     ensurePlayerLegas(myInvites.map(function(e){ return e.inv.inviter_id; }));
     renderInviteCards();
     contaTornei();

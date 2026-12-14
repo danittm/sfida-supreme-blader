@@ -5,9 +5,9 @@ Uso, da ~/SupremeBlader con `supabase start` gia' fatto:  python3 strumenti/cant
 Ascolta solo sull'indirizzo Tailscale del Mac (porta 8780). Serve i file di questa cartella
 cambiando al volo indirizzo e chiave del database vero con quelli della copia locale. Se in un
 file resta un riferimento al database vero risponde errore: dal cantiere non si tocca mai online.
-/codice mostra gli ultimi codici di accesso (le email di prova non partono davvero).
+Le email di prova non partono davvero: il codice di accesso si scrive da solo nel suo campo.
 """
-import html, json, os, re, shutil, subprocess, sys, urllib.request
+import json, os, re, shutil, subprocess, sys, urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 VERO = "mhurjgrusecpkpdvlfvt"
@@ -37,21 +37,35 @@ def adatta(testo, pagina):
     if VERO in testo:
         raise ValueError("riferimento al database vero")
     if pagina:
-        testo = testo.replace("</body>", '<a href="/codice" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:999;'
-                              'background:#B45309;color:#fff;font:700 12px system-ui;padding:5px 12px;border-radius:99px;text-decoration:none">CANTIERE · codici</a></body>')
+        testo = testo.replace("</body>", ETICHETTA + "</body>")
     return testo
+
+
+# Il codice della propria email si scrive da solo: si cerca l'ultimo arrivato dopo la richiesta.
+ETICHETTA = """<div style="position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:999;pointer-events:none;
+background:#B45309;color:#fff;font:700 12px system-ui;padding:5px 12px;border-radius:99px;white-space:nowrap">CANTIERE</div>
+<script>(function(){
+  var campo = document.getElementById("onl-code"), usato = "";
+  if (campo) setInterval(function(){
+    if (!campo.offsetParent) return;
+    var chi = ["onl-email", "onl-email-login"].map(function(i){ var e = document.getElementById(i); return e ? e.value.trim().toLowerCase() : ""; });
+    fetch("/codice").then(function(r){ return r.json(); }).then(function(l){
+      var c = l.filter(function(x){ return chi.indexOf(x.email) >= 0; })[0];
+      if (c && c.id !== usato){ usato = c.id; setTimeout(function(){ campo.value = c.codice; campo.dispatchEvent(new Event("input", { bubbles: true })); }, 1000); }
+    }).catch(function(){});
+  }, 1500);
+})();</script>"""
 
 
 def codici():
     base = "http://127.0.0.1:54324/api/v1/"
-    righe = []
+    lista = []
     for x in json.load(urllib.request.urlopen(base + "messages?limit=10"))["messages"]:
         t = json.load(urllib.request.urlopen(base + "message/" + x["ID"]))
         c = re.search(r"\b\d{6}\b", t.get("Text") or t.get("HTML") or "")
         if c:
-            righe.append(f"<p><b style='font-size:34px'>{c.group()}</b><br>{html.escape(x['To'][0]['Address'])}</p>")
-    return ("<!doctype html><meta name=viewport content='width=device-width'><title>Codici</title><body style='font:17px system-ui;padding:20px'>"
-            "<a href='/'>‹ Torna al gioco</a><h1>Codici di prova</h1>" + ("".join(righe) or "<p>Nessun codice: chiedilo dal gioco e ricarica.</p>"))
+            lista.append({"id": x["ID"], "email": x["To"][0]["Address"].lower(), "codice": c.group()})
+    return json.dumps(lista)
 
 
 class Cantiere(SimpleHTTPRequestHandler):
@@ -61,7 +75,7 @@ class Cantiere(SimpleHTTPRequestHandler):
     def do_GET(self):
         via = self.path.split("?")[0]
         if via == "/codice":
-            return self.manda(codici(), "text/html")
+            return self.manda(codici(), "application/json")
         if not PUBBLICI.match(via) or ".." in via:
             return self.send_error(404)
         f = os.path.join(RADICE, via.lstrip("/") or "index.html")
