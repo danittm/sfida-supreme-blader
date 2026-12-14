@@ -105,11 +105,12 @@ Una funzione nuova in `supabase/functions/` la copia locale la vede solo dopo
 Per una regola o tabella nuova aggiungi casi a `supabase/tests/sicurezza.sql`:
 almeno uno "estraneo NON può" e uno "chi partecipa può".
 
-## Stato attuale (13/12/2026)
+## Stato attuale (14/12/2026)
 
 La correzione di sicurezza è completamente online (parti A e B del database, funzione
 `notify-turn`, sito). Online anche: canali in tempo reale privati, partite decise dal
-server (funzione `gioca` + migrazioni `20261216*`) e CSP. Dettagli in `supabase/PUBBLICAZIONE.md`. Le prossime modifiche al
+server (funzione `gioca` + migrazioni `20261216*`), CSP, tornei programmati e Regia
+(funzioni `torneo` e `regia` + migrazioni `20261217*`). Dettagli in `supabase/PUBBLICAZIONE.md`. Le prossime modifiche al
 database partono da `supabase/migrations/` come descritto sopra.
 
 ## Pubblicazione
