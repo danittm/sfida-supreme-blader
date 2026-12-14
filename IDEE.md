@@ -42,8 +42,8 @@ aspetta → gioca → sfida altri. Il link porta dritto alla sfida (stesso mecca
 Fasi:
 1. «Sfida un amico su WhatsApp»: sfida aperta con link; il primo che accetta diventa l'avversario
    (è il lavoro vero: invito a chi non ha ancora un account);
-2. «Invita su WhatsApp» per tornei e club, con link all'invito pronto;
-3. «Condividi» su risultati, classifiche e tornei aperti.
+2. «Invita su WhatsApp»: fatto per i tornei (3.5); da fare per club e sfide;
+3. «Condividi» su risultati e classifiche.
 
 Rischi da gestire:
 - link inoltrati a sconosciuti: link valido una sola volta e con scadenza (es. 7 giorni);

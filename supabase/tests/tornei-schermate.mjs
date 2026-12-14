@@ -18,7 +18,7 @@ try {
   const a = await apriSito(browser, URL_, org, errori);
   await a.evaluate(() => document.getElementById("btn-onl-create-go").click());
   await a.waitForSelector("#onl-who-wrap", { state: "visible" });
-  ok("il proprietario può scegliere il suo club", (await a.locator("#onl-who option").count()) === 2);
+  ok("il proprietario può scegliere il suo club", (await a.locator("#onl-who option").count()) === 3);
   await a.fill("#onl-tourney-name", "Natale di prova");
   await a.selectOption("#onl-who", club.id);
   await a.selectOption("#onl-when", "data");

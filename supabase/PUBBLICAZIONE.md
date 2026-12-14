@@ -68,6 +68,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 | 14/12/2026 | Premi in anteprima, creazione dalla Regia, ultimi iscritti (versione 3.2): backup `2026-12-14_pre-premi_*`, migrazione `20261219000000` (tabella e deposito `premi`), funzioni `gioca` (motore rigenerato, esiti identici) e `regia`, sito | prove locali passate; 6 premi online; funzioni senza login → 401; sconosciuti senza accesso alla tabella |
 | 14/12/2026 | Premi in bozza visibili nel gioco solo a chi lo gestisce (versione 3.3): backup `2026-12-14_pre-bozze_*`, migrazione `20261220000000`, sito | prove locali passate; funzioni invariate |
 | 14/12/2026 | Scelta della combo nella prova dei premi (versione 3.4): solo sito | prove locali passate; database e funzioni invariati |
+| 14/12/2026 | Tornei aperti, scelta «Aperto a tutti», condivisione su WhatsApp e link `?torneo=` (versione 3.5): backup `2026-12-14_pre-tornei-aperti_*`, migrazione `20261221000000`, funzione `regia`, sito | prove locali passate; torneo di Natale aperto a tutti, gli altri privati |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una

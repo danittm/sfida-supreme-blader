@@ -9,6 +9,14 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Sfida Supreme Blader</title>
+<!-- Anteprima quando il link viene mandato su WhatsApp e simili -->
+<meta name="description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sfida Supreme Blader" />
+<meta property="og:description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
+<meta property="og:image" content="https://danittm.github.io/sfida-supreme-blader/assets/anteprima-link.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
@@ -1422,6 +1430,9 @@
   .premi-hero b{ display:block; font-size:22px; line-height:1.2; }
   .premi-hero p{ margin:6px 0 0; color:#ddd5ea; line-height:1.45; }
   .premi-tag{ display:inline-block; background:#D70015; color:#fff; font-weight:800; font-size:12px; border-radius:999px; padding:3px 10px; margin-bottom:8px; }
+  .condividi{ display:flex; gap:10px; margin:12px 0; }
+  .condividi:empty{ display:none; }
+  .condividi .btn{ flex:1; margin:0; text-decoration:none; display:flex; align-items:center; justify-content:center; text-align:center; }
   .premio-riga{ display:flex; align-items:center; gap:12px; width:100%; padding:12px 0; background:none; border:0; border-top:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; min-height:64px; }
   .premio-riga:first-child{ border-top:0; }
   .premio-img{ flex:none; width:56px; height:56px; border-radius:16px; object-fit:cover; background:var(--input); display:flex; align-items:center; justify-content:center; font-size:28px; }
@@ -1847,6 +1858,7 @@
     </div>
 
     <div id="account-guest">
+      <div class="setup-card" id="guest-torneo" style="display:none"><b>Ti hanno invitato a un torneo!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo si apre il torneo.</p></div>
       <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Le modalità sullo stesso telefono funzionano anche senza account.</p>
     <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
       <button class="auth-tab sel" id="auth-tab-login" type="button" role="tab" aria-selected="true" aria-controls="auth-panel-login">Accedi</button>
@@ -1911,7 +1923,7 @@
         <div class="home-req-bar is-empty" id="home-req-bar">
           <div class="hrb-items">
             <button class="req-item" id="bar-sfide" type="button" aria-label="Sfide a duello ricevute: apri l'elenco"><span class="req-lbl">Sfide</span><span class="req-num" id="bar-count-sfide">0</span></button>
-            <button class="req-item" id="bar-inviti" type="button" aria-label="Inviti ai tornei ricevuti: apri l'elenco"><span class="req-lbl">Tornei</span><span class="req-num" id="bar-count-inviti">0</span></button>
+            <button class="req-item" id="bar-inviti" type="button" aria-label="Tornei a cui puoi iscriverti: apri l'elenco"><span class="req-lbl">Tornei</span><span class="req-num" id="bar-count-inviti">0</span></button>
             <button class="req-item" id="bar-club" type="button" aria-label="Inviti nei club in attesa: apri l'elenco"><span class="req-lbl">Club</span><span class="req-num" id="bar-count-club">0</span></button>
             <button class="req-item" id="bar-turno" type="button" aria-label="Partite iniziate da finire: apri l'elenco e scegli quale riprendere"><span class="req-lbl">Da finire</span><span class="req-num" id="bar-count-turno">0</span></button>
           </div>
@@ -2696,6 +2708,20 @@
           <div id="onl-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
         </div>
       </div>
+      <div class="mode-card" id="tcard-open">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Tornei aperti</span>
+            <span class="mess" id="tsum-open">Quelli a cui puoi iscriverti</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="msg" id="onl-open-msg" role="status"></div>
+          <div id="onl-open-list"><p class="hint" style="text-align:left">Carico i tornei aperti…</p></div>
+        </div>
+      </div>
       <div class="mode-card" id="tcard-mine">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></span>
@@ -2760,9 +2786,10 @@
       <div class="field-label">Numero massimo di giocatori</div>
       <select class="duel-sel" id="onl-max-players" aria-label="Numero massimo di giocatori"><option value="4">4 giocatori</option><option value="5">5 giocatori</option><option value="6">6 giocatori</option><option value="7">7 giocatori</option><option value="8" selected>8 giocatori</option><option value="9">9 giocatori</option><option value="10">10 giocatori</option><option value="11">11 giocatori</option><option value="12">12 giocatori</option><option value="13">13 giocatori</option><option value="14">14 giocatori</option><option value="15">15 giocatori</option><option value="16">16 giocatori</option><option value="17">17 giocatori</option><option value="18">18 giocatori</option><option value="19">19 giocatori</option><option value="20">20 giocatori</option><option value="21">21 giocatori</option><option value="22">22 giocatori</option><option value="23">23 giocatori</option><option value="24">24 giocatori</option><option value="25">25 giocatori</option><option value="26">26 giocatori</option><option value="27">27 giocatori</option><option value="28">28 giocatori</option><option value="29">29 giocatori</option><option value="30">30 giocatori</option><option value="31">31 giocatori</option><option value="32">32 giocatori</option></select>
       <p class="hint info-gated" style="text-align:left;margin-top:8px">Senza una data, quando gli iscritti raggiungono questo numero il torneo parte da solo. Con meno giocatori lo fai partire tu dalla sala (servono almeno 4).</p>
-      <div id="onl-who-wrap" style="display:none">
+      <div id="onl-who-wrap">
         <div class="field-label">Chi può partecipare</div>
         <select class="duel-sel" id="onl-who" aria-label="Chi può partecipare"></select>
+        <p class="hint" id="onl-who-hint" style="text-align:left;margin-top:8px"></p>
       </div>
       <div class="field-label">Quando inizia</div>
       <select class="duel-sel" id="onl-when" aria-label="Quando inizia"><option value="">Quando decido io</option><option value="data">In una data</option></select>
@@ -2785,6 +2812,18 @@
       <button class="btn" id="btn-onl-create" type="button">Crea il torneo</button>
       <button class="btn ghost" id="btn-onl-create-back" type="button">Indietro</button>
     </div>
+  </section>
+
+  <!-- ONLINE: TORNEO APERTO DA UN LINK CONDIVISO -->
+  <section class="screen" id="screen-online-link">
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" data-nav-back="btn-onl-link-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
+      <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
+    </div>
+    <div class="sec-head"><div class="over">Torneo online</div><div class="sec-title-row"><h2>Ti hanno <span class="gold">invitato!</span></h2></div></div>
+    <div id="onl-link-box"></div>
+    <div class="msg" id="onl-link-msg" role="status"></div>
+    <button class="btn ghost" id="btn-onl-link-back" type="button">Vai ai tornei</button>
   </section>
 
   <!-- ONLINE: ENTRA CON CODICE -->
@@ -2857,6 +2896,7 @@
     <div style="text-align:center"><span class="pill" id="onl-room-status">Iscrizioni aperte</span></div>
     <div class="code-big" id="onl-room-code">------</div>
     <p class="hint info-gated">Questo è il codice del torneo: mandalo agli amici (per esempio su WhatsApp) e ognuno entra dal suo telefono.</p>
+    <div id="onl-room-share" class="condividi"></div>
     <div id="onl-room-podium"></div>
     <p class="hint" id="onl-room-count" style="font-weight:700"></p>
     <div class="field-label">Giocatori iscritti</div>
@@ -2897,6 +2937,7 @@
     <div class="msg" id="onl-room-msg" role="status"></div>
     <button class="btn" id="btn-onl-start" type="button" style="display:none">Avvia il torneo</button>
       <button class="btn ghost" id="btn-onl-invite-club" type="button" style="display:none">Invita tutti i membri del club</button>
+      <button class="btn ghost" id="btn-onl-aperto" type="button" style="display:none"></button>
       <button class="btn ghost" id="btn-onl-delete" type="button" style="display:none">Elimina il torneo</button>
       <button class="btn" id="btn-onl-mymatch" type="button" style="display:none">Vai alla tua partita</button>
       <button class="btn" id="btn-onl-spectate" type="button" style="display:none">Guarda le partite</button>
@@ -3454,7 +3495,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "3.4";
+  var APP_VERSION = "3.5";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -8120,7 +8161,7 @@
   function tpLabel(tp){
     var d = tpDeckOf(tp);
     if (d) return "Combo: " + deckLabelShort(d);
-    return topLabel({ type: tp.bey_type });
+    return TYPES[tp.bey_type] ? topLabel({ type: tp.bey_type }) : "Combo da scegliere"; // mai bloccare la sala per un dato mancante
   }
   function onlMatchLabel(m){
     if (!m) return "Torneo online";
@@ -8729,6 +8770,7 @@
 
   function renderOnlineMenu(){
     loadMyInvites();
+    loadTorneiAperti();
     activePlayersCache = {};
     loadTourneyHub();
     var nm = $("onl-menu-name");
@@ -8959,7 +9001,7 @@
       var sr = await sb.from("duels").select("id", { count: "exact", head: true }).eq("opponent_id", me).eq("status", "pending");
       if (sr.count != null){ var csf = $("bar-count-sfide"); if (csf) csf.textContent = sr.count; }
       await loadMyInvites();
-      var cin = $("bar-count-inviti"); if (cin) cin.textContent = myInvites.length;
+      await loadTorneiAperti();
       await loadClubInvitesReceived();
       var turn = 0; acctTurnDuel = false; acctTurnTid = null;
       var dl = await sb.from("duels").select("*").eq("status", "in_corso")
@@ -9136,9 +9178,7 @@
     } catch(e){ myInvites = []; }
     ensurePlayerLegas(myInvites.map(function(e){ return e.inv.inviter_id; }));
     renderInviteCards();
-    var ci = $("bar-count-inviti");
-    if (ci && sbUser) ci.textContent = myInvites.length;
-    syncHomeBar();
+    contaTornei();
   }
 
   function renderInviteCards(){
@@ -9385,7 +9425,10 @@
   function openTourneyInvites(){ renderOnlineMenu(); show("screen-online-menu"); openModeCard("tcard-invites"); }
   function openClubInvites(){ openClubsEntry(); openModeCard("ccard-invites"); }
   $("bar-sfide").addEventListener("click", function(){ openDuels(); });
-  $("bar-inviti").addEventListener("click", function(){ openTourneyInvites(); });
+  $("bar-inviti").addEventListener("click", function(){
+    if (myInvites.length || !torneiAperti.length) openTourneyInvites();
+    else { renderOnlineMenu(); show("screen-online-menu"); openModeCard("tcard-open"); }
+  });
   $("bar-club").addEventListener("click", function(){ openClubInvites(); });
   $("bar-turno").addEventListener("click", function(){ openWaitingMatches(); });
 
@@ -9422,6 +9465,133 @@
   if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", function(e){
     var d = e.data || {};
     if (d.tipo === "apri") apriDaNotifica(notificaDaUrl(d.url));
+  });
+
+  /* ---------------- Tornei aperti e condivisione ----------------
+     L'elenco lo prepara il database (tornei_aperti): solo tornei con iscrizioni
+     aperte, posti liberi e a cui questo giocatore può iscriversi. Il link
+     condiviso è ?torneo=CODICE: resta da parte finché non si è entrati. */
+  var torneiAperti = [], TORNEO_LINK = "ssb_torneo_link", torneoLinkAlle = 0;
+  // In Home: tornei a cui puoi iscriverti, contando una volta sola quelli con invito
+  function contaTornei(){
+    var ids = {};
+    myInvites.forEach(function(e){ ids[e.inv.tournament_id] = 1; });
+    torneiAperti.forEach(function(x){ ids[x.torneo.id] = 1; });
+    var c = $("bar-count-inviti");
+    if (c && sbUser) c.textContent = Object.keys(ids).length;
+    syncHomeBar();
+  }
+  async function loadTorneiAperti(){
+    if (!sb || !sbUser) return;
+    var box = $("onl-open-list");
+    try {
+      var r = await sb.rpc("tornei_aperti");
+      if (r.error) throw r.error;
+      torneiAperti = r.data || [];
+      box.innerHTML = torneiAperti.length ? "" : "<p class=\"hint\" style=\"text-align:left\">Nessun torneo aperto in questo momento. Creane uno con il «+» e scegli «Aperto a tutti».</p>";
+      torneiAperti.forEach(function(x){
+        box.appendChild(torneoScheda(x.torneo, x.iscritti, x.organizza, "onl-open-msg", function(){ renderOnlineMenu(); show("screen-online-menu"); openModeCard("tcard-open"); }));
+      });
+      $("tsum-open").textContent = torneiAperti.length ? torneiAperti.length + (torneiAperti.length === 1 ? " torneo a cui puoi iscriverti" : " tornei a cui puoi iscriverti") : "Nessuno in questo momento";
+    } catch(e){ if (!torneiAperti.length) box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non riesco a caricare i tornei. Controlla la connessione e riprova.</p>"; }
+    contaTornei();
+  }
+  // Scheda di un torneo con «Iscriviti»: usata nell'elenco e nella pagina del link
+  function torneoScheda(t, iscritti, organizza, msgId, indietro){
+    var card = document.createElement("div"), liberi = Math.max(0, Math.min(t.max_players || 32, 32) - iscritti);
+    card.className = "setup-card";
+    card.innerHTML = "<div style=\"font-weight:800;font-size:22px;line-height:1.15;overflow-wrap:anywhere\">" + esc(t.name) + "</div>" +
+      "<p class=\"hint\" style=\"text-align:left;margin:8px 0 12px\">" + (organizza ? "Organizza " + esc(organizza) + "<br>" : "") + (liberi === 1 ? "<b>1 posto libero</b>" : "<b>" + liberi + " posti liberi</b>") + " su " + (t.max_players || 32) +
+      (tourneyInfoHtml(t) ? "<br>" + tourneyInfoHtml(t) : "") + (t.inizio_il ? "" : "<br>Parte quando decide l'organizzatore") + "</p>";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn small"; b.textContent = "Iscriviti";
+    async function entra(){
+      b.disabled = true;
+      var j = await insertTournamentPlayer(t.id, myBeyTypeForTourney());
+      b.disabled = false;
+      if (!j.data || !j.data.length){ onlMsg(msgId, (j.error && j.error.code === "P0001" && j.error.message) || "Non sono riuscito a farti entrare. Controlla la connessione e riprova.", false); return; }
+      try { await sb.from("tournament_invites").update({ status: "accepted" }).eq("tournament_id", t.id).eq("invitee_id", sbUser.id).eq("status", "pending"); } catch(e){}
+      tone(660, 0.12, "square", 0.05);
+      enterOnlineRoom(t.id);
+    }
+    b.addEventListener("click", function(){
+      onlMsg(msgId, "", true);
+      if (deckGate({ over: t.name, title: "Prima prepara le tue combo", hint: "Per iscriverti servono 3 combo, nessuna parte ripetuta.", back: indietro, ready: entra })) entra();
+    });
+    card.appendChild(b);
+    var s = document.createElement("div");
+    s.className = "condividi"; s.innerHTML = condividiHtml(t);
+    card.appendChild(s);
+    return card;
+  }
+  function torneoUrl(t){ return "https://danittm.github.io/sfida-supreme-blader/?torneo=" + encodeURIComponent(t.code); }
+  // Pulsanti per mandare il torneo su WhatsApp: solo finché ci si può iscrivere
+  function condividiHtml(t){
+    if (t.status !== "iscrizione" || iscrizioniChiuse(t)) return "";
+    var righe = ["🏆 Torneo «" + t.name + "» su Sfida Supreme Blader!"];
+    if (t.riservato) righe.push("È riservato ai membri del club.");
+    if (t.inizio_il) righe.push("📅 Si comincia " + dataLunga(t.inizio_il) + ".", "⏳ Iscrizioni fino a " + dataLunga(t.iscrizioni_fino) + ".");
+    righe.push("", "Iscriviti qui: " + torneoUrl(t), "", "Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: " + t.code);
+    return "<a class=\"btn small\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text=" + encodeURIComponent(righe.join("\n")) + "\">Manda su WhatsApp</a>" +
+      "<button class=\"btn ghost small\" type=\"button\" data-copia=\"" + esc(torneoUrl(t)) + "\">Copia il link</button>";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-copia]") : null;
+    if (!b) return;
+    var fatto = function(testo){ b.textContent = testo; setTimeout(function(){ b.textContent = "Copia il link"; }, 2000); };
+    try { navigator.clipboard.writeText(b.getAttribute("data-copia")).then(function(){ fatto("Copiato!"); }, function(){ fatto("Non riesco a copiare"); }); }
+    catch(err){ fatto("Non riesco a copiare"); }
+  });
+  // Codice arrivato da un link: vale 7 giorni, così resiste alla lettura dell'email di accesso
+  function torneoLinkLeggi(){
+    try { var d = JSON.parse(localStorage.getItem(TORNEO_LINK) || "null"); return d && Date.now() - d.t < 7 * 864e5 ? d.c : null; } catch(e){ return null; }
+  }
+  function torneoLinkTogli(){ try { localStorage.removeItem(TORNEO_LINK); } catch(e){} $("guest-torneo").style.display = "none"; }
+  async function torneoLinkApri(){
+    var c = torneoLinkLeggi(), box = $("onl-link-box");
+    torneoLinkTogli();
+    if (!c) return;
+    torneoLinkAlle = Date.now();
+    show("screen-online-link");
+    onlMsg("onl-link-msg", "", true);
+    box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Cerco il torneo…</p>";
+    try {
+      var r = await sb.from("tournaments").select("*").eq("code", c).maybeSingle(), t = r.data;
+      if (r.error) throw r.error;
+      if (!t){ box.innerHTML = ""; onlMsg("onl-link-msg", "Questo torneo non c'è più: forse è stato eliminato.", false); return; }
+      var pl = await sb.from("tournament_players").select("profile_id").eq("tournament_id", t.id), iscritti = pl.data || [];
+      if (t.organizer === sbUser.id || iscritti.some(function(p){ return p.profile_id === sbUser.id; })){ enterOnlineRoom(t.id); return; }
+      var o = await sb.from("profiles").select("display_name").eq("id", t.organizer).maybeSingle(), no = "";
+      if (t.status !== "iscrizione") no = "Troppo tardi: questo torneo è già partito.";
+      else if (iscrizioniChiuse(t)) no = "Troppo tardi: le iscrizioni sono chiuse.";
+      else if (iscritti.length >= Math.min(t.max_players || 32, 32)) no = "Il torneo è pieno: i posti sono finiti.";
+      box.innerHTML = "";
+      var card = torneoScheda(t, iscritti.length, o.data && o.data.display_name, "onl-link-msg", function(){ show("screen-online-link"); });
+      if (no){ card.querySelector("button").remove(); onlMsg("onl-link-msg", no, false); }
+      box.appendChild(card);
+    } catch(e){
+      try { localStorage.setItem(TORNEO_LINK, JSON.stringify({ c: c, t: Date.now() })); } catch(x){}
+      box.innerHTML = ""; onlMsg("onl-link-msg", "Connessione assente: chiudi e riapri il gioco per riprovare.", false);
+    }
+  }
+  $("btn-onl-link-back").addEventListener("click", function(){ renderOnlineMenu(); show("screen-online-menu"); });
+  (function(){
+    var c = null;
+    try { c = (new URL(location.href).searchParams.get("torneo") || "").toUpperCase(); } catch(e){}
+    if (c && /^[A-Z0-9]{6}$/.test(c)){
+      try { localStorage.setItem(TORNEO_LINK, JSON.stringify({ c: c, t: Date.now() })); history.replaceState(null, "", location.pathname); } catch(e){}
+    }
+    if (torneoLinkLeggi()) $("guest-torneo").style.display = "block";
+  })();
+  $("btn-onl-aperto").addEventListener("click", async function(){
+    if (!onlT) return;
+    var b = this, apri = !onlT.aperto;
+    b.disabled = true;
+    var r = await sb.from("tournaments").update({ aperto: apri }).eq("id", onlT.id).select();
+    b.disabled = false;
+    var ok = r.data && r.data.length && r.data[0].aperto === apri;
+    if (ok){ onlT = r.data[0]; renderOnlineRoom(); }
+    onlMsg("onl-room-msg", !ok ? "Non sono riuscito a salvare. Riprova." : apri ? "Fatto: ora tutti lo trovano in «Tornei aperti»." : "Fatto: ora entra solo chi ha invito o codice.", !!ok);
   });
 
   /* ---------------- Inviti dalla stanza del torneo ---------------- */
@@ -9636,6 +9806,8 @@
   function routeAfterAuth(){
     var t = onlPendingTarget;
     onlPendingTarget = null;
+    if (torneoLinkLeggi()){ torneoLinkApri(); return; }
+    if (Date.now() - torneoLinkAlle < 10000) return; // l'accesso chiama due volte: il torneo è già aperto
     if (t === "duels"){ openDuels(); return; }
     if (t === "clubs"){ openClubs(); return; }
     if (t === "tourney"){ renderOnlineMenu(); show("screen-online-menu"); return; }
@@ -9862,6 +10034,7 @@
     var out = [];
     if (t.ufficiale) out.push("<b>Torneo ufficiale</b>");
     if (t.riservato) out.push("Riservato ai membri del club");
+    else if (t.aperto && t.status === "iscrizione") out.push("Aperto a tutti");
     if (t.status === "iscrizione" && t.inizio_il){
       out.push(iscrizioniChiuse(t) ? "Iscrizioni chiuse" : "Iscrizioni fino a <b>" + esc(dataLunga(t.iscrizioni_fino)) + "</b>");
       out.push(t.avvisi && t.avvisi.pochi ? "Non è partito: servono almeno 4 iscritti" : "Si comincia <b>" + esc(dataLunga(t.inizio_il)) + "</b>");
@@ -9885,7 +10058,10 @@
       var i = new Date(f); i.setDate(i.getDate() + 1); i.setHours(10, 0, 0, 0);
       $("onl-close-at").value = dataCampo(f); $("onl-start-at").value = dataCampo(i);
     }
-    $("onl-inviteall-wrap").style.display = $("onl-who").value ? "block" : "none";
+    var chi = $("onl-who").value;
+    $("onl-inviteall-wrap").style.display = chi && chi !== "tutti" ? "block" : "none";
+    $("onl-who-hint").textContent = chi === "tutti" ? "Tutti i giocatori lo trovano in «Tornei aperti» e possono iscriversi, finché ci sono posti."
+      : chi ? "Lo vedono e possono iscriversi solo i membri del club." : "Non compare a nessuno: entra solo chi inviti o chi riceve da te il codice o il link.";
   }
   $("onl-when").addEventListener("change", function(){
     if (this.value === "data" && !$("onl-turn").value) $("onl-turn").value = "48";
@@ -9896,8 +10072,7 @@
     syncMyDeckFromProfile();
     onlMsg("onl-create-msg", "", true);
     var sel = $("onl-who");
-    sel.innerHTML = "<option value=\"\">Chi ha invito o codice</option>";
-    $("onl-who-wrap").style.display = "none";
+    sel.innerHTML = "<option value=\"\">Solo chi ha invito o codice</option><option value=\"tutti\">Aperto a tutti</option>";
     $("onl-when").value = ""; $("onl-turn").value = ""; $("onl-close-at").value = ""; $("onl-start-at").value = "";
     syncCreateForm();
     show("screen-online-create");
@@ -9909,7 +10084,6 @@
         o.value = c.id; o.textContent = "Solo membri di «" + c.name + "»";
         sel.appendChild(o);
       });
-      if (r.data && r.data.length) $("onl-who-wrap").style.display = "block";
       if (clubId) sel.value = clubId;
       syncCreateForm();
     } catch(e){}
@@ -9962,7 +10136,8 @@
     btn.disabled = true; btn.textContent = "Creo il torneo…";
     var created = null, createErr = "";
     var extra = {};
-    if ($("onl-who").value) extra.club_id = $("onl-who").value;
+    if ($("onl-who").value === "tutti") extra.aperto = true;
+    else if ($("onl-who").value) extra.club_id = $("onl-who").value;
     if ($("onl-turn").value) extra.ore_turno = parseInt($("onl-turn").value, 10);
     if ($("onl-when").value === "data"){
       var dd = leggiDate("onl-close-at", "onl-start-at");
@@ -10393,7 +10568,7 @@
     if (onlT.status === "iscrizione" && onlT.inizio_il) hint = "Il torneo parte da solo nella data scelta, con almeno 4 iscritti: non serve tenere aperto il gioco.";
     else if (onlT.status === "svizzera") hint = "Fase svizzera: turno " + onlT.current_round + " di " + onlT.swiss_rounds + ". Match a 4 punti, nessuno viene eliminato. I primi " + onlT.cut_size + " passeranno alla fase finale.";
     else if (onlT.status === "finale") hint = "Fase finale a eliminazione diretta: match a 7 punti, chi perde è fuori. Qui si decide il campione!";
-    else hint = "Il torneo è finito: ecco il podio. Complimenti a tutti i blader!";
+    else if (onlT.status === "finito") hint = "Il torneo è finito: ecco il podio. Complimenti a tutti i blader!";
     $("onl-room-hint").textContent = hint;
 
     var cntEl = $("onl-room-count");
@@ -10407,6 +10582,10 @@
     var orgAperto = onlT.status === "iscrizione" && onlIsOrganizer();
     $("onl-room-dates").style.display = orgAperto && onlT.inizio_il ? "block" : "none";
     $("btn-onl-delete").style.display = orgAperto ? "block" : "none";
+    $("btn-onl-aperto").style.display = orgAperto && !onlT.riservato && !onlT.ufficiale ? "block" : "none";
+    $("btn-onl-aperto").textContent = onlT.aperto ? "Togli dai «Tornei aperti»" : "Apri il torneo a tutti";
+    var cond = condividiHtml(onlT), cbox = $("onl-room-share");
+    if (cbox.getAttribute("data-c") !== cond){ cbox.setAttribute("data-c", cond); cbox.innerHTML = cond; }
     $("btn-onl-invite-club").style.display = orgAperto && onlT.club_id && !iscrizioniChiuse(onlT) ? "block" : "none";
     if (orgAperto && onlT.inizio_il && onlDatesKey !== onlT.id + onlT.inizio_il + onlT.iscrizioni_fino){
       onlDatesKey = onlT.id + onlT.inizio_il + onlT.iscrizioni_fino;

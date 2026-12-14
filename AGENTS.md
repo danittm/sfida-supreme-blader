@@ -73,6 +73,11 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    **Da fare per la versione finale (gennaio):** sblocchi salvati per sempre con i Punti del mese, controllo in
    `gioca` (con l'eccezione per gli amministratori, che provano tutto), editor delle combo, XP che ripartono da una data senza cancellare partite, regalo a chi ha giocato nella beta.
 
+16. **Tornei aperti**: `tournaments.aperto` (default spento; mai per i club; lo cambia l'organizzatore finché le iscrizioni
+   sono in corso; gli ufficiali per tutti lo hanno sempre). L'elenco viene solo da `tornei_aperti()`: se cambi le regole
+   d'iscrizione in `tournament_players_guardia`, cambiale anche lì. Il link condiviso è `?torneo=CODICE`; il testo per WhatsApp
+   sta in `condividiHtml` (index.html) e `waT` (regia.js): tienili uguali.
+
 ## Come si modifica il database
 
 - Su Supabase online le tabelle nuove NON danno permessi in automatico (in locale sì):
@@ -105,6 +110,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/notifiche-locale.mjs  # tocc
 node supabase/tests/tornei-programmati.mjs   # date, posti, club, inviti in blocco, turni e scadenze dal server
 node supabase/tests/regia.mjs                # regia: accesso, ogni azione, annullamenti, blocchi, eliminazione
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-schermate.mjs
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-aperti.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
 python3 supabase/scripts/estrai_motore.py --check

@@ -124,7 +124,10 @@ Non toglierle da una delle due.
 
 ## Tornei
 
-- Menu Tornei a schede impilate: I miei tornei, Inviti ai tornei, Tornei in corso.
+- Menu Tornei a schede impilate: Inviti ai tornei, Tornei aperti, I miei tornei, Tornei in corso.
+- «Tornei aperti» e la pagina del link (`?torneo=CODICE`) usano la stessa scheda (`torneoScheda`): nome, posti liberi,
+  date, «Iscriviti» e sotto «Manda su WhatsApp» e «Copia il link» affiancati (`condividiHtml`, anche nella sala).
+- L'anteprima del link nelle chat è `assets/anteprima-link.jpg` (1200×630, scritte al centro).
 - Dentro «Tornei in corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
   torneo, con lo stesso stile visivo; ogni sotto-tab ha la sua sala d'attesa/iscritti e le
   sue azioni.

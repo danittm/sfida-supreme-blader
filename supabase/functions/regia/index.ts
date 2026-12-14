@@ -239,7 +239,7 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
     let t: R = null;
     for (let i = 0; i < 6 && !t; i++) {
       const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => "ABCDEFGHJKLMNPQRSTUVWXYZ"[n % 24]).join("");
-      const { data, error } = await admin.from("tournaments").insert({ code, name: nome, organizer: io, status: "iscrizione", current_round: 0, swiss_rounds: 0, cut_size: 0, max_players: posti, ore_turno: ore, club_id: club, riservato: !!club, ufficiale: true, invita_nuovi: !!b.invita && !club, ...date }).select().maybeSingle();
+      const { data, error } = await admin.from("tournaments").insert({ code, name: nome, organizer: io, status: "iscrizione", current_round: 0, swiss_rounds: 0, cut_size: 0, max_players: posti, ore_turno: ore, club_id: club, riservato: !!club, ufficiale: true, aperto: !club, invita_nuovi: !!b.invita && !club, ...date }).select().maybeSingle();
       if (error && error.code !== "23505") throw new Error(error.message);
       t = data;
     }
