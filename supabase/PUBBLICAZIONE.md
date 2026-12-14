@@ -70,6 +70,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 | 14/12/2026 | Scelta della combo nella prova dei premi (versione 3.4): solo sito | prove locali passate; database e funzioni invariati |
 | 14/12/2026 | Tornei aperti, scelta «Aperto a tutti», condivisione su WhatsApp e link `?torneo=` (versione 3.5): backup `2026-12-14_pre-tornei-aperti_*`, migrazione `20261221000000`, funzione `regia`, sito | prove locali passate; torneo di Natale aperto a tutti, gli altri privati |
 | 14/12/2026 | Barra delle sezioni in basso e Home più corta (versione 3.6): solo sito, più un avviso a tutti nella campanella | prove locali passate; database e funzioni invariati |
+| 14/12/2026 | Correzione urgente (versione 3.6.1), eccezione «dati persi» al blocco: le combo salvate venivano rimesse a quelle vecchie e, cambiando Lega, sovrascritte sul server. Solo sito, con l'ok di Daniele | `salva-combo.mjs` e prove locali passate; database e funzioni invariati |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una

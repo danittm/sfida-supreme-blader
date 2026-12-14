@@ -1923,6 +1923,7 @@
           <span class="acct-chev" aria-hidden="true">›</span>
         </div>
         <div id="acct-xp"></div>
+        <div class="msg" id="acct-deck-msg" role="status"></div>
       </div>
       <div class="mode-grid" id="home-waiting" style="display:none">
         <div class="mode-card mode-nav">
@@ -3437,7 +3438,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "3.6";
+  var APP_VERSION = "3.6.1";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -8660,11 +8661,15 @@
       if (pl){ myDeck.lega = pl; setPendingLega(null); }
     }
     deckStorageSet("ssb_my_deck", myDeck);
-    if (sb && sbUser){
-      try { await sb.from("profiles").update({ deck: wrapDeck(myDeck) }).eq("id", sbUser.id); } catch(e){}
-      if (sbProfile) sbProfile.deck = wrapDeck(myDeck);
-    }
+    // Prima di aspettare il server: la Home che si apre subito dopo rilegge
+    // le combo da sbProfile e rimetterebbe in memoria quelle vecchie.
+    if (sbProfile) sbProfile.deck = wrapDeck(myDeck);
     syncMyDeckFromProfile();
+    if (sb && sbUser){
+      var err = null;
+      try { err = (await sb.from("profiles").update({ deck: wrapDeck(myDeck) }).eq("id", sbUser.id)).error; } catch(e){ err = e; }
+      onlMsg("acct-deck-msg", err ? "Non sono riuscito a salvare le combo. Controlla la connessione, poi apri «Combo» e salva di nuovo." : "", !err);
+    }
   }
   /* Controllo del deck all'inizio della partita (duelli online,
      iscrizione ai tornei, sfide): se il deck salvato nell'account non
