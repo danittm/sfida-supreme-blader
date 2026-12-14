@@ -111,6 +111,7 @@ node supabase/tests/tornei-programmati.mjs   # date, posti, club, inviti in bloc
 node supabase/tests/regia.mjs                # regia: accesso, ogni azione, annullamenti, blocchi, eliminazione
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-schermate.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-aperti.mjs
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/nome-doppio.mjs   # iscrizione con un nome da giocatore già usato
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/barra-sezioni.mjs   # barra in basso, scelte in alto, pagine senza barra
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
