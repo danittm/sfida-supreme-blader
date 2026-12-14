@@ -54,7 +54,8 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
 12. **Tornei**: avvio, turni, scadenze e date li decide la funzione `torneo` (regole pure in
    `_shared/torneo.js`, vita del torneo in `_shared/tornei-server.ts`). Ogni 5 minuti `pg_cron` la
    sveglia (`sveglia_tornei()`, indirizzo e segreto nella tabella privata `sveglia`). Ogni passo
-   deve poter essere ripetuto senza danni. Non rimettere accoppiamenti nel browser.
+   deve poter essere ripetuto senza danni. Il trigger `invita_nuovo_iscritto` invita chi si
+   registra dopo ai tornei con `invita_nuovi` (lo accende solo la Regia) e non deve mai bloccare la registrazione. Non rimettere accoppiamenti nel browser.
 13. **Regia** (`regia.html`, `assets/regia.js`, funzione `regia`): entra solo chi è in
    `amministratori` e ha confermato il codice TOTP nelle ultime 12 ore. Ogni azione nuova va in
    `AZIONI`, si registra in `registro_regia` e, se si può, dice come annullarsi. I dati protetti

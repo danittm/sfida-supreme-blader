@@ -87,6 +87,21 @@ let ms = (await rest(`matches?tournament_id=eq.${T.id}`)).data, m1 = ms[0]; r = 
 const cl = async (id) => (await rest(`tournament_players?tournament_id=eq.${T.id}&profile_id=eq.${id}`)).data[0].wins;
 ok("vittoria in torneo: conta in classifica", (await cl(m1.player_a)) === 1); await R("annulla", { id: r.data.annulla }); ok("annullata: classifica di nuovo a zero", (await cl(m1.player_a)) === 0);
 
+// Invito automatico a chi si registra dopo
+const nuovo = async () => { const u = await utente("Nuovo" + codice(), true); u.reg = await post("profiles", { id: u.id, display_name: u.nome }, u.tok); return u; };
+const inviti = async (u) => (await rest(`tournament_invites?invitee_id=eq.${u.id}`, {}, u.tok)).data.filter((i) => i.inviter_id === capo.id); // solo i tornei di questa prova
+const crea = async (x) => (await R("torneo_crea", { nome: "Auto", posti: 4, ore: 24, fino: tra(5), inizio: tra(6), gioco: false, invita: true, ...x })).data.extra.id;
+const A1 = await crea(), AClub = await crea({ club: clubC.id }), ASenza = await crea({ invita: false });
+let nu = await nuovo(), iv = await inviti(nu); ok("nuovo iscritto: invito solo al torneo ufficiale aperto a tutti", nu.reg.status === 201 && iv.length === 1 && iv[0].tournament_id === A1 && iv[0].status === "pending", [nu.reg, iv]);
+ok("e può entrare", (await iscrivi({ id: A1 }, nu)).status === 201);
+await R("torneo_invita", { id: ASenza }); nu = await nuovo(); ok("«Invita tutti» accende l'invito ai nuovi", (await inviti(nu)).some((i) => i.tournament_id === ASenza));
+await patch("tournaments?id=eq." + ASenza, { iscrizioni_fino: tra(-1) }); nu = await nuovo(); ok("iscrizioni chiuse: nessun invito", !(await inviti(nu)).some((i) => i.tournament_id === ASenza));
+for (const u of [a, c, d]) await iscrivi({ id: A1 }, u); nu = await nuovo(); ok("torneo pieno: nessun invito", nu.reg.status === 201 && !(await inviti(nu)).length);
+const A2 = await crea(); await R("interruttore", { chiave: "tornei", acceso: false }); nu = await nuovo(); ok("tornei in pausa: ci si registra lo stesso, senza invito", nu.reg.status === 201 && !(await inviti(nu)).length, nu.reg); await R("interruttore", { chiave: "tornei", acceso: true });
+const furbo = (await post("tournaments", { code: codice(), name: "furbo", organizer: a.id, invita_nuovi: true, ufficiale: true }, a.tok)).data[0]; await patch("tournaments?id=eq." + furbo.id, { invita_nuovi: true }, a.tok);
+ok("un giocatore non può accenderlo", (await torneoDi(furbo.id)).invita_nuovi === false);
+for (const id of [A1, A2, AClub, ASenza]) await R("torneo_elimina", { id });
+
 // Elimina giocatore: in torneo, con club e duelli
 ok("elimina: serve il nome esatto", (await R("elimina_giocatore", { id: b.id, conferma: "boh" })).status === 400 && !!(await prof(b)).username);
 r = await R("elimina_giocatore", { id: b.id, conferma: (await prof(b)).display_name }); let pb = await prof(b);

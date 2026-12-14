@@ -50,6 +50,8 @@ try {
   await g.click("[data-letto]"); await sleep(1500); ok("«Ho letto» lo toglie", !/Buon Natale/.test(await g.textContent("#regia-box")));
   await g.reload(); await sleep(3500); ok("e non torna più", !/Buon Natale/.test(await g.textContent("#regia-box")));
   const h = await apriSito(browser, BASE + "index.html", c, errori); await h.goto(BASE + "index.html?apri=tornei"); await h.locator("#onl-invites-list").getByText("Torneo ufficiale").waitFor({ timeout: 15000 }); await sleep(1500); await foto(h, "g-invito"); ok("invito ufficiale tra gli inviti del gioco", true);
+  const nv = await utente("Nina", true), w = await apriSito(browser, BASE + "index.html", nv, errori); await w.goto(BASE + "index.html?apri=tornei");
+  await w.locator("#onl-invites-list").getByText("Torneo ufficiale").waitFor({ timeout: 15000 }); await sleep(1500); await foto(w, "g-nuovo"); ok("chi si registra dopo trova l'invito ufficiale", true);
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
 } catch (e) { ok("eccezione", false, e.message.slice(0, 400)); } finally { await browser.close(); server.kill(); await patch("impostazioni?chiave=eq.club", { acceso: true }); }
 fine();

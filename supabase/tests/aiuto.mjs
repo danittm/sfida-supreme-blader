@@ -25,9 +25,11 @@ export const run = Date.now().toString(36);
 export async function accedi(email) {
   return (await (await fetch(API + "/auth/v1/token?grant_type=password", { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: PW }) })).json()).access_token;
 }
-export async function utente(n) {
+// senzaProfilo: solo l'account, come un giocatore che deve ancora registrarsi
+export async function utente(n, senzaProfilo = false) {
   const email = `${n.toLowerCase()}-${run}@test.local`;
   const u = await (await fetch(API + "/auth/v1/admin/users", { method: "POST", headers: adminH, body: JSON.stringify({ email, password: PW, email_confirm: true }) })).json();
+  if (senzaProfilo) return { id: u.id, nome: n, email, tok: await accedi(email) };
   const p = await post("profiles", { id: u.id, display_name: n + "-" + run.slice(-4), username: n.toLowerCase() + run });
   if (p.status >= 300) throw new Error(JSON.stringify(p));
   return { id: u.id, nome: p.data[0].display_name, email, tok: await accedi(email) };
