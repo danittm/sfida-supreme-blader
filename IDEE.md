@@ -7,7 +7,8 @@ Per sicurezza e pubblicazione valgono `AGENTS.md` e `supabase/PUBBLICAZIONE.md`;
 ## Versione 4.0B: idee da fare tutte insieme
 
 Raccolta aperta il 14/12/2026. Daniele ha chiesto di segnare qui ogni idea nuova e di realizzarle in un'unica
-versione, la **4.0B**, invece di pubblicarle una alla volta. Formato: data · idea · note.
+versione, la **4.0B**, invece di pubblicarle una alla volta. Raccolta chiusa mercoledì 16/12 sera: dopo, le idee
+vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · note.
 
 - (ancora nessuna)
 

@@ -131,6 +131,10 @@ server (funzione `gioca` + migrazioni `20261216*`), CSP, tornei programmati e Re
 (funzioni `torneo` e `regia` + migrazioni `20261217*`). Dettagli in `supabase/PUBBLICAZIONE.md`. Le prossime modifiche al
 database partono da `supabase/migrations/` come descritto sopra.
 
+## Piano delle versioni
+
+Prima di ogni lavoro leggi `PIANO.md`: un aggiornamento al mese, novità nel ramo `cantiere`, su `main` solo uscite e correzioni.
+
 ## Blocco delle pubblicazioni
 
 **Blocco del 14/12/2026 (chiesto da Daniele, vale per tutta la giornata):** dopo la versione 3.6 non si cambia nulla
