@@ -148,7 +148,7 @@ async function mossa(tipo: Tipo, r: any, lato: "a" | "b", pos: unknown, incl: un
   await salvaSegreto(tipo, r.id, lato, { mossa: m, mossa_n: n });
   const upd: Record<string, unknown> = { [col]: { pronto: true } };
   if (tipo === "partita") upd.status = "in_corso";
-  const { data, error } = await admin.from(TABELLA[tipo]).update(upd).eq("id", r.id).is(col, null).select();
+  const { data, error } = await admin.from(TABELLA[tipo]).update(upd).eq("id", r.id).is(col, null).neq("status", "finito").select();
   if (error) throw new Error(error.message);
   if (!data || !data.length) throw new Errore(409, "hai già lanciato in questa battle");
 }
@@ -199,7 +199,7 @@ async function risolvi(tipo: Tipo, id: string) {
     battles: [...(r.battles || []), battle], score_a: sA, score_b: sB,
     status: finita ? "finito" : "in_corso", winner: finita ? (sA >= target ? idA : idB) : null,
   };
-  const { error } = await admin.from(TABELLA[tipo]).update(upd).eq("id", id);
+  const { error } = await admin.from(TABELLA[tipo]).update(upd).eq("id", id).neq("status", "finito");
   if (error) throw new Error(error.message);
   await admin.from("segreti_partita").update({ mossa: null, mossa_n: null })
     .eq("tipo", tipo).eq("partita_id", id).eq("mossa_n", n);
