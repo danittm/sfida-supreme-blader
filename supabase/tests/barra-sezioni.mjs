@@ -22,6 +22,10 @@ try {
   await torneo("Torneo di Natale", true);
   const inv = await torneo("Coppa dei cugini", false);
   await post("tournament_invites", { tournament_id: inv.id, inviter_id: b.id, invitee_id: a.id, invitee_username: "x", status: "pending" }, b.tok);
+  // Invito a un torneo già chiuso: non deve più comparire né contare
+  const chiuso = await torneo("Coppa finita", false);
+  await post("tournament_invites", { tournament_id: chiuso.id, inviter_id: b.id, invitee_id: a.id, invitee_username: "x", status: "pending" }, b.tok);
+  await patch("tournaments?id=eq." + chiuso.id, { status: "finito" });
   const mio = await torneo("Coppa del sabato", false); await iscrivi(mio, a);
   const sfida = (st) => post("duels", { challenger_id: b.id, opponent_id: a.id, challenger_name: b.nome, opponent_name: a.nome, challenger_username: "x", opponent_username: "y", deck_a: DECK, ...(st ? { deck_b: DECK, status: st } : {}), target: 4 });
   await sfida(); await sfida("in_corso");

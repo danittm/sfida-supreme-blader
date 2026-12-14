@@ -28,6 +28,7 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   Daniele) con i tre valori e una frase: «Va decisamente verso l'Attacco», «Va verso la Stamina», «Equilibrata, un po' più
   verso la Difesa». **Confermata il 14/12**, da costruire dal 17. Bozza funzionante in `strumenti/bozze/combo.*`
   (da togliere quando è nel gioco).
+- 14/12/2026 · **Inviti a tornei già partiti o finiti** · Daniele li vedeva ancora nel cantiere. **Corretto nel cantiere**, esce con la 4.0B.
 - 14/12/2026 · **Sistema dei nomi, proposto dalla Regia** · documento di Daniele, ritocchi confermati. **Fatto nel cantiere**:
   regola in `NOMI.md`, migrazione `20261222000000_nomi.sql`, funzioni `regia` e `gioca` da ripubblicare con la 4.0B.
   Da decidere: i simboli dei Ratchet sono ancora alieni e astronavi. «Atlante dei mondi»: aggiornamento del 2 febbraio.

@@ -9142,6 +9142,8 @@
           var cr = await sb.from("tournament_players").select("id", { count: "exact", head: true }).eq("tournament_id", inv.tournament_id);
           if (cr.count != null) cnt = cr.count;
         } catch(e){}
+        // Torneo già partito o finito: non ci si può più iscrivere, quindi l'invito non serve
+        if (t && t.status !== "iscrizione") continue;
         trovati.push({ inv: inv, tourney: t, inviterName: inviterName, count: cnt });
       }
     } catch(e){ trovati = []; }

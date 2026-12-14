@@ -51,5 +51,5 @@ try {
   await post("amministratori", { id: b.id }); const z = await apriSito(browser, BASE + "index.html", b, errori); await apri(z, "Superpotente"); await foto(z, "p-bozza"); ok("chi gestisce la vede segnata come bozza", /la vedi solo tu/.test(await z.textContent("#premio-corpo")) && await largo(z));
   await z.click("#btn-premio-prova"); await ordina(z); ok("senza punti la prova lo stesso", /Superpotente/.test(await z.textContent("#screen-order"))); await z.locator("#screen-order button", { hasText: "Gioca" }).click(); await lancia(z); await z.waitForSelector("#round-result.show", { timeout: 40000 }); ok("battle giocata con la bozza", true);
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
-} catch (e) { ok("eccezione", false, e.message.slice(0, 500)); } finally { await browser.close(); server.kill(); }
+} catch (e) { ok("eccezione", false, e.message.slice(0, 500)); } finally { await browser.close(); server.kill(); await rest("premi?id=eq.x-super", { method: "DELETE" }); }
 fine();

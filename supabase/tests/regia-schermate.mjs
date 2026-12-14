@@ -16,7 +16,7 @@ const club = (await post("clubs", { name: "Club S" + codice(), owner_id: a.id })
 const d = (await post("duels", { challenger_id: a.id, opponent_id: b.id, challenger_name: a.nome, opponent_name: b.nome, challenger_username: "a", opponent_username: "b", deck_a: DECK, deck_b: DECK, status: "in_corso", updated_at: new Date(Date.now() - 6 * 864e5).toISOString() })).data[0];
 await post("amministratori", { id: capo.id });
 const server = spawn("python3", ["-m", "http.server", "8767", "--bind", "127.0.0.1"], { stdio: "ignore" }); await sleep(1000);
-const browser = await chromium.launch(), errori = [];
+const browser = await chromium.launch(), errori = []; const INIZIO = new Date().toISOString();
 const foto = async (p, n) => { if (FOTO) await p.screenshot({ path: `${FOTO}/${n}.png` }); };
 const largo = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
@@ -78,5 +78,7 @@ try {
   const nv = await utente("Nina", true), w = await apriSito(browser, BASE + "index.html", nv, errori); await w.goto(BASE + "index.html?apri=tornei");
   await w.locator("#onl-invites-list").getByText("Torneo ufficiale").waitFor({ timeout: 15000 }); await sleep(1500); await foto(w, "g-nuovo"); ok("chi si registra dopo trova l'invito ufficiale", true);
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
-} catch (e) { ok("eccezione", false, e.message.slice(0, 400)); } finally { await browser.close(); server.kill(); await patch("impostazioni?chiave=eq.club", { acceso: true }); }
+} catch (e) { ok("eccezione", false, e.message.slice(0, 400)); } finally { await browser.close(); server.kill(); await patch("impostazioni?chiave=eq.club", { acceso: true });
+  // Niente residui nel cantiere: i tornei ufficiali invitano tutti, gli avvisi arrivano a tutti
+  await patch("tournaments?organizer=eq." + capo.id, { status: "finito" }); await rest("bacheca?creato_il=gte." + INIZIO, { method: "DELETE" }); await rest("premi?nome=like.Prova%20Z*", { method: "DELETE" }); }
 fine();
