@@ -9,11 +9,12 @@
 //   { azione: "mossa",  tipo, id, pos: 0-100, incl?: "sx"|"piatto"|"dx", dir?: "dritto"|"rovescio" }
 //     (incl e dir = tattica di lancio; se mancano valgono piatto e dritto)
 //   { azione: "risolvi", tipo, id }
+//   { azione: "premi" }   sblocca i premi meritati da chi chiama; risposta { presi, nuovi }
 // Risposta: { riga } con la partita aggiornata (e i miei segreti già inseriti),
 // più { battle } se in questa chiamata è stata risolta una battle.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
-  applicaValori, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  applicaValori, caricaPezziExtra, computeDeckBattle, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -162,13 +163,63 @@ async function valoriDi(v: number) {
   return VALORI[v] = data.valori;
 }
 
+// Premi e data di inizio: prima di quella data nessuno sblocca niente
+async function leggiPremi() {
+  const { data, error } = await admin.from("premi").select("*");
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+async function tutteLePartite(tabella: string, a: string, b: string, chi: string) {
+  const out: any[] = [];
+  for (;;) {
+    const { data, error } = await admin.from(tabella).select(`id, ${a}, ${b}, score_a, score_b, target, winner, a_tavolino, created_at`)
+      .eq("status", "finito").or(`${a}.eq.${chi},${b}.eq.${chi}`).order("created_at").order("id").range(out.length, out.length + 999);
+    if (error) throw new Error(error.message);
+    out.push(...(data ?? []));
+    if (!data || data.length < 1000) return out;
+  }
+}
+async function assegnaPremi(chi: string) {
+  const [{ data: st }, { data: gia, error }] = await Promise.all([
+    admin.from("stagione").select("da").eq("id", 1).maybeSingle(),
+    admin.from("premi_presi").select("premio_id").eq("profile_id", chi),
+  ]);
+  if (error) throw new Error(error.message);
+  const presi = (gia ?? []).map((x: any) => x.premio_id);
+  if (!st || new Date(st.da) > new Date()) return { presi, nuovi: [] };
+  const [premi, duelli, partite] = await Promise.all([leggiPremi(),
+    tutteLePartite("duels", "challenger_id", "opponent_id", chi), tutteLePartite("matches", "player_a", "player_b", chi)]);
+  const valide = gamesOfPlayer(duelli, partite, chi, st.da), tutte = gamesOfPlayer(duelli, partite, chi, null);
+  const nuovi = premiMeritati(premi, valide, tutte.length > valide.length).filter((id: string) => !presi.includes(id));
+  if (nuovi.length) {
+    const r = await admin.from("premi_presi").upsert(nuovi.map((premio_id: string) => ({ profile_id: chi, premio_id })), { onConflict: "profile_id,premio_id", ignoreDuplicates: true });
+    if (r.error) throw new Error(r.error.message);
+  }
+  return { presi: [...presi, ...nuovi], nuovi };
+}
+// In partita vanno solo i premi sbloccati. Chi gestisce il gioco prova anche gli altri, ma non le bozze.
+async function controllaPremi(chi: string, deck: unknown) {
+  const usati = premiDelDeck(unwrapDeck(deck));
+  if (!usati.length) return;
+  const [presi, capo, premi] = await Promise.all([
+    admin.from("premi_presi").select("premio_id").eq("profile_id", chi), admin.from("amministratori").select("id").eq("id", chi).maybeSingle(), leggiPremi()]);
+  if (presi.error) throw new Error(presi.error.message);
+  const miei = new Set((presi.data ?? []).map((x: any) => x.premio_id));
+  for (const id of usati) {
+    const p = premi.find((x: any) => x.id === id);
+    if (!p || !(miei.has(id) || (capo.data && p.stato === "anteprima"))) {
+      throw new Errore(409, `«${p && p.stato === "anteprima" ? p.nome : "Un premio"}» non è ancora tuo: cambia quella combo`);
+    }
+  }
+}
+
 async function risolvi(tipo: Tipo, id: string) {
   let r = await leggiRiga(tipo, id);
   if (!r.move_a || !r.move_b || !giocabile(tipo, r)) return null;
   const decks = decksDi(r);
   if (!decks.a || !decks.b) return null;
   r = await fortuna(tipo, r);
-  const valori = await valoriDi(r.valori_v || 0);
+  const valori = await valoriDi(r.valori_v || 0), premi = await leggiPremi();
   const segreti = await leggiSegreti(tipo, id);
   const n = (r.battles || []).length + 1;
   const mA = (segreti.a?.mossa_n === n && segreti.a?.mossa) || mossaInRiga(r.move_a);
@@ -184,8 +235,10 @@ async function risolvi(tipo: Tipo, id: string) {
   const beyA = onlineBeyForBattle(decks.a, ordA, n);
   const beyB = onlineBeyForBattle(decks.b, ordB, n);
   applicaValori(valori); // da qui al risultato niente attese: i valori sono di questa partita
+  caricaPezziExtra(premi);
+  const arrivo = r.target || 4;
   const res = computeDeckBattle(beyA, beyB, lanciaDa(mA), lanciaDa(mB), r.luck_a, r.luck_b, decks.a.lega, decks.b.lega,
-    tatticaDa(mA), tatticaDa(mB));
+    tatticaDa(mA), tatticaDa(mB), potereMod(beyA, n, r.score_a, r.score_b, arrivo), potereMod(beyB, n, r.score_b, r.score_a, arrivo));
   let sA = r.score_a, sB = r.score_b;
   if (res.winnerSide === 0) sA += res.finish.pts;
   else if (res.winnerSide === 1) sB += res.finish.pts;
@@ -198,7 +251,7 @@ async function risolvi(tipo: Tipo, id: string) {
     c_a: res.cA, c_b: res.cB,
     launch_a: { pos: mA.pos, accuracy: mA.accuracy, perfect: !!mA.perfect, label: mA.label || "", incl: res.tattA.incl, dir: res.tattA.dir },
     launch_b: { pos: mB.pos, accuracy: mB.accuracy, perfect: !!mB.perfect, label: mB.label || "", incl: res.tattB.incl, dir: res.tattB.dir },
-    urti: res.urti, tatt_mod_a: res.tattModA, tatt_mod_b: res.tattModB,
+    urti: res.urti, tatt_mod_a: res.tattModA, tatt_mod_b: res.tattModB, pot_mod_a: res.potModA, pot_mod_b: res.potModB,
     totals: res.totals,
     winner: res.winnerSide === null ? null : (res.winnerSide === 0 ? idA : idB),
     finish: res.finish,
@@ -214,6 +267,8 @@ async function risolvi(tipo: Tipo, id: string) {
   if (error) throw new Error(error.message);
   await admin.from("segreti_partita").update({ mossa: null, mossa_n: null })
     .eq("tipo", tipo).eq("partita_id", id).eq("mossa_n", n);
+  // Uno sblocco non riuscito non rovina la partita: si ritenta alla prossima apertura dei premi
+  if (finita) await Promise.all([idA, idB].map((x) => assegnaPremi(x!).catch((e) => console.error("premi", e))));
   return battle;
 }
 
@@ -226,10 +281,12 @@ Deno.serve(async (req) => {
     if (!io) return risposta({ error: "login richiesto" }, 401);
 
     const body = await req.json().catch(() => ({}));
+    if (body.azione === "premi") return risposta(await assegnaPremi(io));
     const tipo = body.tipo as Tipo;
     if (tipo !== "duello" && tipo !== "partita") throw new Errore(400, "tipo non valido");
     if (typeof body.id !== "string") throw new Errore(400, "id mancante");
 
+    caricaPezziExtra(await leggiPremi()); // una skin conta come la sua Lama anche nei controlli
     let r = await leggiRiga(tipo, body.id);
     const [idA, idB] = giocatori(tipo, r);
     const lato: "a" | "b" | null = io === idA ? "a" : io === idB ? "b" : null;
@@ -239,6 +296,7 @@ Deno.serve(async (req) => {
       const { data: perche, error } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: "gioca" });
       if (error) throw new Error(error.message);
       if (perche) throw new Errore(423, perche);
+      await controllaPremi(io, lato === "a" ? r.deck_a : r.deck_b);
     }
     if (body.azione === "ordine") await ordine(tipo, r, lato, body.gruppo, body.perm);
     else if (body.azione === "mossa") await mossa(tipo, r, lato, body.pos, body.incl, body.dir);

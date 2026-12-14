@@ -15,13 +15,15 @@ in quale versione finisce. Non si realizza subito.
 | Quando | Cosa |
 |---|---|
 | 14–16 dicembre | Raccolta idee (chiusa mercoledì 16 sera) |
-| 17–20 dicembre | Costruzione e prove in locale |
+| 17–20 dicembre | Ritocchi secondo le scelte di Daniele, prove in locale |
 | 21 dicembre | Daniele prova la 4.0B nel cantiere |
 | 22 dicembre | Esce la 4.0B, prima del torneo di Natale |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
 ## Dentro la 4.0B
+
+Costruito tutto nel cantiere il 14/12, su richiesta di Daniele: lo prova e **entro mercoledì 16 dice cosa entra e cosa no**.
 
 1. Sblocchi veri dei premi, salvati per sempre, con i Punti del mese.
 2. Premi nelle partite online (controllo in `gioca`, eccezione per gli amministratori) e nell'editor delle combo.
@@ -42,3 +44,4 @@ Dopo il lancio: classifiche per zona, albo d'oro, torneo della settimana, sfide 
 - Daniele apre il cantiere dall'iPhone con Tailscale (`python3 strumenti/cantiere.py`, con il Mac acceso e
   `supabase start` fatto). Il NAS non serve. Dal cantiere non si possono provare le notifiche sul telefono:
   richiedono un indirizzo https. `supabase db reset --local` cancella anche i dati del cantiere: non farlo nei giorni di prova.
+- Per finire una partita vera da soli: `node strumenti/amico.mjs` accende **@amico**, un giocatore finto che accetta le sfide e gioca da solo.

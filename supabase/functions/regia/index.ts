@@ -55,7 +55,7 @@ const ultimoSegno = (r: R) => r.updated_at ?? r.created_at;
 
 async function dati() {
   const campiP = "id, score_a, score_b, target, status, winner, a_tavolino, created_at, move_a, move_b, orders_a, orders_b, battles";
-  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi] = await Promise.all([
+  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi, stagione, corr] = await Promise.all([
     q(admin.rpc("regia_giocatori")),
     tutte(() => admin.from("duels").select(campiP + ", challenger_id, opponent_id, updated_at").order("created_at", { ascending: false }).order("id")),
     tutte(() => admin.from("matches").select(campiP + ", tournament_id, phase, round, player_a, player_b").not("player_b", "is", null).order("created_at", { ascending: false }).order("id")),
@@ -69,11 +69,13 @@ async function dati() {
     q(admin.from("valori_gioco").select("*").order("versione", { ascending: false }).limit(1).maybeSingle()),
     q(admin.from("sveglia").select("ultimo_giro, esito, url").eq("id", 1).maybeSingle()),
     q(admin.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il")),
+    q(admin.from("stagione").select("da").eq("id", 1).maybeSingle()), q(admin.from("xp_correzioni").select("profile_id, dal")),
   ]);
+  const da = stagione && new Date(stagione.da) <= new Date() ? stagione.da : null, dal = Object.fromEntries(corr.map((c: R) => [c.profile_id, c.dal]));
   const finD = duelli.filter((d: R) => d.status === "finito"), finM = partite.filter((m: R) => m.status === "finito");
   const g = giocatori.map((p: R) => {
-    const agg = xpFromGames(gamesOfPlayer(finD, finM, p.id));
-    const xp = Math.max(0, agg.xp + p.xp_corr);
+    const agg = xpFromGames(gamesOfPlayer(finD, finM, p.id, da));
+    const xp = Math.max(0, agg.xp + (da && new Date(dal[p.id] ?? 0) < new Date(da) ? 0 : p.xp_corr));
     const deck = unwrapDeck(p.deck) as R;
     return { ...p, deck: deck ? Array.from(deck).map((c: R) => c?.lama ?? null) : [], lega: validLega(deck?.lega) ? deck.lega : null,
       pronto: !!deck && !validateDeck(deck), xp, livello: xpLevelInfo(xp).level, giocate: agg.played, vinte: agg.won };
@@ -125,6 +127,11 @@ function equilibrio(valori: R) {
   applicaValori({});
   return out;
 }
+// Un premio sbloccato è per sempre: non si toglie a chi lo ha vinto
+async function nonVinto(id: string, cosa: string) {
+  const n = (await q(admin.from("premi_presi").select("profile_id").eq("premio_id", id))).length;
+  if (n) no(`${n === 1 ? "Un giocatore lo ha" : n + " giocatori lo hanno"} già sbloccato: non si può ${cosa}.`, 409);
+}
 // Controlla un premio scritto nella Regia e lo riduce ai soli campi validi
 function pulisciPremio(b: R): R {
   const nome = testo(b.nome, 24) || no("Scrivi il nome del premio."), skin = b.tipo === "skin";
@@ -174,8 +181,10 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
   async xp(b) {
     const p = await profilo(b.id), n = Math.trunc(Number(b.xp));
     if (!n || Math.abs(n) > 5000) no("Scrivi quanti XP aggiungere o togliere (al massimo 5000).");
-    const prima = (await q(admin.from("xp_correzioni").select("xp").eq("profile_id", p.id).maybeSingle()))?.xp ?? 0;
-    await q(admin.from("xp_correzioni").upsert({ profile_id: p.id, xp: prima + n }));
+    const c = await q(admin.from("xp_correzioni").select("xp, dal").eq("profile_id", p.id).maybeSingle()), st = await q(admin.from("stagione").select("da").eq("id", 1).maybeSingle());
+    // Una correzione fatta prima dell'inizio non vale più: si riparte da zero
+    const vecchia = c && st && new Date(st.da) <= new Date() && new Date(c.dal) < new Date(st.da), prima = c && !vecchia ? c.xp : 0;
+    await q(admin.from("xp_correzioni").upsert({ profile_id: p.id, xp: prima + n, dal: new Date().toISOString() }));
     return { testo: `XP di ${p.display_name}: ${n > 0 ? "+" : ""}${n}${motivoDi(b)}`, annulla: { azione: "xp", id: p.id, xp: -n } };
   },
   async sospendi(b) {
@@ -332,6 +341,7 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
     const stesso = (n: unknown) => String(n).toLowerCase() === r.nome.toLowerCase();
     if ((PARTS_BASE as R)[r.kind].some((p: R) => stesso(p.name)) || (await q(admin.from("premi").select("id, nome").eq("kind", r.kind))).some((p: R) => p.id !== id && stesso(p.nome))) no(`«${r.nome}» c'è già: scegli un altro nome.`);
     if (r.kind === "lame" && !r.immagine && !b.foto) no("Scegli un'immagine.");
+    if (prima?.stato === "anteprima" && r.stato === "bozza") await nonVinto(id!, "nascondere");
     if (b.foto) r.immagine = await salvaFoto(b.foto);
     if (prima) await q(admin.from("premi").update(r).eq("id", id));
     const nuovo = id ?? "x-" + crypto.randomUUID().slice(0, 13);
@@ -340,6 +350,7 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
       annulla: prima ? { ...prima, azione: "premio_salva" } : { azione: "premio_togli", id: nuovo }, extra: { id: nuovo } };
   },
   async premio_togli(b) {
+    await nonVinto(String(b.id ?? ""), "eliminare");
     const p = await q(admin.from("premi").delete().eq("id", String(b.id ?? "")).select().maybeSingle()) ?? no("premio non trovato", 404);
     return { testo: `Premio «${p.nome}» eliminato`, annulla: { azione: "_premio_rimetti", premio: p } };
   },

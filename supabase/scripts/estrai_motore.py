@@ -19,18 +19,18 @@ DESTINAZIONE = RADICE / "supabase" / "functions" / "_shared" / "motore.js"
 
 VARIABILI = ["TYPES", "PARTS", "PARTS_EXTRA", "POTERI"]
 FUNZIONI = [
-    "partById", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "partDisplayName", "beyStats", "validLega", "legaModifier",
+    "pezzoBase", "partById", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "partDisplayName", "beyStats", "validLega", "legaModifier",
     "validTattica", "tatticaUrti", "tatticaModifier",
     "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems",
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
     "onlineBeyForBattle", "randomLuck", "scoreLaunch",
     "valoreValido", "applicaValori",
-    "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpFromGames",
+    "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpDettaglio", "xpFromGames", "premiMeritati", "premiDelDeck",
 ]
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
            "validTattica", "tatticaUrti", "tatticaModifier",
-           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames"]
+           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck"]
 
 
 def blocco_graffe(testo, inizio):

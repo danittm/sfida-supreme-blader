@@ -50,6 +50,13 @@ supabase db push --remote
 Poi verificare sul sito: profilo (età e comune), duello, club, torneo, notifiche.
 Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento della parte A non vale più.
 
+## In attesa: versione 4.0B (22/12/2026, solo dopo il sì di Daniele)
+
+Ordine: backup → migrazioni `20261222000000_nomi`, `20261222000001_premi_veri` → controllare che `stagione.da` sia il
+5 gennaio 2027 (nel cantiere è diversa) → funzioni `gioca` e `regia` → sito. Il sito vecchio funziona con il database nuovo.
+Annullamento: sito con `git revert`, funzioni dal commit precedente; le tabelle nuove possono restare. Se Daniele scarta
+qualcosa, toglierlo dal cantiere prima di unire.
+
 ## Pubblicazioni successive
 | Data | Cosa | Verifica |
 |---|---|---|

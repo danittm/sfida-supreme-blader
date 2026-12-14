@@ -67,13 +67,16 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    aggiornati a mano. Blocchi (sospesi, interruttori, manutenzione): `blocco_regia()` nel database.
 
 15. **Premi** (tabella `premi`, immagini nel deposito pubblico `premi`, solo JPEG scritti dal server): li crea
-   la Regia. Nel gioco stanno in `PARTS_EXTRA`, mai in `PARTS`: così editor, computer e partite online non li
-   usano. Per ora sono in anteprima, solo contro il computer, e la funzione `gioca` non li carica. I superpoteri sono in `POTERI` e
-   `potereMod` (motore): piccoli e con un punto debole; l'equilibrio si prova con `_shared/premi.js`.
+   la Regia. Nel gioco stanno in `PARTS_EXTRA`, mai in `PARTS`: così computer e combo casuali non li usano. I superpoteri
+   sono in `POTERI` e `potereMod` (motore): piccoli e con un punto debole; l'equilibrio si prova con `_shared/premi.js`.
    Le bozze le legge solo chi è in `amministratori` (`sono_amministratore()`), per provarle nel gioco.
    La prova usa `premioTest`, una copia delle combo: non scrivere mai in `myDeck`.
-   **Da fare per la versione finale (gennaio):** sblocchi salvati per sempre con i Punti del mese, controllo in
-   `gioca` (con l'eccezione per gli amministratori, che provano tutto), editor delle combo, XP che ripartono da una data senza cancellare partite, regalo a chi ha giocato nella beta.
+   **Sblocchi** (tabella `premi_presi`, per sempre): li scrive solo `gioca` (`assegnaPremi`: azione «premi» e fine partita), con le
+   regole del motore (`xpDettaglio`, `premiMeritati`); giorni e mesi sono quelli italiani. In `ordine` e `mossa` `controllaPremi` rifiuta i premi
+   non sbloccati; chi è in `amministratori` può usare quelli in anteprima. Un premio già vinto non si elimina né si nasconde.
+   **Data di inizio** (`stagione.da`, 5 gennaio 2027): prima è tutto anteprima; da quel momento, da soli, contano solo le partite
+   create dopo e le correzioni XP con `dal` successivo. Le partite vecchie restano. Nel cantiere la data è nel passato, apposta.
+   **Sfida con un link** (`sfide_link`, `?sfida=CODICE`): codice creato e consumato solo da `sfida_link_crea/vedi/accetta`; una volta, 7 giorni, 10 al giorno.
 
 16. **Tornei aperti**: `tournaments.aperto` (default spento; mai per i club; lo cambia l'organizzatore finché le iscrizioni
    sono in corso; gli ufficiali per tutti lo hanno sempre). L'elenco viene solo da `tornei_aperti()`: se cambi le regole
@@ -117,6 +120,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/nome-doppio.mjs   # iscrizio
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/barra-sezioni.mjs   # barra in basso, scelte in alto, pagine senza barra
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-veri.mjs        # sblocchi, XP da data, link di sfida, Combo
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs

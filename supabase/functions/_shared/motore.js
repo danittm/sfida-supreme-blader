@@ -41,6 +41,8 @@ var POTERI = {
     altalena: { nome: "Altalena", icona: "🎢", fa: "È più forte nelle battle dispari: prima, terza, quinta…", debole: "È più debole nelle battle pari." }
   };
 
+function pezzoBase(kind, id){ return partById(kind, id).base || id; }
+
 function partById(kind, id){
     var arr = PARTS[kind], ex = PARTS_EXTRA[kind];
     for (var i=0;i<arr.length;i++) if (arr[i].id === id) return arr[i];
@@ -174,7 +176,7 @@ function deckProblems(deck){
       });
       if (!b) continue;
       var ids = [];
-      if (b.lama) ids.push("lame:" + b.lama);
+      if (b.lama) ids.push("lame:" + pezzoBase("lame", b.lama));
       if (b.ratchet) ids.push("ratchet:" + b.ratchet);
       if (b.punta) ids.push("punte:" + b.punta);
       for (var j=0;j<ids.length;j++){
@@ -320,35 +322,56 @@ function xpLevelInfo(xp){
 function xpDayKey(iso){
     var d = iso ? new Date(iso) : null;
     if (!d || isNaN(d.getTime())) return "senza-data";
-    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    xpDayKey.f = xpDayKey.f || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" });
+    return xpDayKey.f.format(d);
   }
 
-function gamesOfPlayer(duels, matches, pid){
-    var games = [];
-    (duels || []).forEach(function(d){
-      if (d.a_tavolino || (d.challenger_id !== pid && d.opponent_id !== pid)) return;
-      var iAmA = d.challenger_id === pid;
-      games.push({ day: xpDayKey(d.created_at), won: d.winner === pid, target: d.target || 4, opp: iAmA ? (d.score_b || 0) : (d.score_a || 0) });
-    });
-    (matches || []).forEach(function(m){
-      if (m.a_tavolino || !m.player_a || !m.player_b) return; // a tavolino: niente XP
-      if (m.player_a !== pid && m.player_b !== pid) return;
-      var iAmA = m.player_a === pid;
-      games.push({ day: xpDayKey(m.created_at), won: m.winner === pid, target: m.target || 4, opp: iAmA ? (m.score_b || 0) : (m.score_a || 0) });
-    });
+function gamesOfPlayer(duels, matches, pid, da){
+    var games = [], dal = da ? new Date(da).getTime() : 0;
+    function metti(r, a, b){
+      if (r.a_tavolino || !a || !b || (a !== pid && b !== pid)) return; // a tavolino: niente XP
+      if (dal && new Date(r.created_at).getTime() < dal) return;
+      var iAmA = a === pid;
+      games.push({ day: xpDayKey(r.created_at), won: r.winner === pid, target: r.target || 4, opp: (iAmA ? r.score_b : r.score_a) || 0,
+        mine: (iAmA ? r.score_a : r.score_b) || 0, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
+    }
+    (duels || []).forEach(function(d){ metti(d, d.challenger_id, d.opponent_id); });
+    (matches || []).forEach(function(m){ metti(m, m.player_a, m.player_b); });
     return games;
   }
 
-function xpFromGames(games){
-    var perDay = {}, xp = 0, won = 0;
-    games.forEach(function(g){ perDay[g.day] = (perDay[g.day] || 0) + 1; });
-    Object.keys(perDay).forEach(function(k){ xp += Math.min(perDay[k], 10); });
-    games.forEach(function(g){
-      if (!g.won) return;
-      won++;
-      xp += 10 + (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3);
+function xpDettaglio(games){
+    var perDay = {};
+    return games.slice().sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
+      perDay[g.day] = (perDay[g.day] || 0) + 1;
+      var r = { g: g, gioca: perDay[g.day] <= 10 ? 1 : 0, vince: g.won ? 10 : 0, scarto: g.won ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0 };
+      r.tot = r.gioca + r.vince + r.scarto;
+      return r;
     });
+  }
+
+function xpFromGames(games){
+    var xp = 0, won = 0;
+    xpDettaglio(games).forEach(function(r){ xp += r.tot; if (r.g.won) won++; });
     return { xp: xp, played: games.length, won: won };
+  }
+
+function premiMeritati(premi, games, beta){
+    var mesi = {};
+    games.forEach(function(g){ var m = g.day.slice(0, 7); (mesi[m] = mesi[m] || []).push(g); });
+    var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
+    return premi.filter(function(p){
+      if (p.stato !== "anteprima") return false;
+      if (!p.punti) return beta;
+      var nato = xpDayKey(p.creato_il).slice(0, 7);
+      return punti.some(function(x){ return x[0] >= nato && x[1] >= p.punti; });
+    }).map(function(p){ return p.id; });
+  }
+
+function premiDelDeck(deck){
+    var out = [];
+    (deck || []).forEach(function(b){ if (b) [b.lama, b.ratchet, b.punta].forEach(function(id){ if (/^x-/.test(id || "") && out.indexOf(id) < 0) out.push(id); }); });
+    return out;
   }
 
 var COMBO_MIN, COMBO_MAX, BEY_W_MIN, BEY_W_MAX, COMBO_NORM_MIN, COMBO_NORM_MAX;
@@ -373,4 +396,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck };

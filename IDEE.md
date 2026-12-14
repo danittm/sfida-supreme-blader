@@ -10,7 +10,7 @@ Raccolta aperta il 14/12/2026. Daniele ha chiesto di segnare qui ogni idea nuova
 versione, la **4.0B**, invece di pubblicarle una alla volta. Raccolta chiusa mercoledì 16/12 sera: dopo, le idee
 vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · note.
 
-- 14/12/2026 · **Far capire XP e Punti del mese** · segnalata da Daniele provando il cantiere. Oggi i Punti del mese si
+- 14/12/2026 · **Far capire XP e Punti del mese** · **Nel cantiere dal 14/12** · segnalata da Daniele provando il cantiere. Oggi i Punti del mese si
   vedono solo dentro «Premi» e non si capisce da quali partite arrivano. Da fare insieme agli sblocchi veri:
   1. in Home **una sola barra, quella del Livello, in due colori** (proposta di Daniele del 14/12): prima la parte
      guadagnata nei mesi passati, nel colore di sempre, poi quella di questo mese in ambra (colore non usato dalle
@@ -20,14 +20,13 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   2. in Premi, «Come li hai guadagnati»: le partite del mese una per una, con i punti di ciascuna e il perché;
   3. a fine partita online, quanto si è guadagnato e quanto manca al prossimo premio;
   4. spiegazione breve: XP = tutta la carriera, Punti del mese = solo questo mese; computer e stesso telefono non valgono.
-- 14/12/2026 · **Combo: schede chiuse e modifica sul posto** · proposta di Daniele, gli piace; seconda prova da guardare nel
+- 14/12/2026 · **Combo: schede chiuse e modifica sul posto** · **Nel cantiere dal 14/12** · proposta di Daniele, gli piace; seconda prova da guardare nel
   cantiere. Le 3 combo chiuse mostrano solo immagine, nome e natura; un tocco apre una riga sola con Lama, Ratchet e Punta
   (titolo e nome sotto) e i valori. Toccando un pezzo compaiono solo le sue miniature, da scorrere di lato. In fondo alla
   fila i premi ancora chiusi: sbiaditi, con lucchetto e punti che servono. Un pezzo già usato in un'altra
   combo si scambia, invece di lasciarla «Da sistemare». Sotto i pezzi, una **barra divisa in tre colori** (scelta A di
   Daniele) con i tre valori e una frase: «Va decisamente verso l'Attacco», «Va verso la Stamina», «Equilibrata, un po' più
-  verso la Difesa». **Confermata il 14/12**, da costruire dal 17. Bozza funzionante in `strumenti/bozze/combo.*`
-  (da togliere quando è nel gioco).
+  verso la Difesa». **Confermata il 14/12**.
 - 14/12/2026 · **Inviti a tornei già partiti o finiti** · Daniele li vedeva ancora nel cantiere. **Corretto nel cantiere**, esce con la 4.0B.
 - 14/12/2026 · **Sistema dei nomi, proposto dalla Regia** · documento di Daniele, ritocchi confermati. **Fatto nel cantiere**:
   regola in `NOMI.md`, migrazione `20261222000000_nomi.sql`, funzioni `regia` e `gioca` da ripubblicare con la 4.0B.

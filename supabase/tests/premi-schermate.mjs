@@ -7,6 +7,7 @@ const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/"
 const FOTO = process.argv[2], BASE = "http://127.0.0.1:8768/";
 const a = await utente("Pia"), b = await utente("Rino"); await patch("profiles?id=eq." + a.id, { deck: DECK });
 const duello = (creato) => post("duels", { challenger_id: a.id, opponent_id: b.id, challenger_name: a.nome, opponent_name: b.nome, challenger_username: "a", opponent_username: "b", deck_a: DECK, deck_b: DECK, status: "finito", winner: a.id, score_a: 4, score_b: 0, target: 4, created_at: creato });
+const inizio = (await rest("stagione?id=eq.1")).data[0].da; await patch("stagione?id=eq.1", { da: "2099-01-01T00:00:00Z" }); // qui si prova l'anteprima
 await duello(new Date().toISOString()); await duello(new Date().toISOString()); await duello(new Date(Date.now() - 40 * 864e5).toISOString());
 const server = spawn("python3", ["-m", "http.server", "8768", "--bind", "127.0.0.1"], { stdio: "ignore" }); await sleep(1000);
 const browser = await chromium.launch(), errori = [];
@@ -51,5 +52,5 @@ try {
   await post("amministratori", { id: b.id }); const z = await apriSito(browser, BASE + "index.html", b, errori); await apri(z, "Superpotente"); await foto(z, "p-bozza"); ok("chi gestisce la vede segnata come bozza", /la vedi solo tu/.test(await z.textContent("#premio-corpo")) && await largo(z));
   await z.click("#btn-premio-prova"); await ordina(z); ok("senza punti la prova lo stesso", /Superpotente/.test(await z.textContent("#screen-order"))); await z.locator("#screen-order button", { hasText: "Gioca" }).click(); await lancia(z); await z.waitForSelector("#round-result.show", { timeout: 40000 }); ok("battle giocata con la bozza", true);
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
-} catch (e) { ok("eccezione", false, e.message.slice(0, 500)); } finally { await browser.close(); server.kill(); await rest("premi?id=eq.x-super", { method: "DELETE" }); }
+} catch (e) { ok("eccezione", false, e.message.slice(0, 500)); } finally { await patch("stagione?id=eq.1", { da: inizio }); await browser.close(); server.kill(); await rest("premi?id=eq.x-super", { method: "DELETE" }); }
 fine();

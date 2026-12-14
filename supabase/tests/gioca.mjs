@@ -46,8 +46,8 @@ const DECK = { combos: [
 ], lega: null };
 const [A, B, C] = await Promise.all(["a", "b", "c"].map((x) => creaUtente(`gioca-${x}-${run}@test.local`)));
 await rest("profiles", { method: "POST", body: JSON.stringify([
-  { id: A, display_name: "GA", username: "ga" + run }, { id: B, display_name: "GB", username: "gb" + run },
-  { id: C, display_name: "GC", username: "gc" + run }]) });
+  { id: A, display_name: "GA-" + run, username: "ga" + run }, { id: B, display_name: "GB-" + run, username: "gb" + run },
+  { id: C, display_name: "GC-" + run, username: "gc" + run }]) });
 const [TA, TB, TC] = await Promise.all(["a", "b", "c"].map((x) => token(`gioca-${x}-${run}@test.local`)));
 
 try {
@@ -134,8 +134,8 @@ try {
   // TORNEO: B organizza, B e C iscritti, una partita
   const tid = (await rest("tournaments", { method: "POST", body: JSON.stringify({ code: "G" + run.slice(-5).toUpperCase(), name: "Torneo G", organizer: B, status: "svizzera" }) })).data[0].id;
   await rest("tournament_players", { method: "POST", body: JSON.stringify([
-    { tournament_id: tid, profile_id: B, display_name: "GB", deck: DECK },
-    { tournament_id: tid, profile_id: C, display_name: "GC", deck: DECK }]) });
+    { tournament_id: tid, profile_id: B, display_name: "GB-" + run, deck: DECK },
+    { tournament_id: tid, profile_id: C, display_name: "GC-" + run, deck: DECK }]) });
   const tp = await rest("tournament_players?tournament_id=eq." + tid + "&profile_id=eq." + B, { method: "PATCH", body: JSON.stringify({ wins: 99, battle_points: 99 }) }, TB);
   ok("B non si dà vittorie in classifica", tp.data && tp.data[0] && tp.data[0].wins === 0, JSON.stringify(tp.data).slice(0, 120));
   const mi = await rest("matches", { method: "POST", body: JSON.stringify({ tournament_id: tid, phase: "svizzera", round: 1, player_a: B, player_b: C,
@@ -179,6 +179,7 @@ try {
 } finally {
   await rest("segreti_partita?aggiornato=gte.2000-01-01&partita_id=not.is.null", { method: "DELETE" }).catch(() => {});
   await rest(`duels?or=(challenger_id.eq.${B},opponent_id.eq.${B})`, { method: "DELETE" });
+  await rest(`tournament_invites?invitee_id=in.(${A},${B},${C})`, { method: "DELETE" });
   await rest(`profiles?id=in.(${A},${B},${C})`, { method: "DELETE" });
   for (const u of [A, B, C]) await fetch(API + "/auth/v1/admin/users/" + u, { method: "DELETE", headers: adminH });
 }

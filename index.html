@@ -1011,94 +1011,6 @@
     background:var(--input); border:1px solid var(--line); border-radius:14px;
     padding:10px 14px; margin-top:10px; font-size:14.5px; line-height:1.5;
   }
-  /* Vista ridotta: ragnatela, totali e torte dei pezzi */
-  /* Vista ridotta: ragnatela a sinistra e, di fianco, le tre righe
-     pezzo + torta A/D/S, con sotto il peso totale indicato dal
-     simbolo del pesetto seguito dal valore. Nessun riepilogo
-     testuale dei totali Attacco/Difesa/Stamina: si leggono già
-     dalla ragnatela, dove lettere e valori di ciascun asse hanno
-     il colore della loro natura (A rosso, D verde, S blu). */
-  .dcombo-detail{ margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
-  /* La colonna laterale si distribuisce sull'altezza della
-     ragnatela: il contenitore si stira sul grafico e le tre righe
-     dei pezzi si dividono quello spazio in parti uguali, ma
-     ciascuna ha un'altezza minima garantita (44px) e contenuto in
-     griglia con overflow nascosto: se lo spazio non basta, è la
-     colonna a crescere — mai il testo a spezzarsi o a
-     sovrapporsi. La ragnatela resta centrata in verticale. Il
-     peso sta sotto, fuori dalla colonna, così non ne altera
-     l'altezza. */
-  .detail-flex{ display:flex; gap:10px; align-items:stretch; }
-  .detail-radar{ flex:0 0 132px; display:flex; align-items:center; justify-content:center; }
-  .detail-radar .combo-radar-row{ margin-top:0; }
-  .detail-radar .radar{ width:132px; height:auto; }
-  .detail-side{ flex:1; min-width:0; display:flex; flex-direction:column; }
-  .detail-side .pie-rows{ flex:1 1 auto; min-height:0; margin-top:0; gap:6px; }
-  .detail-side .pie-row{ flex:1 1 auto; min-height:44px; }
-  .detail-weight{
-    display:flex; align-items:center; gap:6px; margin-top:10px;
-    font-weight:800; font-size:15px; color:var(--ink);
-  }
-  .detail-weight .w-ico{ width:17px; height:17px; color:var(--muted); }
-  .detail-weight .dw-chip{
-    font-weight:800; font-size:12px; color:#1D7A38; background:rgba(52,199,89,.14);
-    border:1px solid rgba(52,199,89,.45); border-radius:999px; padding:4px 9px; margin-left:2px;
-  }
-  @media (prefers-color-scheme: dark){ .detail-weight .dw-chip{ color:#5ED97E; } }
-  @media (max-width:380px){
-    .detail-radar{ flex-basis:118px; }
-    .detail-radar .radar{ width:118px; }
-    .detail-side .part-pie{ width:28px; height:28px; }
-  }
-  .pie-rows{ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
-  /* Riga pezzo della vista ridotta, in griglia regolare:
-     l'etichetta del tipo (LAMA / RATCHET / PUNTA) sta sopra il
-     nome del pezzo, così il nome ha tutta la larghezza della
-     colonna testo; sotto, allineati a sinistra, i valori A·D·S
-     ciascuno nel colore della sua natura; a destra, a cavallo
-     delle righe, la torta. Il nome sta su UNA riga
-     sola e non si spezza MAI: se non c'entra viene accorciato
-     con i puntini. La riga ha overflow nascosto e un'altezza
-     minima garantita: nessun testo può sconfinare sulle righe
-     vicine né sovrapporsi alla torta o ai valori. Se la larghezza
-     scarseggia si riduce la ragnatela (vedi .detail-radar), mai
-     il testo. */
-  .pie-row{
-    display:grid; grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:"main pie" "vals pie";
-    align-items:center; column-gap:10px; row-gap:2px;
-    background:var(--input); border:1px solid var(--line); border-radius:14px;
-    padding:8px 12px; overflow:hidden;
-  }
-  .pie-row.miss{ grid-template-areas:"main main"; }
-  .pie-main{ grid-area:main; display:flex; flex-direction:column; gap:1px; min-width:0; }
-  .pie-row .pie-kind{ flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .pie-row .pie-name{
-    max-width:100%; font-weight:800; font-size:15.5px; line-height:1.2;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .pie-row .pie-name .pie-miss{ color:var(--red); }
-  .part-pie{ grid-area:pie; align-self:center; width:40px; height:40px; }
-  .pie-row .pie-vals{
-    grid-area:vals; font-size:12.5px; font-weight:800; color:var(--muted);
-    line-height:1.3; white-space:nowrap;
-  }
-  /* Nella colonna di fianco alla ragnatela le righe sono più
-     compatte e si dividono l'altezza del grafico in parti uguali,
-     ciascuna con la sua altezza minima: torta più piccola, nome e
-     valori sulle loro righe ordinate. */
-  .detail-side .pie-row{ padding:5px 10px; }
-  .detail-side .part-pie{ width:32px; height:32px; }
-  .detail-side .pie-name{ font-size:14.5px; }
-  .detail-side .pie-vals{ font-size:12px; }
-  .pie-row .pie-vals .va{ color:#D70015; }
-  .pie-row .pie-vals .vd{ color:#1D7A38; }
-  .pie-row .pie-vals .vs{ color:#0066D6; }
-  @media (prefers-color-scheme: dark){
-    .pie-row .pie-vals .va{ color:#FF6961; }
-    .pie-row .pie-vals .vd{ color:#5ED97E; }
-    .pie-row .pie-vals .vs{ color:#64AFFF; }
-  }
   .dcombo-more{
     width:100%; margin-top:14px; min-height:50px; border-radius:14px; cursor:pointer;
     border:1.5px dashed var(--line); background:var(--input); color:var(--accent);
@@ -1232,148 +1144,59 @@
   .hist-fill.s{ background:#007AFF; }
   .hist-val{ font-size:15px; font-weight:800; text-align:right; }
 
-  /* ---------- Panoramica combo e modifica guidata (Proposta C) ----------
-     PANORAMICA: le tre combo sono schede pulite in colonna —
-     copertina con l'aura della dominante, nome, distintivo,
-     righe dei pezzi, stato e «Modifica». Niente pile, niente «+»,
-     niente ragnatela o torte dentro la scheda.
-     MODIFICA GUIDATA: schermata dedicata a una sola combo, a
-     passi (1 Lama · 2 Ratchet · 3 Punta): striscia viva della
-     combo, indicatore dei passi, opzioni come schede grandi in un
-     elenco verticale, barra fissa in basso con Indietro/Avanti e,
-     alla fine, il riepilogo con ragnatela e torte (gli stili
-     .detail-flex/.pie-row qui sopra, riusati). */
+  /* ---------- Le 3 combo: schede chiuse, un tocco le apre ---------- */
   .ov-combo{
     background:var(--panel); border-radius:22px; box-shadow:var(--shadow);
     padding:14px 14px 16px; margin:14px 0;
   }
   .ov-combo.fix{ box-shadow:0 0 0 3px var(--red), var(--shadow); }
-  .ov-cover{
-    position:relative; height:118px; border-radius:16px; overflow:hidden;
-    background:linear-gradient(135deg,#8E8E93,#48484A);
-  }
-  /* Aura nel colore della dominante: anello luminoso attorno
-     all'immagine e alone esterno dello stesso colore. */
-  .ov-cover.aura{ box-shadow:0 0 0 3px var(--aura), 0 0 30px 2px var(--aura); }
-  .ov-cover .ov-cover-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-  .ov-cover .ov-cover-icon{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:56px; line-height:1; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));
-  }
-  .ov-cover .ov-cover-shade{
-    position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(180deg, rgba(0,0,0,.14) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%);
-  }
-  .ov-head{ display:flex; align-items:center; gap:10px; margin-top:12px; }
-  .ov-name{ flex:1; min-width:0; font-weight:800; font-size:26px; line-height:1.05; letter-spacing:-.01em; word-break:break-word; }
-  .ov-parts{ margin-top:10px; border-top:1px solid var(--line); }
-  .ov-part{ display:flex; align-items:baseline; gap:10px; padding:8px 2px; border-bottom:1px solid var(--line); }
-  .ov-part-kind{ flex:0 0 64px; font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .ov-part-name{ flex:1; min-width:0; font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .ov-part-name.miss{ color:var(--red); }
-  .ov-foot{ display:flex; align-items:center; gap:12px; margin-top:12px; }
   .ov-state{ flex:1; min-width:0; font-weight:800; font-size:15px; display:inline-flex; align-items:center; gap:7px; }
   .ov-state::before{ content:""; flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:currentColor; }
   .ov-state.ok{ color:#1D7A38; }
   .ov-state.fix{ color:var(--red); }
-  .ov-head .ov-state{ flex:0 0 auto; }
   @media (prefers-color-scheme: dark){ .ov-state.ok{ color:#5ED97E; } }
-  .ov-foot .ov-edit{ flex:0 0 auto; width:auto; margin:0; }
-  /* Striscia viva della combo nella modifica guidata */
-  .wiz-live{
-    display:flex; align-items:center; gap:12px;
-    background:var(--panel); border-radius:18px; box-shadow:var(--shadow);
-    padding:10px 14px; margin:14px 0 0;
-  }
-  .wiz-live-thumb{
-    position:relative; flex:0 0 54px; width:54px; height:54px; border-radius:14px;
-    overflow:hidden; background:linear-gradient(135deg,#8E8E93,#48484A);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .wiz-live-thumb.aura{ box-shadow:0 0 0 2.5px var(--aura), 0 0 14px 1px var(--aura); }
-  .wiz-live-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-  .wiz-live-icon{ font-size:28px; line-height:1; }
-  .wiz-live-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-  .wiz-live-name{ font-weight:800; font-size:21px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .wiz-live-vals{ font-size:13.5px; font-weight:800; color:var(--muted); white-space:nowrap; }
-  .wiz-live-miss{ font-size:13.5px; font-weight:700; color:var(--red); }
-  .wiz-live-vals .va, .wiz-opt-vals .va{ color:#D70015; }
-  .wiz-live-vals .vd, .wiz-opt-vals .vd{ color:#1D7A38; }
-  .wiz-live-vals .vs, .wiz-opt-vals .vs{ color:#0066D6; }
-  @media (prefers-color-scheme: dark){
-    .wiz-live-vals .va, .wiz-opt-vals .va{ color:#FF6961; }
-    .wiz-live-vals .vd, .wiz-opt-vals .vd{ color:#5ED97E; }
-    .wiz-live-vals .vs, .wiz-opt-vals .vs{ color:#64AFFF; }
-  }
-  /* Indicatore dei passi: 1 Lama · 2 Ratchet · 3 Punta */
-  .wiz-steps{ display:flex; align-items:center; gap:8px; margin:14px 0 2px; flex-wrap:wrap; }
-  .wiz-step{
-    display:inline-flex; align-items:center; gap:7px;
-    font-weight:800; font-size:14.5px; padding:7px 12px 7px 8px; border-radius:999px;
-    border:1.5px solid var(--line); background:var(--panel); color:var(--muted);
-  }
-  .wiz-step-n{
-    width:22px; height:22px; border-radius:50%; flex:0 0 auto;
-    background:var(--input); color:var(--muted);
-    display:inline-flex; align-items:center; justify-content:center; font-size:13px;
-  }
-  .wiz-step.cur{ color:var(--ink); border-color:var(--accent); }
-  .wiz-step.cur .wiz-step-n{ background:var(--accent-solid, var(--accent)); color:#fff; }
-  .wiz-step.done{ color:var(--ink); }
-  .wiz-step.done .wiz-step-n{ background:#34C759; color:#fff; }
-  .wiz-step-sep{ flex:0 0 14px; height:2px; background:var(--line); border-radius:2px; }
-  /* Passo corrente: titolo e schede opzione in elenco verticale */
-  .wiz-kind-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:12px 0 2px; }
-  .wiz-kind-title{ font-weight:800; font-size:24px; line-height:1.1; letter-spacing:.01em; }
-  .wiz-kind-sub{ font-weight:700; font-size:13px; color:var(--accent); }
-  .wiz-list{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
-  .wiz-opt{
-    position:relative; display:flex; align-items:center; gap:12px; width:100%;
-    text-align:left; cursor:pointer; color:var(--ink);
-    background:var(--panel); border:2px solid var(--line); border-radius:18px;
-    padding:12px 14px; font-family:inherit; box-shadow:var(--shadow);
-  }
-  .wiz-opt:active{ transform:scale(.99); }
-  @media (prefers-reduced-motion: reduce){ .wiz-opt:active{ transform:none; } }
-  .wiz-opt.sel{ border-color:var(--accent); background:rgba(0,122,255,.07); background:color-mix(in srgb, var(--accent) 8%, transparent); }
-  .wiz-opt.used{ border-style:dashed; border-color:var(--red); }
-  .wiz-opt .pc-thumbwrap{
-    position:relative; width:54px; height:54px; flex:0 0 54px; border-radius:14px;
-    overflow:hidden; display:flex; align-items:center; justify-content:center;
-    background:var(--input); box-shadow:inset 0 0 0 1px var(--line);
-  }
-  .wiz-opt .pc-thumbwrap .pc-icon{ font-size:30px; }
-  .wiz-opt .pc-thumb{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-  .wiz-opt > .pc-icon{ font-size:34px; line-height:1; flex:0 0 auto; }
-  .wiz-opt-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-  .wiz-opt-name{ font-weight:800; font-size:18px; line-height:1.15; word-break:break-word; }
-  .wiz-opt-vals{ font-size:13px; font-weight:800; color:var(--muted); white-space:nowrap; }
-  .wiz-opt-used{ font-size:12.5px; font-weight:800; color:var(--red); }
-  .wiz-opt-side{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
-  .wiz-opt-check{
-    width:24px; height:24px; border-radius:50%;
-    background:var(--accent-solid, var(--accent)); color:#fff;
-    font-weight:800; font-size:14px; line-height:1;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .wiz-opt-weight{ display:inline-flex; align-items:center; gap:4px; font-weight:700; font-size:12.5px; color:var(--muted); }
-  .wiz-opt-sub{ font-size:12px; font-weight:600; color:var(--muted); }
-  /* Riepilogo della modifica guidata */
-  .wiz-summary-card{
-    background:var(--panel); border-radius:22px; box-shadow:var(--shadow);
-    padding:14px 14px 16px; margin-top:10px;
-  }
-  .wiz-summary-card .dcombo-detail{ margin-top:12px; }
-  /* Barra fissa in basso della modifica guidata: Indietro/Avanti
-     (o Salva al riepilogo), sempre visibili mentre l'elenco scorre. */
-  .wiz-bar{
-    position:sticky; bottom:0; z-index:20;
-    display:flex; gap:10px; margin:16px -16px -32px;
-    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), 0px));
-    background:var(--panel); border-top:1px solid var(--line);
-    box-shadow:0 -6px 18px rgba(0,0,0,.08);
-  }
-  .wiz-bar .btn{ flex:1; width:auto; margin:0; }
+  .ov-combo.cc{ padding:0; overflow:hidden; margin:12px 0; }
+  .cc-testa{ display:flex; align-items:center; gap:14px; width:100%; padding:14px; border:0; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer; }
+  .cc-img{ position:relative; flex:0 0 72px; height:72px; border-radius:18px; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:34px; background:linear-gradient(135deg,#8E8E93,#48484A); }
+  .cc-img.aura{ box-shadow:0 0 0 3px var(--aura); }
+  .cc-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cc-txt{ flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+  .cc-nome{ flex:1 0 100%; font-weight:800; font-size:22px; line-height:1.1; }
+  .cc-txt .ov-state{ flex:0 0 auto; font-size:13.5px; }
+  .cc-piu{ flex:0 0 36px; height:36px; border-radius:50%; background:var(--input); color:var(--accent); font-size:24px; font-weight:700; line-height:34px; text-align:center; }
+  .cc-corpo{ padding:0 14px 16px; }
+  .cc-val{ display:flex; justify-content:space-between; gap:8px; border-top:1px solid var(--line); padding-top:12px; font-size:14px; font-weight:700; color:var(--muted); }
+  .cc-val b{ font-size:19px; color:var(--ink); } .cc-manca{ margin:14px 0 0; font-weight:700; color:var(--red); }
+  .cc-riga{ display:flex; gap:10px; overflow-x:auto; margin:0 -14px; padding:4px 14px; -webkit-overflow-scrolling:touch; scrollbar-width:none; overscroll-behavior-x:contain; }
+  .cc-riga::-webkit-scrollbar{ display:none; }
+  .cc-min{ flex:0 0 84px; padding:0; border:0; background:none; color:var(--ink); font-family:inherit; text-align:center; cursor:pointer; }
+  .cc-fig{ position:relative; display:flex; align-items:center; justify-content:center; height:84px; border-radius:18px; background:var(--input); box-shadow:inset 0 0 0 1px var(--line); font-size:40px; }
+  .cc-fig .pc-thumbwrap{ position:absolute; inset:0; width:auto; height:auto; border-radius:18px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .cc-fig .pc-thumb{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cc-fig .pc-icon{ font-size:40px; }
+  .cc-min.sel .cc-fig{ box-shadow:0 0 0 3px var(--accent); }
+  .cc-ok{ position:absolute; right:5px; top:5px; width:24px; height:24px; border-radius:50%; background:var(--accent-solid,var(--accent)); color:#fff; font-size:14px; font-weight:800; line-height:24px; }
+  .cc-n{ display:block; margin-top:6px; font-weight:800; font-size:14.5px; }
+  .cc-tipo,.cc-uso{ display:block; font-size:12.5px; font-weight:700; color:var(--muted); } .cc-uso{ color:var(--red); }
+  .cc-pezzi{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .cc-pz{ min-width:0; padding:9px 4px 10px; border:0; border-radius:14px; background:var(--input); box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); font-family:inherit; text-align:center; cursor:pointer; }
+  .cc-pz.sel{ box-shadow:inset 0 0 0 2.5px var(--accent); }
+  .cc-et{ display:block; font-size:13px; font-weight:700; color:var(--muted); }
+  .cc-pn{ display:block; margin-top:2px; font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .cc-pn.miss{ color:var(--red); }
+  .cc-riga{ margin-top:12px; align-items:flex-start; }
+  .cc-nota{ margin:8px 0 0; font-size:13.5px; line-height:1.4; color:var(--muted); font-weight:600; } .cc-nota:empty{ display:none; } .cc-nota b{ color:var(--ink); }
+  .cc-val{ border-top:0; padding-top:14px; }
+  .chiuso .cc-art{ opacity:.42; filter:grayscale(.85); } .chiuso .cc-n{ color:var(--muted); }
+  .cc-luc{ position:absolute; right:5px; top:5px; width:26px; height:26px; border-radius:50%; background:rgba(0,0,0,.72); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .cc-art{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .td{ padding-top:14px; } .td-fr{ margin:0 0 9px; font-size:16px; font-weight:700; } .td .cc-val{ padding-top:9px; }
+  .t-attacco{ color:#D70015; } .t-difesa{ color:#1D7A38; } .t-resistenza{ color:#0066D6; }
+  @media (prefers-color-scheme: dark){ .t-attacco{ color:#FF6961; } .t-difesa{ color:#5ED97E; } .t-resistenza{ color:#64AFFF; } }
+  .b-attacco{ background:#FF3B30; } .b-difesa{ background:#34C759; } .b-resistenza{ background:#007AFF; }
+  .td-a{ display:flex; gap:3px; height:16px; border-radius:8px; overflow:hidden; } .td-a i{ flex-basis:0; transition:flex-grow .4s; }
+  .td-p{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
+  .cc-peso{ display:flex; align-items:center; gap:6px; margin:10px 0 0; font-size:14px; font-weight:700; color:var(--muted); } .cc-peso .w-ico{ width:17px; height:17px; }
+  .cc-prova{ display:block; min-height:44px; padding:0; border:0; background:none; color:var(--accent); font:inherit; font-weight:800; text-align:left; cursor:pointer; }
 
   /* ---------- La Lega ---------- */
   .lega-box{
@@ -1432,6 +1255,7 @@
   .premi-hero{ margin-top:12px; background:#0b0714; color:#fff; border-radius:22px; padding:18px; }
   .premi-hero b{ display:block; font-size:22px; line-height:1.2; }
   .premi-hero p{ margin:6px 0 0; color:#ddd5ea; line-height:1.45; }
+  .premio-mio{ margin:0 0 12px; padding:10px 14px; border-radius:14px; background:#E5F6EA; color:#145A28; } @media (prefers-color-scheme: dark){ .premio-mio{ background:#123D1F; color:#C9F5D5; } }
   .premi-tag{ display:inline-block; background:#D70015; color:#fff; font-weight:800; font-size:12px; border-radius:999px; padding:3px 10px; margin-bottom:8px; }
   .condividi{ display:flex; gap:10px; margin:12px 0; }
   .condividi:empty{ display:none; }
@@ -1555,6 +1379,11 @@
   .xp-total{ font-weight:800; font-size:15px; color:var(--accent); white-space:nowrap; }
   .xp-bar{ height:12px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:9px; }
   .xp-fill{ height:100%; border-radius:6px; background:var(--accent); transition:width .5s ease; }
+  .xp-bar.due{ display:flex; } .xp-bar.due .xp-fill{ border-radius:0; } .xp-fill.mese, .xp-mese i{ background:#FF9F0A; }
+  .xp-mese{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; margin-top:10px; padding:8px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .xp-mese i{ flex:0 0 12px; height:12px; border-radius:50%; } .xp-mese span:nth-child(2){ flex:1; min-width:0; } .xp-mese b{ font-size:15.5px; } .xp-mese small{ display:block; font-size:13.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
+  .pg-riga{ display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--line); } .pg-riga:first-child{ border-top:0; } .pg-riga>span{ flex:1; min-width:0; overflow-wrap:anywhere; } .pg-riga small{ display:block; color:var(--muted); font-size:13.5px; line-height:1.4; } .pg-riga>b{ font-size:18px; white-space:nowrap; }
+  .punti-fine{ margin-top:12px; } .punti-fine b{ font-size:19px; } .punti-fine p{ margin:6px 0 0; }
   .xp-sub{ color:var(--muted); font-size:13.5px; font-weight:600; margin-top:7px; line-height:1.4; }
   .sb-xp{
     display:inline-flex; align-items:center; gap:5px; font-weight:800; font-size:11.5px; line-height:1;
@@ -1861,6 +1690,7 @@
     </div>
 
     <div id="account-guest">
+      <div class="setup-card" id="guest-sfida" style="display:none"><b>Un amico ti ha sfidato!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo trovi la sfida.</p></div>
       <div class="setup-card" id="guest-torneo" style="display:none"><b>Ti hanno invitato a un torneo!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo si apre il torneo.</p></div>
       <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Contro il computer e sullo stesso telefono giochi anche senza account: tocca Sfide o Tornei in basso.</p>
     <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
@@ -1939,11 +1769,11 @@
       </div>
       <div class="mode-grid" id="home-sections">
         <div class="mode-card mode-nav">
-          <button class="mode-head" id="card-premi-head" type="button" aria-label="Premi in anteprima: guardali e provali">
+          <button class="mode-head" id="card-premi-head" type="button" aria-label="Premi: guardali e provali">
             <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4.500-.6-4.500-2.400C7.500 3.500 8.300 3 9.200 3 11 3 12 5 12 7zM12 7c2 0 4.500-.6 4.500-2.400C16.500 3.500 15.700 3 14.800 3 13 3 12 5 12 7z"/></svg></span>
             <span class="mode-head-txt">
               <span class="mname">Premi</span>
-              <span class="mess">Anteprima: skin e superpoteri da provare</span>
+              <span class="mess" id="premi-mess">Anteprima: skin e superpoteri da provare</span>
             </span>
             <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
           </button>
@@ -2755,7 +2585,7 @@
       <button class="nav-btn" type="button" data-nav-back="btn-onl-link-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
     </div>
-    <div class="sec-head"><div class="over">Torneo online</div><div class="sec-title-row"><h2>Ti hanno <span class="gold">invitato!</span></h2></div></div>
+    <div class="sec-head"><div class="over" id="onl-link-over">Torneo online</div><div class="sec-title-row"><h2>Ti hanno <span class="gold" id="onl-link-tit">invitato!</span></h2></div></div>
     <div id="onl-link-box"></div>
     <div class="msg" id="onl-link-msg" role="status"></div>
     <button class="btn ghost" id="btn-onl-link-back" type="button">Vai ai tornei</button>
@@ -2994,7 +2824,15 @@
         <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
       </div>
     </div>
+    <div class="setup-card" id="sfida-link-card">
+      <div class="p-tag" style="color:var(--gold)">Sfida un amico su WhatsApp</div>
+      <p class="hint" style="text-align:left;margin:0 0 10px">Anche se non ha ancora il gioco. Il link vale per <b>una persona sola</b> e dura <b>7 giorni</b>: il primo che accetta gioca contro di te, con le combo che hai adesso.</p>
+      <div id="sfida-link-nuova"></div>
+      <button class="btn small" id="btn-sfida-link" type="button">Prepara la sfida</button>
+      <div class="msg" id="sfida-link-msg" role="status"></div>
+    </div>
     <div class="field-label">Sfide inviate</div>
+    <div id="duel-link"></div>
     <div id="duel-sent"></div>
     <div class="push-box">
       <div class="field-label" style="margin-top:0">Notifiche «è il tuo turno»</div>
@@ -3040,11 +2878,14 @@
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
     </div>
     <div class="sec-head"><div class="over">Home</div><div class="sec-title-row"><h2>Premi</h2></div></div>
-    <div class="premi-hero"><span class="premi-tag">ANTEPRIMA</span><b>A gennaio si fa sul serio</b>
-      <p>Guarda e prova adesso i premi in arrivo. Con la versione finale XP e punti ripartono da zero per tutti e i premi si sbloccano giocando online. I Punti del mese ripartono ogni mese, ma quello che sblocchi resta tuo.</p></div>
+    <div class="premi-hero"><span class="premi-tag" id="premi-tag">ANTEPRIMA</span><b id="premi-tit">A gennaio si fa sul serio</b>
+      <p id="premi-spiega">Guarda e prova adesso i premi in arrivo. Con la versione finale XP e punti ripartono da zero per tutti e i premi si sbloccano giocando online. I Punti del mese ripartono ogni mese, ma quello che sblocchi resta tuo.</p></div>
     <div class="setup-card" id="premi-punti"></div>
     <div class="field-label">I traguardi</div>
     <div class="setup-card" id="premi-lista" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Carico i premi…</p></div>
+    <div class="field-label">Come li hai guadagnati</div>
+    <p class="hint" style="text-align:left;margin-top:0">Gli <b>XP</b> sono tutta la tua carriera e fanno salire il Livello. I <b>Punti del mese</b> sono la parte di questo mese e sbloccano i premi. Contano le sfide online e i tornei, non le partite contro il computer o sullo stesso telefono.</p>
+    <div class="setup-card" id="premi-come" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le tue partite.</p></div>
     <button class="btn ghost" id="btn-premi-back" type="button">Torna alla home</button>
   </section>
   <section class="screen" id="screen-premio">
@@ -3313,7 +3154,7 @@
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-deck" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-deck">
-        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. In alto vedi <b>la tua Lega</b>. Nella <b>panoramica</b> le tre combo sono schede semplici, una sotto l'altra: immagine con l'<b>aura del colore della dominante</b>, nome, righe dei pezzi e stato — <b>Pronta</b> o <b>Da sistemare</b>. Con <b>«Modifica»</b> si apre la modifica guidata di quella combo, un pezzo per passo: <b>1 Lama, 2 Ratchet, 3 Punta</b>, con in alto l'indicatore dei passi e in basso «Indietro» e «Avanti»; alla fine il <b>riepilogo</b> con ragnatela, torte e peso, da cui salvi il deck. Le Lame hanno nomi dello <b>spazio</b>, i Ratchet sono <b>orbite</b>, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.</p>
+        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. <b>Tocca una combo</b> per aprirla, poi tocca il pezzo da cambiare: le miniature si scorrono di lato. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. La <b>barra a tre colori</b> dice se la combo va verso l'Attacco, la Difesa o la Stamina. Puoi salvare quando vuoi: le combo devono essere complete solo per giocare.</p>
       </div>
     </div>
     <div id="deck-lega"></div>
@@ -3327,7 +3168,6 @@
         <button class="btn ghost" id="btn-deck-cancel" type="button">Annulla</button>
       </div>
     </div>
-    <div id="deck-wizard" style="display:none"></div>
   </section>
 
   <!-- ORDINE DELLE COMBO -->
@@ -3523,6 +3363,8 @@
      contro il computer. */
   var PARTS_EXTRA = { lame: [], ratchet: [], punte: [] };
   var PART_KIND_NAME = { lame:"Lama", ratchet:"Ratchet", punte:"Punta" };
+  // Una skin vale come la sua Lama: le due insieme sarebbero lo stesso pezzo
+  function pezzoBase(kind, id){ return partById(kind, id).base || id; }
   function partById(kind, id){
     var arr = PARTS[kind], ex = PARTS_EXTRA[kind];
     for (var i=0;i<arr.length;i++) if (arr[i].id === id) return arr[i];
@@ -3650,40 +3492,6 @@
     difesa:     { c1:"#5ED97E", c2:"#147A35", solid:"#34C759" },
     resistenza: { c1:"#4DA3FF", c2:"#0055D6", solid:"#007AFF" }
   };
-  /* Diagramma a ragnatela SVG a 3 assi (Attacco/Difesa/Stamina) dai
-     valori reali della combo; scala comune 22 (massimo per asse dal
-     catalogo: Lama 9 + Ratchet 5 + Punta 8). */
-  function comboRadarSvg(st){
-    var cx = 80, cy = 80, R = 52, MAX = 22;
-    var ANG = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6];
-    function pt(axis, val){
-      var r = Math.max(0, Math.min(1, val / MAX)) * R;
-      return (cx + Math.cos(ANG[axis]) * r).toFixed(1) + "," + (cy + Math.sin(ANG[axis]) * r).toFixed(1);
-    }
-    function tri(f){
-      var pts = [];
-      for (var i=0;i<3;i++) pts.push((cx + Math.cos(ANG[i]) * R * f).toFixed(1) + "," + (cy + Math.sin(ANG[i]) * R * f).toFixed(1));
-      return pts.join(" ");
-    }
-    var col = TYPE_VIS[st.dom].solid;
-    var pa = pt(0, st.v.a), pd = pt(1, st.v.d), ps = pt(2, st.v.s);
-    /* Ogni asse ha il colore della sua natura: A rosso, D verde,
-       S blu — per i punti ai vertici e per lettere e valori. */
-    var AXIS_COL = ["#FF3B30", "#34C759", "#007AFF"];
-    function dot(p, i){ var xy = p.split(","); return "<circle cx=\"" + xy[0] + "\" cy=\"" + xy[1] + "\" r=\"3.5\" fill=\"" + AXIS_COL[i] + "\"/>"; }
-    return "<svg class=\"radar\" viewBox=\"0 0 160 138\" role=\"img\" aria-label=\"Diagramma a ragnatela: Attacco " + st.v.a + ", Difesa " + st.v.d + ", Stamina " + st.v.s + "\">" +
-      "<polygon points=\"" + tri(1) + "\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>" +
-      "<polygon points=\"" + tri(2/3) + "\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/>" +
-      "<polygon points=\"" + tri(1/3) + "\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1\"/>" +
-      "<line x1=\"" + cx + "\" y1=\"" + cy + "\" x2=\"" + (cx + Math.cos(ANG[0]) * R) + "\" y2=\"" + (cy + Math.sin(ANG[0]) * R) + "\" stroke=\"var(--line)\" stroke-width=\"1\"/>" +
-      "<line x1=\"" + cx + "\" y1=\"" + cy + "\" x2=\"" + (cx + Math.cos(ANG[1]) * R) + "\" y2=\"" + (cy + Math.sin(ANG[1]) * R) + "\" stroke=\"var(--line)\" stroke-width=\"1\"/>" +
-      "<line x1=\"" + cx + "\" y1=\"" + cy + "\" x2=\"" + (cx + Math.cos(ANG[2]) * R) + "\" y2=\"" + (cy + Math.sin(ANG[2]) * R) + "\" stroke=\"var(--line)\" stroke-width=\"1\"/>" +
-      "<polygon points=\"" + pa + " " + pd + " " + ps + "\" fill=\"" + col + "59\" stroke=\"" + col + "\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>" +
-      dot(pa, 0) + dot(pd, 1) + dot(ps, 2) +
-      "<text class=\"radar-txt a\" x=\"80\" y=\"14\" text-anchor=\"middle\">A " + st.v.a + "</text>" +
-      "<text class=\"radar-txt d\" x=\"140\" y=\"124\" text-anchor=\"middle\">D " + st.v.d + "</text>" +
-      "<text class=\"radar-txt s\" x=\"20\" y=\"124\" text-anchor=\"middle\">S " + st.v.s + "</text></svg>";
-  }
 
   /* ================================================================
      LA «LEGA» (Attacco / Difesa / Stamina)
@@ -3839,7 +3647,7 @@
       });
       if (!b) continue;
       var ids = [];
-      if (b.lama) ids.push("lame:" + b.lama);
+      if (b.lama) ids.push("lame:" + pezzoBase("lame", b.lama));
       if (b.ratchet) ids.push("ratchet:" + b.ratchet);
       if (b.punta) ids.push("punte:" + b.punta);
       for (var j=0;j<ids.length;j++){
@@ -3864,7 +3672,7 @@
       var b = deck[i];
       if (!beyComplete(b)) bad[i] = true;
       if (!b) continue;
-      var pairs = [["lama", b.lama], ["ratchet", b.ratchet], ["punta", b.punta]];
+      var pairs = [["lama", b.lama && pezzoBase("lame", b.lama)], ["ratchet", b.ratchet], ["punta", b.punta]];
       for (var j=0;j<3;j++){
         if (!pairs[j][1]) continue;
         var k = pairs[j][0] + ":" + pairs[j][1];
@@ -3941,48 +3749,24 @@
   }
 
   /* ---------------- Schermata «Le mie combo» ----------------
-     PROPOSTA C «Modifica guidata». In alto, l'intestazione «La tua
+     In alto, l'intestazione «La tua
      Lega è …» nel colore della Lega del giocatore: toccandola
      (quando l'editor è aperto dalla Home) si va nel Profilo a
      cambiarla. La scelta viaggia dentro il dato del deck.
-     PANORAMICA: sotto la Lega, le tre combo sono tre schede pulite
-     in colonna, una sotto l'altra — immagine della Lama con l'aura
-     nel colore della dominante, nome, distintivo della
-     dominante, le tre righe dei pezzi (Lama · Ratchet · Punta),
-     stato «Pronta» o «Da sistemare» e pulsante «Modifica». Niente
-     altro nella scheda.
-     MODIFICA GUIDATA: «Modifica» apre una schermata dedicata alla
-     sola combo scelta, a passi — Passo 1 di 3 LAMA, Passo 2 di 3
-     RATCHET, Passo 3 di 3 PUNTA. Un pezzo per schermata: le opzioni
-     sono schede grandi in un elenco verticale scorrevole (immagine
-     per le Lame; nome e caratteristiche per Ratchet e Punte), la
-     scelta attuale evidenziata; in alto l'indicatore dei passi, in
-     basso i pulsanti fissi «Indietro» e «Avanti». Un pezzo già in
-     uso in un'altra combo è segnalato nella sua scheda: sceglierlo
-     resta possibile, si sposta qui e l'altra combo resta «Da
-     sistemare», come da regole di sempre.
-     RIEPILOGO: dopo il Passo 3, «Avanti» porta al riepilogo della
-     combo — immagine, nome aggiornato, ragnatela A/D/S con
-     lettere e valori nel colore di ciascuna natura, le tre righe
-     dei pezzi con le loro torte, il peso totale col simbolo del
-     pesetto e il distintivo della dominante risultante — con
-     «Salva» (salva tutto il deck, salvataggio libero come sempre)
-     e «Indietro» per ritoccare i passi.
-     Durante i passi, nome, dominante, ragnatela e torte si
-     ricalcolano a ogni scelta: le modifiche sono vive nella copia
-     di lavoro del deck, come nell'editor precedente; «Annulla»
-     dalla panoramica le scarta tutte, «Salva le combo» le salva. */
-  var DECK_HINT_DEFAULT = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. In alto vedi <b>la tua Lega</b>. Nella <b>panoramica</b> le tre combo sono schede semplici, una sotto l'altra: immagine con l'<b>aura del colore della dominante</b>, nome, righe dei pezzi e stato — <b>Pronta</b> o <b>Da sistemare</b>. Con <b>«Modifica»</b> si apre la modifica guidata di quella combo, un pezzo per passo: <b>1 Lama, 2 Ratchet, 3 Punta</b>, con in alto l'indicatore dei passi e in basso «Indietro» e «Avanti»; alla fine il <b>riepilogo</b> con ragnatela, torte e peso, da cui salvi il deck. Le Lame hanno nomi dello <b>spazio</b>, i Ratchet sono <b>orbite</b>, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.";
-  var deckEdit = null; // { deck, lega, view, wizIdx, wizStep, titleText, legaNav, onSave, onCancel }
+     Le tre combo sono schede chiuse sotto la Lega; un tocco ne apre una.
+     Dentro, i tre pezzi in una riga e, per quello toccato, le miniature da
+     scorrere con i premi chiusi in fondo. Un pezzo di un'altra combo si
+     scambia. Le modifiche restano nella copia di lavoro: «Annulla» le
+     scarta, «Salva le combo» le salva. */
+  var DECK_HINT_DEFAULT = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. <b>Tocca una combo</b> per aprirla, poi tocca il pezzo da cambiare: le miniature si scorrono di lato. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. La <b>barra a tre colori</b> dice se la combo va verso l'Attacco, la Difesa o la Stamina. Puoi salvare quando vuoi: le combo devono essere complete solo per giocare.";
+  var deckEdit = null; // { deck, lega, aperta, pezzo, titleText, legaNav, onSave, onCancel }
   function openDeckBuilder(opts){
     var startDeck = unwrapDeck(opts.deck);
     deckEdit = {
       deck: startDeck ? cloneDeck(startDeck) : defaultDeck(),
       // Senza combo salvate vale la Lega già scelta nel Profilo
       lega: startDeck ? validLega(startDeck.lega) : accountLega(),
-      view: "overview",
-      wizIdx: 0,
-      wizStep: 0,
+      aperta: -1, pezzo: null, // scheda aperta e pezzo di cui si vedono le miniature
       titleText: opts.title || "Costruisci le tue combo",
       legaNav: !!opts.legaNav,
       saveLabel: opts.saveLabel || null,
@@ -4000,7 +3784,8 @@
   function partUsedInOtherCombo(kind, partId, comboIdx){
     var key = beyKeyOf(kind);
     for (var j=0;j<deckEdit.deck.length;j++){
-      if (j !== comboIdx && deckEdit.deck[j][key] === partId) return j;
+      var id = deckEdit.deck[j][key];
+      if (j !== comboIdx && id && pezzoBase(kind, id) === pezzoBase(kind, partId)) return j;
     }
     return -1;
   }
@@ -4015,7 +3800,7 @@
       var b = deck[i];
       if (!beyComplete(b)) bad[i] = true;
       if (!b) continue;
-      var pairs = [["lama", b.lama], ["ratchet", b.ratchet], ["punta", b.punta]];
+      var pairs = [["lama", b.lama && pezzoBase("lame", b.lama)], ["ratchet", b.ratchet], ["punta", b.punta]];
       for (var j=0;j<3;j++){
         if (!pairs[j][1]) continue;
         var k = pairs[j][0] + ":" + pairs[j][1];
@@ -4060,73 +3845,6 @@
       });
     }
   }
-  /* Torta delle componenti Attacco/Difesa/Stamina di una singola
-     parte: anello SVG con tre spicchi nei colori dei tipi (Attacco
-     rosso, Difesa verde, Stamina blu), in proporzione ai valori
-     reali della parte. */
-  function partPieSvg(part){
-    var tot = part.a + part.d + part.s;
-    var segs = [["#FF3B30", part.a], ["#34C759", part.d], ["#007AFF", part.s]];
-    var out = "<circle cx=\"21\" cy=\"21\" r=\"15.9155\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"8\"/>";
-    var off = 25;
-    for (var i=0;i<segs.length;i++){
-      var val = segs[i][1];
-      if (!tot || !val) continue;
-      var pct = val / tot * 100;
-      out += "<circle cx=\"21\" cy=\"21\" r=\"15.9155\" fill=\"none\" stroke=\"" + segs[i][0] + "\" stroke-width=\"8\" stroke-dasharray=\"" + pct.toFixed(2) + " " + (100 - pct).toFixed(2) + "\" stroke-dashoffset=\"" + off.toFixed(2) + "\"/>";
-      off -= pct;
-    }
-    return "<svg class=\"part-pie\" viewBox=\"0 0 42 42\" role=\"img\" aria-label=\"Componenti: Attacco " + part.a + ", Difesa " + part.d + ", Stamina " + part.s + "\">" + out + "</svg>";
-  }
-  /* Simbolo del peso: un manubrio. Il peso dei pezzi e della combo
-     si indica sempre con questo simbolo seguito dal valore, mai con
-     la parola «peso» né come numero nudo. */
-  function weightIco(){
-    return "<svg class=\"w-ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20.57 14.86 22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57l1.43 1.43 1.43-1.43 2.14 2.14 1.43-1.43 1.43 1.43 2.14-2.14 1.43 1.43 1.43-1.43-2.14-2.14z\"/></svg>";
-  }
-  /* Riga del riepilogo: tipo e nome della parte seguiti dalla sua
-     torta A/D/S e dai suoi valori, ciascuno nel colore della sua
-     natura. Se il posto è vuoto, la riga lo dice. */
-  function pieRowHtml(kind, part){
-    var label = PART_KIND_NAME[kind];
-    if (!part){
-      return "<div class=\"pie-row miss\"><span class=\"pie-main\"><span class=\"pie-kind\">" + label + "</span>" +
-        "<span class=\"pie-name\"><span class=\"pie-miss\">Da scegliere</span></span></span></div>";
-    }
-    return "<div class=\"pie-row\"><span class=\"pie-main\"><span class=\"pie-kind\">" + label + "</span>" +
-      "<span class=\"pie-name\">" + esc2(partDisplayName(kind, part)) + "</span></span>" +
-      partPieSvg(part) +
-      "<span class=\"pie-vals\"><span class=\"va\">A " + part.a + "</span> · <span class=\"vd\">D " + part.d + "</span> · <span class=\"vs\">S " + part.s + "</span></span></div>";
-  }
-  /* Dettaglio numerico-visivo di una combo, usato nel riepilogo
-     della modifica guidata: la ragnatela a sinistra e, di fianco,
-     le righe dei tre pezzi con le loro torte A/D/S, scritte in
-     orizzontale (nome e torta in riga) e distribuite in modo che
-     insieme occupino in altezza lo stesso spazio della ragnatela;
-     sotto, il peso totale della combo indicato dal simbolo del
-     pesetto seguito dal valore. Nessun riepilogo numerico dei
-     totali A/D/S: si leggono dalla ragnatela. */
-  function renderComboDetail(bey, idx){
-    var wrap = document.createElement("div");
-    wrap.className = "dcombo-detail";
-    var rows =
-      pieRowHtml("lame", bey.lama ? partById("lame", bey.lama) : null) +
-      pieRowHtml("ratchet", bey.ratchet ? partById("ratchet", bey.ratchet) : null) +
-      pieRowHtml("punte", bey.punta ? partById("punte", bey.punta) : null);
-    var html = "";
-    if (beyComplete(bey)){
-      var st = beyStats(bey);
-      html += "<div class=\"detail-flex\">" +
-        "<div class=\"detail-radar\"><span class=\"combo-radar-row\">" + comboRadarSvg(st) + "</span></div>" +
-        "<div class=\"detail-side\"><div class=\"pie-rows\">" + rows + "</div></div></div>" +
-        "<div class=\"detail-weight\">" + weightIco() + "<span>" + st.weight + " g</span>" +
-        (st.coherent ? "<span class=\"dw-chip\">Coerente +8%</span>" : "") + "</div>";
-    } else {
-      html += "<div class=\"pie-rows\">" + rows + "</div>";
-    }
-    wrap.innerHTML = html;
-    return wrap;
-  }
   /* Testata visiva di una scheda pezzo: per le Lame l'illustrazione
      come miniatura sopra l'icona (se non si carica, onerror la
      rimuove e resta l'icona); per le altre parti, solo l'icona. */
@@ -4139,291 +3857,105 @@
     }
     return leadHtml;
   }
-  /* Copertina di una combo per panoramica e riepilogo: immagine
-     della Lama circondata dall'aura nel colore della dominante
-     (solo se la combo è completa); se l'immagine non si carica,
-     resta l'icona sul gradiente. */
-  function comboCoverHtml(bey){
-    var complete = beyComplete(bey);
-    var st = complete ? beyStats(bey) : null;
-    var vis = complete ? TYPE_VIS[st.dom] : null;
-    var Lp = bey.lama ? partById("lame", bey.lama) : null;
-    var coverImg = bey.lama ? lamaImgUrl(bey.lama) : "";
-    return "<div class=\"ov-cover" + (complete ? " aura" : "") + "\"" +
-      (complete ? " style=\"--aura:" + vis.solid + ";background:linear-gradient(135deg," + vis.c1 + "," + vis.c2 + ")\"" : "") + ">" +
-      "<span class=\"ov-cover-icon\" aria-hidden=\"true\">" + (Lp ? (Lp.icon || "") : "") + "</span>" +
-      (coverImg ? "<img class=\"ov-cover-img\" src=\"" + coverImg + "\" alt=\"\" onerror=\"this.remove()\">" +
-        "<span class=\"ov-cover-shade\" aria-hidden=\"true\"></span>" : "") +
-      "</div>";
+  var WIZ_KINDS = ["lame", "ratchet", "punte"];
+  function nomeBreve(p){ return p.name.replace("Orbita ", ""); }
+  /* Verso dove va la combo: barra divisa in tre colori con i valori e una
+     frase. Conta il distacco del valore più alto dal secondo, sul totale. */
+  // Il peso si indica sempre con il manubrio
+  function weightIco(){
+    return "<svg class=\"w-ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20.57 14.86 22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57l1.43 1.43 1.43-1.43 2.14 2.14 1.43-1.43 1.43 1.43 2.14-2.14 1.43 1.43 1.43-1.43-2.14-2.14z\"/></svg>";
   }
-  /* Scheda di una combo nella PANORAMICA: pulita e leggibile —
-     copertina con aura, nome, distintivo della dominante,
-     le tre righe dei pezzi, stato «Pronta» o «Da sistemare» e
-     pulsante «Modifica». Niente altro. */
+  function tendenzaHtml(bey, st){
+    if (!st) return "<p class=\"cc-manca\">Manca: " + esc2(beyMissing(bey).join(", ")) + "</p>";
+    var K = [["attacco", "Attacco", st.v.a], ["difesa", "Difesa", st.v.d], ["resistenza", "Stamina", st.v.s]], tot = st.v.a + st.v.d + st.v.s;
+    var o = K.slice().sort(function(x, y){ return y[2] - x[2]; }), d = tot ? (o[0][2] - o[1][2]) / tot : 0;
+    var verso = (st.dom === "attacco" ? "l'" : "la ") + "<b class=\"t-" + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</b>";
+    var frase = d >= 0.2 ? "Va decisamente verso " + verso : d >= 0.08 ? "Va verso " + verso : d > 0 ? "Equilibrata, un po' più verso " + verso : "Equilibrata";
+    return "<div class=\"td\"><p class=\"td-fr\">" + frase + "</p><div class=\"td-a\" aria-hidden=\"true\">" +
+      K.map(function(k){ return "<i class=\"b-" + k[0] + "\" style=\"flex-grow:" + k[2] + "\"></i>"; }).join("") + "</div><div class=\"cc-val\">" +
+      K.map(function(k){ return "<span><i class=\"td-p b-" + k[0] + "\"></i>" + k[1] + " <b>" + k[2] + "</b></span>"; }).join("") + "</div>" +
+      "<p class=\"cc-peso\">" + weightIco() + " " + st.weight + " g" + (st.coherent ? " · Coerente +8%" : "") + "</p></div>";
+  }
+  /* Scheda di una combo: chiusa mostra immagine, nome e natura; un tocco la
+     apre. Dentro, i tre pezzi in una riga: toccandone uno compaiono le sue
+     miniature da scorrere, con i premi ancora chiusi in fondo. */
   function renderOverviewCard(bey, idx, ready){
-    var complete = beyComplete(bey);
-    var st = complete ? beyStats(bey) : null;
-    var name = complete ? comboNome(bey) : "Combo " + (idx + 1);
-    function partRow(label, part, kind){
-      return "<div class=\"ov-part\"><span class=\"ov-part-kind\">" + label + "</span>" +
-        (part ? "<span class=\"ov-part-name\">" + esc2(partDisplayName(kind, part)) + "</span>"
-              : "<span class=\"ov-part-name miss\">Da scegliere</span>") + "</div>";
-    }
+    var st = beyComplete(bey) ? beyStats(bey) : null, vis = st ? TYPE_VIS[st.dom] : null, aperta = deckEdit.aperta === idx;
+    var L = bey.lama ? partById("lame", bey.lama) : null, img = bey.lama ? lamaImgUrl(bey.lama) : "";
     var card = document.createElement("div");
-    card.className = "ov-combo" + (ready ? "" : " fix");
+    card.className = "ov-combo cc" + (ready ? "" : " fix");
     card.innerHTML =
-      comboCoverHtml(bey) +
-      "<div class=\"ov-head\">" +
-        "<span class=\"ov-name\">" + esc2(name) + "</span>" +
-        (complete ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>" : "") +
-      "</div>" +
-      "<div class=\"ov-parts\">" +
-        partRow("Lama", bey.lama ? partById("lame", bey.lama) : null, "lame") +
-        partRow("Ratchet", bey.ratchet ? partById("ratchet", bey.ratchet) : null, "ratchet") +
-        partRow("Punta", bey.punta ? partById("punte", bey.punta) : null, "punte") +
-      "</div>" +
-      "<div class=\"ov-foot\">" +
-        "<span class=\"ov-state " + (ready ? "ok" : "fix") + "\">" + (ready ? "Pronta" : "Da sistemare") + "</span>" +
-        "<button type=\"button\" class=\"btn ghost small ov-edit\">Modifica</button>" +
-      "</div>";
-    card.querySelector(".ov-edit").addEventListener("click", function(){
-      deckEdit.view = "wizard";
-      deckEdit.wizIdx = idx;
-      deckEdit.wizStep = 0;
-      renderDeckBuilder();
-      window.scrollTo(0, 0);
-      tone(700, 0.07, "square", 0.04);
+      "<button type=\"button\" class=\"cc-testa\" aria-expanded=\"" + aperta + "\">" +
+        "<span class=\"cc-img" + (vis ? " aura" : "") + "\"" + (vis ? " style=\"--aura:" + vis.solid + ";background:linear-gradient(135deg," + vis.c1 + "," + vis.c2 + ")\"" : "") + " aria-hidden=\"true\">" +
+          "<span>" + (L ? esc2(L.icon || "") : "?") + "</span>" + (img ? "<img src=\"" + esc(img) + "\" alt=\"\" onerror=\"this.remove()\">" : "") + "</span>" +
+        "<span class=\"cc-txt\"><span class=\"cc-nome\">" + esc2(st ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
+          (st ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>" : "") +
+          (ready ? "" : "<span class=\"ov-state fix\">Da sistemare</span>") + "</span>" +
+        "<span class=\"cc-piu\" aria-hidden=\"true\">" + (aperta ? "−" : "+") + "</span></button>" +
+      (aperta ? "<div class=\"cc-corpo\"></div>" : "");
+    card.querySelector(".cc-testa").addEventListener("click", function(){
+      deckEdit.aperta = aperta ? -1 : idx; deckEdit.pezzo = null;
+      renderDeckBuilder(); tone(700, 0.07, "square", 0.04);
+      var t = document.querySelectorAll(".cc-testa")[idx]; if (t) t.focus({ preventScroll: true });
     });
+    if (!aperta) return card;
+    var corpo = card.querySelector(".cc-corpo"), kind = deckEdit.pezzo || null;
+    corpo.innerHTML = "<div class=\"cc-pezzi\">" + WIZ_KINDS.map(function(k){
+      var id = bey[beyKeyOf(k)], p = id ? partById(k, id) : null;
+      return "<button type=\"button\" class=\"cc-pz" + (k === kind ? " sel" : "") + "\" data-k=\"" + k + "\" aria-expanded=\"" + (k === kind) + "\"><span class=\"cc-et\">" + PART_KIND_NAME[k] +
+        "</span><span class=\"cc-pn" + (p ? "" : " miss") + "\">" + (p ? esc2(nomeBreve(p)) : "Scegli") + "</span></button>";
+    }).join("") + "</div>" + (kind ? "<div class=\"cc-riga\" role=\"group\" aria-label=\"" + PART_KIND_NAME[kind] + "\"></div><p class=\"cc-nota\" role=\"status\"></p>" : "") + tendenzaHtml(bey, st);
+    corpo.querySelectorAll(".cc-pz").forEach(function(b){ b.addEventListener("click", function(){
+      var k = b.getAttribute("data-k"); deckEdit.pezzo = k === kind ? null : k;
+      renderDeckBuilder(); tone(700, 0.07, "square", 0.04);
+      var x = document.querySelector(".cc-riga"), q = x && x.querySelector(".sel"), fz = document.querySelector(".cc-pz[data-k=" + k + "]");
+      if (q) x.scrollLeft = q.offsetLeft - x.offsetLeft - 60;
+      if (fz) fz.focus({ preventScroll: true });
+    }); });
+    if (kind) ccMiniature(corpo, bey, idx, kind);
     return card;
   }
-  /* Striscia viva in cima alla modifica guidata: miniatura della
-     Lama con l'aura della dominante, nome e valori A/D/S —
-     si ricalcola a ogni scelta, così si vede subito come cambia
-     la combo mentre si scelgono i pezzi. */
-  function wizLiveStrip(bey, idx){
-    var complete = beyComplete(bey);
-    var st = complete ? beyStats(bey) : null;
-    var vis = complete ? TYPE_VIS[st.dom] : null;
-    var Lp = bey.lama ? partById("lame", bey.lama) : null;
-    var coverImg = bey.lama ? lamaImgUrl(bey.lama) : "";
-    var el = document.createElement("div");
-    el.className = "wiz-live";
-    el.innerHTML =
-      "<span class=\"wiz-live-thumb" + (complete ? " aura" : "") + "\"" +
-        (complete ? " style=\"--aura:" + vis.solid + "\"" : "") + ">" +
-        "<span class=\"wiz-live-icon\" aria-hidden=\"true\">" + (Lp ? (Lp.icon || "") : "") + "</span>" +
-        (coverImg ? "<img class=\"wiz-live-img\" src=\"" + coverImg + "\" alt=\"\" onerror=\"this.remove()\">" : "") +
-      "</span>" +
-      "<span class=\"wiz-live-main\">" +
-        "<span class=\"wiz-live-name\">" + esc2(complete ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
-        (complete
-          ? "<span class=\"wiz-live-vals\"><span class=\"va\">A " + st.v.a + "</span> · <span class=\"vd\">D " + st.v.d + "</span> · <span class=\"vs\">S " + st.v.s + "</span></span>"
-          : "<span class=\"wiz-live-miss\">Manca: " + esc2(beyMissing(bey).join(", ")) + "</span>") +
-      "</span>" +
-      (complete ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>" : "");
-    return el;
-  }
-  /* Indicatore dei passi in cima alla modifica guidata:
-     1 Lama · 2 Ratchet · 3 Punta. Il passo corrente è evidenziato,
-     quelli già fatti hanno la spunta; al riepilogo sono tutti
-     fatti e il titolo sotto dice «Riepilogo». */
-  function wizStepsEl(step){
-    var labels = ["Lama", "Ratchet", "Punta"];
-    var el = document.createElement("div");
-    el.className = "wiz-steps";
-    el.setAttribute("aria-label", step < 3
-      ? "Passo " + (step + 1) + " di 3: " + labels[step]
-      : "Passi completati: riepilogo della combo");
-    var html = "";
-    for (var i=0;i<3;i++){
-      var cls = (i < step || step === 3) ? "done" : (i === step ? "cur" : "todo");
-      html += "<span class=\"wiz-step " + cls + "\"><span class=\"wiz-step-n\">" + (cls === "done" ? "✓" : String(i + 1)) + "</span>" + labels[i] + "</span>";
-      if (i < 2) html += "<span class=\"wiz-step-sep\" aria-hidden=\"true\"></span>";
+  function ccMiniature(corpo, bey, idx, kind){
+    var key = beyKeyOf(kind), str = corpo.querySelector(".cc-riga"), nota = corpo.querySelector(".cc-nota");
+    function scegli(p, uso){
+      var pos = str.scrollLeft, mio = bey[key] || null;
+      // Pezzo di un'altra combo: le due se lo scambiano, così nessuna resta vuota
+      if (uso >= 0) deckEdit.deck[uso][key] = mio;
+      bey[key] = p.id;
+      renderDeckBuilder();
+      document.querySelector(".cc-riga").scrollLeft = pos;
+      if (uso >= 0 && mio) document.querySelector(".cc-nota").innerHTML = "Scambio fatto: <b>" + esc2(partById(kind, mio).name) + "</b> ora è nella " + (uso + 1) + "ª combo.";
+      var f = document.querySelector("[data-pezzo=\"" + kind + ":" + p.id + "\"]"); if (f) f.focus({ preventScroll: true });
+      tone(700, 0.07, "square", 0.04);
     }
-    el.innerHTML = html;
-    return el;
-  }
-  /* Un passo della modifica guidata: le opzioni del pezzo del
-     passo (Lama, Ratchet o Punta) come schede grandi in un elenco
-     verticale semplice. La scelta attuale è evidenziata; un pezzo
-     già in uso in un'altra combo è segnalato nella sua scheda e
-     sceglierlo resta possibile: si sposta qui e l'altra combo
-     resta «Da sistemare», come da regole di sempre. A ogni scelta
-     la striscia viva e i valori si ricalcolano. */
-  function wizOptionsEl(bey, idx, kind){
-    var key = beyKeyOf(kind);
-    var box = document.createElement("div");
-    box.className = "wiz-body";
-    var head = document.createElement("div");
-    head.className = "wiz-kind-head";
-    head.innerHTML = "<span class=\"wiz-kind-title\">Passo " + (deckEdit.wizStep + 1) + " di 3 · " + PART_KIND_NAME[kind] + "</span>" +
-      "<span class=\"wiz-kind-sub\">" + (kind === "lame" ? "tema spazio" : (kind === "ratchet" ? "orbite" : "elementi")) + "</span>";
-    box.appendChild(head);
-    var list = document.createElement("div");
-    list.className = "wiz-list";
-    list.setAttribute("role", "group");
-    list.setAttribute("aria-label", "Scegli " + (kind === "lame" ? "la Lama" : (kind === "ratchet" ? "il Ratchet" : "la Punta")) + " per la Combo " + (idx + 1));
-    PARTS[kind].forEach(function(part){
-      var sel = bey[key] === part.id;
-      var usedBy = partUsedInOtherCombo(kind, part.id, idx);
-      var sub = kind === "ratchet" ? "Altezza " + (part.h || "") : (kind === "punte" ? "Punta" : "Lama");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "wiz-opt" + (sel ? " sel" : "") + (usedBy >= 0 ? " used" : "");
-      b.setAttribute("aria-pressed", sel ? "true" : "false");
-      b.setAttribute("aria-label", partDisplayName(kind, part) + ", " + PART_TYPE_NAME[part.type] +
-        ", Attacco " + part.a + ", Difesa " + part.d + ", Stamina " + part.s +
-        ", " + part.w + " grammi" +
-        (sel ? ", scelta attuale" : "") +
-        (usedBy >= 0 ? ", in uso nella Combo " + (usedBy + 1) + ": toccala per spostarla in questa combo" : ""));
-      b.innerHTML =
-        partLeadHtml(kind, part) +
-        "<span class=\"wiz-opt-main\">" +
-          "<span class=\"wiz-opt-name\">" + esc2(partDisplayName(kind, part)) + "</span>" +
-          "<span class=\"wiz-opt-vals\"><span class=\"va\">A " + part.a + "</span> · <span class=\"vd\">D " + part.d + "</span> · <span class=\"vs\">S " + part.s + "</span></span>" +
-          (usedBy >= 0 ? "<span class=\"wiz-opt-used\">In uso nella Combo " + (usedBy + 1) + "</span>" : "") +
-        "</span>" +
-        "<span class=\"wiz-opt-side\">" +
-          (sel ? "<span class=\"wiz-opt-check\" aria-hidden=\"true\">✓</span>" : "") +
-          "<span class=\"type-badge " + part.type + "\">" + PART_TYPE_NAME[part.type] + "</span>" +
-          "<span class=\"wiz-opt-weight\">" + weightIco() + " " + part.w + " g</span>" +
-          "<span class=\"wiz-opt-sub\">" + esc2(sub) + "</span>" +
-        "</span>";
+    var extra = PARTS_EXTRA[kind].map(function(p){ return { p: p, r: premi.filter(function(r){ return r.id === p.id; })[0] }; })
+      .filter(function(x){ return x.r && (x.r.stato !== "bozza" || bey[key] === x.p.id); });
+    var tutti = PARTS[kind].map(function(p){ return { p: p }; }).concat(extra.filter(function(x){ return premioMio(x.p.id); }), extra.filter(function(x){ return !premioMio(x.p.id); }));
+    tutti.forEach(function(x){
+      var p = x.p, sel = bey[key] === p.id, chiuso = !!x.r && !premioMio(p.id), uso = partUsedInOtherCombo(kind, p.id, idx), b = document.createElement("button");
+      b.type = "button"; b.className = "cc-min" + (sel ? " sel" : "") + (chiuso && !sel ? " chiuso" : "");
+      b.setAttribute("data-pezzo", kind + ":" + p.id);
+      if (chiuso) b.setAttribute("aria-label", p.name + ", premio ancora chiuso"); else b.setAttribute("aria-pressed", sel);
+      b.innerHTML = "<span class=\"cc-fig\"><span class=\"cc-art\">" + partLeadHtml(kind, p) + "</span>" + (sel ? "<span class=\"cc-ok\" aria-hidden=\"true\">✓</span>" : "") +
+          (chiuso && !sel ? "<span class=\"cc-luc\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>" : "") + "</span>" +
+        "<span class=\"cc-n\">" + esc2(nomeBreve(p)) + "</span>" +
+        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.punti ? x.r.punti + " punti" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
       b.addEventListener("click", function(){
-        // La parte si può sempre scegliere: se era in un'altra combo,
-        // passa a questa e nell'altra il suo posto resta vuoto,
-        // evidenziato come «Da sistemare». Il deck si salva comunque:
-        // il controllo di completezza si fa a inizio partita.
-        if (usedBy >= 0) deckEdit.deck[usedBy][key] = null;
-        deckEdit.deck[idx][key] = part.id;
-        renderDeckBuilder();
+        if (sel) return;
+        if (!chiuso){ scegli(p, uso); return; }
         tone(700, 0.07, "square", 0.04);
+        nota.innerHTML = "<b>" + esc2(p.name) + "</b> è un premio ancora chiuso: " + (x.r.punti ? "si sblocca con " + x.r.punti + " punti in un mese." : "lo riceve chi ha giocato online nella beta.") +
+          (ioGestisco ? " <button type=\"button\" class=\"cc-prova\">Gestisci il gioco: usalo lo stesso</button>" : "");
+        var z = nota.querySelector(".cc-prova"); if (z) z.addEventListener("click", function(){ scegli(p, uso); });
       });
-      list.appendChild(b);
+      str.appendChild(b);
     });
-    box.appendChild(list);
-    var note = document.createElement("p");
-    note.className = "hint";
-    note.style.cssText = "text-align:left;margin:10px 0 0";
-    note.textContent = "Puoi scegliere anche un pezzo già in uso in un'altra combo: si sposta qui e l'altra combo resta «Da sistemare». Nome, dominante e valori si aggiornano a ogni scelta.";
-    box.appendChild(note);
-    return box;
-  }
-  /* Riepilogo della modifica guidata, dopo il Passo 3: immagine,
-     nome aggiornato, distintivo della dominante risultante,
-     ragnatela e righe dei pezzi con le torte, peso totale col
-     simbolo del pesetto. Da qui «Salva» salva tutto il deck e
-     «Indietro» torna ai passi per ritoccare. */
-  function wizSummaryEl(bey, idx){
-    var complete = beyComplete(bey);
-    var st = complete ? beyStats(bey) : null;
-    var box = document.createElement("div");
-    box.className = "wiz-body";
-    var head = document.createElement("div");
-    head.className = "wiz-kind-head";
-    head.innerHTML = "<span class=\"wiz-kind-title\">Riepilogo</span>" +
-      "<span class=\"wiz-kind-sub\">controlla la combo prima di salvare</span>";
-    box.appendChild(head);
-    var card = document.createElement("div");
-    card.className = "wiz-summary-card";
-    card.innerHTML =
-      comboCoverHtml(bey) +
-      "<div class=\"ov-head\">" +
-        "<span class=\"ov-name\">" + esc2(complete ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
-        (complete ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>"
-                  : "<span class=\"ov-state fix\">Da sistemare</span>") +
-      "</div>";
-    card.appendChild(renderComboDetail(bey, idx));
-    box.appendChild(card);
-    var note = document.createElement("p");
-    note.className = "hint";
-    note.style.cssText = "text-align:left;margin:10px 0 0";
-    note.textContent = "Con «" + (deckEdit.saveLabel || "Salva") + "» salvi tutto il deck così com'è, anche con una combo da sistemare: il controllo si fa quando la partita sta per iniziare. Con «Indietro» torni ai passi per ritoccare i pezzi.";
-    box.appendChild(note);
-    return box;
-  }
-  var WIZ_KINDS = ["lame", "ratchet", "punte"];
-  /* Schermata dedicata alla modifica di UNA combo, a passi: in
-     alto la striscia viva della combo e l'indicatore dei passi,
-     al centro il passo corrente (o il riepilogo), in basso la
-     barra fissa con «Indietro» e «Avanti» — al riepilogo «Avanti»
-     diventa «Salva». */
-  function renderWizard(){
-    var wz = $("deck-wizard");
-    var idx = deckEdit.wizIdx, step = deckEdit.wizStep;
-    var bey = deckEdit.deck[idx];
-    wz.innerHTML = "";
-    wz.appendChild(wizLiveStrip(bey, idx));
-    wz.appendChild(wizStepsEl(step));
-    if (step < 3) wz.appendChild(wizOptionsEl(bey, idx, WIZ_KINDS[step]));
-    else wz.appendChild(wizSummaryEl(bey, idx));
-    var bar = document.createElement("div");
-    bar.className = "wiz-bar";
-    var back = document.createElement("button");
-    back.type = "button";
-    back.className = "btn ghost";
-    back.textContent = "Indietro";
-    back.setAttribute("aria-label", step === 0
-      ? "Torna alla panoramica delle combo"
-      : (step === 3 ? "Torna al passo 3, la Punta, per ritoccare i pezzi" : "Torna al passo " + step + " di 3"));
-    back.addEventListener("click", function(){ deckWizardBack(); });
-    bar.appendChild(back);
-    if (step < 3){
-      var next = document.createElement("button");
-      next.type = "button";
-      next.className = "btn";
-      next.textContent = "Avanti";
-      next.setAttribute("aria-label", step === 2
-        ? "Vai al riepilogo della combo"
-        : "Vai al passo " + (step + 2) + " di 3");
-      next.addEventListener("click", function(){
-        deckEdit.wizStep = step + 1;
-        renderDeckBuilder();
-        window.scrollTo(0, 0);
-        tone(700, 0.07, "square", 0.04);
-      });
-      bar.appendChild(next);
-    } else {
-      var save = document.createElement("button");
-      save.type = "button";
-      save.className = "btn";
-      save.textContent = deckEdit.saveLabel || "Salva";
-      save.setAttribute("aria-label", deckEdit.saveLabel
-        ? deckEdit.saveLabel + " (salva tutto il deck con le combo così come sono)"
-        : "Salva tutto il deck con le combo così come sono");
-      save.addEventListener("click", function(){ saveDeckEdit(); });
-      bar.appendChild(save);
-    }
-    wz.appendChild(bar);
-  }
-  /* «Indietro» della modifica guidata: dal riepilogo torna al
-     Passo 3, dai passi torna al passo prima, dal Passo 1 torna
-     alla panoramica. Lo usa anche il «‹ Indietro» in alto alla
-     schermata quando la modifica guidata è aperta. */
-  function deckWizardBack(){
-    if (!deckEdit || deckEdit.view !== "wizard") return;
-    if (deckEdit.wizStep > 0) deckEdit.wizStep -= 1;
-    else deckEdit.view = "overview";
-    renderDeckBuilder();
-    window.scrollTo(0, 0);
-    tone(700, 0.07, "square", 0.04);
   }
   function renderDeckBuilder(){
     if (!deckEdit) return;
     tabAggiorna();
-    var ov = $("deck-overview"), wz = $("deck-wizard");
     renderLegaPicker();
-    $("deck-title").textContent = deckEdit.view === "wizard"
-      ? "Modifica la Combo " + (deckEdit.wizIdx + 1)
-      : deckEdit.titleText;
-    if (deckEdit.view === "wizard"){
-      ov.style.display = "none";
-      wz.style.display = "";
-      renderWizard();
-      return;
-    }
-    wz.style.display = "none";
-    ov.style.display = "";
+    $("deck-title").textContent = deckEdit.titleText;
     var wrap = $("deck-beys");
     wrap.innerHTML = "";
     onlMsg("deck-msg", "", true);
@@ -4434,7 +3966,7 @@
     var hint = document.createElement("p");
     hint.className = "mode-hint";
     hint.style.marginTop = "10px";
-    hint.textContent = "Tocca «Modifica» su una combo per cambiarne i pezzi un passo alla volta: prima la Lama, poi il Ratchet, poi la Punta, con il riepilogo finale prima di salvare.";
+    hint.textContent = "Tocca una combo per aprirla, poi tocca il pezzo che vuoi cambiare. Alla fine salva.";
     wrap.appendChild(hint);
     // Il salvataggio è SEMPRE possibile: lo stato attuale delle 3
     // combo viene salvato così com'è, anche con combo «da sistemare»,
@@ -4475,7 +4007,7 @@
   $("btn-deck-random").addEventListener("click", function(){
     if (!deckEdit) return;
     deckEdit.deck = randomDeck();
-    deckEdit.view = "overview";
+    deckEdit.aperta = -1; deckEdit.pezzo = null;
     renderDeckBuilder();
     window.scrollTo(0, 0);
     tone(700, 0.08, "square", 0.04);
@@ -6499,41 +6031,66 @@
       pct: next > cur ? Math.max(0, Math.min(100, Math.round(100 * (xp - cur) / (next - cur)))) : 100
     };
   }
+  // Il giorno è quello italiano, così telefono e server contano uguale
   function xpDayKey(iso){
     var d = iso ? new Date(iso) : null;
     if (!d || isNaN(d.getTime())) return "senza-data";
-    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    xpDayKey.f = xpDayKey.f || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" });
+    return xpDayKey.f.format(d);
   }
-  function gamesOfPlayer(duels, matches, pid){
-    var games = [];
-    (duels || []).forEach(function(d){
-      if (d.a_tavolino || (d.challenger_id !== pid && d.opponent_id !== pid)) return;
-      var iAmA = d.challenger_id === pid;
-      games.push({ day: xpDayKey(d.created_at), won: d.winner === pid, target: d.target || 4, opp: iAmA ? (d.score_b || 0) : (d.score_a || 0) });
-    });
-    (matches || []).forEach(function(m){
-      if (m.a_tavolino || !m.player_a || !m.player_b) return; // a tavolino: niente XP
-      if (m.player_a !== pid && m.player_b !== pid) return;
-      var iAmA = m.player_a === pid;
-      games.push({ day: xpDayKey(m.created_at), won: m.winner === pid, target: m.target || 4, opp: iAmA ? (m.score_b || 0) : (m.score_a || 0) });
-    });
+  // da = data di inizio: le partite create prima non contano
+  function gamesOfPlayer(duels, matches, pid, da){
+    var games = [], dal = da ? new Date(da).getTime() : 0;
+    function metti(r, a, b){
+      if (r.a_tavolino || !a || !b || (a !== pid && b !== pid)) return; // a tavolino: niente XP
+      if (dal && new Date(r.created_at).getTime() < dal) return;
+      var iAmA = a === pid;
+      games.push({ day: xpDayKey(r.created_at), won: r.winner === pid, target: r.target || 4, opp: (iAmA ? r.score_b : r.score_a) || 0,
+        mine: (iAmA ? r.score_a : r.score_b) || 0, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
+    }
+    (duels || []).forEach(function(d){ metti(d, d.challenger_id, d.opponent_id); });
+    (matches || []).forEach(function(m){ metti(m, m.player_a, m.player_b); });
     return games;
   }
-  function xpFromGames(games){
-    var perDay = {}, xp = 0, won = 0;
-    games.forEach(function(g){ perDay[g.day] = (perDay[g.day] || 0) + 1; });
-    Object.keys(perDay).forEach(function(k){ xp += Math.min(perDay[k], 10); });
-    games.forEach(function(g){
-      if (!g.won) return;
-      won++;
-      xp += 10 + (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3);
+  // Punti di ogni partita: gioca = 1 (solo le prime 10 del giorno), vince = 10, scarto = vittoria netta
+  function xpDettaglio(games){
+    var perDay = {};
+    return games.slice().sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
+      perDay[g.day] = (perDay[g.day] || 0) + 1;
+      var r = { g: g, gioca: perDay[g.day] <= 10 ? 1 : 0, vince: g.won ? 10 : 0, scarto: g.won ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0 };
+      r.tot = r.gioca + r.vince + r.scarto;
+      return r;
     });
+  }
+  function xpFromGames(games){
+    var xp = 0, won = 0;
+    xpDettaglio(games).forEach(function(r){ xp += r.tot; if (r.g.won) won++; });
     return { xp: xp, played: games.length, won: won };
+  }
+  /* Premi meritati. Con i punti: basta un mese, da quello in cui il premio è
+     nato, in cui si arriva al traguardo. Il regalo (senza punti) va a chi ha
+     giocato online prima dell'inizio. */
+  function premiMeritati(premi, games, beta){
+    var mesi = {};
+    games.forEach(function(g){ var m = g.day.slice(0, 7); (mesi[m] = mesi[m] || []).push(g); });
+    var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
+    return premi.filter(function(p){
+      if (p.stato !== "anteprima") return false;
+      if (!p.punti) return beta;
+      var nato = xpDayKey(p.creato_il).slice(0, 7);
+      return punti.some(function(x){ return x[0] >= nato && x[1] >= p.punti; });
+    }).map(function(p){ return p.id; });
+  }
+  // Premi di un deck: solo quelli, i pezzi di sempre li hanno tutti
+  function premiDelDeck(deck){
+    var out = [];
+    (deck || []).forEach(function(b){ if (b) [b.lama, b.ratchet, b.punta].forEach(function(id){ if (/^x-/.test(id || "") && out.indexOf(id) < 0) out.push(id); }); });
+    return out;
   }
   // XP dalle partite più l'eventuale correzione decisa dalla Regia
   function xpConCorrezione(data, pid){
-    var agg = xpFromGames(gamesOfPlayer(data.duels, data.matches, pid));
-    agg.xp = Math.max(0, agg.xp + ((data.corr && data.corr[pid]) || 0));
+    var da = xpDa(), agg = xpFromGames(gamesOfPlayer(data.duels, data.matches, pid, da)), c = data.corr && data.corr[pid];
+    agg.xp = Math.max(0, agg.xp + (c && (!da || new Date(c.dal) >= new Date(da)) ? c.xp : 0));
     return agg;
   }
   async function fetchFinishedGames(ids){
@@ -6549,19 +6106,26 @@
       out.duels = rd.data || [];
       var rm = await sb.from("matches").select("*").eq("status", "finito").or(orM.join(","));
       out.matches = rm.data || [];
-      var rc = await sb.from("xp_correzioni").select("profile_id, xp").in("profile_id", ids);
-      (rc.data || []).forEach(function(c){ out.corr[c.profile_id] = c.xp; });
+      var rc = await sb.from("xp_correzioni").select("*").in("profile_id", ids);
+      (rc.data || []).forEach(function(c){ out.corr[c.profile_id] = c; });
     } catch(e){}
     return out;
   }
+  /* Barra del Livello in due colori: prima i punti dei mesi passati, poi quelli
+     di questo mese. Sotto, Punti del mese e prossimo premio (un tocco apre Premi). */
   function xpBlockHtml(info, played){
+    var pt = puntiDelMese() || 0, cur = xpThreshold(info.level), tot = Math.max(1, info.next - cur);
+    var prima = Math.max(0, Math.min(info.pct, 100 * (info.xp - pt - cur) / tot)), mese = MESI[meseOra()], pross = premioProssimo(pt);
     var sub = played > 0
       ? "Mancano " + info.missing + " XP al Livello " + (info.level + 1) + " · " + played + (played === 1 ? " partita registrata" : " partite registrate")
       : "Gioca la tua prima sfida online per iniziare a guadagnare XP!";
     return "<div class=\"xp-block\"><div class=\"xp-top\"><span class=\"xp-level\">Livello " + info.level + "</span>" +
       "<span class=\"xp-total\">" + info.xp + " XP</span></div>" +
-      "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + info.pct + "%\"></div></div>" +
-      "<div class=\"xp-sub\">" + sub + "</div></div>";
+      "<div class=\"xp-bar due\" role=\"img\" aria-label=\"" + info.xp + " XP, di cui " + pt + " di " + mese + "\"><div class=\"xp-fill\" style=\"width:" + prima + "%\"></div><div class=\"xp-fill mese\" style=\"width:" + (info.pct - prima) + "%\"></div></div>" +
+      "<div class=\"xp-sub\">" + sub + "</div>" +
+      "<button type=\"button\" class=\"xp-mese\" data-premi><i aria-hidden=\"true\"></i><span><b>" + pt + (pt === 1 ? " punto" : " punti") + " di " + mese + "</b>" +
+        (pross ? "<small>" + (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ") + (pross.punti - pt) + " per «" + esc(pross.nome) + "»</small>" : premi.length ? "<small>Guarda i tuoi premi</small>" : "") +
+      "</span><span aria-hidden=\"true\">›</span></button></div>";
   }
 
   /* Distintivo XP nelle schede giocatore delle partite online:
@@ -6586,7 +6150,9 @@
   async function loadMyCareer(){
     if (!sb || !sbUser) return;
     var me = sbUser.id;
+    await caricaPremi();
     var data = await fetchFinishedGames([me]);
+    if (!sbUser || sbUser.id !== me) return;
     var agg = xpConCorrezione(data, me);
     var info = xpLevelInfo(agg.xp);
     myCareer = { duels: data.duels, matches: data.matches, agg: agg, info: info };
@@ -7949,11 +7515,7 @@
       } else if (fn === "orderBack"){
         if (orderEdit && orderEdit.onBack){ var cb = orderEdit.onBack; orderEdit = null; cb(); }
       } else if (fn === "deckBack"){
-        // Nella modifica guidata delle combo, «Indietro» fa un passo
-        // indietro (o torna alla panoramica); nella panoramica esce
-        // dall'editor come sempre.
-        if (deckEdit && deckEdit.view === "wizard") deckWizardBack();
-        else navClickBtn("btn-deck-cancel");
+        navClickBtn("btn-deck-cancel");
       }
     });
   });
@@ -8013,7 +7575,7 @@
     if (!TAB_DI) return;
     var a = document.querySelector(".screen.active"), t = a ? TAB_DI[a.id] : null;
     // Combo: la barra c'è solo se non si perde nulla uscendo
-    if (t === "combo" && !(deckEdit && deckEdit.legaNav && deckEdit.view === "overview" && JSON.stringify(deckEdit.deck) === deckEdit.orig)) t = null;
+    if (t === "combo" && !(deckEdit && deckEdit.legaNav && JSON.stringify(deckEdit.deck) === deckEdit.orig)) t = null;
     document.body.classList.toggle("has-tabs", !!t);
     document.querySelectorAll("#tabbar .tab").forEach(function(b){
       var on = b.getAttribute("data-tab") === t;
@@ -8545,7 +8107,7 @@
       (r[0].data || []).forEach(function(x){ imp[x.chiave] = x.acceso; });
       (r[3].data || []).forEach(function(x){ letti[x.avviso_id] = true; });
       if (r[4].data){
-        applicaValori(r[4].data.valori);
+        applicaValori(r[4].data.valori); caricaPezziExtra(premi);
         try { localStorage.setItem("ssb_valori", JSON.stringify(r[4].data.valori)); } catch(e){}
       }
       var html = "", sos = r[1].data;
@@ -9260,16 +8822,100 @@
      la voce «Da finire» della barra sempre visibile. */
   $("card-waiting-head").addEventListener("click", function(){ openWaitingMatches(); });
 
-  /* ---------------- Premi (anteprima) ----------------
-     Skin e pezzi nuovi creati dalla Regia. Si sbloccheranno con i Punti del
-     mese: stesse regole degli XP, ma contano solo le partite del mese. Per ora
-     si guardano e si provano contro il computer. */
-  var premi = [];
+  /* ---------------- Premi ----------------
+     Skin e pezzi nuovi creati dalla Regia. Si sbloccano per sempre con i Punti
+     del mese: stesse regole degli XP, ma contano solo le partite del mese. La
+     tabella «stagione» dice da quando: prima è tutto in anteprima. Chi ha
+     diritto a cosa lo decide il server (funzione gioca, azione «premi»). */
+  var premi = [], premiMiei = [], ioGestisco = false, stagioneDa = null, premiCarico = null, premiChiesti = false;
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-  function puntiDelMese(){
-    if (!myCareer || !sbUser) return null;
-    var o = new Date(), pre = o.getFullYear() + "-" + (o.getMonth() + 1) + "-";
-    return xpFromGames(gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id).filter(function(g){ return g.day.indexOf(pre) === 0; })).xp;
+  try { premi = JSON.parse(localStorage.getItem("ssb_premi") || "[]"); caricaPezziExtra(premi); } catch(e){ premi = []; }
+  function stagioneAttiva(){ return !!stagioneDa && new Date(stagioneDa) <= new Date(); }
+  function xpDa(){ return stagioneAttiva() ? stagioneDa : null; }
+  function premioMio(id){ return premiMiei.indexOf(id) >= 0; }
+  function meseOra(){ return +xpDayKey(new Date().toISOString()).slice(5, 7) - 1; }
+  function partiteDelMese(){
+    var pre = xpDayKey(new Date().toISOString()).slice(0, 7);
+    return gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa()).filter(function(g){ return g.day.slice(0, 7) === pre; });
+  }
+  function puntiDelMese(){ return myCareer && sbUser ? xpFromGames(partiteDelMese()).xp : null; }
+  function premioProssimo(pt){ return premi.filter(function(r){ return r.stato !== "bozza" && r.punti && r.punti > pt && !premioMio(r.id); })[0]; }
+  // Catalogo, inizio e premi sbloccati. forza = ricontrolla anche se ho già letto
+  function caricaPremi(forza){
+    if (!sb || !sbUser) return Promise.resolve();
+    if (premiCarico && !forza) return premiCarico;
+    var me = sbUser.id;
+    premiCarico = (async function(){
+      var r = await Promise.all([
+        sb.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il"),
+        sb.from("stagione").select("da").eq("id", 1).maybeSingle(),
+        sb.from("premi_presi").select("premio_id"),
+        sb.rpc("sono_amministratore")
+      ]);
+      if (!sbUser || sbUser.id !== me) return;
+      if (r[0].error){ premiCarico = null; throw r[0].error; }
+      premi = r[0].data || []; caricaPezziExtra(premi);
+      try { localStorage.setItem("ssb_premi", JSON.stringify(premi.filter(function(p){ return p.stato !== "bozza"; }))); } catch(e){}
+      stagioneDa = r[1].data ? r[1].data.da : null;
+      premiMiei = (r[2].data || []).map(function(x){ return x.premio_id; });
+      ioGestisco = r[3].data === true;
+      if (stagioneAttiva() && (forza || !premiChiesti)){
+        premiChiesti = true;
+        var g = await giocaServer("", "", { azione: "premi" });
+        if (g.presi && sbUser && sbUser.id === me) premiMiei = g.presi;
+      }
+      premiTesti();
+      if (deckEdit) renderDeckBuilder();
+    })();
+    return premiCarico.catch(function(){ premiCarico = null; });
+  }
+  function premiEsci(){ premiMiei = []; ioGestisco = false; premiCarico = null; premiChiesti = false; }
+  // Premi sbloccati e non ancora guardati: restano segnati «Nuovo»
+  function premiNuovi(){
+    var v = []; try { v = JSON.parse(localStorage.getItem("ssb_premi_visti_" + (sbUser && sbUser.id)) || "[]"); } catch(e){}
+    return premiMiei.filter(function(id){ return v.indexOf(id) < 0; });
+  }
+  function premioNome(id){ var r = premi.filter(function(x){ return x.id === id; })[0]; return r ? r.nome : ""; }
+  function premiTesti(){
+    var n = premiNuovi(), vero = stagioneAttiva();
+    $("premi-mess").textContent = n.length ? (n.length === 1 ? "Hai sbloccato «" + premioNome(n[0]) + "»!" : "Hai sbloccato " + n.length + " premi!") : vero ? "Gioca online e sblocca skin e pezzi nuovi" : "Anteprima: skin e superpoteri da provare";
+    $("premi-tag").textContent = vero ? "PREMI VERI" : "ANTEPRIMA";
+    $("premi-tit").textContent = vero ? "Gioca online e sblocca i premi" : "A gennaio si fa sul serio";
+    $("premi-spiega").textContent = vero
+      ? "Ogni partita online ti dà punti. Arriva al traguardo in un mese e il premio è tuo per sempre: lo trovi in Combo. A inizio mese i punti ripartono da zero."
+      : "Guarda e prova adesso i premi in arrivo. Con la versione finale XP e punti ripartono da zero per tutti e i premi si sbloccano giocando online. I Punti del mese ripartono ogni mese, ma quello che sblocchi resta tuo.";
+  }
+  document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-premi]")) openPremi(); });
+  /* A fine partita online: punti guadagnati e quanto manca. Il server ha già
+     deciso gli sblocchi, qui si rileggono. */
+  async function puntiFinePartita(box, id){
+    if (!box || !sbUser) return;
+    if (!myCareer || !myCareer.duels.concat(myCareer.matches).some(function(x){ return x.id === id; })){ await caricaPremi(true); await loadMyCareer(); }
+    if (!myCareer) return;
+    var x = xpDettaglio(gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa())).filter(function(r){ return r.g.id === id; })[0];
+    if (!x) return;
+    var pt = puntiDelMese(), pross = premioProssimo(pt), nuovi = premiNuovi();
+    box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + x.tot + (x.tot === 1 ? " punto" : " punti") + "</b><p class=\"hint\" style=\"text-align:left\">" + esc(puntiPerche(x)) + "</p>" +
+      (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") +
+      "<button type=\"button\" class=\"xp-mese\" data-premi><i aria-hidden=\"true\"></i><span><b>" + pt + " punti di " + MESI[meseOra()] + "</b>" + (pross ? "<small>" + (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ") + (pross.punti - pt) + " per «" + esc(pross.nome) + "»</small>" : "") + "</span><span aria-hidden=\"true\">›</span></button></div>";
+  }
+  function puntiPerche(x){
+    var v = [];
+    if (x.gioca) v.push("1 per aver giocato"); else v.push("già 10 partite in quel giorno");
+    if (x.vince) v.push("10 per la vittoria");
+    if (x.scarto) v.push(x.scarto + " per lo scarto");
+    return v.join(" + ");
+  }
+  var nomiAvversari = {};
+  async function premiPartite(){
+    var box = $("premi-come"), l = xpDettaglio(partiteDelMese()).reverse();
+    if (!l.length){ box.innerHTML = "<p class=\"stats-empty\">Nessuna partita online questo mese: gioca una sfida o un torneo per iniziare.</p>"; return; }
+    myCareer.duels.forEach(function(d){ nomiAvversari[d.challenger_id] = d.challenger_name; nomiAvversari[d.opponent_id] = d.opponent_name; });
+    var chi = l.map(function(x){ return x.g.altro; }).filter(function(id, i, a){ return !nomiAvversari[id] && a.indexOf(id) === i; });
+    if (chi.length){ try { ((await sb.from("profiles").select("id, display_name").in("id", chi)).data || []).forEach(function(p){ nomiAvversari[p.id] = p.display_name; }); } catch(e){} }
+    box.innerHTML = l.map(function(x){
+      return "<div class=\"pg-riga\"><span><b>" + (x.g.won ? "Vinta" : "Persa") + " " + x.g.mine + "–" + x.g.opp + " contro " + esc(nomiAvversari[x.g.altro] || "un giocatore") + "</b><small>" + +x.g.day.slice(8) + " " + MESI[+x.g.day.slice(5, 7) - 1] + " · " + esc(puntiPerche(x)) + "</small></span><b>+" + x.tot + "</b></div>";
+    }).join("");
   }
   function premioChe(r){
     if (r.tipo === "skin") return "Skin: cambia solo l'aspetto di " + partById("lame", r.base).name;
@@ -9284,27 +8930,28 @@
     show("screen-premi");
     renderPremi();
     if (!sb || !sbUser) return;
-    try {
-      var r = await sb.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il");
-      if (r.error) throw r.error;
-      premi = r.data || [];
-      caricaPezziExtra(premi);
-      if (!myCareer) await loadMyCareer();
-      renderPremi();
-    } catch(e){ if (!premi.length) $("premi-lista").innerHTML = "<p class=\"stats-empty\">Non riesco a caricare i premi. Controlla la connessione e riprova.</p>"; }
+    await caricaPremi(true);
+    if (!premiCarico && !premi.length){ $("premi-lista").innerHTML = "<p class=\"stats-empty\">Non riesco a caricare i premi. Controlla la connessione e riprova.</p>"; return; }
+    if (!myCareer) await loadMyCareer();
+    renderPremi();
+    if (myCareer && sbUser) premiPartite();
+    try { localStorage.setItem("ssb_premi_visti_" + sbUser.id, JSON.stringify(premiMiei)); } catch(e){}
   }
   function renderPremi(){
-    var pt = puntiDelMese(), mese = MESI[new Date().getMonth()], prossimo = premi.filter(function(r){ return r.stato !== "bozza" && r.punti && r.punti > (pt || 0); })[0];
+    var pt = puntiDelMese(), mese = MESI[meseOra()], prossimo = premioProssimo(pt || 0), vero = stagioneAttiva(), nuovi = premiNuovi();
+    premiTesti();
     $("premi-punti").innerHTML = pt === null ? "<p class=\"stats-empty\">Carico i tuoi punti…</p>" :
       "<div class=\"xp-top\"><span class=\"xp-level\">Punti di " + mese + "</span><span class=\"xp-total\">" + pt + "</span></div>" +
-      (prossimo ? "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * pt / prossimo.punti) + "%\"></div></div><div class=\"xp-sub\">Ti mancherebbero " + (prossimo.punti - pt) + " punti a «" + esc(prossimo.nome) + "»</div>"
-        : premi.length ? "<div class=\"xp-sub\">Avresti già raggiunto tutti i traguardi!</div>" : "");
+      (prossimo ? "<div class=\"xp-bar\"><div class=\"xp-fill mese\" style=\"width:" + Math.round(100 * pt / prossimo.punti) + "%\"></div></div><div class=\"xp-sub\">" + (vero ? "Ti mancano " : "Ti mancherebbero ") + (prossimo.punti - pt) + " punti a «" + esc(prossimo.nome) + "»</div>"
+        : premi.length ? "<div class=\"xp-sub\">" + (vero ? "Hai raggiunto tutti i traguardi!" : "Avresti già raggiunto tutti i traguardi!") + "</div>" : "");
     $("premi-lista").innerHTML = premi.map(function(r){
-      var preso = r.punti ? pt !== null && pt >= r.punti : !!(myCareer && myCareer.agg.played);
+      var mio = premioMio(r.id), arrivo = r.punti ? pt !== null && pt >= r.punti : !!(myCareer && myCareer.agg.played);
+      var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
+        : !vero && arrivo ? "<small class=\"ok\">" + (r.punti ? "Ci arrivi già" : "È per te") + "</small>" : "<small>" + (r.punti ? "in un mese" : "per la beta") + "</small>";
       return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
         "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
-        "<span class=\"premio-pt\"><b>" + (r.punti ? r.punti + " punti" : "Regalo") + "</b>" + (preso ? "<small class=\"ok\">" + (r.punti ? "Ci arrivi già" : "È per te") + "</small>" : "<small>" + (r.punti ? "in un mese" : "per la beta") + "</small>") + "</span></button>";
-    }).join("") || "<p class=\"stats-empty\">" + (sb && sbUser ? "Nessun premio in anteprima, per ora." : "Accedi per vedere i premi.") + "</p>";
+        "<span class=\"premio-pt\"><b>" + (r.punti ? r.punti + " punti" : "Regalo") + "</b>" + stato + "</span></button>";
+    }).join("") || "<p class=\"stats-empty\">" + (sb && sbUser ? "Nessun premio, per ora." : "Accedi per vedere i premi.") + "</p>";
   }
   function premioApri(id){
     var r = premi.filter(function(x){ return x.id === id; })[0];
@@ -9312,7 +8959,7 @@
     var p = pezzoDaPremio(r), pot = POTERI[r.potere];
     $("premio-nome").textContent = r.nome;
     $("premio-corpo").innerHTML = (r.stato === "bozza" ? "<p class=\"hint premio-bozza\" style=\"text-align:left;margin:0 0 6px\"><b>Bozza:</b> la vedi solo tu, gli altri giocatori no.</p>" : "") + "<p class=\"hint\" style=\"text-align:left;margin-top:0\">" + esc(premioChe(r)) + " · tipo " + PART_TYPE_NAME[p.type] + " · " +
-      (r.punti ? r.punti + " punti in un mese" : "regalo a chi gioca almeno una partita online durante la beta") + "</p>" + premioFigura(r, true) +
+      (r.punti ? r.punti + " punti in un mese" : "regalo a chi gioca almeno una partita online durante la beta") + "</p>" + (premioMio(id) ? "<p class=\"premio-mio\"><b>È tuo:</b> lo trovi in Combo, anche nelle partite online.</p>" : "") + premioFigura(r, true) +
       "<div class=\"setup-card\">" + [["Attacco", p.a], ["Difesa", p.d], ["Stamina", p.s]].map(function(k){
         return "<div class=\"premio-val\"><span>" + k[0] + "</span><div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(k[1] / 12 * 100) + "%\"></div></div><b>" + k[1] + "</b></div>";
       }).join("") + (r.tipo === "skin" ? "<p class=\"hint\" style=\"text-align:left;margin-bottom:0\">Gli stessi valori di " + esc(partById("lame", r.base).name) + ": nessun vantaggio in partita.</p>" : "") + "</div>" +
@@ -9517,7 +9164,7 @@
     torneoLinkTogli();
     if (!c) return;
     torneoLinkAlle = Date.now();
-    show("screen-online-link");
+    linkTesti(false); show("screen-online-link");
     onlMsg("onl-link-msg", "", true);
     box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Cerco il torneo…</p>";
     try {
@@ -9539,7 +9186,114 @@
       box.innerHTML = ""; onlMsg("onl-link-msg", "Connessione assente: chiudi e riapri il gioco per riprovare.", false);
     }
   }
-  $("btn-onl-link-back").addEventListener("click", function(){ renderOnlineMenu(); show("screen-online-menu"); });
+  function linkTesti(sfida){
+    $("onl-link-over").textContent = sfida ? "Duello 1 contro 1" : "Torneo online"; $("onl-link-tit").textContent = sfida ? "sfidato!" : "invitato!";
+    $("btn-onl-link-back").textContent = sfida ? "Vai alle sfide" : "Vai ai tornei"; linkSfida = sfida; TAB_DI["screen-online-link"] = sfida ? "sfide" : "tornei";
+  }
+  var linkSfida = false;
+  $("btn-onl-link-back").addEventListener("click", function(){ if (linkSfida){ openDuels(); return; } renderOnlineMenu(); show("screen-online-menu"); });
+  /* ---------------- Sfida con un link ----------------
+     ?sfida=CODICE. Il codice lo crea e lo consuma il database (sfida_link_*):
+     vale una volta e per 7 giorni. Anche qui resta da parte finché non si è
+     entrati e non si hanno 3 combo pronte. */
+  var SFIDA_LINK = "ssb_sfida_link";
+  function sfidaLinkLeggi(){
+    try { var d = JSON.parse(localStorage.getItem(SFIDA_LINK) || "null"); return d && Date.now() - d.t < 7 * 864e5 ? d.c : null; } catch(e){ return null; }
+  }
+  function sfidaLinkTogli(){ try { localStorage.removeItem(SFIDA_LINK); } catch(e){} $("guest-sfida").style.display = "none"; }
+  async function sfidaLinkApri(){
+    var c = sfidaLinkLeggi(), box = $("onl-link-box");
+    if (!c) return;
+    torneoLinkAlle = Date.now();
+    linkTesti(true); show("screen-online-link"); onlMsg("onl-link-msg", "", true);
+    box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Cerco la sfida…</p>";
+    try {
+      var r = await sb.rpc("sfida_link_vedi", { p_codice: c }), s = r.data;
+      if (r.error) throw r.error;
+      box.innerHTML = "";
+      if (s && s.duello){ sfidaLinkTogli(); await duelLoadData(); openDuel(s.duello); return; }
+      var no = !s || s.stato === "scaduta" ? "Questa sfida è scaduta: chiedi un link nuovo." : s.mia ? "Questa è la tua sfida: mandala a un amico." : s.stato === "usata" ? "Troppo tardi: qualcuno ha già accettato questa sfida." : "";
+      if (no){ sfidaLinkTogli(); onlMsg("onl-link-msg", no, false); return; }
+      box.innerHTML = "<div class=\"setup-card\"><div style=\"font-weight:800;font-size:22px;line-height:1.2;overflow-wrap:anywhere\">" + avatarChipHtml(s.id, s.nome) + " " + esc(s.nome) + "</div>" +
+        "<p class=\"hint\" style=\"text-align:left;margin:8px 0 12px\">@" + esc(s.username) + " ti sfida a un duello: vince chi arriva prima a <b>4 punti</b>. Si gioca a distanza, ognuno quando può.</p>" +
+        "<button class=\"btn small\" type=\"button\" id=\"btn-sfida-accetta\">Accetta la sfida</button></div>";
+      ensurePlayerAvatars([s.id]);
+      $("btn-sfida-accetta").addEventListener("click", function(){
+        if (deckGate({ over: "Duello 1 contro 1", title: "Prima costruisci le tue combo", hint: "Per accettare servono 3 combo, nessuna parte ripetuta.",
+          back: function(){ show("screen-online-link"); }, ready: function(){ show("screen-online-link"); sfidaLinkAccetta(c); } })) sfidaLinkAccetta(c);
+      });
+    } catch(e){ box.innerHTML = ""; onlMsg("onl-link-msg", "Connessione assente: chiudi e riapri il gioco per riprovare.", false); }
+  }
+  async function sfidaLinkAccetta(c){
+    var b = $("btn-sfida-accetta");
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = "Preparo il duello…";
+    var r = null;
+    try { r = await sb.rpc("sfida_link_accetta", { p_codice: c }); } catch(e){}
+    if (!r || r.error){
+      b.disabled = false; b.textContent = "Accetta la sfida";
+      onlMsg("onl-link-msg", (r && r.error.code === "P0001" && r.error.message) || "Non sono riuscito ad accettare la sfida. Controlla la connessione e riprova.", false);
+      return;
+    }
+    sfidaLinkTogli();
+    onlNotifyDuel(r.data);
+    tone(660, 0.12, "square", 0.05);
+    await duelLoadData(); duelSubscribe();
+    openDuel(r.data);
+  }
+  function sfidaLinkUrl(c){
+    var base = /(^|\.)github\.io$/.test(location.hostname) ? "https://danittm.github.io/sfida-supreme-blader/" : location.origin + location.pathname;
+    return base + "?sfida=" + c;
+  }
+  function sfidaLinkPulsanti(c){
+    var u = sfidaLinkUrl(c), t = "⚔️ Ti sfido su Sfida Supreme Blader! Vince chi arriva prima a 4 punti.\n\nAccetta qui: " + u + "\n\nIl link vale una volta sola, per 7 giorni.";
+    return "<div class=\"condividi\"><a class=\"btn small\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text=" + encodeURIComponent(t) + "\">Manda su WhatsApp</a>" +
+      "<button class=\"btn ghost small\" type=\"button\" data-copia=\"" + esc(u) + "\">Copia il link</button></div>";
+  }
+  $("btn-sfida-link").addEventListener("click", function(){
+    var b = this;
+    async function crea(){
+      b.disabled = true; onlMsg("sfida-link-msg", "", true);
+      var r = null;
+      try { r = await sb.rpc("sfida_link_crea"); } catch(e){}
+      b.disabled = false;
+      if (!r || r.error){ onlMsg("sfida-link-msg", (r && r.error.code === "P0001" && r.error.message) || "Non sono riuscito a preparare la sfida. Controlla la connessione e riprova.", false); return; }
+      tone(660, 0.12, "square", 0.05);
+      $("sfida-link-nuova").innerHTML = "<b>La sfida è pronta: mandala a chi vuoi tu.</b>" + sfidaLinkPulsanti(r.data);
+      b.textContent = "Preparane un'altra";
+      sfideLinkCarica();
+    }
+    if (deckGate({ over: "Duello 1 contro 1", title: "Prima costruisci le tue combo", back: function(){ show("screen-online-duels"); }, ready: function(){ show("screen-online-duels"); crea(); } })) crea();
+  });
+  // Link ancora validi, tra le sfide inviate: si rimandano o si annullano
+  async function sfideLinkCarica(){
+    var box = $("duel-link");
+    if (!box || !sb || !sbUser) return;
+    var r = null;
+    try { r = await sb.from("sfide_link").select("codice, scade_il").is("usato_il", null).gt("scade_il", new Date().toISOString()).order("creato_il", { ascending: false }); } catch(e){}
+    if (!r || r.error || !r.data) return;
+    box.innerHTML = "";
+    r.data.forEach(function(x){
+      var card = document.createElement("div"); card.className = "setup-card";
+      card.innerHTML = "<b>Sfida con un link</b><p class=\"hint\" style=\"text-align:left;margin:4px 0 0\">Nessuno l'ha ancora accettata. Scade " + esc(dataLunga(x.scade_il)) + ".</p>" + sfidaLinkPulsanti(x.codice) + "<button class=\"btn ghost small\" type=\"button\">Annulla la sfida</button>";
+      card.lastChild.addEventListener("click", async function(){
+        this.disabled = true;
+        try { await sb.from("sfide_link").delete().eq("codice", x.codice); } catch(e){}
+        $("sfida-link-nuova").innerHTML = ""; $("btn-sfida-link").textContent = "Prepara la sfida";
+        sfideLinkCarica();
+      });
+      box.appendChild(card);
+    });
+    if (r.data.length && !duelList.some(function(d){ return d.status === "pending" && d.challenger_id === sbUser.id; })) $("duel-sent").innerHTML = "";
+  }
+  (function(){
+    var c = null;
+    try { c = (new URL(location.href).searchParams.get("sfida") || "").toUpperCase(); } catch(e){}
+    if (c && /^[A-F0-9]{12}$/.test(c)){
+      try { localStorage.setItem(SFIDA_LINK, JSON.stringify({ c: c, t: Date.now() })); history.replaceState(null, "", location.pathname); } catch(e){}
+    }
+    if (sfidaLinkLeggi()) $("guest-sfida").style.display = "block";
+  })();
   (function(){
     var c = null;
     try { c = (new URL(location.href).searchParams.get("torneo") || "").toUpperCase(); } catch(e){}
@@ -9771,6 +9525,7 @@
   function routeAfterAuth(){
     var t = onlPendingTarget;
     onlPendingTarget = null;
+    if (sfidaLinkLeggi()){ sfidaLinkApri(); return; }
     if (torneoLinkLeggi()){ torneoLinkApri(); return; }
     if (Date.now() - torneoLinkAlle < 10000) return; // l'accesso chiama due volte: il torneo è già aperto
     if (t === "duels"){ openDuels(); return; }
@@ -9939,7 +9694,7 @@
   $("btn-onl-logout").addEventListener("click", async function(){
     onlLeaveRoom();
     if (sb) { try { await sb.auth.signOut(); } catch(e){} }
-    sbUser = null; sbProfile = null; sbPrivate = {};
+    sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci();
     updateAccountView();
     show("screen-home");
   });
@@ -9960,7 +9715,7 @@
           }
         });
       } else if (event === "SIGNED_OUT"){
-        sbUser = null; sbProfile = null; sbPrivate = {};
+        sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci();
       }
     });
   }
@@ -11154,7 +10909,7 @@
       pA: battle.totals ? battle.totals[0] : null, pB: battle.totals ? battle.totals[1] : null,
       cA: battle.c_a, cB: battle.c_b,
       legaA: battle.lega_a || null, legaB: battle.lega_b || null,
-      legaModA: battle.lega_mod_a || 0, legaModB: battle.lega_mod_b || 0,
+      legaModA: battle.lega_mod_a || 0, legaModB: battle.lega_mod_b || 0, potModA: battle.pot_mod_a || 0, potModB: battle.pot_mod_b || 0,
       tattA: validTattica(battle.launch_a), tattB: validTattica(battle.launch_b),
       urti: battle.urti || 0, tattModA: battle.tatt_mod_a || 0, tattModB: battle.tatt_mod_b || 0,
       winnerSide: battle.winner === null ? null : (battle.winner === mRow.player_a ? 0 : 1),
@@ -11306,7 +11061,8 @@
         "<div class=\"ko\">Partita finita</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(oppRow ? oppRow.display_name : "l'avversario")) + "</h2>" +
         "<div class=\"pts\">Punteggio finale " + m.score_a + " – " + m.score_b + "</div>" +
         "<p class=\"quote\">" + (iWon ? "Grande, blader! Torna alla sala: quando tutte le partite del turno sono finite, l'app prepara il turno successivo." :
-          "Bella partita! Torna alla sala per seguire il resto del torneo e la classifica.") + "</p></div>";
+          "Bella partita! Torna alla sala per seguire il resto del torneo e la classifica.") + "</p></div><div id=\"match-punti\"></div>";
+      puntiFinePartita($("match-punti"), m.id);
       var paRow = onlPlayerById(m.player_a), pbRow = onlPlayerById(m.player_b);
       $("onl-match-stats").innerHTML = matchStatsPanelHtml(
         onlineBattleEntries(m.battles, m.player_a, m.player_b),
@@ -11672,6 +11428,7 @@
     sent.innerHTML = "";
     var sentList = duelList.filter(function(d){ return d.status === "pending" && d.challenger_id === me; });
     if (!sentList.length) sent.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessuna sfida in attesa: cerca un amico qui sopra e sfidalo!</p>";
+    sfideLinkCarica();
     sentList.forEach(function(d){
       var card = document.createElement("div");
       card.className = "setup-card";
@@ -11899,7 +11656,7 @@
       pA: battle.totals ? battle.totals[0] : null, pB: battle.totals ? battle.totals[1] : null,
       cA: battle.c_a, cB: battle.c_b,
       legaA: battle.lega_a || null, legaB: battle.lega_b || null,
-      legaModA: battle.lega_mod_a || 0, legaModB: battle.lega_mod_b || 0,
+      legaModA: battle.lega_mod_a || 0, legaModB: battle.lega_mod_b || 0, potModA: battle.pot_mod_a || 0, potModB: battle.pot_mod_b || 0,
       tattA: validTattica(battle.launch_a), tattB: validTattica(battle.launch_b),
       urti: battle.urti || 0, tattModA: battle.tatt_mod_a || 0, tattModB: battle.tatt_mod_b || 0,
       winnerSide: battle.winner === null ? null : (battle.winner === dRow.challenger_id ? 0 : 1),
@@ -12056,7 +11813,8 @@
         "<div class=\"pts\">Punteggio finale " + d.score_a + " – " + d.score_b + "</div>" +
         "<p class=\"quote\">" + (iWon ? "Grande, blader! Vuoi la rivincita? Manda una nuova sfida allo stesso avversario: dovrà accettarla." :
           "Bella partita! Puoi chiedere subito la rivincita: l'avversario dovrà accettare la nuova sfida.") + "</p></div>" +
-        "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:14px\">Rivincita</button>";
+        "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:14px\">Rivincita</button><div id=\"duel-punti\"></div>";
+      puntiFinePartita($("duel-punti"), d.id);
       $("duel-stats").innerHTML = matchStatsPanelHtml(
         onlineBattleEntries(d.battles, d.challenger_id, d.opponent_id),
         d.challenger_name || "Sfidante", d.opponent_name || "Avversario",

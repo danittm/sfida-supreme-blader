@@ -93,16 +93,12 @@ Non toglierle da una delle due.
 
 ## Le mie combo (editor del deck)
 
-- Scelta definitiva di Daniele: **Proposta C «Modifica guidata»** (dai mockup A/B/C).
-- **Panoramica:** tre schede combo pulite in colonna. Ogni scheda mostra aura/tipo dominante,
-  nome della combinazione, badge, i tre pezzi, lo stato (completa / «Da sistemare») e
-  il pulsante «Modifica». Restano i pulsanti Salva, Combo casuali, Annulla.
-- **Modifica guidata a passi:** 1 Lama · 2 Ratchet · 3 Punta, con schede grandi in elenco
-  verticale. Sui pezzi già occupati compare «In uso nella Combo N».
-- Durante la modifica, nome, tipo dominante e valori si ricalcolano in tempo reale.
-- **Riepilogo finale** della combo prima del salvataggio: ragnatela colorata per natura,
-  torte dei valori di fianco alla ragnatela, peso indicato solo con il simbolo del pesetto
-  (niente riepilogo totali separato).
+- Scelta di Daniele del 14/12/2026 (versione 4.0B), al posto della vecchia modifica guidata a passi.
+- **Schede chiuse:** immagine con l'aura della natura, nome, distintivo, «+». Un tocco apre, una alla volta.
+- **Scheda aperta:** Lama, Ratchet e Punta in una riga sola. Toccando un pezzo compaiono le sue miniature, da
+  scorrere di lato; sotto il nome, la natura o «È nella 2ª». Un pezzo di un'altra combo si scambia.
+- **Premi chiusi** in fondo alla fila: grigi, con lucchetto e punti che servono. Quelli sbloccati stanno con gli altri.
+- **Tendenza:** barra divisa in tre colori (rosso, verde, blu) con i tre valori e una frase; peso con il pesetto.
 - Il deck si può salvare anche incompleto o «Da sistemare»; il controllo «deck completo e
   senza doppioni» avviene a inizio partita, per tutte le modalità.
 - Le 3 combo insieme sono il deck. Non esiste e non va disegnata nessuna scelta di una
@@ -246,3 +242,10 @@ Non toglierle da una delle due.
 
 **Regola di lavoro concordata:** per i redesign grossi prima i mockup, Daniele decide, poi si
 implementa nel gioco vero.
+
+## Livello, Punti del mese e premi
+
+- **Una sola barra, quella del Livello, in due colori**, in Home e nel Profilo: mesi passati nel colore di sempre, mese in
+  corso in **ambra `#FF9F0A`** (colore non usato dalle Leghe). Se nel mese si è saliti di livello è tutta ambra.
+- Sotto la barra una riga con i Punti del mese e quanto manca al prossimo premio: un tocco apre Premi.
+- L'ambra vuol dire sempre «questo mese»: anche in Premi e a fine partita.
