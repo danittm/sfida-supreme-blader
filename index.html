@@ -1205,16 +1205,16 @@
   }
   .lega-title{ font-weight:800; font-size:22px; line-height:1.1; }
   .lega-sub{ color:var(--muted); font-size:14px; line-height:1.45; margin:6px 0 0; }
-  .lega-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px; }
-  @media (max-width:380px){ .lega-grid{ grid-template-columns:1fr; } }
+  .lega-grid{ display:grid; gap:10px; margin-top:12px; }
   .lega-card{
-    display:block; width:100%; text-align:left; cursor:pointer; color:var(--ink);
+    position:relative; display:block; width:100%; text-align:left; cursor:pointer; color:var(--ink);
     background:var(--input); border:2px solid var(--line); border-radius:16px;
-    padding:12px; font-family:inherit; min-height:86px;
+    padding:12px 14px 12px 42px; font-family:inherit; min-height:86px;
     transition:border-color .12s ease, background .12s ease;
   }
   .lega-card:active{ transform:scale(.985); }
-  .lega-card .lega-dot{ display:block; width:16px; height:16px; border-radius:50%; margin-bottom:8px; }
+  .lega-card .lega-dot{ position:absolute; left:14px; top:15px; width:16px; height:16px; border-radius:50%; }
+  .lega-card .lega-riga{ display:block; font-size:14px; line-height:1.35; margin-top:4px; }
   .lega-card.attacco .lega-dot{ background:#FF3B30; }
   .lega-card.difesa .lega-dot{ background:#34C759; }
   .lega-card.resistenza .lega-dot{ background:#007AFF; }
@@ -1830,7 +1830,7 @@
       <ol>
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
-        <li>La tua <b>Lega</b> — <b>Attacco</b>, <b>Difesa</b> o <b>Stamina</b> — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
+        <li>La tua <b>Lega</b> — <b>Ardax</b> (Attacco), <b>Petrax</b> (Difesa) o <b>Eonax</b> (Stamina) — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b>. Oltre, nella zona rossa, la trottola sbanda.</li>
@@ -3504,6 +3504,15 @@
      wrapDeck/unwrapDeck), quindi segue deck_a/deck_b senza colonne
      nuove. Nessuna Lega = neutro.
      ================================================================ */
+  /* Ogni Lega è un popolo della storia (NOMI.md). Il nome del popolo va
+     sempre insieme al tipo; trottole e combo restano solo «Attacco»,
+     «Difesa» e «Stamina». */
+  var LEGA_POPOLO = {
+    attacco:    { nome:"Ardax",  riga:"Nati attorno alle stelle più calde: prima si lanciano, poi pensano." },
+    difesa:     { nome:"Petrax", riga:"Vengono da mondi di roccia: dove si mettono, restano." },
+    resistenza: { nome:"Eonax",  riga:"Vivono nelle nebulose: aspettano che gli altri si stanchino." }
+  };
+  function legaNome(k){ return LEGA_POPOLO[k].nome + " · " + PART_TYPE_NAME[k]; }
   function validLega(k){ return (k === "attacco" || k === "difesa" || k === "resistenza") ? k : null; }
   function legaModifier(lega, dom){
     if (!validLega(lega) || !dom) return 0;
@@ -3557,7 +3566,7 @@
   }
   function legaSuffix(deck){
     var l = deck ? validLega(deck.lega) : null;
-    return l ? " · Lega " + PART_TYPE_NAME[l] : "";
+    return l ? " · Lega " + LEGA_POPOLO[l].nome : "";
   }
 
   function beyComboBase(bey){
@@ -3830,7 +3839,7 @@
     if (tappable) el.type = "button";
     el.innerHTML =
       "<span class=\"lh-dot\" aria-hidden=\"true\"></span>" +
-      "<span class=\"lh-txt\">La tua Lega è <span class=\"lh-name\">" + (lega ? PART_TYPE_NAME[lega] : "da scegliere") + "</span>" +
+      "<span class=\"lh-txt\">La tua Lega è <span class=\"lh-name\">" + (lega ? legaNome(lega) : "da scegliere") + "</span>" +
       "<span class=\"lh-sub\">" + (tappable
         ? (lega ? "Tocca per cambiarla nel Profilo." : "Non hai ancora una Lega: tocca per sceglierla nel Profilo.")
         : "La Lega si cambia dal Profilo: dalla home, tocca la tua immagine profilo o il tuo nome.") + "</span></span>" +
@@ -3838,7 +3847,7 @@
     box.innerHTML = "";
     box.appendChild(el);
     if (tappable){
-      el.setAttribute("aria-label", "La tua Lega è " + (lega ? PART_TYPE_NAME[lega] : "da scegliere") + ". Tocca per cambiarla nel Profilo.");
+      el.setAttribute("aria-label", "La tua Lega è " + (lega ? legaNome(lega) : "da scegliere") + ". Tocca per cambiarla nel Profilo.");
       el.addEventListener("click", function(){
         var cb = deckEdit ? deckEdit.onCancel : null;
         deckEdit = null;
@@ -4138,8 +4147,8 @@
       ". Lanci: " + nameA + " " + Math.round(launchA) + " · " + nameB + " " + Math.round(launchB) +
       ". Vince chi ha la prestazione più alta: " + pA + " contro " + pB + ".";
     var seg = [];
-    if (res.legaA && res.legaModA) seg.push("Lega " + PART_TYPE_NAME[res.legaA] + " di " + nameA + ": " + legaPctText(res.legaModA));
-    if (res.legaB && res.legaModB) seg.push("Lega " + PART_TYPE_NAME[res.legaB] + " di " + nameB + ": " + legaPctText(res.legaModB));
+    if (res.legaA && res.legaModA) seg.push("Lega " + legaNome(res.legaA) + " di " + nameA + ": " + legaPctText(res.legaModA));
+    if (res.legaB && res.legaModB) seg.push("Lega " + legaNome(res.legaB) + " di " + nameB + ": " + legaPctText(res.legaModB));
     if (seg.length) txt += " Effetto Lega, applicato alla fine: " + seg.join(" · ") + ".";
     if (res.tattA && res.tattB){
       txt += " Tattica: " + nameA + " " + tattText(res.tattA) + " · " + nameB + " " + tattText(res.tattB) +
@@ -4783,7 +4792,7 @@
       $("sb-parts-" + s).textContent = bst ? bst.ratchetLabel : "";
       // Distintivi: Lega (con il suo colore) e tipo della combo in campo.
       var badges = "";
-      if (lega) badges += "<span class=\"sb-lega " + lega + "\"><span class=\"sb-lega-dot\" aria-hidden=\"true\"></span>Lega " + PART_TYPE_NAME[lega] + "</span>";
+      if (lega) badges += "<span class=\"sb-lega " + lega + "\"><span class=\"sb-lega-dot\" aria-hidden=\"true\"></span>" + legaNome(lega) + "</span>";
       var xpInfo = p.profileId ? xpCache[p.profileId] : null;
       if (xpInfo) badges += "<span class=\"sb-xp\">Livello " + xpInfo.level + " · " + xpInfo.xp + " XP</span>";
       if (bst) badges += "<span class=\"sb-type\">" + sbTypeIconSvg(bst.dom) + PART_TYPE_NAME[bst.dom] + "</span>";
@@ -6238,7 +6247,7 @@
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Partite giocate</span><span class=\"v\">" + agg.played + "</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Partite vinte</span><span class=\"v\">" + agg.won + "</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Percentuale di vittorie</span><span class=\"v\">" + Math.round(100 * agg.won / agg.played) + "%</span></div>";
-    riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Lega attuale</span><span class=\"v\">" + (lega ? PART_TYPE_NAME[lega] : "Nessuna") + "</span></div>";
+    riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Lega attuale</span><span class=\"v\">" + (lega ? legaNome(lega) : "Nessuna") + "</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Combo più usata</span><span class=\"v\">" + (bestKey ? lamaThumbHtml(comboBey[bestKey], true) + esc2(comboNome(comboBey[bestKey])) + " · " + bestN + " battle" : "—") + "</span></div>";
     var html = statsSubFoldHtml("Riepilogo", riepilogo) +
       statsSubFoldHtml("Colpi finali dati", statFinishBars(given)) +
@@ -7100,12 +7109,13 @@
       var sel = cur === k;
       html += "<button type=\"button\" class=\"lega-card " + k + (sel ? " sel" : "") + "\" data-plega=\"" + k + "\" aria-pressed=\"" + (sel ? "true" : "false") + "\">" +
         "<span class=\"lega-dot\" aria-hidden=\"true\"></span>" +
-        "<span class=\"lega-name\">" + PART_TYPE_NAME[k] + "</span>" +
-        "<span class=\"lega-beats\">batte " + PART_TYPE_NAME[TYPES[k].beats] + "</span></button>";
+        "<span class=\"lega-name\">" + legaNome(k) + "</span>" +
+        "<span class=\"lega-riga\">" + LEGA_POPOLO[k].riga + "</span>" +
+        "<span class=\"lega-beats\">Batte " + LEGA_POPOLO[TYPES[k].beats].nome + "</span></button>";
     });
     html += "</div><div class=\"lega-state\">" +
       (cur
-        ? "La tua Lega: <b>" + PART_TYPE_NAME[cur] + "</b>. Tocca di nuovo la stessa scheda per tornare neutro."
+        ? "La tua Lega: <b>" + legaNome(cur) + "</b>. Tocca di nuovo la stessa scheda per tornare neutro."
         : "Nessuna Lega scelta: le tue combo sono neutre, nessun bonus né malus.") +
       "</div>";
     box.innerHTML = html;
@@ -7118,10 +7128,10 @@
         if (myDeck){
           myDeck.lega = next;
           await saveMyDeck(myDeck);
-          onlMsg("lega-msg", next ? "Fatto! Ora la tua Lega è " + PART_TYPE_NAME[next] + ": si salva insieme alle tue combo." : "Lega tolta: ora le tue combo sono neutre.", true);
+          onlMsg("lega-msg", next ? "Fatto! Ora la tua Lega è " + legaNome(next) + ": si salva insieme alle tue combo." : "Lega tolta: ora le tue combo sono neutre.", true);
         } else {
           setPendingLega(next);
-          onlMsg("lega-msg", next ? "Lega scelta: " + PART_TYPE_NAME[next] + ". Verrà salvata insieme alle tue combo appena le costruisci." : "Lega tolta: le tue combo saranno neutre.", true);
+          onlMsg("lega-msg", next ? "Lega scelta: " + legaNome(next) + ". Verrà salvata insieme alle tue combo appena le costruisci." : "Lega tolta: le tue combo saranno neutre.", true);
         }
         renderProfileLega();
       });
@@ -7177,7 +7187,7 @@
     var legaEl = $("prof-sum-lega");
     if (legaEl){
       var lg = accountLega();
-      legaEl.textContent = lg ? "La tua Lega: " + PART_TYPE_NAME[lg] : "Nessuna Lega scelta";
+      legaEl.textContent = lg ? "La tua Lega: " + legaNome(lg) : "Nessuna Lega scelta";
     }
     var pushEl = $("prof-sum-push");
     if (pushEl){
@@ -8447,7 +8457,7 @@
         var lr = rows.filter(function(r){ return r.lega === k; });
         var lPlayed = false;
         lr.forEach(function(r){ if (r.played > 0) lPlayed = true; });
-        html += "<div class=\"rank-sub\"><span class=\"rank-dot\" style=\"background:" + LEGA_DOT[k] + "\" aria-hidden=\"true\"></span>Lega " + PART_TYPE_NAME[k] + "</div>";
+        html += "<div class=\"rank-sub\"><span class=\"rank-dot\" style=\"background:" + LEGA_DOT[k] + "\" aria-hidden=\"true\"></span>Lega " + legaNome(k) + "</div>";
         if (!lr.length) html += "<p class=\"stats-empty\">Ancora nessun giocatore in questa Lega.</p>";
         else if (!lPlayed) html += "<p class=\"stats-empty\">Ancora nessuna partita registrata.</p>";
         else html += rankTableHtml(lr);
@@ -13007,7 +13017,7 @@
     { id: "lega", skip: tutNoAccount, done: function(){ return !!accountLega(); },
       target: function(){ return tutFirst(["#profile-lega", tutHead("#profile-lega")]); },
       title: "Scegli la tua Lega",
-      text: "<b style=\"color:var(--red)\">Attacco</b>, <b style=\"color:var(--green)\">Difesa</b> o <b style=\"color:var(--blue, #007AFF)\">Stamina</b>: la Lega colora l'app e dà un piccolo bonus alle combo del suo tipo. Apri la scheda e scegline una." },
+      text: "Tre popoli: <b style=\"color:var(--red)\">Ardax</b> (Attacco), <b style=\"color:var(--green)\">Petrax</b> (Difesa) o <b style=\"color:var(--blue, #007AFF)\">Eonax</b> (Stamina). La Lega colora l'app e dà un piccolo bonus alle combo del suo tipo. Apri la scheda e scegline una." },
     { id: "home", skip: tutNoAccount, done: function(){ return tutScreen() === "screen-home"; },
       target: function(){ return tutFirst(["#btn-profile-back"]); },
       title: "Torna alla Home", text: "Perfetto! Ora torna alla <b>Home</b>." },

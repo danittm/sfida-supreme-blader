@@ -24,6 +24,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 ## Colori e identità visiva
 
 - **Colori Lega definitivi:** Attacco = rosso, Difesa = verde, Stamina = blu. Non invertirli mai.
+  Le Leghe si scrivono «Ardax · Attacco», «Petrax · Difesa», «Eonax · Stamina»; nel Profilo sono tre schede a tutta larghezza con una riga di carattere.
 - Il colore della Lega del giocatore tinge sfondo e parti salienti di tutta l'app (chiaro e
   dark mode). L'appartenenza a una Lega è sempre visibile con un **anello nel colore della
   Lega** attorno all'immagine profilo, anche in Home, Profilo, partite, club, ricerche e inviti.

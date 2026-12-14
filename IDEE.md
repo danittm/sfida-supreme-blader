@@ -50,6 +50,7 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   **Storia scelta da Daniele il 14/12:** le stelle si accendono giocando (il Grande Silenzio spegne le stelle, gli scontri nell'Arena le riaccendono),
   con le tre Leghe legate dal patto «niente guerre, solo sfide». I Custodi racchiudono nelle trottole l'energia dei corpi celesti (Lama), la direzione delle orbite (Orbita) e il carattere degli elementi (Punta);
   gli scontri nelle Arene spaziali creano l'energia che tiene in vita l'universo. **Bozza in `vetrina.html`**, schermate in `assets/vetrina/`.
+- 14/12/2026 · **I popoli delle Leghe** (Ardax, Petrax, Eonax) · fatto nel cantiere. Da valutare dopo il lancio: un simbolo e personaggi propri per ogni popolo.
 - 14/12/2026 · **Cambiare i nomi troppo vicini a giochi in commercio** · Daniele: «Blader» va cambiato, «trottole» e «Punta» restano.
   **Confermati da Daniele il 14/12 e fatti nel cantiere:** gioco **SB Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
   Burst → **Esplosione**, Xtreme → **Big Bang**. Gli id interni non cambiano. Prima di pubblicare: ricerca nei registri dei marchi (EUIPO, UIBM).

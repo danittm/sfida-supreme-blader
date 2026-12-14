@@ -179,7 +179,7 @@ try {
     await sleep(400);
     ok("evidenziata la voce Combo della barra", await evidenzia(page, "#tab-combo") && await nonCopre(page, "#tab-combo"));
     await page.click("#tab-combo");
-    ok("Combo: mostra la Lega già scelta, anche senza combo salvate", /La tua Lega è Difesa/.test(await page.textContent("#deck-lega")), await page.textContent("#deck-lega"));
+    ok("Combo: mostra la Lega già scelta, anche senza combo salvate", /La tua Lega è Petrax · Difesa/.test(await page.textContent("#deck-lega")), await page.textContent("#deck-lega"));
     ok("editor: costruisci le combo", await aspettaTitolo(page, "Costruisci le combo"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-8-combo.png" });
     await page.click("#btn-deck-random");
