@@ -13,6 +13,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 VERO = "mhurjgrusecpkpdvlfvt"
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORTA = 8780
+# Codici dell'app degli account finti, uguali per tutti i browser. Cartella esclusa da Git.
+RICORDO = os.path.join(RADICE, "supabase", ".temp", "cantiere-codici.json")
 PUBBLICI = re.compile(r"^/(assets/.*|[\w-]+\.(html|js|json|webmanifest|png|jpg|svg|ico))?$")
 
 
@@ -60,8 +62,10 @@ AIUTO = """(function(){
   document.addEventListener("input", function(e){ if (e.target.id === "em") sessionStorage.setItem("cant_email", e.target.value.trim().toLowerCase()); });
   if (document.getElementById("v") && !campo) setInterval(function(){
     var l = document.querySelector('a[href^="otpauth:"]'), t = document.getElementById("tc6"), c = document.getElementById("ce");
-    if (l) localStorage.setItem("cant_totp", new URL(l.href).searchParams.get("secret"));
-    if (t && !t.value && localStorage.getItem("cant_totp")) fetch("/codice2?s=" + localStorage.getItem("cant_totp")).then(function(r){ return r.text(); }).then(function(x){ if (!t.value) t.value = x; });
+    if (t && !t.value){
+      var k = Object.keys(localStorage).filter(function(n){ return /^sb-.*-auth-token$/.test(n); })[0], chi = k ? JSON.parse(localStorage.getItem(k)).user.email : "";
+      fetch("/codice2?chi=" + encodeURIComponent(chi) + (l ? "&s=" + new URL(l.href).searchParams.get("secret") : "")).then(function(r){ return r.text(); }).then(function(x){ if (!t.value) t.value = x; });
+    }
     if (c && !c.value) fetch("/codice").then(function(r){ return r.json(); }).then(function(a){
       var x = a.filter(function(y){ return y.email === sessionStorage.getItem("cant_email"); })[0];
       if (x && x.id !== usato){ usato = x.id; setTimeout(function(){ c.value = x.codice; }, 1000); }
@@ -100,8 +104,13 @@ class Cantiere(SimpleHTTPRequestHandler):
         if via == "/codice":
             return self.manda(codici(), "application/json")
         if via == "/codice2":
-            s = urllib.parse.parse_qs(self.path.partition("?")[2]).get("s", [""])[0]
-            return self.manda(codice_app(s) if re.fullmatch(r"[A-Z2-7]{16,64}", s) else "", "text/plain")
+            q = urllib.parse.parse_qs(self.path.partition("?")[2])
+            chi, seg = q.get("chi", [""])[0], q.get("s", [""])[0]
+            noti = json.load(open(RICORDO)) if os.path.isfile(RICORDO) else {}
+            if chi.endswith("@test.local") and re.fullmatch(r"[A-Z2-7]{16,64}", seg):
+                noti[chi] = seg
+                json.dump(noti, open(RICORDO, "w"))
+            return self.manda(codice_app(noti[chi]) if chi in noti else "", "text/plain")
         if not PUBBLICI.match(via) or ".." in via:
             return self.send_error(404)
         f = os.path.join(RADICE, via.lstrip("/") or "index.html")
