@@ -361,8 +361,8 @@
 
       // Control MFA via App Authenticator (TOTP)
       "totp": {
-        "enroll_enabled": false,
-        "verify_enabled": false
+        "enroll_enabled": true,
+        "verify_enabled": true
       },
 
       // Configure MFA via Phone Messaging
@@ -453,6 +453,12 @@
       // Allow dynamic client registration
       "allow_dynamic_registration": false
     }
+  },
+
+  // "torneo" e "regia" controllano da sole chi chiama (login o segreto della sveglia)
+  "functions": {
+    "torneo": { "verify_jwt": false },
+    "regia": { "verify_jwt": false }
   },
 
   "edge_runtime": {

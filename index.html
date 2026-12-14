@@ -661,6 +661,8 @@
 
   /* ---------- Duello 1 contro 1 ---------- */
   .username-banner{ text-align:center; font-weight:700; font-size:16px; }
+  .date-in{ -webkit-appearance:none; appearance:none; display:block; min-width:0; max-width:100%; box-sizing:border-box; text-align:left; font-size:16px !important; }
+  label.field-label{ display:block; }
   .duel-sel{ background:var(--input); border:1px solid var(--line); border-radius:12px; color:var(--ink); font-family:inherit; font-weight:700; font-size:15px; padding:0 8px; min-height:48px; outline:none; width:100%; }
   .duel-actions{ display:flex; gap:8px; margin-top:10px; }
   .duel-actions .btn{ margin-top:0; flex:1; }
@@ -1845,6 +1847,7 @@
     </div>
 
     <div id="account-logged" style="display:none">
+      <div id="regia-box" aria-live="polite"></div>
       <div class="setup-card">
         <div class="acct-head tappable" id="acct-head" role="button" tabindex="0" aria-label="Apri il tuo profilo">
           <div class="avatar-circle" id="acct-avatar">?</div>
@@ -2689,7 +2692,7 @@
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-online-create" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-online-create">
-        <p class="hint">Dai un nome al torneo e conferma le tue combo. Sarai tu l'organizzatore: quando ci sono almeno 4 giocatori, fai partire il torneo dalla sala di attesa.</p>
+        <p class="hint">Dai un nome al torneo e conferma le tue combo. Sarai tu l'organizzatore: fai partire il torneo dalla sala quando ci sono almeno 4 giocatori, oppure scegli una data e parte da solo.</p>
       </div>
     </div>
     <div class="setup-card">
@@ -2697,7 +2700,24 @@
       <input class="name-input" id="onl-tourney-name" type="text" maxlength="30" placeholder="Esempio: Coppa del Sabato" aria-label="Nome del torneo" />
       <div class="field-label">Numero massimo di giocatori</div>
       <select class="duel-sel" id="onl-max-players" aria-label="Numero massimo di giocatori"><option value="4">4 giocatori</option><option value="5">5 giocatori</option><option value="6">6 giocatori</option><option value="7">7 giocatori</option><option value="8" selected>8 giocatori</option><option value="9">9 giocatori</option><option value="10">10 giocatori</option><option value="11">11 giocatori</option><option value="12">12 giocatori</option><option value="13">13 giocatori</option><option value="14">14 giocatori</option><option value="15">15 giocatori</option><option value="16">16 giocatori</option><option value="17">17 giocatori</option><option value="18">18 giocatori</option><option value="19">19 giocatori</option><option value="20">20 giocatori</option><option value="21">21 giocatori</option><option value="22">22 giocatori</option><option value="23">23 giocatori</option><option value="24">24 giocatori</option><option value="25">25 giocatori</option><option value="26">26 giocatori</option><option value="27">27 giocatori</option><option value="28">28 giocatori</option><option value="29">29 giocatori</option><option value="30">30 giocatori</option><option value="31">31 giocatori</option><option value="32">32 giocatori</option></select>
-      <p class="hint info-gated" style="text-align:left;margin-top:8px">Quando gli iscritti raggiungono questo numero, il torneo parte da solo. Con meno giocatori, lo fai partire tu dalla sala (servono almeno 4).</p>
+      <p class="hint info-gated" style="text-align:left;margin-top:8px">Senza una data, quando gli iscritti raggiungono questo numero il torneo parte da solo. Con meno giocatori lo fai partire tu dalla sala (servono almeno 4).</p>
+      <div id="onl-who-wrap" style="display:none">
+        <div class="field-label">Chi può partecipare</div>
+        <select class="duel-sel" id="onl-who" aria-label="Chi può partecipare"></select>
+      </div>
+      <div class="field-label">Quando inizia</div>
+      <select class="duel-sel" id="onl-when" aria-label="Quando inizia"><option value="">Quando decido io</option><option value="data">In una data</option></select>
+      <div id="onl-dates" style="display:none">
+        <label class="field-label" for="onl-close-at">Iscrizioni fino al</label>
+        <input class="duel-sel date-in" id="onl-close-at" type="datetime-local" />
+        <label class="field-label" for="onl-start-at">Inizio</label>
+        <input class="duel-sel date-in" id="onl-start-at" type="datetime-local" />
+        <p class="hint" style="text-align:left;margin-top:8px">Alla data scelta il torneo parte da solo, se ci sono almeno 4 iscritti. Non serve tenere aperto il gioco.</p>
+      </div>
+      <div class="field-label">Tempo per ogni turno</div>
+      <select class="duel-sel" id="onl-turn" aria-label="Tempo per ogni turno"><option value="">Nessun limite</option><option value="24">1 giorno</option><option value="48">2 giorni</option><option value="72">3 giorni</option></select>
+      <p class="hint" style="text-align:left;margin-top:8px">Con un limite, chi non gioca in tempo perde a tavolino: così nessuno blocca il torneo.</p>
+      <label class="hint" id="onl-inviteall-wrap" style="display:none;text-align:left;margin-top:12px"><input id="onl-inviteall" type="checkbox" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px;accent-color:var(--accent)" />Invita subito tutti i membri del club</label>
       <div class="field-label">Le tue combo</div>
       <p class="hint info-gated" style="text-align:left">Nel torneo giochi con le combo salvate nel tuo account: le confermi all'iscrizione e puoi cambiarle dalla sala finché il torneo non parte.</p>
     </div>
@@ -2808,7 +2828,17 @@
     </div>
     <div class="setup-actions">
       <button class="btn ghost" id="btn-onl-room-deck" type="button" style="display:none">Le mie combo per questo torneo</button>
-      <button class="btn" id="btn-onl-start" type="button" style="display:none">Avvia il torneo</button>
+      <div id="onl-room-dates" class="setup-card" style="display:none">
+      <label class="field-label" style="margin-top:0" for="onl-room-close">Iscrizioni fino al</label>
+      <input class="duel-sel date-in" id="onl-room-close" type="datetime-local" />
+      <label class="field-label" for="onl-room-startat">Inizio</label>
+      <input class="duel-sel date-in" id="onl-room-startat" type="datetime-local" />
+      <div class="duel-actions"><button class="btn small" id="btn-onl-dates-save" type="button">Salva le date</button></div>
+    </div>
+    <div class="msg" id="onl-room-msg" role="status"></div>
+    <button class="btn" id="btn-onl-start" type="button" style="display:none">Avvia il torneo</button>
+      <button class="btn ghost" id="btn-onl-invite-club" type="button" style="display:none">Invita tutti i membri del club</button>
+      <button class="btn ghost" id="btn-onl-delete" type="button" style="display:none">Elimina il torneo</button>
       <button class="btn" id="btn-onl-mymatch" type="button" style="display:none">Vai alla tua partita</button>
       <button class="btn" id="btn-onl-spectate" type="button" style="display:none">Guarda le partite</button>
       <button class="btn ghost" id="btn-onl-room-standings" type="button">Classifica del torneo</button>
@@ -3131,6 +3161,21 @@
       </div>
       <div class="mode-card">
         <button class="mode-head" type="button" aria-expanded="false">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4.5M17 5h3a3 3 0 0 1-3 4.5"/></svg></span>
+          <span class="mode-head-txt">
+            <span class="mname">Tornei del club</span>
+            <span class="mess" id="club-tourneys-sum">Riservati ai membri</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="msg" id="club-tourneys-msg" role="status"></div>
+          <div id="club-tourneys"><p class="hint" style="text-align:left">Carico i tornei…</p></div>
+          <button class="btn small" id="btn-club-tourney" type="button" style="display:none;margin-top:12px">Crea un torneo del club</button>
+        </div>
+      </div>
+      <div class="mode-card">
+        <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.4 7 21l5-2.6L17 21l-1.8-7.6"/></svg></span>
           <span class="mode-head-txt">
             <span class="mname">Classifica del club</span>
@@ -3315,7 +3360,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "2.9";
+  var APP_VERSION = "3.0";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -3623,8 +3668,9 @@
   // Minimo e massimo teorici del valore combinazione, calcolati dal catalogo:
   // servono a normalizzare C tra 0 e 100 (il triangolo può portare C fuori
   // dall'intervallo grezzo: x0,90 nel caso peggiore, x1,15 nel migliore).
-  var COMBO_MIN = Infinity, COMBO_MAX = -Infinity, BEY_W_MIN = Infinity, BEY_W_MAX = -Infinity;
-  (function(){
+  var COMBO_MIN, COMBO_MAX, BEY_W_MIN, BEY_W_MAX, COMBO_NORM_MIN, COMBO_NORM_MAX;
+  function ricalcolaLimiti(){
+    COMBO_MIN = Infinity; COMBO_MAX = -Infinity; BEY_W_MIN = Infinity; BEY_W_MAX = -Infinity;
     PARTS.lame.forEach(function(l){
       PARTS.ratchet.forEach(function(r){
         PARTS.punte.forEach(function(p){
@@ -3637,8 +3683,28 @@
         });
       });
     });
-  })();
-  var COMBO_NORM_MIN = COMBO_MIN * 0.90, COMBO_NORM_MAX = COMBO_MAX * 1.15;
+    COMBO_NORM_MIN = COMBO_MIN * 0.90; COMBO_NORM_MAX = COMBO_MAX * 1.15;
+  }
+  // Valori dei pezzi cambiati dalla Regia: { "lame|squalo|a": 8, ... }.
+  // Il catalogo qui sopra resta la versione 0: si riparte sempre da lì.
+  var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
+  function valoreValido(chiave, v){
+    var k = String(chiave).split("|"), el = null;
+    (PARTS_BASE[k[0]] || []).forEach(function(p){ if (p.id === k[1]) el = p; });
+    return !!el && k.length === 3 && /^[ads]$/.test(k[2]) && typeof v === "number" && v === Math.round(v) && v >= 0 && v <= 12;
+  }
+  function applicaValori(valori){
+    ["lame", "ratchet", "punte"].forEach(function(kind){
+      PARTS[kind].forEach(function(p, i){
+        ["a", "d", "s"].forEach(function(c){
+          var chiave = kind + "|" + p.id + "|" + c, v = valori ? valori[chiave] : undefined;
+          p[c] = valoreValido(chiave, v) ? v : PARTS_BASE[kind][i][c];
+        });
+      });
+    });
+    ricalcolaLimiti();
+  }
+  ricalcolaLimiti();
   function comboNorm(bey, oppBey){
     var st = beyStats(bey), os = beyStats(oppBey);
     var c = beyComboBase(bey);
@@ -6341,12 +6407,12 @@
   function gamesOfPlayer(duels, matches, pid){
     var games = [];
     (duels || []).forEach(function(d){
-      if (d.challenger_id !== pid && d.opponent_id !== pid) return;
+      if (d.a_tavolino || (d.challenger_id !== pid && d.opponent_id !== pid)) return;
       var iAmA = d.challenger_id === pid;
       games.push({ day: xpDayKey(d.created_at), won: d.winner === pid, target: d.target || 4, opp: iAmA ? (d.score_b || 0) : (d.score_a || 0) });
     });
     (matches || []).forEach(function(m){
-      if (!m.player_a || !m.player_b) return;
+      if (m.a_tavolino || !m.player_a || !m.player_b) return; // a tavolino: niente XP
       if (m.player_a !== pid && m.player_b !== pid) return;
       var iAmA = m.player_a === pid;
       games.push({ day: xpDayKey(m.created_at), won: m.winner === pid, target: m.target || 4, opp: iAmA ? (m.score_b || 0) : (m.score_a || 0) });
@@ -6364,8 +6430,14 @@
     });
     return { xp: xp, played: games.length, won: won };
   }
+  // XP dalle partite più l'eventuale correzione decisa dalla Regia
+  function xpConCorrezione(data, pid){
+    var agg = xpFromGames(gamesOfPlayer(data.duels, data.matches, pid));
+    agg.xp = Math.max(0, agg.xp + ((data.corr && data.corr[pid]) || 0));
+    return agg;
+  }
   async function fetchFinishedGames(ids){
-    var out = { duels: [], matches: [] };
+    var out = { duels: [], matches: [], corr: {} };
     if (!sb || !ids || !ids.length) return out;
     var orD = [], orM = [];
     ids.forEach(function(id){
@@ -6377,6 +6449,8 @@
       out.duels = rd.data || [];
       var rm = await sb.from("matches").select("*").eq("status", "finito").or(orM.join(","));
       out.matches = rm.data || [];
+      var rc = await sb.from("xp_correzioni").select("profile_id, xp").in("profile_id", ids);
+      (rc.data || []).forEach(function(c){ out.corr[c.profile_id] = c.xp; });
     } catch(e){}
     return out;
   }
@@ -6399,7 +6473,7 @@
     if (!todo.length || !sb) return;
     var data = await fetchFinishedGames(todo);
     todo.forEach(function(id){
-      xpCache[id] = xpLevelInfo(xpFromGames(gamesOfPlayer(data.duels, data.matches, id)).xp);
+      xpCache[id] = xpLevelInfo(xpConCorrezione(data, id).xp);
     });
     var bs = $("screen-battle");
     if (bs && bs.classList.contains("active") && match){
@@ -6413,8 +6487,7 @@
     if (!sb || !sbUser) return;
     var me = sbUser.id;
     var data = await fetchFinishedGames([me]);
-    var games = gamesOfPlayer(data.duels, data.matches, me);
-    var agg = xpFromGames(games);
+    var agg = xpConCorrezione(data, me);
     var info = xpLevelInfo(agg.xp);
     myCareer = { duels: data.duels, matches: data.matches, agg: agg, info: info };
     xpCache[me] = info;
@@ -7038,6 +7111,7 @@
   /* ================================================================
      TORNEO ONLINE (Supabase)
      ================================================================ */
+  var ultimoBlocco = null;
   var SB_URL = "https://mhurjgrusecpkpdvlfvt.supabase.co";
   var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1odXJqZ3J1c2VjcGtwZHZsZnZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODI1MDIsImV4cCI6MjExMjY1ODUwMn0.JcNt7kwUFmPA1HPXPCGXReXtwjhtSaznz5LJm9m4CKM";
   // Prove in locale: aperto da 127.0.0.1 o localhost il gioco usa la copia
@@ -7051,7 +7125,18 @@
   var ONL_STATUS = { iscrizione:"Iscrizioni aperte", svizzera:"Fase svizzera", finale:"Fase finale", finito:"Torneo finito" };
 
   var sb = null;
-  try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_ANON); } catch(e){ sb = null; }
+  try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_ANON, { global: { fetch: async function(u, o){
+    var r = await fetch(u, o);
+    // Il database spiega perché ha detto di no (sospeso, in pausa, manutenzione):
+    // lo si tiene da parte per mostrarlo al posto del messaggio generico.
+    if (r.status === 400 || r.status === 423){
+      try {
+        var j = await r.clone().json();
+        if (j && (j.code === "P0001" || r.status === 423)) ultimoBlocco = { testo: j.message || j.error, quando: Date.now() };
+      } catch(e){}
+    }
+    return r;
+  } } }); } catch(e){ sb = null; }
 
   var sbUser = null, sbProfile = null;
   // Età e comune stanno in una tabella a parte (profiles_private) che
@@ -7843,6 +7928,7 @@
   }
   function onlMsg(id, text, ok){
     var el = $(id); if (!el) return;
+    if (text && !ok && ultimoBlocco && Date.now() - ultimoBlocco.quando < 4000 && text.indexOf("Non sono riuscito") === 0) text = ultimoBlocco.testo;
     el.textContent = text || "";
     el.className = "msg" + (text ? " show " + (ok ? "ok" : "err") : "");
   }
@@ -8208,6 +8294,7 @@
           if (fixed) sbProfile = fixed;
         }
         await loadSbPrivate();
+        regiaCarica(true);
         return sbProfile;
       }
       var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
@@ -8250,8 +8337,55 @@
       }
     } catch(e){}
     await loadSbPrivate();
+    regiaCarica(true);
     return sbProfile;
   }
+
+  /* ---------------- Regia: avvisi, pause, sospensioni, valori ----------------
+     Quello che il proprietario decide da regia.html. Il blocco vero sta nel
+     database e nella funzione "gioca"; qui lo si spiega al giocatore. */
+  var regiaQuando = 0;
+  async function regiaCarica(subito){
+    if (!sb || !sbUser || (!subito && Date.now() - regiaQuando < 60000)) return;
+    regiaQuando = Date.now();
+    try {
+      var r = await Promise.all([
+        sb.from("impostazioni").select("chiave, acceso"),
+        sb.from("sospensioni").select("fino, motivo").eq("profile_id", sbUser.id).maybeSingle(),
+        sb.from("bacheca").select("id, titolo, testo, creato_il").order("creato_il", { ascending: false }).limit(20),
+        sb.from("bacheca_letti").select("avviso_id"),
+        sb.from("valori_gioco").select("versione, valori").order("versione", { ascending: false }).limit(1).maybeSingle()
+      ]);
+      var imp = {}, letti = {};
+      (r[0].data || []).forEach(function(x){ imp[x.chiave] = x.acceso; });
+      (r[3].data || []).forEach(function(x){ letti[x.avviso_id] = true; });
+      if (r[4].data){
+        applicaValori(r[4].data.valori);
+        try { localStorage.setItem("ssb_valori", JSON.stringify(r[4].data.valori)); } catch(e){}
+      }
+      var html = "", sos = r[1].data;
+      if (imp.manutenzione) html += regiaCartaHtml("Torniamo tra poco", "Il gioco online è in manutenzione. Nel frattempo puoi giocare sullo stesso telefono.");
+      if (sos && new Date(sos.fino) > new Date()) html += regiaCartaHtml("Account sospeso", "Puoi tornare a giocare online " + dataLunga(sos.fino) + "." + (sos.motivo ? " Motivo: " + sos.motivo : ""));
+      if (!sbProfile && imp.iscrizioni === false) html += regiaCartaHtml("Iscrizioni chiuse", "Per ora non si possono creare nuovi profili. Riprova più avanti.");
+      (r[2].data || []).filter(function(a){ return !letti[a.id]; }).slice(0, 3).forEach(function(a){ html += regiaCartaHtml(a.titolo, a.testo, a.id); });
+      $("regia-box").innerHTML = html;
+    } catch(e){}
+  }
+  function regiaCartaHtml(titolo, testo, id){
+    return "<div class=\"setup-card\"><div style=\"font-weight:800;font-size:19px;overflow-wrap:anywhere\">" + esc(titolo) + "</div>" +
+      (testo ? "<p class=\"hint\" style=\"text-align:left;margin:6px 0 0;overflow-wrap:anywhere\">" + esc(testo) + "</p>" : "") +
+      (id ? "<div class=\"duel-actions\"><button class=\"btn small\" type=\"button\" data-letto=\"" + esc(id) + "\">Ho letto</button></div>" : "") + "</div>";
+  }
+  $("regia-box").addEventListener("click", async function(e){
+    var b = e.target.closest ? e.target.closest("[data-letto]") : null;
+    if (!b || !sb || !sbUser) return;
+    b.disabled = true;
+    try { await sb.from("bacheca_letti").insert({ avviso_id: b.getAttribute("data-letto"), profile_id: sbUser.id }); } catch(err){}
+    regiaCarica(true);
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
+  // Ultimi valori conosciuti, anche senza rete
+  try { applicaValori(JSON.parse(localStorage.getItem("ssb_valori") || "{}")); } catch(e){}
 
   /* ---------------- Deck dell'account ---------------- */
   function syncMyDeckFromProfile(){
@@ -8501,7 +8635,7 @@
     rankingsLoading = true;
     box.innerHTML = "<p class=\"stats-empty\">Carico le classifiche…</p>";
     try {
-      var pr = await sb.from("profiles").select("id, display_name, username, avatar, deck");
+      var pr = await sb.from("profiles").select("id, display_name, username, avatar, deck").eq("eliminato", false);
       var profiles = pr.data || [];
       profiles.forEach(function(p){
         avatarCache[p.id] = validAvatarId(p.avatar);
@@ -8510,7 +8644,7 @@
       var ids = profiles.map(function(p){ return p.id; });
       var data = await fetchFinishedGames(ids);
       var rows = profiles.map(function(p){
-        var agg = xpFromGames(gamesOfPlayer(data.duels, data.matches, p.id));
+        var agg = xpConCorrezione(data, p.id);
         return {
           id: p.id, name: p.display_name || "Blader", username: p.username || "",
           lega: legaOfDeckData(p.deck), xp: agg.xp, level: xpLevelInfo(agg.xp).level,
@@ -8829,6 +8963,7 @@
           "<div style=\"font-weight:800;font-size:22px;line-height:1.15\">" + esc(t ? t.name : "Torneo") + "</div>" +
           "<div style=\"font-size:13.5px;color:var(--muted);font-weight:600;margin-top:4px\">" + avatarChipHtml(inv.inviter_id, entry.inviterName || "?", true) + " Invito di " + esc(entry.inviterName || "un giocatore") +
           " · Giocatori iscritti: " + entry.count + " / " + cap + "</div>" +
+          (tourneyInfoHtml(t) ? "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">" + tourneyInfoHtml(t) + "</p>" : "") +
           "<div class=\"field-label\">Le tue combo</div>" +
           "<p class=\"hint\" style=\"text-align:left;margin:0\">Accettando entri con le tue combo salvate: " + esc(deckLabelShort(myDeck)) + ".</p>";
         var acts = document.createElement("div");
@@ -8887,6 +9022,7 @@
         var join = await insertTournamentPlayer(t.id, beyType);
         if (!join.data || !join.data.length){
           if (btn){ btn.disabled = false; btn.textContent = "Accetta"; }
+          inviteMsg(join.error && join.error.code === "P0001" ? join.error.message : "Non sono riuscito a farti entrare. Controlla la connessione e riprova.");
           return;
         }
       }
@@ -9055,7 +9191,7 @@
         if (my !== seq) return;
         (r1.data || []).forEach(function(p){ if (p && !seen[p.id]){ seen[p.id] = 1; found.push(p); } });
         if (found.length < 6){
-          var r2 = await sb.from("profiles").select("id, display_name, username, avatar").ilike("display_name", like).limit(10);
+          var r2 = await sb.from("profiles").select("id, display_name, username, avatar").eq("eliminato", false).ilike("display_name", like).limit(10);
           if (my !== seq) return;
           (r2.data || []).forEach(function(p){ if (p && !seen[p.id]){ seen[p.id] = 1; found.push(p); } });
         }
@@ -9369,11 +9505,91 @@
   }
 
   /* ---------------- Menu online: crea / entra / miei tornei ---------------- */
-  $("btn-onl-create-go").addEventListener("click", function(){
+  /* ---------------- Torneo: date, club e funzione server ----------------
+     Avvio e turni li porta avanti la funzione "torneo" (supabase/functions):
+     il sito chiede solo di controllare se c'è da andare avanti. */
+  async function torneoServer(azione, id, dati){
+    var body = { azione: azione, id: id };
+    for (var k in (dati || {})) body[k] = dati[k];
+    try {
+      var r = await sb.functions.invoke("torneo", { body: body });
+      if (r.error){
+        var msg = "";
+        try { msg = (await r.error.context.json()).error || ""; } catch(e){}
+        return { error: msg || "Connessione assente: riprova." };
+      }
+      return r.data || {};
+    } catch(e){ return { error: "Connessione assente: riprova." }; }
+  }
+  function dataLunga(iso){
+    var d = new Date(iso);
+    return d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) + " alle " +
+      d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  }
+  function dataCampo(d){
+    function z(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes());
+  }
+  function iscrizioniChiuse(t){ return !!(t && t.iscrizioni_fino && new Date(t.iscrizioni_fino) <= new Date()); }
+  // Righe con date e club, uguali nell'invito, nella sala e negli elenchi
+  function tourneyInfoHtml(t){
+    if (!t) return "";
+    var out = [];
+    if (t.ufficiale) out.push("<b>Torneo ufficiale</b>");
+    if (t.riservato) out.push("Riservato ai membri del club");
+    if (t.status === "iscrizione" && t.inizio_il){
+      out.push(iscrizioniChiuse(t) ? "Iscrizioni chiuse" : "Iscrizioni fino a <b>" + esc(dataLunga(t.iscrizioni_fino)) + "</b>");
+      out.push(t.avvisi && t.avvisi.pochi ? "Non è partito: servono almeno 4 iscritti" : "Si comincia <b>" + esc(dataLunga(t.inizio_il)) + "</b>");
+    }
+    if (t.ore_turno && t.status === "iscrizione") out.push("Tempo per ogni turno: " + (t.ore_turno / 24) + (t.ore_turno === 24 ? " giorno" : " giorni"));
+    if (t.turno_scade && (t.status === "svizzera" || t.status === "finale")) out.push("Questo turno si chiude <b>" + esc(dataLunga(t.turno_scade)) + "</b>");
+    return out.join("<br>");
+  }
+  function leggiDate(idFino, idInizio){
+    var f = new Date($(idFino).value), i = new Date($(idInizio).value);
+    if (isNaN(f) || isNaN(i)) return { error: "Scegli tutte e due le date." };
+    if (f <= new Date()) return { error: "Le iscrizioni devono chiudersi in una data futura." };
+    if (i < f) return { error: "L'inizio deve venire dopo la chiusura delle iscrizioni." };
+    return { fino: f.toISOString(), inizio: i.toISOString() };
+  }
+  function syncCreateForm(){
+    var conData = $("onl-when").value === "data";
+    $("onl-dates").style.display = conData ? "block" : "none";
+    if (conData && !$("onl-close-at").value){
+      var f = new Date(); f.setDate(f.getDate() + 3); f.setHours(23, 59, 0, 0);
+      var i = new Date(f); i.setDate(i.getDate() + 1); i.setHours(10, 0, 0, 0);
+      $("onl-close-at").value = dataCampo(f); $("onl-start-at").value = dataCampo(i);
+    }
+    $("onl-inviteall-wrap").style.display = $("onl-who").value ? "block" : "none";
+  }
+  $("onl-when").addEventListener("change", function(){
+    if (this.value === "data" && !$("onl-turn").value) $("onl-turn").value = "48";
+    syncCreateForm();
+  });
+  $("onl-who").addEventListener("change", syncCreateForm);
+  async function openCreateTourney(clubId){
     syncMyDeckFromProfile();
     onlMsg("onl-create-msg", "", true);
+    var sel = $("onl-who");
+    sel.innerHTML = "<option value=\"\">Chi ha invito o codice</option>";
+    $("onl-who-wrap").style.display = "none";
+    $("onl-when").value = ""; $("onl-turn").value = ""; $("onl-close-at").value = ""; $("onl-start-at").value = "";
+    syncCreateForm();
     show("screen-online-create");
-  });
+    if (!sb || !sbUser) return;
+    try {
+      var r = await sb.from("clubs").select("id, name").eq("owner_id", sbUser.id);
+      (r.data || []).forEach(function(c){
+        var o = document.createElement("option");
+        o.value = c.id; o.textContent = "Solo membri di «" + c.name + "»";
+        sel.appendChild(o);
+      });
+      if (r.data && r.data.length) $("onl-who-wrap").style.display = "block";
+      if (clubId) sel.value = clubId;
+      syncCreateForm();
+    } catch(e){}
+  }
+  $("btn-onl-create-go").addEventListener("click", function(){ openCreateTourney(null); });
   $("btn-onl-join-go").addEventListener("click", function(){
     syncMyDeckFromProfile();
     onlMsg("onl-join-msg", "", true);
@@ -9388,7 +9604,7 @@
       deck: (myDeck && !validateDeck(myDeck)) ? wrapDeck(myDeck) : null
     };
     var join = await sb.from("tournament_players").insert(payload).select();
-    if (!join.data || !join.data.length){
+    if ((!join.data || !join.data.length) && !(join.error && join.error.code === "P0001")){
       var legacy = Object.assign({}, payload);
       delete legacy.deck;
       join = await sb.from("tournament_players").insert(legacy).select();
@@ -9419,34 +9635,49 @@
     var name = cleanName($("onl-tourney-name").value, "") || "Torneo dei Blader";
     var btn = this;
     btn.disabled = true; btn.textContent = "Creo il torneo…";
-    var created = null;
+    var created = null, createErr = "";
+    var extra = {};
+    if ($("onl-who").value) extra.club_id = $("onl-who").value;
+    if ($("onl-turn").value) extra.ore_turno = parseInt($("onl-turn").value, 10);
+    if ($("onl-when").value === "data"){
+      var dd = leggiDate("onl-close-at", "onl-start-at");
+      if (dd.error){
+        btn.disabled = false; btn.textContent = "Crea il torneo";
+        onlMsg("onl-create-msg", dd.error, false);
+        return;
+      }
+      extra.iscrizioni_fino = dd.fino; extra.inizio_il = dd.inizio;
+    }
     for (var attempt=0; attempt<5 && !created; attempt++){
       var code = onlGenCode();
       var maxP = 8;
       var mpEl = $("onl-max-players");
       if (mpEl) maxP = parseInt(mpEl.value, 10) || 8;
       if (maxP < 4) maxP = 4; if (maxP > 32) maxP = 32;
-      var ins = await sb.from("tournaments").insert({
+      var ins = await sb.from("tournaments").insert(Object.assign({
         code: code, name: name, organizer: sbUser.id,
         status: "iscrizione", current_round: 0, swiss_rounds: 0, cut_size: 0,
         max_players: maxP
-      }).select();
+      }, extra)).select();
+      if (ins.error && ins.error.code === "P0001") createErr = ins.error.message;
       if (ins.data && ins.data.length) created = ins.data[0];
       else if (!ins.error || String(ins.error.message || "").indexOf("duplicate") < 0 && String(ins.error.code || "") !== "23505") break;
     }
     if (!created){
       btn.disabled = false; btn.textContent = "Crea il torneo";
-      onlMsg("onl-create-msg", "Non sono riuscito a creare il torneo. Controlla la connessione e riprova.", false);
+      onlMsg("onl-create-msg", createErr || "Non sono riuscito a creare il torneo. Controlla la connessione e riprova.", false);
       return;
     }
     var join = await insertTournamentPlayer(created.id, myBeyTypeForTourney());
+    var invitati = created.club_id && $("onl-inviteall").checked ? await torneoServer("invita_club", created.id) : null;
     btn.disabled = false; btn.textContent = "Crea il torneo";
     if (!join.data || !join.data.length){
       onlMsg("onl-create-msg", "Torneo creato, ma non sono riuscito a iscriverti come giocatore. Riprova da «I miei tornei».", false);
       return;
     }
     tone(660, 0.12, "square", 0.05);
-    enterOnlineRoom(created.id);
+    await enterOnlineRoom(created.id);
+    if (invitati) onlMsg("onl-room-msg", invitati.error || (invitati.inviti === 1 ? "Invito mandato a 1 membro del club." : "Inviti mandati a " + invitati.inviti + " membri del club."), !invitati.error);
   });
 
   $("btn-onl-join").addEventListener("click", async function(){
@@ -9473,7 +9704,7 @@
     if (countR.count != null && countR.count >= cap){ onlMsg("onl-join-msg", "Il torneo è pieno: ci sono già " + cap + " giocatori, il numero massimo scelto dall'organizzatore.", false); return; }
     var join = await insertTournamentPlayer(t.id, myBeyTypeForTourney());
     if (!join.data || !join.data.length){
-      onlMsg("onl-join-msg", "Non sono riuscito a farti entrare. Controlla la connessione e riprova.", false);
+      onlMsg("onl-join-msg", join.error && join.error.code === "P0001" ? join.error.message : "Non sono riuscito a farti entrare. Controlla la connessione e riprova.", false);
       return;
     }
     tone(660, 0.12, "square", 0.05);
@@ -9506,7 +9737,9 @@
   function tourneyRowHtml(t){
     return "<div class=\"pinfo\"><div class=\"pname2\">" + esc(t.name) + "</div>" +
       "<div class=\"psub\">Codice " + esc(t.code) + (t.organizer === sbUser.id ? " · Sei l'organizzatore" : "") + "</div></div>" +
-      "<div class=\"pstat\">" + esc(ONL_STATUS[t.status] || t.status) + "</div>";
+      "<div class=\"pstat\">" + esc(t.status === "iscrizione" && t.inizio_il
+        ? (t.avvisi && t.avvisi.pochi ? "Da spostare" : "Dal " + new Date(t.inizio_il).toLocaleDateString("it-IT", { day: "numeric", month: "short" }))
+        : (ONL_STATUS[t.status] || t.status)) + "</div>";
   }
   async function loadTourneyHub(){
     var listBox = $("onl-mine-list-card"), tabsBox = $("onl-active-tabs"), panel = $("onl-active-panel");
@@ -9514,6 +9747,16 @@
     tourneyHubBusy = true;
     try {
       var arr = await fetchMyTournaments();
+      // Se la sveglia del server fosse ferma, ci pensa chi apre il gioco
+      var ora = new Date();
+      var maturi = arr.filter(function(t){
+        return (t.status === "iscrizione" && t.inizio_il && new Date(t.inizio_il) <= ora && !(t.avvisi && t.avvisi.pochi)) ||
+          ((t.status === "svizzera" || t.status === "finale") && t.turno_scade && new Date(t.turno_scade) <= ora);
+      });
+      if (maturi.length){
+        await Promise.all(maturi.map(function(t){ return torneoServer("avanza", t.id); }));
+        arr = await fetchMyTournaments();
+      }
       tourneyHubCache = arr;
       listBox.innerHTML = "";
       if (!arr.length){
@@ -9584,7 +9827,8 @@
     }
     var html = "<div style=\"font-weight:800;font-size:21px;line-height:1.15\">" + esc(t.name) + "</div>" +
       "<p class=\"hint\" style=\"text-align:left;margin:6px 0 0\">Stato: <b>" + esc(ONL_STATUS[t.status] || t.status) + "</b> · Codice <b>" + esc(t.code) + "</b>" +
-      (t.organizer === sbUser.id ? " · Sei l'organizzatore" : "") + "<br>Giocatori iscritti: <b>" + players.length + (t.max_players ? " / " + t.max_players : "") + "</b></p>";
+      (t.organizer === sbUser.id ? " · Sei l'organizzatore" : "") + "<br>Giocatori iscritti: <b>" + players.length + (t.max_players ? " / " + t.max_players : "") + "</b>" +
+      (tourneyInfoHtml(t) ? "<br>" + tourneyInfoHtml(t) : "") + "</p>";
     if (players.length){
       html += "<div class=\"field-label\">Iscritti</div>";
       players.forEach(function(pl){
@@ -9661,6 +9905,7 @@
     onlTid = tid; onlMatchId = null; onlMatch = null;
     show("screen-online-room");
     $("onl-room-title").textContent = "Carico il torneo…";
+    onlMsg("onl-room-msg", "", true);
     await onlReloadData();
     renderOnlineRoom();
     onlSubscribe();
@@ -9820,6 +10065,7 @@
     if (onlT.status === "iscrizione") hint = onlIsOrganizer()
       ? "Invita i giocatori con il loro @nome qui sotto, oppure manda loro il codice. Puoi far partire il torneo quando ci sono almeno 4 giocatori; se si raggiunge il numero massimo (" + (onlT.max_players || 32) + "), il torneo parte da solo."
       : "L'organizzatore farà partire il torneo quando ci sono almeno 4 giocatori. La pagina si aggiorna da sola.";
+    if (onlT.status === "iscrizione" && onlT.inizio_il) hint = "Il torneo parte da solo nella data scelta, con almeno 4 iscritti: non serve tenere aperto il gioco.";
     else if (onlT.status === "svizzera") hint = "Fase svizzera: turno " + onlT.current_round + " di " + onlT.swiss_rounds + ". Match a 4 punti, nessuno viene eliminato. I primi " + onlT.cut_size + " passeranno alla fase finale.";
     else if (onlT.status === "finale") hint = "Fase finale a eliminazione diretta: match a 7 punti, chi perde è fuori. Qui si decide il campione!";
     else hint = "Il torneo è finito: ecco il podio. Complimenti a tutti i blader!";
@@ -9830,15 +10076,23 @@
       cntEl.textContent = onlT.max_players
         ? "Giocatori: " + onlPlayers.length + " / " + onlT.max_players
         : "Giocatori: " + onlPlayers.length;
+      var infoT = tourneyInfoHtml(onlT);
+      if (infoT) cntEl.innerHTML = esc(cntEl.textContent) + "<br><span style=\"font-weight:500\">" + infoT + "</span>";
+    }
+    var orgAperto = onlT.status === "iscrizione" && onlIsOrganizer();
+    $("onl-room-dates").style.display = orgAperto && onlT.inizio_il ? "block" : "none";
+    $("btn-onl-delete").style.display = orgAperto ? "block" : "none";
+    $("btn-onl-invite-club").style.display = orgAperto && onlT.club_id && !iscrizioniChiuse(onlT) ? "block" : "none";
+    if (orgAperto && onlT.inizio_il && onlDatesKey !== onlT.id + onlT.inizio_il + onlT.iscrizioni_fino){
+      onlDatesKey = onlT.id + onlT.inizio_il + onlT.iscrizioni_fino;
+      $("onl-room-close").value = dataCampo(new Date(onlT.iscrizioni_fino));
+      $("onl-room-startat").value = dataCampo(new Date(onlT.inizio_il));
     }
     var invWrap = $("onl-room-invite-wrap");
     if (invWrap){
-      var showInv = onlT.status === "iscrizione" && onlIsOrganizer();
+      var showInv = onlT.status === "iscrizione" && onlIsOrganizer() && !iscrizioniChiuse(onlT);
       invWrap.style.display = showInv ? "block" : "none";
       if (showInv) onlLoadRoomInvites();
-    }
-    if (onlT.status === "iscrizione" && onlT.max_players && onlPlayers.length >= onlT.max_players && !onlStartBusy){
-      setTimeout(function(){ onlStartTournament(); }, 700);
     }
 
     var wrap = $("onl-room-players");
@@ -9873,7 +10127,7 @@
         } else {
           var A = onlPlayerById(m.player_a), B = onlPlayerById(m.player_b);
           var mid = m.status === "finito"
-            ? "<span class=\"mscore\">" + m.score_a + " – " + m.score_b + "</span>" + esc(onlMatchLabel(m))
+            ? "<span class=\"mscore\">" + m.score_a + " – " + m.score_b + "</span>" + esc(m.a_tavolino ? "A tavolino" : onlMatchLabel(m))
             : "VS";
           row.innerHTML = "<div><div class=\"mn\" style=\"color:" + PALETTE[onlColorOf(m.player_a) % PALETTE.length].main + "\">" + avatarChipHtml(m.player_a, A ? A.display_name : "?", true) + " " + esc(A ? A.display_name : "?") + "</div>" +
             "<div class=\"mstat\">" + esc(A ? tpLabel(A) : "") + "</div></div>" +
@@ -9895,7 +10149,7 @@
     }
 
     var startBtn = $("btn-onl-start");
-    if (onlT.status === "iscrizione" && onlIsOrganizer()){
+    if (onlT.status === "iscrizione" && onlIsOrganizer() && !onlT.inizio_il){
       startBtn.style.display = "block";
       var n = onlPlayers.length;
       startBtn.disabled = n < 4 || n > 32;
@@ -9996,7 +10250,7 @@
     var battles = m.battles || [];
     if (m.status === "finito"){
       var w = m.winner ? onlPlayerById(m.winner) : null;
-      return "Partita finita · Vince " + (w ? w.display_name : "—") + "!";
+      return (m.a_tavolino ? "Tempo scaduto · Vince a tavolino " : "Partita finita · Vince ") + (w ? w.display_name : "—") + "!";
     }
     if (battles.length){
       var b = battles[battles.length - 1];
@@ -10208,206 +10462,73 @@
   }
 
   /* ---------------- Avvio e progressione del torneo ---------------- */
-  function onlPairKey(a, b){ return a < b ? a + "|" + b : b + "|" + a; }
-  function onlPlayedPairs(){
-    var set = {};
-    onlMatches.forEach(function(m){ if (m.player_b) set[onlPairKey(m.player_a, m.player_b)] = true; });
-    return set;
-  }
-  function onlByeHistory(){
-    var set = {};
-    onlMatches.forEach(function(m){ if (m.phase === "svizzera" && !m.player_b) set[m.player_a] = true; });
-    return set;
-  }
-  // Campi deck/fortuna/ordini copiati nella partita quando viene generata
-  function onlMatchFields(paId, pbId){
-    var pa = onlPlayerById(paId), pb = pbId ? onlPlayerById(pbId) : null;
-    return {
-      deck_a: tpDeckOf(pa) ? wrapDeck(tpDeckOf(pa)) : null,
-      deck_b: pb ? (tpDeckOf(pb) ? wrapDeck(tpDeckOf(pb)) : null) : null,
-      luck_a: randomLuck(), luck_b: randomLuck(),
-      orders_a: [], orders_b: []
-    };
-  }
-  function withMatchFields(row, paId, pbId){
-    var f = onlMatchFields(paId, pbId);
-    for (var k in f) row[k] = f[k];
-    return row;
-  }
-  async function onlInsertMatches(rows){
-    if (!rows.length) return;
-    var r = await sb.from("matches").insert(rows);
-    if (r && r.error){
-      var legacy = rows.map(function(row){
-        var c = Object.assign({}, row);
-        delete c.deck_a; delete c.deck_b; delete c.luck_a; delete c.luck_b;
-        delete c.orders_a; delete c.orders_b;
-        return c;
-      });
-      await sb.from("matches").insert(legacy);
-    }
-  }
-  async function onlGenerateSwiss(roundNum){
-    var order = onlStandingsOrder();
-    var pool = order.map(function(p){ return p.profile_id; });
-    var rows = [];
-    if (pool.length % 2 === 1){
-      var byes = onlByeHistory();
-      var byeId = null;
-      for (var k = pool.length - 1; k >= 0; k--) if (!byes[pool[k]]){ byeId = pool[k]; break; }
-      if (!byeId) byeId = pool[pool.length - 1];
-      pool.splice(pool.indexOf(byeId), 1);
-      rows.push({ tournament_id: onlTid, phase: "svizzera", round: roundNum, player_a: byeId, player_b: null,
-        score_a: 0, score_b: 0, target: 4, battles: [], status: "finito", winner: byeId });
-      // la vittoria a tavolino la conta il database
-    }
-    var played = onlPlayedPairs();
-    while (pool.length >= 2){
-      var a = pool.shift();
-      var bi = -1;
-      for (var j = 0; j < pool.length; j++) if (!played[onlPairKey(a, pool[j])]){ bi = j; break; }
-      if (bi < 0) bi = 0;
-      var b = pool.splice(bi, 1)[0];
-      rows.push(withMatchFields({ tournament_id: onlTid, phase: "svizzera", round: roundNum, player_a: a, player_b: b,
-        score_a: 0, score_b: 0, target: 4, battles: [], status: "da_giocare", winner: null }, a, b));
-    }
-    if (rows.length) await onlInsertMatches(rows);
-  }
-  function onlKoSeedMap(){
-    var map = {};
-    var cut = onlT ? onlT.cut_size : 0;
-    var first = onlMatches.filter(function(m){ return m.phase === "eliminazione" && m.round === 1; });
-    first.forEach(function(m, i){
-      map[m.player_a] = i;
-      map[m.player_b] = cut - 1 - i;
-    });
-    return map;
-  }
-  async function onlGenerateKO(){
-    var seeds = onlStandingsOrder().slice(0, onlT.cut_size).map(function(p){ return p.profile_id; });
-    var pairs = pairSeeds(seeds);
-    var rows = pairs.map(function(pr){
-      return withMatchFields({ tournament_id: onlTid, phase: "eliminazione", round: 1, player_a: pr.a, player_b: pr.b,
-        score_a: 0, score_b: 0, target: 7, battles: [], status: "da_giocare", winner: null }, pr.a, pr.b);
-    });
-    if (rows.length) await onlInsertMatches(rows);
-  }
-  async function onlGenerateNextKO(nextRound){
-    var prev = onlMatches.filter(function(m){ return m.phase === "eliminazione" && m.round === nextRound - 1; });
-    if (!prev.length) return;
-    for (var qi=0;qi<prev.length;qi++) if (!prev[qi].winner || !prev[qi].player_a || !prev[qi].player_b) return;
-    var seedMap = onlKoSeedMap();
-    var winners = prev.map(function(m){ return m.winner; });
-    winners.sort(function(x, y){ return (seedMap[x] != null ? seedMap[x] : 99) - (seedMap[y] != null ? seedMap[y] : 99); });
-    var pairs = pairSeeds(winners);
-    var rows = pairs.map(function(pr){
-      return withMatchFields({ tournament_id: onlTid, phase: "eliminazione", round: nextRound, player_a: pr.a, player_b: pr.b,
-        score_a: 0, score_b: 0, target: 7, battles: [], status: "da_giocare", winner: null }, pr.a, pr.b);
-    });
-    if (rows.length) await onlInsertMatches(rows);
-  }
-  async function onlGenerateFinals(finalRound){
-    var semis = onlMatches.filter(function(m){ return m.phase === "eliminazione" && m.round === finalRound - 1; });
-    if (semis.length !== 2) return;
-    for (var si=0;si<semis.length;si++) if (!semis[si].winner || !semis[si].player_a || !semis[si].player_b) return;
-    var winners = [], losers = [];
-    semis.forEach(function(m){
-      winners.push(m.winner);
-      losers.push(m.winner === m.player_a ? m.player_b : m.player_a);
-    });
-    var rows = [
-      withMatchFields({ tournament_id: onlTid, phase: "terzo", round: finalRound, player_a: losers[0], player_b: losers[1],
-        score_a: 0, score_b: 0, target: 7, battles: [], status: "da_giocare", winner: null }, losers[0], losers[1]),
-      withMatchFields({ tournament_id: onlTid, phase: "finale", round: finalRound, player_a: winners[0], player_b: winners[1],
-        score_a: 0, score_b: 0, target: 7, battles: [], status: "da_giocare", winner: null }, winners[0], winners[1])
-    ];
-    await onlInsertMatches(rows);
-  }
-  function onlRoundExists(phase, roundNum){
-    return onlMatches.some(function(m){ return m.phase === phase && m.round === roundNum; });
-  }
-  async function onlClaimTournament(fields, eqStatus, eqRound){
-    var q = sb.from("tournaments").update(fields).eq("id", onlTid).eq("status", eqStatus);
-    if (eqRound != null) q = q.eq("current_round", eqRound);
-    var r = await q.select();
-    if (r.data && r.data.length){ onlT = r.data[0]; return true; }
-    return false;
+  // Accoppiamenti, turni e scadenze li decide la funzione "torneo". Qui si
+  // chiede un controllo quando sembra esserci qualcosa da fare.
+  var onlProgressAt = 0, onlStartBusy = false, onlDatesKey = "";
+  function onlDaAvanzare(){
+    if (!onlT || onlT.status === "finito") return false;
+    var ora = new Date();
+    if (onlT.status === "iscrizione") return onlT.inizio_il
+      ? new Date(onlT.inizio_il) <= ora && !(onlT.avvisi && onlT.avvisi.pochi)
+      : !!(onlT.max_players && onlPlayers.length >= onlT.max_players && onlPlayers.length >= 4);
+    if (onlT.turno_scade && new Date(onlT.turno_scade) <= ora) return true;
+    return onlCurrentMatches().every(function(m){ return m.status === "finito"; });
   }
   async function onlMaybeProgress(){
-    if (!sb || !onlT || !sbUser || onlProgressBusy) return;
-    if (onlT.organizer !== sbUser.id) return;
-    var ms = onlCurrentMatches();
-    if (!ms.length) return;
-    for (var i=0;i<ms.length;i++) if (ms[i].status !== "finito") return;
-    onlProgressBusy = true;
-    var progressed = false;
-    try {
-      await onlReloadData();
-      ms = onlCurrentMatches();
-      if (!ms.length){ onlProgressBusy = false; return; }
-      for (var j2=0;j2<ms.length;j2++) if (ms[j2].status !== "finito"){ onlProgressBusy = false; return; }
-      if (onlT.status === "svizzera"){
-        if (onlT.current_round < onlT.swiss_rounds){
-          var next = onlT.current_round + 1;
-          if (!onlRoundExists("svizzera", next) && await onlClaimTournament({ current_round: next }, "svizzera", onlT.current_round)){
-            await onlReloadData();
-            await onlGenerateSwiss(next);
-            await onlReloadData();
-            await onlRecomputeBuchholz();
-            progressed = true;
-          }
-        } else {
-          if (!onlRoundExists("eliminazione", 1) && await onlClaimTournament({ status: "finale", current_round: 1 }, "svizzera", onlT.current_round)){
-            await onlGenerateKO();
-            progressed = true;
-          }
-        }
-      } else if (onlT.status === "finale"){
-        var koRounds = Math.max(1, Math.round(Math.log2(onlT.cut_size || 4)));
-        if (onlT.current_round < koRounds - 1){
-          var nr = onlT.current_round + 1;
-          if (!onlRoundExists("eliminazione", nr) && await onlClaimTournament({ current_round: nr }, "finale", onlT.current_round)){
-            await onlGenerateNextKO(nr);
-            progressed = true;
-          }
-        } else if (onlT.current_round === koRounds - 1){
-          if (!onlRoundExists("finale", koRounds) && await onlClaimTournament({ current_round: koRounds }, "finale", onlT.current_round)){
-            await onlGenerateFinals(koRounds);
-            progressed = true;
-          }
-        } else {
-          await onlClaimTournament({ status: "finito" }, "finale", onlT.current_round);
-        }
-      }
-    } catch(e){}
+    if (!sb || !sbUser || onlProgressBusy || !onlDaAvanzare() || Date.now() - onlProgressAt < 4000) return;
+    if (!onlIsOrganizer() && !onlMyRow()) return;
+    onlProgressBusy = true; onlProgressAt = Date.now();
+    var tid = onlTid;
+    var r = await torneoServer("avanza", tid);
     onlProgressBusy = false;
-    if (progressed) onlNotifyTurn(onlTid);
-    if ($("screen-online-room").classList.contains("active")) { await onlReloadData(); renderOnlineRoom(); }
+    if (r.error || onlTid !== tid) return;
+    await onlReloadData();
+    if ($("screen-online-room").classList.contains("active")) renderOnlineRoom();
   }
-  var onlStartBusy = false;
   async function onlStartTournament(){
     if (onlStartBusy || !onlT || onlT.status !== "iscrizione") return false;
-    var n = onlPlayers.length;
-    if (n < 4 || n > 32) return false;
     onlStartBusy = true;
     var btn = $("btn-onl-start");
     if (btn) btn.disabled = true;
-    try {
-      var f = tourneyFormat(n);
-      var ok = await onlClaimTournament({ status: "svizzera", current_round: 1, swiss_rounds: f.rounds, cut_size: f.cut }, "iscrizione", 0);
-      if (!ok){ onlStartBusy = false; if (btn) btn.disabled = false; await onlReload(); return false; }
-      await onlReloadData();
-      await onlGenerateSwiss(1);
-      await onlReloadData();
-      await onlRecomputeBuchholz();
-      onlStartBusy = false;
-      if (btn) btn.disabled = false;
-      tone(660, 0.12, "square", 0.05);
-      renderOnlineRoom();
-      onlNotifyTurn(onlTid);
-      return true;
-    } catch(e){ onlStartBusy = false; if (btn) btn.disabled = false; return false; }
+    var r = await torneoServer("avvia", onlTid);
+    onlStartBusy = false;
+    if (btn) btn.disabled = false;
+    if (r.error) onlMsg("onl-room-msg", r.error, false);
+    else tone(660, 0.12, "square", 0.05);
+    await onlReload();
+    return !r.error;
   }
+  $("btn-onl-dates-save").addEventListener("click", async function(){
+    var d = leggiDate("onl-room-close", "onl-room-startat");
+    if (d.error){ onlMsg("onl-room-msg", d.error, false); return; }
+    this.disabled = true;
+    var r = await torneoServer("date", onlTid, d);
+    this.disabled = false;
+    onlMsg("onl-room-msg", r.error || "Date salvate: gli iscritti con le notifiche attive ricevono un avviso.", !r.error);
+    onlReload();
+  });
+  $("btn-onl-invite-club").addEventListener("click", async function(){
+    this.disabled = true;
+    var r = await torneoServer("invita_club", onlTid);
+    this.disabled = false;
+    onlMsg("onl-room-msg", r.error || (r.inviti ? "Inviti mandati: " + r.inviti + "." : "Nessun nuovo invito: tutti i membri sono già stati invitati."), !r.error);
+    onlLoadRoomInvites();
+  });
+  var onlDelArmed = 0;
+  $("btn-onl-delete").addEventListener("click", async function(){
+    // Due tocchi entro 5 secondi, per non eliminare per sbaglio
+    if (Date.now() - onlDelArmed > 5000){
+      onlDelArmed = Date.now();
+      this.textContent = "Tocca ancora per eliminare";
+      var b = this; setTimeout(function(){ b.textContent = "Elimina il torneo"; }, 5000);
+      return;
+    }
+    onlDelArmed = 0; this.disabled = true;
+    var r = await torneoServer("elimina", onlTid);
+    this.disabled = false; this.textContent = "Elimina il torneo";
+    if (r.error){ onlMsg("onl-room-msg", r.error, false); return; }
+    $("btn-onl-room-back").click();
+  });
   $("btn-onl-start").addEventListener("click", async function(){
     if (!onlIsOrganizer()) return;
     await onlStartTournament();
@@ -12251,6 +12372,7 @@
       }
       ensurePlayerLegas(ids);
       renderClubDetail();
+      loadClubTourneys();
       await loadClubStandings(ids);
       await loadClubSentInvites();
     } catch(e){
@@ -12258,6 +12380,49 @@
       onlMsg("club-detail-msg", "Non sono riuscito a caricare il club. Controlla la connessione e riprova con «Aggiorna».", false);
     }
   }
+  // Tornei riservati al club: i membri entrano anche senza invito
+  async function loadClubTourneys(){
+    var box = $("club-tourneys"), cid = currentClubId;
+    if (!box || !currentClub) return;
+    $("btn-club-tourney").style.display = currentClub.owner_id === sbUser.id ? "block" : "none";
+    onlMsg("club-tourneys-msg", "", true);
+    var rows = [], mie = {};
+    try {
+      var r = await sb.from("tournaments").select("*").eq("club_id", cid).neq("status", "finito").order("created_at", { ascending: false });
+      rows = r.data || [];
+      if (rows.length){
+        var p = await sb.from("tournament_players").select("tournament_id").eq("profile_id", sbUser.id).in("tournament_id", rows.map(function(t){ return t.id; }));
+        (p.data || []).forEach(function(x){ mie[x.tournament_id] = true; });
+      }
+    } catch(e){}
+    if (cid !== currentClubId) return;
+    $("club-tourneys-sum").textContent = rows.length ? rows.length + (rows.length === 1 ? " torneo aperto o in corso" : " tornei aperti o in corso") : "Riservati ai membri";
+    box.innerHTML = rows.length ? "" : "<p class=\"hint\" style=\"text-align:left\">Nessun torneo del club in programma.</p>";
+    rows.forEach(function(t){
+      var row = document.createElement("div");
+      row.className = "setup-card";
+      var dentro = mie[t.id] || t.organizer === sbUser.id;
+      row.innerHTML = "<div style=\"font-weight:800;font-size:19px\">" + esc(t.name) + "</div><p class=\"hint\" style=\"text-align:left;margin:6px 0 10px\">" +
+        esc(ONL_STATUS[t.status] || t.status) + (tourneyInfoHtml(t) ? "<br>" + tourneyInfoHtml(t) : "") + "</p>";
+      if (dentro || (t.status === "iscrizione" && !iscrizioniChiuse(t))){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn small"; b.textContent = dentro ? "Apri la sala" : "Partecipa";
+        b.addEventListener("click", async function(){
+          if (dentro){ enterOnlineRoom(t.id); return; }
+          if (!deckGate({ over: "Torneo del club", title: "Conferma le tue combo", back: function(){ show("screen-club"); } })) return;
+          b.disabled = true;
+          var j = await insertTournamentPlayer(t.id, myBeyTypeForTourney());
+          b.disabled = false;
+          if (!j.data || !j.data.length){ show("screen-club"); onlMsg("club-tourneys-msg", (j.error && j.error.code === "P0001" && j.error.message) || "Non sono riuscito a farti entrare. Riprova.", false); return; }
+          try { await sb.from("tournament_invites").update({ status: "accepted" }).eq("tournament_id", t.id).eq("invitee_id", sbUser.id).eq("status", "pending"); } catch(e){}
+          enterOnlineRoom(t.id);
+        });
+        row.appendChild(b);
+      }
+      box.appendChild(row);
+    });
+  }
+  $("btn-club-tourney").addEventListener("click", function(){ openCreateTourney(currentClubId); });
   function myClubRole(){
     if (!currentClub || !sbUser) return null;
     if (currentClub.owner_id === sbUser.id) return "owner";

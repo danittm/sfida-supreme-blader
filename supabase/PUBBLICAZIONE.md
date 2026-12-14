@@ -62,6 +62,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 | 13/12/2026 | Guida passo passo (sito `c542499`, versione 2.7) | prova guida da ospite sul sito online 23/23 |
 | 13/12/2026 | Notifiche che portano alla schermata giusta (funzione `notify-turn` con `?apri=…`, `sw.js`), inviti prima di «crea» nelle pagine Duelli, Tornei e Club (versione 2.8) | funzione senza login → 401; sito online senza errori |
 | 13/12/2026 | Correzioni grafiche: selezioni nel colore Lega, focus visibile sui select, guida «Gioca!» a punti, indice Wiki a una colonna sotto 400px, tolto CSS delle vecchie pile (versione 2.9) | sito online senza errori |
+| 14/12/2026 | Tornei programmati e Regia (versione 3.0): backup `~/SupremeBlader-backup/2026-12-14_pre-regia_*`, migrazioni `20261217000000` e `20261217000001`, funzioni `gioca`, `torneo`, `regia` (le ultime due con `--no-verify-jwt`: controllano da sole chi chiama), poi il sito. Una tantum, a mano: indirizzo della funzione in `sveglia.url` e proprietario in `amministratori` | righe invariate; 0 permessi ad `anon`; funzioni senza login → 401, sveglia senza segreto → 403; primo giro della sveglia senza errori; sito 2.9 provato in locale col database nuovo |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
@@ -71,3 +72,8 @@ Annullamento del punto "partite decise dal server": la parte B si toglie con una
 nuova che fa `drop trigger` di `duels_guardia`, `matches_guardia`, `tournament_players_guardia`,
 `tournaments_guardia` (solo dopo aver rimesso un sito che non usa `gioca`). Il sito si
 annulla con `git revert cd3c382`. Il backup dei dati è nella cartella indicata sopra.
+
+Annullamento di "tornei programmati e Regia": il sito si annulla con `git revert` del commit di
+unione (il sito 2.9 funziona con questo database); la sveglia si ferma con
+`select cron.unschedule('tornei')`. Le tabelle nuove possono restare: senza il sito non fanno nulla.
+Il blocco di una persona o di una funzione si toglie anche a mano da `sospensioni` e `impostazioni`.

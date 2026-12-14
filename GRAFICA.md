@@ -125,6 +125,13 @@ Non toglierle da una delle due.
 - Dentro «Tornei in corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
   torneo, con lo stesso stile visivo; ogni sotto-tab ha la sua sala d'attesa/iscritti e le
   sue azioni.
+- Date, chiusura iscrizioni, club e tempo per turno si leggono con le stesse righe in invito, sala,
+  «Tornei in corso» e pagina del club (`tourneyInfoHtml`). Un solo modulo di creazione: dalla pagina
+  del club si apre lo stesso, con il club già scelto.
+- Avvisi della Regia, sospensione e manutenzione: schede bianche in cima alla Home (`#regia-box`),
+  al massimo 3 avvisi, con «Ho letto».
+- `regia.html` (pannello del proprietario): stessi colori e caratteri del gioco, cinque voci in basso
+  (Oggi, Giocatori, Partite, Gioco, Avvisi), dettagli in un foglio dal basso, «Annulla» dopo ogni azione annullabile.
 - La creazione di un torneo non è una scheda: si apre dal pulsante **«+» in alto a destra**
   nella schermata Tornei, stesso stile del «+» dei Club.
 
