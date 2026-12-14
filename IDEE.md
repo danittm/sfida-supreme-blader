@@ -43,6 +43,9 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
 - 14/12/2026 · **Pezzi e combo più vincenti** · richiesta di Daniele. **Nel cantiere dal 14/12**. Home → Classifiche → «Pezzi e combo»: prime 3 combo,
   Lame, Ratchet e Punte per battle vinte negli ultimi 7 giorni, con la percentuale. Le skin contano come la loro Lama.
 
+- 14/12/2026 · **Età e comune: a che cosa servono** · Daniele: il comune per club e tornei su base locale, l'età per capire come sviluppare il gioco.
+  Oggi nessuna funzione li usa ancora. Proposta da decidere: tenere solo la **provincia** (basta per la zona) e solo la **fascia d'età**.
+
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
 
