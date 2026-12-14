@@ -21,7 +21,7 @@
   }
   function renderOverviewCard(bey, idx, ready){
     var complete = beyComplete(bey), st = complete ? beyStats(bey) : null, vis = st ? TYPE_VIS[st.dom] : null;
-    var name = complete ? comboGreekName(bey) : "Combo " + (idx + 1);
+    var name = complete ? comboNome(bey) : "Combo " + (idx + 1);
     var aperta = deckEdit.aperta === idx;
     var L = bey.lama ? partById("lame", bey.lama) : null, img = bey.lama ? lamaImgUrl(bey.lama) : "";
     var card = document.createElement("div");
@@ -45,7 +45,7 @@
     var kind = deckEdit.modifica || null;
     corpo.innerHTML = "<div class=\"cc-pezzi\">" + WIZ_KINDS.map(function(k){
       var id = bey[beyKeyOf(k)], p = id ? partById(k, id) : null;
-      return "<button type=\"button\" class=\"cc-pz" + (k === kind ? " sel" : "") + "\" data-k=\"" + k + "\" aria-expanded=\"" + (k === kind) + "\"><span class=\"cc-et\">" + PART_KIND_NAME[k] + "</span><span class=\"cc-pn" + (p ? "" : " miss") + "\">" + (p ? esc2(k === "ratchet" ? p.race || p.name : p.name) : "Scegli") + "</span></button>";
+      return "<button type=\"button\" class=\"cc-pz" + (k === kind ? " sel" : "") + "\" data-k=\"" + k + "\" aria-expanded=\"" + (k === kind) + "\"><span class=\"cc-et\">" + PART_KIND_NAME[k] + "</span><span class=\"cc-pn" + (p ? "" : " miss") + "\">" + (p ? esc2(p.name.replace("Orbita ", "")) : "Scegli") + "</span></button>";
     }).join("") + "</div>" + (kind ? "<div class=\"cc-riga\" role=\"group\" aria-label=\"" + PART_KIND_NAME[kind] + "\"></div><p class=\"cc-nota\" role=\"status\"></p>" : "") +
       tendenzaHtml(bey, st);
     corpo.querySelectorAll("[data-modo]").forEach(function(b){ b.addEventListener("click", function(){ modoProva = b.getAttribute("data-modo"); renderDeckBuilder(); }); });
@@ -63,7 +63,7 @@
       b.setAttribute("data-pezzo", kind + ":" + p.id); if (!pr) b.setAttribute("aria-pressed", sel);
       b.innerHTML = "<span class=\"cc-fig\"><span class=\"cc-art\">" + partLeadHtml(kind, p) + "</span>" + (sel ? "<span class=\"cc-ok\" aria-hidden=\"true\">✓</span>" : "") +
           (pr ? "<span class=\"cc-luc\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>" : "") + "</span>" +
-        "<span class=\"cc-n\">" + esc2(kind === "ratchet" ? p.race || p.name : p.name) + "</span>" +
+        "<span class=\"cc-n\">" + esc2(p.name.replace("Orbita ", "")) + "</span>" +
         (pr ? "<span class=\"cc-tipo\">" + (pr.punti ? pr.punti + " punti" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
       b.addEventListener("click", function(){
         if (sel) return;
@@ -78,7 +78,7 @@
         var altra = uso >= 0 ? deckEdit.deck[uso] : null;
         renderDeckBuilder();
         var r2 = document.querySelector(".cc-riga"); r2.scrollLeft = pos;
-        if (altra && mio) document.querySelector(".cc-nota").innerHTML = "Scambio fatto: <b>" + esc2(partById(kind, mio)[kind === "ratchet" ? "race" : "name"]) + "</b> ora è nella " + (uso + 1) + "ª combo.";
+        if (altra && mio) document.querySelector(".cc-nota").innerHTML = "Scambio fatto: <b>" + esc2(partById(kind, mio).name) + "</b> ora è nella " + (uso + 1) + "ª combo.";
         var f = document.querySelector("[data-pezzo=\"" + kind + ":" + p.id + "\"]"); if (f) f.focus({ preventScroll: true });
       });
       str.appendChild(b);

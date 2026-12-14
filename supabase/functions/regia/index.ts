@@ -6,6 +6,7 @@ import { applicaValori, computeDeckBattle, gamesOfPlayer, PARTS, PARTS_BASE, POT
 import { avvia, controllaDate, elimina, giro, invitaInBlocco, leggi, spostaDate } from "../_shared/tornei-server.ts";
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import { equilibrioPremio } from "../_shared/premi.js";
+import { NOMI } from "../_shared/nomi.js";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -91,7 +92,7 @@ async function dati() {
     impostazioni: Object.fromEntries(imp.map((i: R) => [i.chiave, i.acceso])),
     registro: registro.map((r: R) => ({ id: r.id, quando: r.quando, testo: r.testo, annullata: !!r.annullata_il, annullabile: !!r.annulla && !r.annullata_il })),
     bacheca: bacheca.map((b: R) => ({ ...b, per: undefined, quanti: b.per ? b.per.length : null })),
-    valori: { versione: valori?.versione ?? 0, valori: valori?.valori ?? {} }, pezzi: PARTS_BASE, premi, poteri: POTERI,
+    valori: { versione: valori?.versione ?? 0, valori: valori?.valori ?? {} }, pezzi: PARTS_BASE, nomi: NOMI, premi, poteri: POTERI,
     sveglia: { attiva: !!sveglia?.url, ultimo_giro: sveglia?.ultimo_giro ?? null, esito: sveglia?.esito ?? null },
   };
 }
@@ -133,9 +134,11 @@ function pulisciPremio(b: R): R {
   const immagine = b.immagine ? (/^(assets\/premio-[a-z0-9-]+|[a-z0-9-]+)\.jpg$/.test(String(b.immagine)) ? b.immagine : no("immagine non valida")) : null;
   const r: R = { tipo: b.tipo, kind, nome, immagine, stato: b.stato === "anteprima" ? "anteprima" : "bozza",
     punti: b.punti == null ? null : num(b.punti, 1, 100000, "I punti devono essere un numero intero da 1 in su."),
-    base: null, type: null, a: null, d: null, s: null, icona: null, potere: null };
+    base: null, type: null, a: null, d: null, s: null, icona: null, potere: null, peso: null, denti: null, altezza: null };
   if (skin) return { ...r, base: (PARTS_BASE as R).lame.some((p: R) => p.id === b.base) ? b.base : no("Scegli la Lama da cambiare.") };
   const v = "I valori vanno da 0 a 12.";
+  if (kind === "lame") r.peso = num(b.peso ?? 34, 28, 42, "Il peso va da 28 a 42 grammi.");
+  if (kind === "ratchet") { r.denti = b.denti == null ? null : num(b.denti, 1, 12, "I denti vanno da 1 a 12."); r.altezza = ["bassa", "media", "alta"].includes(b.altezza) ? b.altezza : "media"; }
   return { ...r, type: ["attacco", "difesa", "resistenza"].includes(b.type) ? b.type : no("Scegli il tipo."), a: num(b.a, 0, 12, v), d: num(b.d, 0, 12, v), s: num(b.s, 0, 12, v),
     icona: testo(b.icona, 8) || null, potere: b.potere ? (Object.hasOwn(POTERI, b.potere) ? b.potere : no("superpotere non valido")) : null };
 }
@@ -326,6 +329,8 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
   async premio_salva(b) {
     const r = pulisciPremio(b), id = b.id ? String(b.id) : null;
     const prima = id ? await q(admin.from("premi").select("*").eq("id", id).maybeSingle()) ?? no("premio non trovato", 404) : null;
+    const stesso = (n: unknown) => String(n).toLowerCase() === r.nome.toLowerCase();
+    if ((PARTS_BASE as R)[r.kind].some((p: R) => stesso(p.name)) || (await q(admin.from("premi").select("id, nome").eq("kind", r.kind))).some((p: R) => p.id !== id && stesso(p.nome))) no(`«${r.nome}» c'è già: scegli un altro nome.`);
     if (r.kind === "lame" && !r.immagine && !b.foto) no("Scegli un'immagine.");
     if (b.foto) r.immagine = await salvaFoto(b.foto);
     if (prima) await q(admin.from("premi").update(r).eq("id", id));

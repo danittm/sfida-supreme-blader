@@ -8,6 +8,8 @@ a 6 cifre (nessuna password), tabelle per profili, duelli, tornei, club, notific
 Tutto ciò che sta su Supabase è descritto nella cartella `supabase/` di questo repository:
 è la fonte di verità. Non modificare regole o tabelle dal pannello web di Supabase.
 
+Nomi di pezzi, skin e combo: seguono sempre la regola in [`NOMI.md`](NOMI.md).
+
 Grafica, layout e flussi visivi concordati: vedi [`GRAFICA.md`](GRAFICA.md). Va letto prima
 di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
 

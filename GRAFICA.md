@@ -34,12 +34,13 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - Gli stessi colori tornano nella ragnatela delle combo: lettere, valori e vertici colorati
   per natura (A rosso, D verde, S blu).
 - Nomi mostrati originali, id interni invariati:
-  - **Lame:** Supernova, Cometa, Meteora, Titano, Nebulosa, Pulsar
-  - **Ratchet:** 3-60·Xelion, 4-60·Krynn, 5-70·Vorath, 9-80·Zynth
+  - **Lame:** Supernova, Cometa, Meteora, Titano, Nebulosa, Luna
+  - **Ratchet:** Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9
+  - **Combo:** «[Punta] di [Lama]»; pezzi nuovi secondo `NOMI.md`
   - **Punte:** Fiamma, Fulmine, Aria, Acqua, Terra, Luce
 - La parola «Beyblade» non deve comparire nel gioco.
 - Asset da usare, mai reinventare:
-  - illustrazioni Lame in `assets/lama-*.jpg` (supernova, cometa, meteora, titano, nebulosa, pulsar);
+  - illustrazioni Lame in `assets/lama-*.jpg` (supernova, cometa, meteora, titano, nebulosa, pulsar — è la Luna);
   - 9 avatar in `assets/avatars/avatar-1.jpg … avatar-9.jpg`.
 - La scheda di una combo ha come copertina l'illustrazione della sua Lama, con anello
   luminoso nel colore dell'elemento della Punta e distintivo del Ratchet.
@@ -94,11 +95,11 @@ Non toglierle da una delle due.
 
 - Scelta definitiva di Daniele: **Proposta C «Modifica guidata»** (dai mockup A/B/C).
 - **Panoramica:** tre schede combo pulite in colonna. Ogni scheda mostra aura/tipo dominante,
-  nome greco della combinazione, badge, i tre pezzi, lo stato (completa / «Da sistemare») e
+  nome della combinazione, badge, i tre pezzi, lo stato (completa / «Da sistemare») e
   il pulsante «Modifica». Restano i pulsanti Salva, Combo casuali, Annulla.
 - **Modifica guidata a passi:** 1 Lama · 2 Ratchet · 3 Punta, con schede grandi in elenco
   verticale. Sui pezzi già occupati compare «In uso nella Combo N».
-- Durante la modifica, nome greco, tipo dominante e valori si ricalcolano in tempo reale.
+- Durante la modifica, nome, tipo dominante e valori si ricalcolano in tempo reale.
 - **Riepilogo finale** della combo prima del salvataggio: ragnatela colorata per natura,
   torte dei valori di fianco alla ragnatela, peso indicato solo con il simbolo del pesetto
   (niente riepilogo totali separato).
@@ -120,7 +121,7 @@ Non toglierle da una delle due.
   - **Difficile:** lanci precisi molto più spesso e tipo scelto per contrastare il giocatore.
 - Nelle schede «Contro il computer» e «Online contro un amico» c'è il riquadro
   **«Il tuo deck»**: frase «Giochi con il tuo deck: le 3 combo salvate in "Le mie combo"»,
-  elenco non interattivo delle 3 combo (nome greco e pezzi; «Da costruire» se il deck non è
+  elenco non interattivo delle 3 combo (nome e pezzi; «Da costruire» se il deck non è
   salvato) e collegamento attivo «Modifica il deck →».
 - Il collegamento al deck deve chiudere il giro: apre l'editor combo e, salvando o
   annullando, si rientra esattamente alla schermata e alla scheda di partenza, con l'elenco

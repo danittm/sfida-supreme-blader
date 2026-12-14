@@ -14,13 +14,13 @@ var PARTS = {
       { id:"hells",     name:"Meteora",   type:"attacco",    a:6, d:3, s:6, w:33, icon:"🌠" },
       { id:"mago",      name:"Nebulosa",  type:"resistenza", a:2, d:4, s:9, w:32, icon:"🌌" },
       { id:"cavaliere", name:"Titano",    type:"difesa",     a:3, d:9, s:3, w:36, icon:"🪐" },
-      { id:"unicorno",  name:"Pulsar",    type:"difesa",     a:5, d:6, s:4, w:34, icon:"💫" }
+      { id:"unicorno",  name:"Luna",      type:"difesa",     a:5, d:6, s:4, w:34, icon:"💫" }
     ],
     ratchet: [
-      { id:"3-60", name:"3-60", race:"Xelion", type:"resistenza", a:2, d:3, s:5, w:6, h:"basso", icon:"👽" },
-      { id:"4-60", name:"4-60", race:"Krynn",  type:"difesa",     a:1, d:5, s:4, w:6, h:"basso", icon:"🛸" },
-      { id:"5-70", name:"5-70", race:"Vorath", type:"attacco",    a:3, d:4, s:3, w:7, h:"medio", icon:"👾" },
-      { id:"9-80", name:"9-80", race:"Zynth",  type:"attacco",    a:5, d:3, s:2, w:7, h:"alto",  icon:"🤖" }
+      { id:"3-60", name:"Orbita Bassa 3", type:"resistenza", a:2, d:3, s:5, w:6, h:"basso", icon:"👽" },
+      { id:"4-60", name:"Orbita Bassa 4", type:"difesa",     a:1, d:5, s:4, w:6, h:"basso", icon:"🛸" },
+      { id:"5-70", name:"Orbita Media 5", type:"attacco",    a:3, d:4, s:3, w:7, h:"medio", icon:"👾" },
+      { id:"9-80", name:"Orbita Alta 9", type:"attacco",    a:5, d:3, s:2, w:7, h:"alto",  icon:"🤖" }
     ],
     punte: [
       { id:"flat",   name:"Fiamma",  type:"attacco",    a:8, d:1, s:3, w:2, icon:"🔥" },
@@ -53,8 +53,8 @@ function pezzoDaPremio(r){
       var b = partById("lame", r.base);
       return { id: r.id, name: r.nome, type: b.type, a: b.a, d: b.d, s: b.s, w: b.w, icon: b.icon, base: b.id, immagine: r.immagine };
     }
-    return { id: r.id, name: r.nome, type: r.type, a: r.a, d: r.d, s: r.s, w: { lame: 34, ratchet: 6, punte: 2 }[r.kind],
-      h: "medio", icon: r.icona || "✨", potere: r.potere || null, immagine: r.immagine };
+    return { id: r.id, name: r.nome, type: r.type, a: r.a, d: r.d, s: r.s, w: r.kind === "lame" ? r.peso || 34 : r.kind === "punte" ? 2 : r.altezza === "bassa" ? 6 : 7,
+      h: { bassa: "basso", alta: "alto" }[r.altezza] || "medio", icon: r.icona || "✨", potere: r.potere || null, immagine: r.immagine };
   }
 
 function caricaPezziExtra(righe){
@@ -75,10 +75,7 @@ function potereMod(bey, n, mie, sue, target){
     return Math.round(Math.max(-0.08, Math.min(0.08, m)) * 1000) / 1000;
   }
 
-function partDisplayName(kind, part){
-    if (kind === "ratchet" && part.race) return part.name + " · " + part.race;
-    return part.name;
-  }
+function partDisplayName(kind, part){ return part.name; }
 
 function beyStats(bey){
     var L = partById("lame", bey.lama), R = partById("ratchet", bey.ratchet), P = partById("punte", bey.punta);
@@ -89,7 +86,7 @@ function beyStats(bey){
     return {
       v: v, dom: dom, weight: L.w + R.w + P.w,
       coherent: (L.type === R.type && R.type === P.type),
-      name: L.name + " · " + R.name + " " + (R.race || "") + " · " + P.name,
+      name: L.name + " · " + R.name + " · " + P.name,
       lamaName: L.name,
       ratchetLabel: partDisplayName("ratchet", R),
       puntaName: P.name

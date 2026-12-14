@@ -28,17 +28,9 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   Daniele) con i tre valori e una frase: «Va decisamente verso l'Attacco», «Va verso la Stamina», «Equilibrata, un po' più
   verso la Difesa». **Confermata il 14/12**, da costruire dal 17. Bozza funzionante in `strumenti/bozze/combo.*`
   (da togliere quando è nel gioco).
-- 14/12/2026 · **Sistema dei nomi, proposto dalla Regia** · documento di Daniele, in attesa della sua conferma sui ritocchi.
-  Regole sue: Lama = stella, in scala di peso dentro la galassia del tipo (Attacco: Meteora, Cometa, Nova, Supernova, Pulsar,
-  Quasar · Difesa: Luna, Titano, Pianeta, Gigante, Colosso · Stamina: Nebulosa, Costellazione, Ammasso, Superammasso);
-  Ratchet = «Orbita denti-altezza», fino a 60 Bassa, 70 Media, da 80 Alta; Punta = elemento naturale (liberi: Ghiaccio,
-  Neve, Vento, Sabbia, Pioggia, Cenere, Cristallo, Ferro, Buio, Alba); combo = «Mondo [Punta] di [Lama]» al posto dei nomi
-  greci. Di oggi cambia solo la Lama Pulsar, che diventa Luna, e i Ratchet perdono i nomi alieni. Nomi in italiano, al
-  massimo due parole, mai di prodotti veri, mai ripetuti. Id, statistiche e combo salvate non cambiano.
-  In Regia: scelto che pezzo è, tipo e peso (o denti e altezza), il nome arriva già proposto e i doppioni sono rifiutati.
-  Ritocchi proposti: Difesa con Nettuno, Saturno, Giove; Ratchet «Orbita Bassa 3» invece delle sigle dei prodotti veri;
-  nelle schede «Fiamma di Supernova» senza «Mondo»; regola per le skin (nome della Lama + tema). «Atlante dei mondi»
-  (combo scoperte): dopo il lancio, aggiornamento del 2 febbraio.
+- 14/12/2026 · **Sistema dei nomi, proposto dalla Regia** · documento di Daniele, ritocchi confermati. **Fatto nel cantiere**:
+  regola in `NOMI.md`, migrazione `20261222000000_nomi.sql`, funzioni `regia` e `gioca` da ripubblicare con la 4.0B.
+  Da decidere: i simboli dei Ratchet sono ancora alieni e astronavi. «Atlante dei mondi»: aggiornamento del 2 febbraio.
 
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.

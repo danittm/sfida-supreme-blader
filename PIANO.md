@@ -30,6 +30,7 @@ in quale versione finisce. Non si realizza subito.
 5. «Sfida un amico su WhatsApp», anche per chi non è iscritto (`IDEE.md`, idea 2, fase 1).
 6. XP e Punti del mese spiegati: in Home, elenco delle partite con i punti, riepilogo a fine partita (`IDEE.md`).
 7. Combo: schede chiuse, pezzi in una riga, miniature da scorrere, premi chiusi in vista, barra a tre colori (`IDEE.md`).
+8. Sistema dei nomi, con la proposta automatica in Regia (`NOMI.md`): già nel cantiere.
 
 Dopo il lancio: classifiche per zona, albo d'oro, torneo della settimana, sfide tra club, risponditore, contenuti a pagamento.
 

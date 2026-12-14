@@ -127,7 +127,7 @@
     border-radius:999px; padding:5px 9px; white-space:nowrap;
   }
   .sb-type svg{ width:13px; height:13px; flex:0 0 13px; display:block; }
-  .sb-sub{ font-size:13px; color:var(--ink); font-weight:700; margin-top:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sb-sub{ font-size:13px; color:var(--ink); font-weight:700; margin-top:8px; line-height:1.25; }
   .sb-combo-parts{ font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .pips{ display:flex; gap:4px; margin-top:8px; flex-wrap:wrap; }
   .sb-player.right .pips{ justify-content:flex-end; }
@@ -809,7 +809,7 @@
   .spec-side.r .spec-namerow{ flex-direction:row-reverse; }
   .spec-namerow .spec-nm{ flex:1; min-width:0; }
 
-  /* ---------- Schede combo: copertina, nome greco, ragnatela ---------- */
+  /* ---------- Schede combo: copertina, nome, ragnatela ---------- */
   .combo-card{
     display:block; width:100%; text-align:left; cursor:pointer; color:var(--ink);
     background:var(--panel); border:0; border-radius:22px; padding:0 0 16px;
@@ -849,7 +849,7 @@
   }
   .combo-scroll::-webkit-scrollbar{ display:none; }
   .combo-scroll .combo-card{ flex:0 0 88%; max-width:350px; margin:0; scroll-snap-align:start; }
-  /* Nome greco: titolo principale dentro la banda colorata */
+  /* Nome: titolo principale dentro la banda colorata */
   .combo-cover{ height:104px; }
   .combo-cover .cc-greek{
     position:absolute; left:14px; right:64px; bottom:12px;
@@ -902,7 +902,7 @@
     max-width:52%; overflow:hidden; text-overflow:ellipsis;
   }
   .combo-cover.no-img .cc-art{ display:none; }
-  /* Miniatura tonda dell'illustrazione della Lama accanto al nome greco
+  /* Miniatura tonda dell'illustrazione della Lama accanto al nome
      nelle presentazioni piccole della combo. Se non si carica, onerror
      la rimuove e resta solo il nome, come prima. */
   .lama-thumb{
@@ -1234,7 +1234,7 @@
 
   /* ---------- Panoramica combo e modifica guidata (Proposta C) ----------
      PANORAMICA: le tre combo sono schede pulite in colonna —
-     copertina con l'aura della dominante, nome greco, distintivo,
+     copertina con l'aura della dominante, nome, distintivo,
      righe dei pezzi, stato e «Modifica». Niente pile, niente «+»,
      niente ragnatela o torte dentro la scheda.
      MODIFICA GUIDATA: schermata dedicata a una sola combo, a
@@ -1998,13 +1998,13 @@
           <div class="rules-content">
       <ol>
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
-        <li>Ogni combinazione esatta di Lama, Ratchet e Punta ha un <b>nome greco</b> tutto suo, scelto tra divinità, titani ed eroi: la stessa combinazione ha sempre lo stesso nome, per tutti i giocatori, e la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
+        <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Attacco</b>, <b>Difesa</b> o <b>Stamina</b> — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il finish e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b>. Oltre, nella zona rossa, la trottola sbanda.</li>
         <li>Tattica: inclinati dallo stesso lato dell'avversario = molti urti (bene l'Attacco); da lati opposti = pochi urti (bene la Resistenza); rovescio contro dritto = contrattacco (bene la Difesa). Effetto massimo ±5%; lo Xtreme Finish solo con lancio dritto.</li>
-        <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Pulsar), i <b>Ratchet</b> portano il codice e il nome di una razza aliena (3-60 · Xelion, 4-60 · Krynn, 5-70 · Vorath, 9-80 · Zynth), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
+        <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Luna), i <b>Ratchet</b> sono orbite, con l'altezza e il numero di denti (Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
       </ol>
       <table class="finish-table" aria-label="Punti dei finish">
         <tr><td>Spin Finish — l'avversario si ferma per primo</td><td>1 punto</td></tr>
@@ -3313,7 +3313,7 @@
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-deck" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-deck">
-        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e ogni combinazione ha un <b>nome greco</b> tutto suo. In alto vedi <b>la tua Lega</b>. Nella <b>panoramica</b> le tre combo sono schede semplici, una sotto l'altra: immagine con l'<b>aura del colore della dominante</b>, nome, righe dei pezzi e stato — <b>Pronta</b> o <b>Da sistemare</b>. Con <b>«Modifica»</b> si apre la modifica guidata di quella combo, un pezzo per passo: <b>1 Lama, 2 Ratchet, 3 Punta</b>, con in alto l'indicatore dei passi e in basso «Indietro» e «Avanti»; alla fine il <b>riepilogo</b> con ragnatela, torte e peso, da cui salvi il deck. Le Lame hanno nomi dello <b>spazio</b>, i Ratchet portano il nome di una <b>razza aliena</b> accanto al codice, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.</p>
+        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. In alto vedi <b>la tua Lega</b>. Nella <b>panoramica</b> le tre combo sono schede semplici, una sotto l'altra: immagine con l'<b>aura del colore della dominante</b>, nome, righe dei pezzi e stato — <b>Pronta</b> o <b>Da sistemare</b>. Con <b>«Modifica»</b> si apre la modifica guidata di quella combo, un pezzo per passo: <b>1 Lama, 2 Ratchet, 3 Punta</b>, con in alto l'indicatore dei passi e in basso «Indietro» e «Avanti»; alla fine il <b>riepilogo</b> con ragnatela, torte e peso, da cui salvi il deck. Le Lame hanno nomi dello <b>spazio</b>, i Ratchet sono <b>orbite</b>, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.</p>
       </div>
     </div>
     <div id="deck-lega"></div>
@@ -3491,8 +3491,8 @@
   var PART_TYPE_NAME = { attacco:"Attacco", difesa:"Difesa", resistenza:"Stamina" };
   /* Nomi mostrati originali a tema — gli id interni NON cambiano, così i
      deck/combo già salvati restano validi:
-     Lame = tema spazio, Ratchet = razze aliene (codice + nome razza),
-     Punte = elementi. Tipi, pesi e statistiche restano quelli di sempre. */
+     Lame = corpi celesti in scala di peso, Ratchet = orbite (altezza e
+     denti), Punte = elementi naturali. Regola completa in NOMI.md. Tipi, pesi e statistiche restano quelli di sempre. */
   var PARTS = {
     lame: [
       { id:"squalo",    name:"Supernova", type:"attacco",    a:9, d:2, s:3, w:35, icon:"💥" },
@@ -3500,13 +3500,13 @@
       { id:"hells",     name:"Meteora",   type:"attacco",    a:6, d:3, s:6, w:33, icon:"🌠" },
       { id:"mago",      name:"Nebulosa",  type:"resistenza", a:2, d:4, s:9, w:32, icon:"🌌" },
       { id:"cavaliere", name:"Titano",    type:"difesa",     a:3, d:9, s:3, w:36, icon:"🪐" },
-      { id:"unicorno",  name:"Pulsar",    type:"difesa",     a:5, d:6, s:4, w:34, icon:"💫" }
+      { id:"unicorno",  name:"Luna",      type:"difesa",     a:5, d:6, s:4, w:34, icon:"💫" }
     ],
     ratchet: [
-      { id:"3-60", name:"3-60", race:"Xelion", type:"resistenza", a:2, d:3, s:5, w:6, h:"basso", icon:"👽" },
-      { id:"4-60", name:"4-60", race:"Krynn",  type:"difesa",     a:1, d:5, s:4, w:6, h:"basso", icon:"🛸" },
-      { id:"5-70", name:"5-70", race:"Vorath", type:"attacco",    a:3, d:4, s:3, w:7, h:"medio", icon:"👾" },
-      { id:"9-80", name:"9-80", race:"Zynth",  type:"attacco",    a:5, d:3, s:2, w:7, h:"alto",  icon:"🤖" }
+      { id:"3-60", name:"Orbita Bassa 3", type:"resistenza", a:2, d:3, s:5, w:6, h:"basso", icon:"👽" },
+      { id:"4-60", name:"Orbita Bassa 4", type:"difesa",     a:1, d:5, s:4, w:6, h:"basso", icon:"🛸" },
+      { id:"5-70", name:"Orbita Media 5", type:"attacco",    a:3, d:4, s:3, w:7, h:"medio", icon:"👾" },
+      { id:"9-80", name:"Orbita Alta 9", type:"attacco",    a:5, d:3, s:2, w:7, h:"alto",  icon:"🤖" }
     ],
     punte: [
       { id:"flat",   name:"Fiamma",  type:"attacco",    a:8, d:1, s:3, w:2, icon:"🔥" },
@@ -3536,8 +3536,8 @@
       var b = partById("lame", r.base);
       return { id: r.id, name: r.nome, type: b.type, a: b.a, d: b.d, s: b.s, w: b.w, icon: b.icon, base: b.id, immagine: r.immagine };
     }
-    return { id: r.id, name: r.nome, type: r.type, a: r.a, d: r.d, s: r.s, w: { lame: 34, ratchet: 6, punte: 2 }[r.kind],
-      h: "medio", icon: r.icona || "✨", potere: r.potere || null, immagine: r.immagine };
+    return { id: r.id, name: r.nome, type: r.type, a: r.a, d: r.d, s: r.s, w: r.kind === "lame" ? r.peso || 34 : r.kind === "punte" ? 2 : r.altezza === "bassa" ? 6 : 7,
+      h: { bassa: "basso", alta: "alto" }[r.altezza] || "medio", icon: r.icona || "✨", potere: r.potere || null, immagine: r.immagine };
   }
   function caricaPezziExtra(righe){
     ["lame", "ratchet", "punte"].forEach(function(kind){
@@ -3564,11 +3564,8 @@
     });
     return Math.round(Math.max(-0.08, Math.min(0.08, m)) * 1000) / 1000;
   }
-  /* Nome mostrato di una parte: per i Ratchet «codice · razza» (es. 3-60 · Xelion). */
-  function partDisplayName(kind, part){
-    if (kind === "ratchet" && part.race) return part.name + " · " + part.race;
-    return part.name;
-  }
+  /* Nome mostrato di una parte. */
+  function partDisplayName(kind, part){ return part.name; }
   function beyStats(bey){
     var L = partById("lame", bey.lama), R = partById("ratchet", bey.ratchet), P = partById("punte", bey.punta);
     var v = { a: L.a + R.a + P.a, d: L.d + R.d + P.d, s: L.s + R.s + P.s };
@@ -3578,7 +3575,7 @@
     return {
       v: v, dom: dom, weight: L.w + R.w + P.w,
       coherent: (L.type === R.type && R.type === P.type),
-      name: L.name + " · " + R.name + " " + (R.race || "") + " · " + P.name,
+      name: L.name + " · " + R.name + " · " + P.name,
       lamaName: L.name,
       ratchetLabel: partDisplayName("ratchet", R),
       puntaName: P.name
@@ -3628,7 +3625,7 @@
     return ELEMENT_COLORS[puntaId] || "#ffffff";
   }
   /* Miniatura tonda dell'illustrazione della Lama di una combo, da
-     mostrare accanto al nome greco nelle presentazioni piccole. */
+     mostrare accanto al nome nelle presentazioni piccole. */
   function lamaThumbHtml(bey, small){
     if (!bey || !bey.lama) return "";
     var u = lamaImgUrl(bey.lama);
@@ -3636,49 +3633,16 @@
     return "<img class=\"lama-thumb" + (small ? " sm" : "") + "\" src=\"" + u + "\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">";
   }
   /* ================================================================
-     NOMI GRECI DELLE COMBO
-     Ogni combinazione esatta Lama+Ratchet+Punta (6×4×6 = 144) ha un
-     nome univoco della mitologia greca, assegnato in modo
-     deterministico dalla terna di parti: stessa terna = stesso nome,
-     sempre e per tutti i giocatori. L'indice è
-     (indice Lama × 4 + indice Ratchet) × 6 + indice Punta, calcolato
-     sull'ordine del catalogo qui sopra, che non cambia mai.
+     NOMI (regola completa in NOMI.md)
+     Il nome di una combo non si scrive mai a mano: nasce dai pezzi,
+     «[Punta] di [Lama]». Vale anche per i pezzi nuovi; con una skin
+     si usa il nome della sua Lama.
      ================================================================ */
-  var GREEK_NAMES = [
-    "Zeus","Era","Poseidone","Ade","Atena","Apollo","Artemide","Ares",
-    "Afrodite","Efesto","Ermes","Demetra","Dioniso","Persefone","Estia","Crono",
-    "Rea","Oceano","Teti","Iperione","Teia","Ceo","Febe","Crio",
-    "Euribia","Mnemosine","Temi","Giapeto","Atlante","Prometeo","Epimeteo","Gaia",
-    "Urano","Ponto","Tartaro","Erebo","Notte","Etere","Emera","Ananke",
-    "Fanes","Eurinome","Achille","Ettore","Odisseo","Enea","Perseo","Eracle",
-    "Teseo","Giasone","Orfeo","Bellerofonte","Atalanta","Ippolita","Pentesilea","Andromeda",
-    "Arianna","Medea","Cassandra","Penelope","Telemaco","Patroclo","Aiace","Diomede",
-    "Nestore","Menelao","Agamennone","Elena","Paride","Sarpedonte","Memnone","Glauco",
-    "Deifobo","Ecuba","Priamo","Anchise","Creusa","Nike","Iris","Ebe",
-    "Thanatos","Ipno","Morfeo","Nemesi","Tyche","Eros","Caronte","Minosse",
-    "Radamanto","Eaco","Tiresia","Laocoonte","Selene","Eos","Elio","Borea",
-    "Zefiro","Noto","Euro","Calliope","Clio","Erato","Euterpe",
-    "Melpomene","Polimnia","Tersicore","Urania","Aglaia","Eufrosine","Cloto","Lachesi",
-    "Atropo","Aletto","Tisifone","Megera","Dafne","Eco","Calipso","Circe",
-    "Aretusa","Galatea","Anfitrite","Nereo","Proteo","Tritone","Acheloo","Alfeo",
-    "Scamandro","Edipo","Antigone","Ismene","Creonte","Meleagro","Castore","Polluce",
-    "Peleo","Telamone","Linceo","Zete","Calaide","Admeto","Deucalione","Pirra",
-    "Endimione"
-  ];
-  function partIndexOf(kind, id){
-    var arr = PARTS[kind];
-    for (var i=0;i<arr.length;i++) if (arr[i].id === id) return i;
-    return 0;
-  }
-  function comboGreekName(bey){
+  function comboNome(bey){
     if (!bey) return "Combo";
-    // Con un pezzo nuovo la combo prende il suo nome; con una skin resta quello della Lama
-    var L = partById("lame", bey.lama), R = partById("ratchet", bey.ratchet), P = partById("punte", bey.punta);
-    if (L.base) return comboGreekName({ lama: L.base, ratchet: bey.ratchet, punta: bey.punta });
-    var nuovo = [["lame", L], ["ratchet", R], ["punte", P]].filter(function(k){ return PARTS_EXTRA[k[0]].indexOf(k[1]) >= 0; })[0];
-    if (nuovo) return nuovo[1].name;
-    var li = partIndexOf("lame", bey.lama), ri = partIndexOf("ratchet", bey.ratchet), pi = partIndexOf("punte", bey.punta);
-    return GREEK_NAMES[(li * 4 + ri) * 6 + pi] || "Combo";
+    var L = partById("lame", bey.lama), P = partById("punte", bey.punta);
+    if (L.base) L = partById("lame", L.base);
+    return P.name + " di " + L.name;
   }
   /* Colori per tipo dominante: copertina delle schede combo e ragnatela. */
   var TYPE_VIS = {
@@ -3983,7 +3947,7 @@
      cambiarla. La scelta viaggia dentro il dato del deck.
      PANORAMICA: sotto la Lega, le tre combo sono tre schede pulite
      in colonna, una sotto l'altra — immagine della Lama con l'aura
-     nel colore della dominante, nome greco, distintivo della
+     nel colore della dominante, nome, distintivo della
      dominante, le tre righe dei pezzi (Lama · Ratchet · Punta),
      stato «Pronta» o «Da sistemare» e pulsante «Modifica». Niente
      altro nella scheda.
@@ -3998,17 +3962,17 @@
      resta possibile, si sposta qui e l'altra combo resta «Da
      sistemare», come da regole di sempre.
      RIEPILOGO: dopo il Passo 3, «Avanti» porta al riepilogo della
-     combo — immagine, nome greco aggiornato, ragnatela A/D/S con
+     combo — immagine, nome aggiornato, ragnatela A/D/S con
      lettere e valori nel colore di ciascuna natura, le tre righe
      dei pezzi con le loro torte, il peso totale col simbolo del
      pesetto e il distintivo della dominante risultante — con
      «Salva» (salva tutto il deck, salvataggio libero come sempre)
      e «Indietro» per ritoccare i passi.
-     Durante i passi, nome greco, dominante, ragnatela e torte si
+     Durante i passi, nome, dominante, ragnatela e torte si
      ricalcolano a ogni scelta: le modifiche sono vive nella copia
      di lavoro del deck, come nell'editor precedente; «Annulla»
      dalla panoramica le scarta tutte, «Salva le combo» le salva. */
-  var DECK_HINT_DEFAULT = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e ogni combinazione ha un <b>nome greco</b> tutto suo. In alto vedi <b>la tua Lega</b>. Nella <b>panoramica</b> le tre combo sono schede semplici, una sotto l'altra: immagine con l'<b>aura del colore della dominante</b>, nome, righe dei pezzi e stato — <b>Pronta</b> o <b>Da sistemare</b>. Con <b>«Modifica»</b> si apre la modifica guidata di quella combo, un pezzo per passo: <b>1 Lama, 2 Ratchet, 3 Punta</b>, con in alto l'indicatore dei passi e in basso «Indietro» e «Avanti»; alla fine il <b>riepilogo</b> con ragnatela, torte e peso, da cui salvi il deck. Le Lame hanno nomi dello <b>spazio</b>, i Ratchet portano il nome di una <b>razza aliena</b> accanto al codice, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.";
+  var DECK_HINT_DEFAULT = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. In alto vedi <b>la tua Lega</b>. Nella <b>panoramica</b> le tre combo sono schede semplici, una sotto l'altra: immagine con l'<b>aura del colore della dominante</b>, nome, righe dei pezzi e stato — <b>Pronta</b> o <b>Da sistemare</b>. Con <b>«Modifica»</b> si apre la modifica guidata di quella combo, un pezzo per passo: <b>1 Lama, 2 Ratchet, 3 Punta</b>, con in alto l'indicatore dei passi e in basso «Indietro» e «Avanti»; alla fine il <b>riepilogo</b> con ragnatela, torte e peso, da cui salvi il deck. Le Lame hanno nomi dello <b>spazio</b>, i Ratchet sono <b>orbite</b>, le Punte hanno nomi degli <b>elementi</b>. Puoi scegliere anche una parte già usata in un'altra combo: la parte si sposta qui e l'altra combo resta <b>da sistemare</b>. Puoi salvare in qualsiasi momento, anche con una combo da sistemare: il deck deve essere completo e senza parti ripetute solo per giocare, e il controllo si fa quando la partita sta per iniziare.";
   var deckEdit = null; // { deck, lega, view, wizIdx, wizStep, titleText, legaNav, onSave, onCancel }
   function openDeckBuilder(opts){
     var startDeck = unwrapDeck(opts.deck);
@@ -4193,13 +4157,13 @@
       "</div>";
   }
   /* Scheda di una combo nella PANORAMICA: pulita e leggibile —
-     copertina con aura, nome greco, distintivo della dominante,
+     copertina con aura, nome, distintivo della dominante,
      le tre righe dei pezzi, stato «Pronta» o «Da sistemare» e
      pulsante «Modifica». Niente altro. */
   function renderOverviewCard(bey, idx, ready){
     var complete = beyComplete(bey);
     var st = complete ? beyStats(bey) : null;
-    var name = complete ? comboGreekName(bey) : "Combo " + (idx + 1);
+    var name = complete ? comboNome(bey) : "Combo " + (idx + 1);
     function partRow(label, part, kind){
       return "<div class=\"ov-part\"><span class=\"ov-part-kind\">" + label + "</span>" +
         (part ? "<span class=\"ov-part-name\">" + esc2(partDisplayName(kind, part)) + "</span>"
@@ -4233,7 +4197,7 @@
     return card;
   }
   /* Striscia viva in cima alla modifica guidata: miniatura della
-     Lama con l'aura della dominante, nome greco e valori A/D/S —
+     Lama con l'aura della dominante, nome e valori A/D/S —
      si ricalcola a ogni scelta, così si vede subito come cambia
      la combo mentre si scelgono i pezzi. */
   function wizLiveStrip(bey, idx){
@@ -4251,7 +4215,7 @@
         (coverImg ? "<img class=\"wiz-live-img\" src=\"" + coverImg + "\" alt=\"\" onerror=\"this.remove()\">" : "") +
       "</span>" +
       "<span class=\"wiz-live-main\">" +
-        "<span class=\"wiz-live-name\">" + esc2(complete ? comboGreekName(bey) : "Combo " + (idx + 1)) + "</span>" +
+        "<span class=\"wiz-live-name\">" + esc2(complete ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
         (complete
           ? "<span class=\"wiz-live-vals\"><span class=\"va\">A " + st.v.a + "</span> · <span class=\"vd\">D " + st.v.d + "</span> · <span class=\"vs\">S " + st.v.s + "</span></span>"
           : "<span class=\"wiz-live-miss\">Manca: " + esc2(beyMissing(bey).join(", ")) + "</span>") +
@@ -4293,7 +4257,7 @@
     var head = document.createElement("div");
     head.className = "wiz-kind-head";
     head.innerHTML = "<span class=\"wiz-kind-title\">Passo " + (deckEdit.wizStep + 1) + " di 3 · " + PART_KIND_NAME[kind] + "</span>" +
-      "<span class=\"wiz-kind-sub\">" + (kind === "lame" ? "tema spazio" : (kind === "ratchet" ? "razze aliene" : "elementi")) + "</span>";
+      "<span class=\"wiz-kind-sub\">" + (kind === "lame" ? "tema spazio" : (kind === "ratchet" ? "orbite" : "elementi")) + "</span>";
     box.appendChild(head);
     var list = document.createElement("div");
     list.className = "wiz-list";
@@ -4346,7 +4310,7 @@
     return box;
   }
   /* Riepilogo della modifica guidata, dopo il Passo 3: immagine,
-     nome greco aggiornato, distintivo della dominante risultante,
+     nome aggiornato, distintivo della dominante risultante,
      ragnatela e righe dei pezzi con le torte, peso totale col
      simbolo del pesetto. Da qui «Salva» salva tutto il deck e
      «Indietro» torna ai passi per ritoccare. */
@@ -4365,7 +4329,7 @@
     card.innerHTML =
       comboCoverHtml(bey) +
       "<div class=\"ov-head\">" +
-        "<span class=\"ov-name\">" + esc2(complete ? comboGreekName(bey) : "Combo " + (idx + 1)) + "</span>" +
+        "<span class=\"ov-name\">" + esc2(complete ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
         (complete ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>"
                   : "<span class=\"ov-state fix\">Da sistemare</span>") +
       "</div>";
@@ -4542,7 +4506,7 @@
       b.type = "button";
       b.className = "order-btn" + (pos >= 0 ? " picked" : "");
       b.innerHTML = "<span class=\"ord-num\">" + (pos >= 0 ? (pos + 1) : "·") + "</span>" +
-        "<span>" + lamaThumbHtml(bey, true) + "<span class=\"ord-name\">" + esc2(comboGreekName(bey)) + "</span>" +
+        "<span>" + lamaThumbHtml(bey, true) + "<span class=\"ord-name\">" + esc2(comboNome(bey)) + "</span>" +
         "<span class=\"ord-sub\" style=\"display:block\">" + esc2(st.name) + " · Tipo " + PART_TYPE_NAME[st.dom] + " · A" + st.v.a + " D" + st.v.d + " S" + st.v.s + " · " + st.weight + "g</span></span>";
       b.addEventListener("click", function(){
         var p = orderEdit.picks.indexOf(idx);
@@ -4958,7 +4922,7 @@
         var b = (deck && deck.length === 3) ? deck[i] : null;
         if (b && beyComplete(b)){
           var st = beyStats(b);
-          html += "<li><span class=\"deck-combo-name\">" + esc(comboGreekName(b)) + "</span>" +
+          html += "<li><span class=\"deck-combo-name\">" + esc(comboNome(b)) + "</span>" +
             "<span class=\"deck-combo-parts\">" + esc(st.lamaName) + " · " + esc(st.ratchetLabel) + " · " + esc(st.puntaName) + "</span></li>";
         } else {
           html += "<li><span class=\"deck-combo-name\">Combo " + (i + 1) + "</span>" +
@@ -5275,13 +5239,13 @@
         if (p.username){ userEl.textContent = "@" + p.username; userEl.style.display = ""; }
         else userEl.style.display = "none";
       }
-      // Combo in campo: nome greco grande, parti sotto; prima della
+      // Combo in campo: nome grande, parti sotto; prima della
       // prima battle si usa la prima combo del deck.
       var bey = (match && match.beys && match.beys[s]) ? match.beys[s] : null;
       if (!bey && p.deck && !validateDeck(p.deck)) bey = p.deck[0];
       var bst = bey ? beyStats(bey) : null;
-      $("sb-sub-" + s).innerHTML = bey ? lamaThumbHtml(bey, true) + esc2(comboGreekName(bey)) : esc2(topLabel(p));
-      $("sb-parts-" + s).textContent = bst ? bst.name : "";
+      $("sb-sub-" + s).innerHTML = bey ? lamaThumbHtml(bey, true) + esc2(comboNome(bey)) : esc2(topLabel(p));
+      $("sb-parts-" + s).textContent = bst ? bst.ratchetLabel : "";
       // Distintivi: Lega (con il suo colore) e tipo della combo in campo.
       var badges = "";
       if (lega) badges += "<span class=\"sb-lega " + lega + "\"><span class=\"sb-lega-dot\" aria-hidden=\"true\"></span>Lega " + PART_TYPE_NAME[lega] + "</span>";
@@ -5932,7 +5896,7 @@
   function startBattle(){
     match.beys = [currentBey(0), currentBey(1)];
     for (var s0=0;s0<2;s0++) sidePlayer(s0).type = beyStats(match.beys[s0]).dom;
-    animBeyNames = [comboGreekName(match.beys[0]), comboGreekName(match.beys[1])];
+    animBeyNames = [comboNome(match.beys[0]), comboNome(match.beys[1])];
     var result = computeBattle();
     match.lastResult = result;
 
@@ -5999,7 +5963,7 @@
         if (bst2.coherent) notes += " · coerente +8%";
         rows += "<tr" + (result.winnerSide === s ? " class=\"win-row\"" : "") + ">" +
           "<td>" + esc2(sidePlayer(s).name) + "</td>" +
-          "<td>" + lamaThumbHtml(match.beys[s], true) + esc2(comboGreekName(match.beys[s])) + " · " + bst2.name + notes + "</td>" +
+          "<td>" + lamaThumbHtml(match.beys[s], true) + esc2(comboNome(match.beys[s])) + " · " + bst2.name + notes + "</td>" +
           "<td>" + match.launches[s].pos + "%</td>" +
           "<td>" + result.totals[s] + "</td></tr>";
       }
@@ -6691,7 +6655,7 @@
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Partite vinte</span><span class=\"v\">" + agg.won + "</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Percentuale di vittorie</span><span class=\"v\">" + Math.round(100 * agg.won / agg.played) + "%</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Lega attuale</span><span class=\"v\">" + (lega ? PART_TYPE_NAME[lega] : "Nessuna") + "</span></div>";
-    riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Combo più usata</span><span class=\"v\">" + (bestKey ? lamaThumbHtml(comboBey[bestKey], true) + esc2(comboGreekName(comboBey[bestKey])) + " · " + bestN + " battle" : "—") + "</span></div>";
+    riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Combo più usata</span><span class=\"v\">" + (bestKey ? lamaThumbHtml(comboBey[bestKey], true) + esc2(comboNome(comboBey[bestKey])) + " · " + bestN + " battle" : "—") + "</span></div>";
     var html = statsSubFoldHtml("Riepilogo", riepilogo) +
       statsSubFoldHtml("Finish inflitti", statFinishBars(given)) +
       statsSubFoldHtml("Finish subiti", statFinishBars(taken));
@@ -9378,7 +9342,7 @@
     var t = premioTest, b = t.deck[t.i], st = beyStats(b), opz = function(v, testo, scelto){ return "<option value=\"" + esc(v) + "\"" + (scelto ? " selected" : "") + ">" + esc(testo) + "</option>"; };
     $("premio-combo").innerHTML = "<h3>La combo di prova</h3>" +
       "<label class=\"field-label\" for=\"premio-dove\">In quale combo lo metti</label><select class=\"duel-sel\" id=\"premio-dove\">" +
-        premioMieCombo().map(function(c, n){ return opz(n, "Combo " + (n + 1) + " · " + comboGreekName(c), n === t.i); }).join("") + "</select>" +
+        premioMieCombo().map(function(c, n){ return opz(n, "Combo " + (n + 1) + " · " + comboNome(c), n === t.i); }).join("") + "</select>" +
       PREMIO_CAMPI.map(function(k){
         if (k[0] === r.kind) return "<p class=\"premio-fisso\"><span>" + PART_KIND_NAME[k[0]] + "</span><b>" + esc(r.nome) + "</b></p>";
         return "<label class=\"field-label\" for=\"premio-" + k[1] + "\">" + PART_KIND_NAME[k[0]] + "</label><select class=\"duel-sel\" id=\"premio-" + k[1] + "\" data-kind=\"" + k[0] + "\" data-campo=\"" + k[1] + "\">" +
@@ -11182,7 +11146,7 @@
       launches: { 0: battle.launch_a, 1: battle.launch_b },
       stats: { xtreme: 0, perfect: [0,0] }, lastResult: null, onEnd: null
     };
-    animBeyNames = [comboGreekName(beys[0]), comboGreekName(beys[1])];
+    animBeyNames = [comboNome(beys[0]), comboNome(beys[1])];
     var result = {
       totals: battle.totals,
       pA: battle.totals ? battle.totals[0] : null, pB: battle.totals ? battle.totals[1] : null,
@@ -11245,7 +11209,7 @@
           if (bst4.coherent) notes += " · coerente +8%";
           rows += "<tr" + (result.winnerSide === s2 ? " class=\"win-row\"" : "") + ">" +
             "<td>" + esc(sidePlayer(s2).name) + "</td>" +
-            "<td>" + lamaThumbHtml(match.beys[s2], true) + esc(comboGreekName(match.beys[s2])) + " · " + bst4.name + notes + "</td>" +
+            "<td>" + lamaThumbHtml(match.beys[s2], true) + esc(comboNome(match.beys[s2])) + " · " + bst4.name + notes + "</td>" +
             "<td>" + match.launches[s2].pos + "%</td>" +
             "<td>" + result.totals[s2] + "</td></tr>";
         }
@@ -11309,7 +11273,7 @@
         var wName = b.winner === null ? "Pareggio" :
           (b.winner === sbUser.id ? "Vinta da te" : "Vinta da " + (oppRow ? oppRow.display_name : "avversario"));
         var hb = battleBeysOf(b);
-        hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb[0], true) + esc(comboGreekName(hb[0])) + " vs " + lamaThumbHtml(hb[1], true) + esc(comboGreekName(hb[1])) + "</span>" +
+        hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb[0], true) + esc(comboNome(hb[0])) + " vs " + lamaThumbHtml(hb[1], true) + esc(comboNome(hb[1])) + "</span>" +
           "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(b.finish.name) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
       });
       hist.innerHTML = hh;
@@ -11431,7 +11395,7 @@
     var html = "";
     if (opMove) html += "<div class=\"format-info\">L'avversario ha già lanciato la sua combo! Il suo lancio resta segreto finché non lanci anche tu.</div>";
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
-      "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboGreekName(myBeyNow)) + " · " + esc(myBeySt.name) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
+      "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboNome(myBeyNow)) + " · " + esc(myBeySt.name) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
       "<p class=\"hint\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-onl-pronti\" type=\"button\">Lancia la combo</button></div>";
@@ -11551,7 +11515,7 @@
         b.type = "button";
         b.className = "order-btn" + (pos >= 0 ? " picked" : "");
         b.innerHTML = "<span class=\"ord-num\">" + (pos >= 0 ? (pos + 1) : "·") + "</span>" +
-          "<span>" + lamaThumbHtml(bey, true) + "<span class=\"ord-name\">" + esc(comboGreekName(bey)) + "</span>" +
+          "<span>" + lamaThumbHtml(bey, true) + "<span class=\"ord-name\">" + esc(comboNome(bey)) + "</span>" +
           "<span class=\"ord-sub\" style=\"display:block\">" + esc(st.name) + " · Tipo " + PART_TYPE_NAME[st.dom] + " · A" + st.v.a + " D" + st.v.d + " S" + st.v.s + " · " + st.weight + "g</span></span>";
         b.addEventListener("click", function(){
           var p = picks.indexOf(idx);
@@ -11587,7 +11551,7 @@
   function deckLabelShort(deck){
     deck = unwrapDeck(deck);
     if (!deck || validateDeck(deck)) return "combo da impostare";
-    return deck.map(function(b){ return comboGreekName(b); }).join(" · ");
+    return deck.map(function(b){ return comboNome(b); }).join(" · ");
   }
 
   async function openDuels(){
@@ -11927,7 +11891,7 @@
       launches: { 0: battle.launch_a, 1: battle.launch_b },
       stats: { xtreme: 0, perfect: [0,0] }, lastResult: null, onEnd: null
     };
-    animBeyNames = [comboGreekName(battle.bey_a), comboGreekName(battle.bey_b)];
+    animBeyNames = [comboNome(battle.bey_a), comboNome(battle.bey_b)];
     var result = {
       totals: battle.totals,
       pA: battle.totals ? battle.totals[0] : null, pB: battle.totals ? battle.totals[1] : null,
@@ -11990,7 +11954,7 @@
           if (bst4.coherent) notes += " · coerente +8%";
           rows += "<tr" + (result.winnerSide === s2 ? " class=\"win-row\"" : "") + ">" +
             "<td>" + esc(sidePlayer(s2).name) + "</td>" +
-            "<td>" + lamaThumbHtml(match.beys[s2], true) + esc(comboGreekName(match.beys[s2])) + " · " + bst4.name + notes + "</td>" +
+            "<td>" + lamaThumbHtml(match.beys[s2], true) + esc(comboNome(match.beys[s2])) + " · " + bst4.name + notes + "</td>" +
             "<td>" + match.launches[s2].pos + "%</td>" +
             "<td>" + result.totals[s2] + "</td></tr>";
         }
@@ -12063,7 +12027,7 @@
         var wName = b.winner === null ? "Pareggio" :
           (b.winner === sbUser.id ? "Vinta da te" : "Vinta da " + opp.name);
         var hb2 = battleBeysOf(b);
-        hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb2[0], true) + esc(comboGreekName(hb2[0])) + " vs " + lamaThumbHtml(hb2[1], true) + esc(comboGreekName(hb2[1])) + "</span>" +
+        hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb2[0], true) + esc(comboNome(hb2[0])) + " vs " + lamaThumbHtml(hb2[1], true) + esc(comboNome(hb2[1])) + "</span>" +
           "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(b.finish.name) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
       });
       hist.innerHTML = hh;
@@ -12226,7 +12190,7 @@
     var html = "";
     if (opMove) html += "<div class=\"format-info\">L'avversario ha già lanciato la sua combo! Il suo lancio resta segreto finché non lanci anche tu.</div>";
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
-      "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboGreekName(dBeyNow)) + " · " + esc(dBeySt.name) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
+      "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboNome(dBeyNow)) + " · " + esc(dBeySt.name) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
       "<p class=\"hint\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-duel-pronti\" type=\"button\">Lancia la combo</button></div>";
