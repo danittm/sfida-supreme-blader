@@ -57,7 +57,7 @@ Ordine: backup → migrazioni `20261222000000_nomi`, `20261222000001_premi_veri`
 (il sito vecchio li usa: prima verificare il nuovo; tenerla fuori dalla cartella durante il primo `db push`). Fino alla `…03` il sito vecchio funziona con il database nuovo; dopo la `…04` il suo Profilo no.
 Annullamento: sito con `git revert`, funzioni dal commit precedente; le tabelle nuove possono restare. Se Daniele scarta
 qualcosa, toglierlo dal cantiere prima di unire.
-`privacy.html` è una **bozza**: non va online con parti in giallo (`grep 'class="da"' privacy.html` deve essere vuoto). Quando è
+`vetrina.html` è una **bozza**: non va online finché i nomi non sono confermati. `privacy.html` è una **bozza**: non va online con parti in giallo (`grep 'class="da"' privacy.html` deve essere vuoto). Quando è
 definitiva, collegarla con un semplice link da iscrizione, Profilo, Wiki e guida, senza caselle da accettare.
 
 ## Pubblicazioni successive

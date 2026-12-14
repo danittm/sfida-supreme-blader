@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<!-- BOZZA: nomi «SB Universe», «Custodi» e «Orbita» proposti a Daniele, non ancora confermati. Non pubblicare prima. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060F">
+<title>SB Universe: le stelle si accendono giocando</title>
+<meta name="description" content="Costruisci la tua trottola, sfida gli amici e riaccendi le stelle. Gratis, dal telefono.">
+<style>
+  :root{ --notte:#05060F; --blu:#0C1230; --testo:#F3F1EA; --piano:#A9AFCB; --oro:#FFC247; --att:#FF6257; --dif:#4BD37B; --sta:#5AA9FF; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--notte); color:var(--testo); font:18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+  img{ display:block; max-width:100%; }
+  .w{ width:min(1080px, 100% - 44px); margin:0 auto; }
+  h1,h2,h3{ line-height:1.06; letter-spacing:-.03em; font-weight:850; text-wrap:balance; }
+  h2{ font-size:clamp(34px, 7vw, 60px); }
+  h3{ font-size:24px; letter-spacing:-.015em; }
+  p{ text-wrap:pretty; } .piano{ color:var(--piano); }
+  a:focus-visible{ outline:3px solid var(--oro); outline-offset:4px; border-radius:14px; }
+  .gioca{ display:inline-flex; align-items:center; justify-content:center; min-height:58px; padding:0 34px; border-radius:999px; background:var(--oro); color:#1B1200; font-weight:800; font-size:19px; text-decoration:none; }
+  .gioca:active{ transform:scale(.98); }
+
+  /* Cielo: poche stelle in alto, sempre di più scendendo (la storia: si riaccendono) */
+  .cielo{ position:relative; isolation:isolate; }
+  .cielo::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background-image:radial-gradient(1.6px 1.6px at 20% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 70% 60%, #cfd8ff, transparent), radial-gradient(2px 2px at 45% 85%, #ffe2a6, transparent), radial-gradient(1.1px 1.1px at 88% 18%, #fff, transparent);
+    background-size:310px 310px, 230px 230px, 420px 420px, 190px 190px; opacity:var(--stelle, .35); }
+  .cielo.piu::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background-image:radial-gradient(2.4px 2.4px at 15% 20%, #ffd98a, transparent), radial-gradient(1.8px 1.8px at 62% 38%, #fff, transparent), radial-gradient(3px 3px at 82% 78%, #fff3d6, transparent), radial-gradient(1.5px 1.5px at 35% 66%, #bcd0ff, transparent);
+    background-size:170px 170px, 130px 130px, 290px 290px, 97px 97px; opacity:calc((var(--stelle) - .4) * 1.5); }
+
+  .apri{ min-height:100svh; display:grid; align-content:end; padding:28px 0 54px; overflow:hidden; background:radial-gradient(90% 60% at 50% 22%, #1A2358 0%, transparent 70%); }
+  .marchio{ position:absolute; top:22px; left:0; right:0; text-align:center; font-weight:850; letter-spacing:-.02em; font-size:20px; }
+  .astro{ position:absolute; z-index:-1; top:64px; left:50%; width:min(112vw, 660px); aspect-ratio:1; translate:-50% 0; border-radius:50%; overflow:hidden; -webkit-mask:radial-gradient(circle, #000 52%, transparent 70%); mask:radial-gradient(circle, #000 52%, transparent 70%); }
+  .astro img{ width:100%; height:100%; animation:gira 26s linear infinite; }
+  @keyframes gira{ to{ transform:rotate(360deg); } }
+  .apri .w{ position:relative; text-align:center; padding-top:min(88vw, 520px); }
+  .apri h1{ font-size:clamp(44px, 11vw, 92px); text-shadow:0 4px 40px var(--notte), 0 0 12px var(--notte); }
+  .apri p{ margin:16px auto 26px; max-width:33ch; font-size:20px; }
+  .sotto{ display:block; margin-top:14px; font-size:15px; color:var(--piano); }
+
+  .storia{ padding:110px 0 60px; }
+  .storia .w{ max-width:680px; display:grid; gap:68px; }
+  .storia p{ font-size:clamp(23px, 4.6vw, 31px); line-height:1.36; letter-spacing:-.012em; font-weight:550; }
+  .storia p.buio{ color:#767D9E; } .storia b{ color:var(--oro); font-weight:750; }
+
+  .parti{ padding:90px 0; background:linear-gradient(var(--notte), var(--blu) 30%, var(--notte)); }
+  .monta{ display:grid; gap:38px; margin-top:40px; align-items:center; }
+  .monta .tondo{ width:min(76vw, 400px); margin:0 auto; border-radius:50%; aspect-ratio:1; overflow:hidden; position:relative; }
+  .monta .tondo img{ width:100%; height:100%; object-fit:cover; }
+  dl{ display:grid; gap:26px; } dt{ font-weight:850; font-size:26px; letter-spacing:-.02em; } dd{ color:var(--piano); margin-top:4px; }
+  .nome{ margin-top:34px; padding-top:26px; border-top:1px solid #2A3260; font-size:21px; }
+
+  .leghe{ padding:90px 0; }
+  .lega{ display:grid; grid-template-columns:104px 1fr; gap:22px; align-items:center; padding:26px 0; border-top:1px solid #232A50; }
+  .lega img{ width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 3px var(--c), 0 0 34px -6px var(--c); }
+  .lega h3{ color:var(--c); margin-bottom:5px; }
+  .giro{ margin-top:26px; font-weight:700; }
+
+  .gioco{ padding:90px 0; }
+  .passi{ display:grid; gap:56px; margin-top:44px; list-style:none; }
+  .passi li{ display:grid; gap:20px; justify-items:center; text-align:center; }
+  .tel{ width:min(68vw, 270px); border-radius:34px; border:7px solid #1D2447; overflow:hidden; background:#000; aspect-ratio:1/2; }
+  .tel img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+  .passi p{ color:var(--piano); max-width:30ch; margin-top:8px; }
+
+  .altro{ padding:80px 0; } .altro ul{ list-style:none; margin-top:26px; } .altro li{ padding:18px 0; border-top:1px solid #232A50; } .altro li b{ display:block; font-size:21px; letter-spacing:-.015em; }
+  .altro li span{ color:var(--piano); }
+  .casa{ background:var(--testo); color:#12142A; border-radius:34px; padding:38px 26px; } .casa .piano{ color:#4C5170; } .casa h2{ font-size:clamp(30px, 6vw, 46px); }
+  .casa ul{ margin:20px 0 0 20px; } .casa li{ margin:9px 0; } .casa a{ color:#1C3FB5; font-weight:700; }
+  .metti{ display:grid; gap:30px; padding:90px 0; } .metti ol{ margin:12px 0 0 22px; color:var(--piano); } .metti li{ margin:7px 0; } .metti h2{ grid-column:1/-1; }
+  .fine{ text-align:center; padding:110px 0 80px; background:radial-gradient(70% 70% at 50% 100%, #3B2C0C, transparent); } .fine p{ margin:16px auto 28px; max-width:34ch; font-size:20px; }
+  footer{ text-align:center; padding:26px 22px 44px; font-size:15px; color:var(--piano); } footer a{ color:inherit; display:inline-block; padding:10px 8px; }
+  .bozza{ background:#FFD60A; color:#000; font-size:14px; font-weight:700; padding:7px 22px; }
+  @media (min-width:800px){
+    .apri .w{ text-align:left; padding-top:0; } .apri{ align-content:center; } .apri p{ margin-left:0; } .marchio{ text-align:left; left:max(22px, calc(50% - 540px)); }
+    .astro{ left:auto; right:-70px; top:50%; translate:0 -50%; width:min(58vw, 760px); } .apri h1{ max-width:8.5ch; }
+    .monta{ grid-template-columns:1fr 1fr; gap:70px; } .leghe .tre{ display:grid; grid-template-columns:repeat(3,1fr); gap:34px; } .lega{ grid-template-columns:1fr; align-content:start; } .lega img{ width:170px; height:170px; }
+    .passi{ grid-template-columns:repeat(3,1fr); } .casa{ padding:60px; } .metti{ grid-template-columns:1fr 1fr; }
+    .altro ul{ display:grid; grid-template-columns:1fr 1fr; gap:0 50px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .astro img{ animation:none; } html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="bozza">Bozza: nomi da confermare</div>
+
+<header class="apri cielo" style="--stelle:.3">
+  <div class="astro" aria-hidden="true"><img src="assets/lama-supernova.jpg" alt="" width="512" height="512"></div>
+  <div class="marchio">SB Universe</div>
+  <div class="w">
+    <h1>Le stelle si accendono giocando</h1>
+    <p>Costruisci la tua trottola, sfida gli amici e riporta la luce nell’universo.</p>
+    <a class="gioca" href="index.html">Gioca gratis</a>
+    <span class="sotto">Dal telefono o dal computer. Non si installa niente.</span>
+  </div>
+</header>
+
+<main>
+<section class="storia cielo" style="--stelle:.22" aria-label="La storia">
+  <div class="w">
+    <p class="buio">All’inizio l’universo era fermo. Nessuna luce, nessun suono, nessun movimento.</p>
+    <p>Poi qualcosa cominciò a <b>girare</b>. Girò così forte che si accese, e nacque la prima stella.</p>
+    <p>Da allora tutto ciò che vive gira: le lune attorno ai pianeti, le comete nel buio, le galassie intere.</p>
+    <p class="buio">Ma ora il <b>Grande Silenzio</b> è tornato. Dove passa, i mondi rallentano. E una stella che smette di girare si spegne.</p>
+    <p>Per fermarlo sono nati i <b>Custodi</b>. Chiudono la forza dei corpi celesti nelle loro trottole e si sfidano nell’Arena, perché da ogni scontro nasce una scintilla. E ogni scintilla può riaccendere una stella.</p>
+    <p>Nell’Arena nessuno combatte per distruggere. <b>Si combatte per fare luce.</b></p>
+  </div>
+</section>
+
+<section class="parti cielo" style="--stelle:.4">
+  <div class="w">
+    <h2>Dentro ogni trottola c’è un pezzo di cielo</h2>
+    <div class="monta">
+      <div class="tondo"><img src="assets/lama-titano.jpg" alt="La Lama Titano: un anello blu e oro attorno a un pianeta" width="512" height="512"></div>
+      <div>
+        <dl>
+          <div><dt>La Lama è il corpo celeste</dt><dd>Supernova, Cometa, Titano, Nebulosa… decide il carattere della trottola.</dd></div>
+          <div><dt>L’Orbita è la sua strada</dt><dd>Bassa, Media o Alta: cambia equilibrio e stabilità.</dd></div>
+          <div><dt>La Punta è l’elemento che la muove</dt><dd>Fiamma, Fulmine, Aria, Acqua, Terra o Luce.</dd></div>
+        </dl>
+        <p class="nome">Insieme fanno un nome da gridare: <b>Acqua di Titano</b>, <b>Fulmine di Supernova</b>, <b>Terra di Nebulosa</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="leghe cielo piu" style="--stelle:.5">
+  <div class="w">
+    <h2>Tre Leghe, tre modi di salvare le stelle</h2>
+    <p class="piano" style="margin:18px 0 30px;max-width:56ch">Un tempo si contendevano il cielo. Poi capirono che litigando lo spegnevano, e fecero un patto: niente guerre, solo sfide nell’Arena. Tu da che parte stai?</p>
+    <div class="tre">
+      <div class="lega" style="--c:var(--att)"><img src="assets/lama-supernova.jpg" alt="" width="170" height="170"><div><h3>Attacco</h3><p>Le stelle si riaccendono con un colpo solo. Veloci, coraggiosi, mai fermi.</p></div></div>
+      <div class="lega" style="--c:var(--dif)"><img src="assets/lama-titano.jpg" alt="" width="170" height="170"><div><h3>Difesa</h3><p>Una stella accesa va protetta. Pesanti, pazienti, impossibili da spostare.</p></div></div>
+      <div class="lega" style="--c:var(--sta)"><img src="assets/lama-nebulosa.jpg" alt="" width="170" height="170"><div><h3>Stamina</h3><p>Vince chi gira quando gli altri si fermano. Calmi, precisi, infiniti.</p></div></div>
+    </div>
+    <p class="giro">L’Attacco batte la Stamina, la Stamina batte la Difesa, la Difesa batte l’Attacco.</p>
+  </div>
+</section>
+
+<section class="gioco cielo piu" style="--stelle:.65">
+  <div class="w">
+    <h2>Come si gioca</h2>
+    <ol class="passi">
+      <li><div class="tel"><img src="assets/vetrina/combo.jpg" alt="La schermata con le tre trottole del giocatore"></div><div><h3>1. Costruisci 3 trottole</h3><p>Scegli i pezzi e trova la combinazione giusta. Nessun pezzo si può ripetere.</p></div></li>
+      <li><div class="tel"><img src="assets/vetrina/lancio.jpg" alt="L’anello del lancio con le sei frecce della tattica"></div><div><h3>2. Lancia al momento giusto</h3><p>Scegli la direzione in segreto, poi tocca quando l’anello è nel verde.</p></div></li>
+      <li><div class="tel"><img src="assets/vetrina/arena.jpg" alt="Due trottole si scontrano nell’arena con la telecronaca in diretta"></div><div><h3>3. Guarda lo scontro</h3><p>La telecronaca racconta ogni colpo. Vince chi arriva per primo a 4 punti.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="altro cielo piu" style="--stelle:.75">
+  <div class="w">
+    <h2>Con chi vuoi, quando vuoi</h2>
+    <ul>
+      <li><b>Sfide a distanza</b><span>Un turno tu, un turno il tuo amico. Non serve essere collegati insieme.</span></li>
+      <li><b>Invito su WhatsApp</b><span>Mandi un link e la sfida comincia, anche se il tuo amico non ha ancora il gioco.</span></li>
+      <li><b>Tornei e club</b><span>Crea il tuo, invita gli amici e scala la classifica.</span></li>
+      <li><b>Premi da sbloccare</b><span>Giocando online conquisti pezzi speciali che restano tuoi.</span></li>
+      <li><b>Contro il computer</b><span>Tre livelli di difficoltà, per allenarti senza account.</span></li>
+      <li><b>Sullo stesso telefono</b><span>In due sul divano, passandovi il telefono.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="w">
+  <div class="casa">
+    <h2>Per i genitori</h2>
+    <ul>
+      <li>È gratis: niente pubblicità e niente acquisti nel gioco.</li>
+      <li>Non c’è una chat: i giocatori non possono scriversi.</li>
+      <li>Per giocare online bastano un’email e un nome inventato. Sotto i 14 anni, create l’account insieme.</li>
+      <li>L’email non la vede nessun altro giocatore. Fascia d’età e provincia sono facoltative.</li>
+    </ul>
+    <p class="piano" style="margin-top:20px">Tutti i dettagli sono nella pagina <a href="privacy.html">Privacy</a>.</p>
+  </div>
+</section>
+
+<section class="metti w">
+  <h2>Mettilo tra le tue app</h2>
+  <div><h3>iPhone e iPad</h3><ol><li>Apri il gioco con Safari.</li><li>Tocca Condividi.</li><li>Scegli «Aggiungi alla schermata Home».</li></ol></div>
+  <div><h3>Android</h3><ol><li>Apri il gioco con Chrome.</li><li>Tocca il menu con i tre puntini.</li><li>Scegli «Aggiungi a schermata Home».</li></ol></div>
+</section>
+
+<section class="fine cielo piu" style="--stelle:1">
+  <div class="w">
+    <h2>C’è una stella che aspetta te</h2>
+    <p>La prima partita dura pochi minuti.</p>
+    <a class="gioca" href="index.html">Gioca gratis</a>
+  </div>
+</section>
+</main>
+
+<footer><a href="inizia.html">Guida veloce</a> <a href="wiki.html">Wiki</a> <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>
