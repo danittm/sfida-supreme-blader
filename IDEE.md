@@ -48,7 +48,8 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   i club oggi non si possono cercare (si entra su invito): «club e tornei della mia zona» va progettato.
 - 14/12/2026 · **Vetrina del gioco e dominio** · Daniele: pagina pubblica con storia, schermate e accesso al gioco; storia da studiare insieme. Dominio `sbuniverse.it` da collegare a GitHub Pages.
   **Storia scelta da Daniele il 14/12:** le stelle si accendono giocando (il Grande Silenzio spegne le stelle, gli scontri nell'Arena le riaccendono),
-  con le tre Leghe legate dal patto «niente guerre, solo sfide». **Bozza in `vetrina.html`**, schermate in `assets/vetrina/`.
+  con le tre Leghe legate dal patto «niente guerre, solo sfide». I Custodi racchiudono nelle trottole l'energia dei corpi celesti (Lama), la direzione delle orbite (Orbita) e il carattere degli elementi (Punta);
+  gli scontri nelle Arene spaziali creano l'energia che tiene in vita l'universo. **Bozza in `vetrina.html`**, schermate in `assets/vetrina/`.
 - 14/12/2026 · **Cambiare i nomi troppo vicini a giochi in commercio** · Daniele: «Blader» va cambiato, «trottole» e «Punta» restano.
   **Confermati da Daniele il 14/12 e fatti nel cantiere:** gioco **SB Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
   Burst → **Esplosione**, Xtreme → **Big Bang**. Gli id interni non cambiano. Prima di pubblicare: ricerca nei registri dei marchi (EUIPO, UIBM).
