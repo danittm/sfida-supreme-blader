@@ -36,6 +36,11 @@ try {
   for (const n of ["Supernova Natale", "Vortice", "7-70"]) { await apri(p, n); await p.click("#btn-premio-prova"); await p.waitForSelector("#screen-order.active .order-btn"); ok(`«${n}» si prova`, (await p.textContent("#screen-order")).includes(n)); if (n === "Supernova Natale") await foto(p, "p-skin"); await p.evaluate(() => document.querySelector("#screen-order [data-nav-back-fn]").click()); await sleep(400); }
   // Fuori dalla prova tutto come sempre
   await p.evaluate(() => { document.getElementById("btn-qm-cpu").click(); document.getElementById("btn-cpu-start").click(); }); await aspetta(p, "screen-deck"); ok("partita normale: combo di sempre, nessun premio", !/Eclissi|Vortice|7-70|Natale/.test(await p.textContent("#screen-deck")));
+  // Bozza: la vede e la prova solo chi gestisce il gioco
+  await post("premi", { id: "x-super", tipo: "pezzo", kind: "lame", nome: "Superpotente", type: "attacco", a: 12, d: 12, s: 12, immagine: "assets/premio-eclissi.jpg", punti: 900, stato: "bozza" });
+  await p.evaluate(() => document.getElementById("card-premi-head").click()); await sleep(1500); ok("gli altri non vedono la bozza", !/Superpotente/.test(await p.textContent("#premi-lista")));
+  await post("amministratori", { id: b.id }); const z = await apriSito(browser, BASE + "index.html", b, errori); await apri(z, "Superpotente"); await foto(z, "p-bozza"); ok("chi gestisce la vede segnata come bozza", /la vedi solo tu/.test(await z.textContent("#premio-corpo")) && await largo(z));
+  await z.click("#btn-premio-prova"); await ordina(z); ok("senza punti la prova lo stesso", /Superpotente/.test(await z.textContent("#screen-order"))); await z.locator("#screen-order button", { hasText: "Gioca" }).click(); await lancia(z); await z.waitForSelector("#round-result.show", { timeout: 40000 }); ok("battle giocata con la bozza", true);
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
 } catch (e) { ok("eccezione", false, e.message.slice(0, 500)); } finally { await browser.close(); server.kill(); }
 fine();

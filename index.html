@@ -1430,6 +1430,7 @@
   .premio-riga b{ display:block; line-height:1.25; }
   .premio-riga small{ color:var(--muted); font-size:14px; }
   .premio-riga small.ok{ color:#1D7A38; font-weight:700; }
+  .premio-riga small.bozza{ color:var(--accent); font-weight:700; }
   @media (prefers-color-scheme: dark){ .premio-riga small.ok{ color:#5ED97E; } }
   .premio-pt{ flex:none; text-align:right; }
   .premio-val{ display:grid; grid-template-columns:76px 1fr 24px; gap:10px; align-items:center; }
@@ -3448,7 +3449,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "3.2";
+  var APP_VERSION = "3.3";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -9276,7 +9277,7 @@
     } catch(e){ if (!premi.length) $("premi-lista").innerHTML = "<p class=\"stats-empty\">Non riesco a caricare i premi. Controlla la connessione e riprova.</p>"; }
   }
   function renderPremi(){
-    var pt = puntiDelMese(), mese = MESI[new Date().getMonth()], prossimo = premi.filter(function(r){ return r.punti && r.punti > (pt || 0); })[0];
+    var pt = puntiDelMese(), mese = MESI[new Date().getMonth()], prossimo = premi.filter(function(r){ return r.stato !== "bozza" && r.punti && r.punti > (pt || 0); })[0];
     $("premi-punti").innerHTML = pt === null ? "<p class=\"stats-empty\">Carico i tuoi punti…</p>" :
       "<div class=\"xp-top\"><span class=\"xp-level\">Punti di " + mese + "</span><span class=\"xp-total\">" + pt + "</span></div>" +
       (prossimo ? "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * pt / prossimo.punti) + "%\"></div></div><div class=\"xp-sub\">Ti mancherebbero " + (prossimo.punti - pt) + " punti a «" + esc(prossimo.nome) + "»</div>"
@@ -9284,7 +9285,7 @@
     $("premi-lista").innerHTML = premi.map(function(r){
       var preso = r.punti ? pt !== null && pt >= r.punti : !!(myCareer && myCareer.agg.played);
       return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
-        "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b><small>" + esc(premioChe(r)) + "</small></span>" +
+        "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
         "<span class=\"premio-pt\"><b>" + (r.punti ? r.punti + " punti" : "Regalo") + "</b>" + (preso ? "<small class=\"ok\">" + (r.punti ? "Ci arrivi già" : "È per te") + "</small>" : "<small>" + (r.punti ? "in un mese" : "per la beta") + "</small>") + "</span></button>";
     }).join("") || "<p class=\"stats-empty\">" + (sb && sbUser ? "Nessun premio in anteprima, per ora." : "Accedi per vedere i premi.") + "</p>";
   }
@@ -9293,7 +9294,7 @@
     if (!r){ openPremi(); return; }
     var p = pezzoDaPremio(r), pot = POTERI[r.potere];
     $("premio-nome").textContent = r.nome;
-    $("premio-corpo").innerHTML = "<p class=\"hint\" style=\"text-align:left;margin-top:0\">" + esc(premioChe(r)) + " · tipo " + PART_TYPE_NAME[p.type] + " · " +
+    $("premio-corpo").innerHTML = (r.stato === "bozza" ? "<p class=\"hint premio-bozza\" style=\"text-align:left;margin:0 0 6px\"><b>Bozza:</b> la vedi solo tu, gli altri giocatori no.</p>" : "") + "<p class=\"hint\" style=\"text-align:left;margin-top:0\">" + esc(premioChe(r)) + " · tipo " + PART_TYPE_NAME[p.type] + " · " +
       (r.punti ? r.punti + " punti in un mese" : "regalo a chi gioca almeno una partita online durante la beta") + "</p>" + premioFigura(r, true) +
       "<div class=\"setup-card\">" + [["Attacco", p.a], ["Difesa", p.d], ["Stamina", p.s]].map(function(k){
         return "<div class=\"premio-val\"><span>" + k[0] + "</span><div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(k[1] / 12 * 100) + "%\"></div></div><b>" + k[1] + "</b></div>";

@@ -106,6 +106,7 @@ for (const id of [A1, A2, AClub, ASenza]) await R("torneo_elimina", { id });
 const vede = async (u) => (await rest("premi?select=*", {}, u.tok)).data, pz = { tipo: "pezzo", kind: "punte", nome: "Prova <b>", type: "attacco", a: 5, d: 4, s: 3, icona: "🌟", potere: "rimonta", punti: 80, stato: "bozza" };
 ok("premi in anteprima: li legge chi ha l'account, non gli sconosciuti", (await vede(a)).length >= 6 && (await fetch(API + "/rest/v1/premi", { headers: { apikey: ANON } })).status >= 400);
 r = await R("premio_salva", pz); const pid = r.data.extra?.id; ok("premio in bozza: nascosto ai giocatori", r.status === 200 && !(await vede(a)).some((x) => x.id === pid), r);
+ok("la bozza la vede chi gestisce il gioco", (await vede(capo)).some((x) => x.id === pid && x.stato === "bozza")); ok("ma neanche lui la modifica dal gioco", (await patch("premi?id=eq." + pid, { a: 12 }, capo.tok)).status >= 400);
 await R("premio_salva", { ...pz, id: pid, stato: "anteprima" }); ok("pubblicato: i giocatori lo vedono", (await vede(a)).some((x) => x.id === pid && x.potere === "rimonta"));
 r = await R("premio_salva", { ...pz, id: pid, stato: "anteprima", a: 9 }); await R("annulla", { id: r.data.annulla }); ok("annulla: tornano i valori di prima", (await vede(a)).find((x) => x.id === pid).a === 5);
 r = await R("premio_togli", { id: pid }); ok("premio eliminato", !(await vede(a)).some((x) => x.id === pid)); await R("annulla", { id: r.data.annulla }); ok("annulla: il premio torna", (await vede(a)).some((x) => x.id === pid)); await R("premio_togli", { id: pid });
