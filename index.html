@@ -2029,7 +2029,6 @@
       </div>
     </div>
     </div>
-    <p class="hint" style="text-align:left">Il gioco conta quanto tempo passi nelle sue sezioni e con che tipo di dispositivo (per esempio iPhone o Android). Serve a migliorarlo: lo vede solo chi gestisce il gioco e si cancella dopo 30 giorni.</p>
     <div class="setup-actions">
       <button class="btn ghost" id="btn-account-logout" type="button">Esci</button>
       <button class="btn ghost" id="btn-profile-back" type="button">Indietro</button>
@@ -8225,10 +8224,10 @@
   });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
 
-  /* ---------------- Attività ----------------
-     Secondi passati in ogni sezione, per chi ha un account: li vede solo la
-     Regia e si cancellano dopo 30 giorni. Conta solo con il gioco in vista e
-     un tocco negli ultimi 2 minuti. Dopo 10 minuti di pausa è un nuovo accesso. */
+  /* ---------------- Uso del gioco ----------------
+     Statistica: secondi passati in ogni sezione, sommati a quelli di tutti per
+     giorno. Non si manda e non si salva chi gioca. Conta solo con il gioco in vista
+     e un tocco negli ultimi 2 minuti. Dopo 10 minuti di pausa è un nuovo accesso. */
   var att = { sez: "home", quando: Date.now(), tocco: Date.now(), conto: {}, inviato: 0, invio: false };
   var ATT_DI = { home: "home profile", sfide: "quick-menu setup-quick setup-cpu online-duels waiting", tornei: "tourney-menu setup-tourney online-menu online-create online-link online-join online-mine online-room online-standings",
     club: "clubs club", combo: "deck", premi: "premi premio", online: "online-duel online-match online-spectate" };
@@ -8259,11 +8258,11 @@
     if (!sb || !me || !sbProfile || tot < 5 || att.invio) return;
     att.invio = true; att.inviato = Date.now();
     for (k in sez) att.conto[k] -= sez[k];
-    var a = null; try { a = JSON.parse(localStorage.getItem("ssb_accesso") || "null"); } catch(e){}
-    if (!a || a.chi !== me || Date.now() - a.t > 600000) a = { id: crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); }), chi: me };
-    a.t = Date.now(); try { localStorage.setItem("ssb_accesso", JSON.stringify(a)); } catch(e){}
-    var r = null;
-    try { r = await sb.rpc("attivita_segna", { p_id: a.id, p_sezioni: sez, p_sistema: attSistema(), p_icona: !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) }); } catch(e){}
+    // Sul telefono resta solo l'ora dell'ultimo invio, per contare gli accessi
+    var ultimo = 0, r = null;
+    try { ultimo = +localStorage.getItem("ssb_uso") || 0; } catch(e){}
+    try { r = await sb.rpc("uso_segna", { p_sezioni: sez, p_sistema: attSistema(), p_nuovo: Date.now() - ultimo > 600000 }); } catch(e){}
+    if (r && !r.error) try { localStorage.setItem("ssb_uso", Date.now()); } catch(e){}
     if ((!r || r.error) && sbUser && sbUser.id === me) for (k in sez) att.conto[k] = Math.min(600, (att.conto[k] || 0) + sez[k]);
     att.invio = false;
   }

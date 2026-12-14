@@ -34,7 +34,7 @@ Costruito tutto nel cantiere il 14/12, su richiesta di Daniele: lo prova e **ent
 7. Combo: schede chiuse, pezzi in una riga, miniature da scorrere, premi chiusi in vista, barra a tre colori (`IDEE.md`).
 8. Sistema dei nomi, con la proposta automatica in Regia (`NOMI.md`): già nel cantiere.
 9. Avvisi che si cancellano, con blocco deciso dalla Regia (`IDEE.md`).
-10. Attività dei giocatori in Regia: tempo, accessi, sezioni, dispositivo, classifica. **Prima di metterla online servono il sì di Daniele e un'informativa sulla privacy.**
+10. Attività in Regia: classifica per partite giocate, più tempo, sezioni e dispositivi come **statistica di tutti, senza nomi** (scelta di Daniele del 14/12).
 11. Classifica di Lame, Ratchet, Punte e combo più vincenti, ultimi 7 giorni.
 
 Dopo il lancio: classifiche per zona, albo d'oro, torneo della settimana, sfide tra club, risponditore, contenuti a pagamento.

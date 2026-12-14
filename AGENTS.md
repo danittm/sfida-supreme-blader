@@ -121,7 +121,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/barra-sezioni.mjs   # barra 
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-veri.mjs        # sblocchi, XP da data, link di sfida, Combo
-PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/attivita.mjs         # avvisi cancellabili o bloccati, attività, classifica dei pezzi
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/attivita.mjs         # avvisi cancellabili o bloccati, statistiche di uso senza nomi, classifica dei pezzi
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
