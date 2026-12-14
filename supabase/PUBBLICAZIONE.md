@@ -56,6 +56,8 @@ Ordine: backup → migrazioni `20261222000000_nomi`, `20261222000001_premi_veri`
 5 gennaio 2027 (nel cantiere è diversa) → funzioni `gioca` e `regia` → sito. Il sito vecchio funziona con il database nuovo.
 Annullamento: sito con `git revert`, funzioni dal commit precedente; le tabelle nuove possono restare. Se Daniele scarta
 qualcosa, toglierlo dal cantiere prima di unire.
+`privacy.html` è una **bozza**: non va online con parti in giallo (`grep 'class="da"' privacy.html` deve essere vuoto). Quando è
+definitiva, collegarla da iscrizione, Profilo, Wiki e guida. Senza, l'attività resta fuori dalla pubblicazione.
 
 ## Pubblicazioni successive
 | Data | Cosa | Verifica |

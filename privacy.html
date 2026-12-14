@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<!-- BOZZA: non pubblicare finché restano parti in giallo (classe «da») e senza il controllo di un esperto. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Privacy — Sfida Supreme Blader</title>
+<style>
+  :root{ --bg:#F2F2F7; --card:#FFFFFF; --text:#1C1C1E; --muted:#6E6E73; --border:#E5E5EA; --accent:#0071E3; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#000000; --card:#1C1C1E; --text:#F5F5F7; --muted:#98989D; --border:#38383A; --accent:#2997FF; } }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:20px 14px 48px; }
+  .wrap{ max-width:640px; margin:0 auto; }
+  header{ text-align:center; padding:18px 0 8px; }
+  header .logo{ font-size:44px; }
+  h1{ font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  header p{ color:var(--muted); font-size:15px; margin-top:4px; }
+  .cta{ display:block; text-align:center; background:#1C1C1E; color:#fff; text-decoration:none; font-weight:700; font-size:17px; padding:14px; border-radius:14px; margin:16px 0 6px; }
+  @media (prefers-color-scheme: dark){ .cta{ background:#F5F5F7; color:#000; } }
+  .cta2{ display:block; text-align:center; color:var(--accent); text-decoration:none; font-weight:600; font-size:15px; padding:8px; }
+  nav{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px 18px; margin:14px 0; }
+  nav b{ font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  nav ul{ list-style:none; margin-top:8px; columns:2; }
+  nav li{ margin:5px 0; }
+  @media (max-width:400px){ nav ul{ columns:1; padding-left:0; } }
+  nav a{ color:var(--accent); text-decoration:none; font-size:15px; font-weight:600; }
+  section{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin:12px 0; }
+  h2{ font-size:19px; font-weight:800; margin-bottom:8px; }
+  h3{ font-size:16px; font-weight:700; margin:12px 0 4px; }
+  p, li{ font-size:15px; }
+  ul{ padding-left:20px; margin:4px 0; }
+  li{ margin:3px 0; }
+  .muted{ color:var(--muted); }
+  table{ width:100%; border-collapse:collapse; margin:8px 0; font-size:15px; }
+  th, td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); }
+  th{ color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td{ border-bottom:none; }
+  .tag{ display:inline-block; background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; margin:2px 2px 2px 0; }
+  .warn{ background:var(--bg); border-radius:12px; padding:10px 12px; font-size:14px; margin-top:8px; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:20px; }
+  footer a{ color:var(--accent); text-decoration:none; }
+  .da{ background:#FFD60A; color:#000; padding:0 5px; border-radius:5px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">🔒</div><h1>Privacy</h1><p>Quali dati usa il gioco, perché e per quanto tempo</p></header>
+<p class="warn"><b>Bozza del 14/12/2026.</b> Le parti in giallo sono da completare o confermare.</p>
+
+<section>
+  <h2>In breve, per chi gioca</h2>
+  <ul>
+    <li>Per giocare online servono la tua <b>email</b> e un <b>nome da giocatore</b>. Non usare il tuo nome e cognome.</li>
+    <li>Gli altri vedono nome, @nome, immagine, Lega, combo e risultati. <b>Mai</b> email, età e comune.</li>
+    <li>Età e comune <b>non sono obbligatori</b>: puoi lasciarli vuoti o toglierli.</li>
+    <li>Contiamo quanto tempo passi nelle sezioni del gioco, per migliorarlo.</li>
+    <li>Niente pubblicità e nessun dato venduto.</li>
+    <li>Se hai meno di 14 anni, fatti aiutare da un genitore <b>prima</b> di creare l’account.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Chi gestisce i dati</h2>
+  <p>Il titolare del trattamento è <span class="da">[nome e cognome, oppure azienda]</span>. Per domande o richieste sui dati scrivi a <span class="da">[email dedicata]</span>.</p>
+</section>
+
+<section>
+  <h2>Quali dati e perché</h2>
+  <h3>Account</h3>
+  <p>Email, nome da giocatore, @nome, immagine scelta tra quelle del gioco e data di iscrizione. Servono a farti entrare e a farti riconoscere dagli altri. La base giuridica è il servizio che ci chiedi <span class="da">[da confermare]</span>.</p>
+  <h3>Partite, club e tornei</h3>
+  <p>Combo, mosse, risultati, punti, premi, inviti e club. Servono a far funzionare il gioco e le classifiche. Stessa base.</p>
+  <h3>Età e comune, facoltativi</h3>
+  <p>Li vedi tu e, se serve, chi gestisce il gioco. Finalità: <span class="da">[a che cosa servono? se non servono, conviene toglierli]</span>. Li dai solo se vuoi e li togli dal Profilo.</p>
+  <h3>Notifiche, facoltative</h3>
+  <p>Se le attivi, salviamo l’indirizzo tecnico che permette di mandarle al tuo dispositivo. Puoi spegnerle quando vuoi.</p>
+  <h3>Attività nel gioco</h3>
+  <p>Per chi ha un account registriamo quando entra, quanto tempo passa nelle varie sezioni, il tipo di dispositivo (iPhone, iPad, Android, Windows, Mac) e se apre il gioco dall’icona o dal browser. Serve a capire che cosa piace e che cosa migliorare. Non registriamo modello del telefono, posizione o altri siti visitati. Questi dati non cambiano punti, premi o risultati. Base giuridica: <span class="da">[interesse legittimo oppure consenso: lo decide l’esperto, perché giocano anche bambini]</span>.</p>
+  <h3>Sicurezza e gestione</h3>
+  <p>Eventuali sospensioni con il motivo, correzioni ai punti e un registro delle azioni di chi gestisce il gioco. Servono a tenere il gioco corretto e sicuro.</p>
+  <p class="muted" style="margin-top:8px">Email e nome da giocatore sono necessari per giocare online. Senza account si può giocare contro il computer o sullo stesso telefono.</p>
+</section>
+
+<section>
+  <h2>Chi li vede</h2>
+  <ul>
+    <li><b>Gli altri giocatori:</b> nome, @nome, immagine, Lega, combo, club, partite e classifiche.</li>
+    <li><b>Chi gestisce il gioco:</b> anche email, età, comune e attività.</li>
+    <li><b>Supabase</b> conserva account e dati per nostro conto, su server a Francoforte, in Germania.</li>
+    <li><b>GitHub</b> ospita le pagine del gioco e, per sicurezza, registra l’indirizzo IP di chi le apre. È un’azienda degli Stati Uniti.</li>
+    <li><b>Il servizio che spedisce le email</b> con il codice di accesso: <span class="da">[da confermare quale]</span>.</li>
+    <li><b>Apple, Google o Mozilla</b> consegnano le notifiche, se le attivi.</li>
+  </ul>
+  <p>Supabase e GitHub sono aziende statunitensi: garanzie per i trasferimenti fuori dall’Unione europea <span class="da">[da verificare nei loro contratti]</span>. Se condividi un invito su WhatsApp, quel messaggio segue le regole di WhatsApp.</p>
+</section>
+
+<section>
+  <h2>Per quanto tempo</h2>
+  <ul>
+    <li><b>Attività:</b> 30 giorni, poi si cancella da sola.</li>
+    <li><b>Account, età, comune e notifiche:</b> finché esiste l’account o finché li togli. Account fermi da molto: <span class="da">[per esempio, cancellati dopo 24 mesi]</span>.</li>
+    <li><b>Partite già giocate:</b> dopo l’eliminazione dell’account restano per non cancellare i risultati degli altri, ma al posto del nome compare «Giocatore eliminato».</li>
+    <li><b>Copie di sicurezza:</b> <span class="da">[scegliere la durata, per esempio 90 giorni]</span>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Dati salvati sul tuo dispositivo</h2>
+  <p>Il gioco salva nel browser ciò che gli serve: accesso, nome, combo, preferenze e il numero dell’ultimo accesso, usato per contare il tempo di gioco. Non usa cookie pubblicitari né servizi di statistica esterni. Puoi cancellare tutto dalle impostazioni del browser.</p>
+</section>
+
+<section>
+  <h2>Per i genitori</h2>
+  <p>In Italia, quando serve il consenso per un servizio online, chi ha meno di 14 anni ha bisogno di quello di un genitore o di chi ne fa le veci. <span class="da">[decidere come raccoglierlo: oggi il gioco non lo chiede]</span></p>
+  <p>Puoi chiederci in ogni momento di vedere, correggere o cancellare i dati di tuo figlio o di tua figlia, e di non registrarne più l’attività.</p>
+</section>
+
+<section>
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedere di vedere i tuoi dati, correggerli, cancellarli, riceverne una copia, limitarne l’uso o opporti, e ritirare un consenso già dato. Scrivi a <span class="da">[email dedicata]</span>: rispondiamo entro un mese. Se pensi che qualcosa non vada puoi rivolgerti al Garante per la protezione dei dati personali: <a href="https://www.garanteprivacy.it/" style="color:var(--accent)">garanteprivacy.it</a>.</p>
+</section>
+
+<section>
+  <h2>Se qualcosa cambia</h2>
+  <p>Aggiorniamo questa pagina e, per i cambiamenti importanti, mandiamo un avviso nella campanella. Versione del <span class="da">[data di pubblicazione]</span>.</p>
+</section>
+
+<footer>🌀 Sfida Supreme Blader — <a href="wiki.html">Wiki</a></footer>
+</div>
+</body>
+</html>
