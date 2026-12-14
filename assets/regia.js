@@ -74,6 +74,40 @@ const logH=()=>list(S.registro.slice(0,12).map(l=>`<div class="row"><div><b styl
 const nPezzo=(v,k)=>{const[a,b,c]=k.split("|");return k in v?v[k]:S.pezzi[a].find(z=>z.id===b)[c]};
 const cambi=()=>{const K=new Set([...Object.keys(boz),...Object.keys(S.valori.valori)]);return[...K].filter(k=>nPezzo(boz,k)!==nPezzo(S.valori.valori,k)).length};
 
+const recenti=()=>S.giocatori.slice().sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+const rowN=p=>row("p",p.id,av(p),E(p.display_name),`${p.pronto?"Combo pronte":'<span class="wa">Combo da fare</span>'}, ${p.push?"notifiche attive":'<span class="wa">senza notifiche</span>'}`,fa(p.created_at));
+/* ---------- premi ---------- */
+const KN={lame:"Lama",ratchet:"Ratchet",punte:"Punta"};
+const urlP=i=>!i?"":i.startsWith("assets/")?i:URL_+"/storage/v1/object/public/premi/"+i;
+const figP=p=>p.immagine?`<img class="sq" src="${E(urlP(p.immagine))}" alt="">`:`<span class="ic" style="font-size:20px">${E(p.icona||"✨")}</span>`;
+const cheP=p=>p.tipo==="skin"?"Skin di "+E(S.pezzi.lame.find(z=>z.id===p.base)?.name||""):KN[p.kind]+(p.potere?", superpotere "+E(S.poteri[p.potere].nome):"");
+let pr=null; // premio aperto: {…campi, foto: nuova immagine, orig: immagine di partenza per il colore}
+// Ritaglia al centro, riduce a 480 px e gira i colori di "gradi" (a mano: i filtri del canvas mancano su iPhone)
+async function disegna(src,gradi){
+  const im=new Image();im.crossOrigin="anonymous";await new Promise((ok,ko)=>{im.onload=ok;im.onerror=()=>ko(new Error("Non riesco a leggere questa immagine."));im.src=src});
+  const c=document.createElement("canvas"),n=c.width=c.height=480,x=c.getContext("2d"),l=Math.min(im.naturalWidth,im.naturalHeight);
+  x.fillStyle="#0b0714";x.fillRect(0,0,n,n);x.drawImage(im,(im.naturalWidth-l)/2,(im.naturalHeight-l)/2,l,l,0,0,n,n);
+  if(gradi){const d=x.getImageData(0,0,n,n),p=d.data,k=Math.cos(gradi*Math.PI/180),s=Math.sin(gradi*Math.PI/180),m=[.213+k*.787-s*.213,.715-k*.715-s*.715,.072-k*.072+s*.928,.213-k*.213+s*.143,.715+k*.285+s*.14,.072-k*.072-s*.283,.213-k*.213-s*.787,.715-k*.715+s*.715,.072+k*.928+s*.072];
+    for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2];p[i]=m[0]*r+m[1]*g+m[2]*b;p[i+1]=m[3]*r+m[4]*g+m[5]*b;p[i+2]=m[6]*r+m[7]*g+m[8]*b}x.putImageData(d,0,0)}
+  return c.toDataURL("image/jpeg",.85);
+}
+const lamaSrc=id=>`assets/lama-${LIMG[id]}.jpg`;
+// Legge i campi del modulo aperto senza perderli quando si ridisegna
+function leggiP(){const v=i=>$("#"+i)?.value,n=i=>$("#"+i)?Number(v(i)):undefined;if(!$("#pn"))return;
+  pr.nome=v("pn");if($("#pk"))pr.kind=v("pk");if($("#pb"))pr.base=v("pb");if($("#pt"))pr.type=v("pt");for(const c of "ads")if($("#p"+c))pr[c]=n("p"+c);
+  if($("#pi"))pr.icona=v("pi");if($("#pp"))pr.potere=v("pp")||null;pr.punti=v("pu")===""?null:n("pu")}
+const mandaP=stato=>{leggiP();const{foto,orig,...r}=pr;return{...r,stato:stato||r.stato,foto:foto?foto.split(",")[1]:undefined}};
+function moduloP(){const skin=pr.tipo==="skin",lama=skin||pr.kind==="lame",op=(a,s)=>a.map(([v,t])=>`<option value="${E(v)}" ${v===(s||"")?"selected":""}>${E(t)}</option>`).join(""),pot=S.poteri[pr.potere],img=pr.foto||urlP(pr.immagine);
+  sheet(pr.id?E(pr.nome):"Nuovo premio",pr.id?(pr.stato==="bozza"?"In bozza: lo vedi solo tu":"In anteprima: lo vedono tutti"):"Resta in bozza finché non lo pubblichi",`<div class="seg">${[["skin","Skin"],["pezzo","Pezzo nuovo"]].map(([k,t])=>`<button data-a="prt" data-i="${k}" aria-pressed="${pr.tipo===k}">${t}</button>`).join("")}</div>
+  <label for="pn">Nome</label><input id="pn" maxlength="24" value="${E(pr.nome)}">
+  ${skin?`<label for="pb">Di quale Lama cambia l’aspetto</label><select id="pb" data-pr>${op(S.pezzi.lame.map(z=>[z.id,z.name]),pr.base)}</select>`:`<div class="g"><div><label for="pk">Che pezzo è</label><select id="pk" data-pr>${op(Object.entries(KN),pr.kind)}</select></div><div><label for="pt">Tipo</label><select id="pt">${op(Object.entries(LN),pr.type)}</select></div></div>`}
+  ${lama?`<label>Immagine</label><div class="pad" style="display:flex;gap:14px;align-items:center">${img?`<img src="${E(img)}" alt="" style="width:92px;height:92px;border-radius:16px;object-fit:cover;flex:none">`:""}<div style="flex:1"><label class="b" for="pf" style="margin:0;padding:11px 14px;border-radius:12px;color:var(--ink);font-size:16px;text-align:center;cursor:pointer">Scegli una foto</label><input id="pf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"><label for="pc">Cambia colore</label><input id="pc" type="range" min="0" max="350" step="10" value="${pr.gradi||0}" style="padding:0;border:0;background:none"></div></div>`:`<label for="pi">Simbolo (un’emoji)</label><input id="pi" maxlength="8" value="${E(pr.icona||"")}">`}
+  ${skin?"":`<div class="g3">${[["a","Attacco"],["d","Difesa"],["s","Stamina"]].map(([c,t])=>`<div><label for="p${c}">${t}</label><input id="p${c}" type="number" inputmode="numeric" min="0" max="12" value="${pr[c]}"></div>`).join("")}</div>
+  <label for="pp">Superpotere</label><select id="pp" data-pr>${op([["","Nessuno"],...Object.entries(S.poteri).map(([k,z])=>[k,z.icona+" "+z.nome])],pr.potere)}</select>${pot?`<p class="m" style="margin-top:8px">${E(pot.fa)} <b>Punto debole:</b> ${E(pot.debole)}</p>`:""}`}
+  <label for="pu">Punti del mese per sbloccarlo</label><input id="pu" type="number" inputmode="numeric" min="1" value="${pr.punti??""}" placeholder="Vuoto = regalo a chi gioca nella beta"><p class="m" style="margin-top:6px">Una vittoria vale circa 14-23 punti.</p>
+  ${skin?"":`<button class="b" style="width:100%;margin-top:14px;background:var(--card)" data-a="prq">Prova l’equilibrio</button><p class="m" id="pq" role="status" style="margin-top:8px"></p>`}
+  <div class="g" style="margin-top:14px"><button class="b" ${bg} data-a="prs" data-i="bozza">${pr.id&&pr.stato==="anteprima"?"Nascondi":"Salva in bozza"}</button><button class="p" data-a="prs" data-i="anteprima">${pr.id&&pr.stato==="anteprima"?"Salva":"Pubblica"}</button>${pr.id?`<button class="r" ${bg} data-a="prx">Elimina</button>`:""}</div>`)}
+
 const V={
 oggi(){const al=[],M=S.partite;
   if(S.impostazioni.manutenzione)al.push(row("go",0,`<span class="ic no">${svg("al")}</span>`,"Il gioco è in manutenzione","Tocca per riaprirlo"));
@@ -85,17 +119,18 @@ oggi(){const al=[],M=S.partite;
   const np=S.giocatori.filter(p=>!p.push);if(np.length)al.push(row("np",0,`<span class="ic">${svg("avv")}</span>`,np.length===1?"1 giocatore senza notifiche":`${np.length} giocatori senza notifiche`,"Non sanno quando tocca a loro"));
   const mx=Math.max(1,...S.grafico.map(g=>g.n)),ult=S.grafico.length-1;
   return`<div class="hero"><img src="assets/lama-supernova.jpg" alt=""><h1>${al.length===1?"1 cosa da guardare":al.length+" cose da guardare"}</h1><div class="fig"><div><b>${S.giocatori.length}</b><span>iscritti</span></div><div><b>${S.giocatori.filter(p=>!fermo(p)).length}</b><span>attivi in 7 giorni</span></div><div><b>${S.grafico[ult].n}</b><span>partite oggi</span></div></div></div>
-  <h2>Da guardare</h2>${list(al.join(""),"Tutto a posto")}<h2>Partite online finite</h2><div class="pad"><div class="days">${S.grafico.map((g,i)=>`<div>${g.n}<i style="height:${g.n/mx*70}%"></i>${i===ult?"oggi":new Date(g.giorno+"T12:00").toLocaleDateString("it-IT",{weekday:"short"})}</div>`).join("")}</div></div><h2>Le tue ultime azioni</h2>${logH()}`},
-gioc(){return`<h1>Giocatori</h1><input id="q" type="search" placeholder="Cerca nome o @nome" aria-label="Cerca giocatore" value="${E(q)}"><div class="chips">${["Tutti","Attivi","Fermi","Sospesi"].map(f=>`<button data-a="flt" data-i="${f}" aria-pressed="${flt===f}">${f}</button>`).join("")}</div><div class="list" id="pl">${V.pl()}</div>`},
-pl(){return S.giocatori.filter(p=>(p.display_name+" "+(p.username||"")).toLowerCase().includes(q.toLowerCase().replace("@",""))&&(flt==="Tutti"||(flt==="Attivi"&&!fermo(p))||(flt==="Fermi"&&fermo(p))||(flt==="Sospesi"&&p.sospeso_fino))).map(p=>row("p",p.id,av(p),E(p.display_name),p.username?"@"+E(p.username):"Senza @nome",p.sospeso_fino?'<span class="no">Sospeso</span>':`Livello ${p.livello}<br>${fa(p.visto)}`)).join("")||'<div class="row"><div>Nessun giocatore in questo elenco</div></div>'},
+  <h2>Da guardare</h2>${list(al.join(""),"Tutto a posto")}<h2>Ultimi iscritti</h2>${list(recenti().slice(0,5).map(rowN).join(""),"Ancora nessuno")}<button class="b" style="width:100%;margin-top:10px;background:var(--card)" data-a="tutn">Vedi tutti, dal più recente</button><h2>Partite online finite</h2><div class="pad"><div class="days">${S.grafico.map((g,i)=>`<div>${g.n}<i style="height:${g.n/mx*70}%"></i>${i===ult?"oggi":new Date(g.giorno+"T12:00").toLocaleDateString("it-IT",{weekday:"short"})}</div>`).join("")}</div></div><h2>Le tue ultime azioni</h2>${logH()}`},
+gioc(){return`<h1>Giocatori</h1><input id="q" type="search" placeholder="Cerca nome o @nome" aria-label="Cerca giocatore" value="${E(q)}"><div class="chips">${["Tutti","Nuovi","Attivi","Fermi","Sospesi"].map(f=>`<button data-a="flt" data-i="${f}" aria-pressed="${flt===f}">${f}</button>`).join("")}</div><div class="list" id="pl">${V.pl()}</div>`},
+pl(){const nv=flt==="Nuovi";return(nv?recenti():S.giocatori).filter(p=>(p.display_name+" "+(p.username||"")).toLowerCase().includes(q.toLowerCase().replace("@",""))&&(flt==="Tutti"||nv||(flt==="Attivi"&&!fermo(p))||(flt==="Fermi"&&fermo(p))||(flt==="Sospesi"&&p.sospeso_fino))).map(p=>nv?rowN(p):row("p",p.id,av(p),E(p.display_name),p.username?"@"+E(p.username):"Senza @nome",p.sospeso_fino?'<span class="no">Sospeso</span>':`Livello ${p.livello}<br>${fa(p.visto)}`)).join("")||'<div class="row"><div>Nessun giocatore in questo elenco</div></div>'},
 part(){let h;if(sg.part==="Partite")h=list(S.partite.map(rowM).join(""),"Nessuna partita");
   else if(sg.part==="Tornei")h=`<button class="p" style="width:100%;margin-bottom:12px" data-a="nt">Crea un torneo ufficiale</button>`+list(S.tornei.map(rowT).join(""),"Nessun torneo");
   else h=list(S.club.map(c=>row("c",c.id,"",E(c.name),`${c.membri.length} ${c.membri.length===1?"membro":"membri"}, proprietario ${E(N(c.owner_id))}`,E(c.ambito||""))).join(""),"Nessun club");
   return`<h1>Partite</h1>${seg("part",["Partite","Tornei","Club"])}${h}`},
 gioco(){let h;if(sg.gioco==="Pezzi"){const nb=cambi(),f=(kk,n)=>{const o=nPezzo(S.valori.valori,kk);return n!==o?`<b style="display:inline" class="wa">${o}→${n}</b>`:n};
   h=`<button class="b" style="width:100%;background:var(--card)" data-a="sim">Prova l’equilibrio</button>`+[["lame","Lame"],["ratchet","Ratchet"],["punte","Punte"]].map(([k,t])=>`<h2>${t}</h2><div class="list">${S.pezzi[k].map(z=>row("z",k+"|"+z.id,LIMG[z.id]?`<img class="sq" src="assets/lama-${LIMG[z.id]}.jpg" alt="">`:`<span class="ic" style="font-size:20px">${E(z.icon)}</span>`,E(z.name),`Attacco ${f(`${k}|${z.id}|a`,nPezzo(boz,`${k}|${z.id}|a`))}, Difesa ${f(`${k}|${z.id}|d`,nPezzo(boz,`${k}|${z.id}|d`))}, Stamina ${f(`${k}|${z.id}|s`,nPezzo(boz,`${k}|${z.id}|s`))}`)).join("")}</div>`).join("")+(nb?`<div class="bar"><span>${nb} ${nb===1?"modifica":"modifiche"} in bozza</span><button data-a="sim">Prova</button><button data-a="pub">Pubblica</button></div>`:"")}
+  else if(sg.gioco==="Premi")h=`<button class="p" style="width:100%;margin-bottom:12px" data-a="pr">Crea un premio</button>`+list(S.premi.map(p=>row("pr",p.id,figP(p),E(p.nome),`${cheP(p)}. ${p.punti?p.punti+" Punti del mese":"Regalo a chi gioca nella beta"}`,p.stato==="bozza"?'<span class="wa">Bozza</span>':'<span class="ok">Anteprima</span>')).join(""),"Ancora nessun premio")+`<p class="m" style="margin-top:12px">In anteprima i giocatori li vedono nella schermata «Premi» e li provano contro il computer. Lo sblocco vero parte con la versione finale.</p>`;
   else h=`<div class="pad">${SW.map(([k,t,s])=>`<div class="ln"><div><label for="sw-${k}" style="margin:0;font-size:16px;color:var(--ink)">${t}</label><small>${s}</small></div><input class="sw" type="checkbox" role="switch" id="sw-${k}" data-sw="${k}" ${S.impostazioni[k]?"checked":""}></div>`).join("")}</div>`;
-  return`<h1>Gioco</h1>${seg("gioco",["Pezzi","Interruttori"])}${h}`},
+  return`<h1>Gioco</h1>${seg("gioco",["Pezzi","Premi","Interruttori"])}${h}`},
 avv(){return`<h1>Avvisi</h1><div class="pad"><label for="at" style="margin-top:0">Titolo</label><input id="at" maxlength="40" placeholder="Per esempio: Torneo di Natale"><label for="ax">Testo</label><textarea id="ax" rows="3" maxlength="140"></textarea><label for="aw">A chi</label><select id="aw"><option value="tutti">Tutti</option><option value="fermi">Fermi da più di 7 giorni</option>${S.club.map(c=>`<option value="club:${c.id}">Club ${E(c.name)}</option>`).join("")}</select><label class="ck"><input type="checkbox" id="ah" checked>Manda anche la notifica sul telefono</label></div><button class="p" style="width:100%;margin-top:14px" data-a="inv">Invia l’avviso</button><p class="m" style="margin-top:10px">L’avviso resta 14 giorni nella campanella in alto nella Home del gioco, con il numero di quelli da leggere. Per invitare tutti a un torneo usa Partite, Tornei: riceveranno un invito vero.</p>
   <h2>In bacheca</h2>${list(S.bacheca.map(a=>`<div class="row"><div><b>${E(a.titolo)}</b><small>A: ${E(a.a_chi)}, ${fa(a.creato_il)}${new Date(a.scade_il)<new Date()?", scaduto":""}</small></div><button class="b" data-a="avt" data-i="${a.id}">Togli</button></div>`).join(""),"Nessun avviso")}`}};
 function draw(){document.querySelector("nav").hidden=false;$("#v").innerHTML=`<div class="top"><span>Sfida Supreme Blader</span><button class="b" data-a="ricarica" style="font-size:14px">Aggiorna</button></div>`+V[tab]();$("#nav").innerHTML=[["oggi","Oggi"],["gioc","Giocatori"],["part","Partite"],["gioco","Gioco"],["avv","Avvisi"]].map(([k,t])=>`<button data-a="tab" data-i="${k}" ${tab===k?'aria-current="page"':""}>${svg(k)}${t}</button>`).join("")}
@@ -161,12 +196,25 @@ async sim(){sheet("Prova di equilibrio","Sto simulando 24.000 battle con il moto
 scar(){boz={...S.valori.valori};$("#d").close();draw()},
 pub(){chiedi("Pubblica i nuovi valori","Valgono dalla prossima partita. Quelle in corso finiscono con i vecchi.","<p>I numeri scritti nella Wiki non cambiano da soli: vanno aggiornati a parte.</p>","Pubblica",async()=>{if(await fai("pubblica",{valori:boz})){boz={...S.valori.valori};draw()}})},
 inv(){const t=$("#at").value.trim(),x=$("#ax").value.trim(),w=$("#aw"),h=$("#ah").checked;if(!t)return $("#at").focus();chiedi("Inviare l’avviso?",`«${E(t)}»`,`<p>A: ${E(w.selectedOptions[0].textContent)}. ${h?"Compare nel gioco e arriva sul telefono a chi ha le notifiche attive.":"Compare solo nel gioco."}</p>`,"Invia",((a)=>()=>fai("avviso",{titolo:t,testo:x,a,push:h}))(w.value))},
-avt(i){fai("avviso_togli",{id:i})}
+avt(i){fai("avviso_togli",{id:i})},
+tutn(){tab="gioc";flt="Nuovi";q="";draw();scrollTo(0,0)},
+async pr(i){const p=S.premi.find(z=>z.id===i);pr=p?{...p}:{tipo:"skin",kind:"lame",base:"squalo",nome:"",type:"attacco",a:5,d:5,s:5,icona:"✨",immagine:null,potere:null,punti:100,stato:"bozza"};
+  if(p){pr.type=p.type||"attacco";for(const c of "ads")pr[c]=p[c]??5}pr.orig=urlP(pr.immagine)||lamaSrc(pr.base);if(!p)pr.foto=await disegna(pr.orig,0);moduloP()},
+async prt(i){leggiP();pr.tipo=i;if(i==="skin"){pr.kind="lame";pr.base=pr.base||"squalo"}if(!pr.immagine&&!pr.foto)pr.foto=await disegna(lamaSrc(pr.base||"squalo"),0);moduloP()},
+async prq(i,b){leggiP();b.disabled=true;$("#se").textContent="";$("#pq").textContent="Gioco 4.000 partite di prova…";try{const v=(await chiama("prova_premio",mandaP())).vittorie;$("#pq").innerHTML=`Chi ha questo pezzo vince il <b>${String(v).replace(".",",")}%</b> delle partite. ${v>53?"È troppo forte: abbassa qualche valore.":v<47?"È debole: alza qualche valore.":"È equilibrato."}`}catch(e){$("#pq").textContent="";$("#se").textContent=e.message}b.disabled=false},
+prs(i){fai("premio_salva",mandaP(i))},
+prx(){const p=pr;chiedi("Elimina «"+E(p.nome)+"»","I giocatori non lo vedono più","","Elimina",()=>fai("premio_togli",{id:p.id}),1)}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)A[b.dataset.a]?.(b.dataset.i,b);else if(e.target===$("#d"))$("#d").close()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&["em","ce","tc6"].includes(e.target.id))document.querySelector(".in button.p").click()});
 document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;$("#pl").innerHTML=V.pl()}});
-document.addEventListener("change",async e=>{const k=e.target.dataset.sw;if(!k)return;const on=e.target.checked;
+document.addEventListener("change",async e=>{const t=e.target;
+  if(pr&&(t.dataset.pr!==undefined||t.id==="pf"||t.id==="pc")){leggiP();try{
+    if(t.id==="pf"){if(!t.files[0])return;const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(t.files[0])});pr.foto=await disegna(u,0);pr.orig=pr.foto;pr.gradi=0}
+    else if(t.id==="pc"){pr.gradi=+t.value;pr.foto=await disegna(pr.orig,pr.gradi)}
+    else if(t.id==="pb"&&(!pr.immagine||!pr.id)){pr.orig=lamaSrc(pr.base);pr.foto=await disegna(pr.orig,pr.gradi||0)}
+    const y=$("#d").scrollTop;moduloP();$("#d").scrollTop=y}catch(x){$("#se").textContent=x.message||"Non riesco a leggere questa immagine."}return}
+  const k=e.target.dataset.sw;if(!k)return;const on=e.target.checked;
   if(k==="manutenzione"&&on){e.target.checked=false;return chiedi("Accendere la manutenzione?","Nessuno può giocare online finché non la spegni","","Accendi",()=>fai("interruttore",{chiave:k,acceso:true}),1)}
   if(!await fai("interruttore",{chiave:k,acceso:on}))draw()});
 entra();

@@ -1,0 +1,41 @@
+// Schermata «Premi» nel gioco e prova di un premio contro il computer, a 375 px.
+// Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs [cartella foto]
+import { createRequire } from "module";
+import { spawn } from "child_process";
+import { ok, fine, rest, post, patch, utente, sleep, apriSito, DECK } from "./aiuto.mjs";
+const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url)("playwright");
+const FOTO = process.argv[2], BASE = "http://127.0.0.1:8768/";
+const a = await utente("Pia"), b = await utente("Rino"); await patch("profiles?id=eq." + a.id, { deck: DECK });
+const duello = (creato) => post("duels", { challenger_id: a.id, opponent_id: b.id, challenger_name: a.nome, opponent_name: b.nome, challenger_username: "a", opponent_username: "b", deck_a: DECK, deck_b: DECK, status: "finito", winner: a.id, score_a: 4, score_b: 0, target: 4, created_at: creato });
+await duello(new Date().toISOString()); await duello(new Date().toISOString()); await duello(new Date(Date.now() - 40 * 864e5).toISOString());
+const server = spawn("python3", ["-m", "http.server", "8768", "--bind", "127.0.0.1"], { stdio: "ignore" }); await sleep(1000);
+const browser = await chromium.launch(), errori = [];
+const foto = async (p, n) => { if (FOTO) await p.screenshot({ path: `${FOTO}/${n}.png` }); }, largo = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+const schermo = (p) => p.evaluate(() => document.querySelector(".screen.active").id), aspetta = (p, id) => p.waitForFunction((x) => document.querySelector(".screen.active").id === x, id, { timeout: 15000 });
+async function apri(p, nome) { await p.evaluate(() => document.getElementById("card-premi-head").click()); await p.locator(".premio-riga", { hasText: nome }).click(); await aspetta(p, "screen-premio"); }
+async function ordina(p) { await p.waitForSelector("#screen-order.active .order-btn", { timeout: 15000 }); for (let i = 0; i < 3; i++) await p.locator("#screen-order .order-btn:not(.picked)").first().click(); }
+async function lancia(p) { await p.waitForSelector("#ring-overlay.show", { timeout: 15000 }); await p.click('#ring-tatt button[data-incl="piatto"][data-dir="dritto"]'); await p.waitForSelector("#ring-tap:not([disabled])", { timeout: 8000 }); await sleep(1100); await p.mouse.click(40, 780); await aspetta(p, "screen-battle"); }
+try {
+  const p = await apriSito(browser, BASE + "index.html", a, errori), salvate = JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck), locali = () => p.evaluate(() => JSON.stringify([localStorage.ssb_my_deck, localStorage.ssb_deck_slot0])), prima = await locali();
+  await p.locator("#card-premi-head").scrollIntoViewIfNeeded(); await foto(p, "p-home"); await p.click("#card-premi-head"); await p.locator(".premio-riga").first().waitFor(); await sleep(1200); await foto(p, "p-premi");
+  const t = await p.textContent("#premi-punti"), v = await p.textContent("#premi-lista");
+  ok("punti: contano solo le partite di questo mese", /46/.test(t) && !/69/.test(t), t); ok("quanto manca al prossimo premio", /mancherebbero 4 punti a «Supernova Natale»/.test(t), t);
+  ok("traguardi in ordine, con il regalo della beta", /^Cometa Pioniere.*È per te.*Supernova Natale.*Eclissi/s.test(v), v); ok("immagini caricate", await p.evaluate(() => [...document.querySelectorAll("#premi-lista img")].every((i) => i.complete && i.naturalWidth > 0))); ok("premi dentro lo schermo", await largo(p));
+  await p.locator(".premio-riga", { hasText: "Eclissi" }).click(); await sleep(500); await foto(p, "p-eclissi"); ok("scheda con superpotere e punto debole", /Scudo.*Punto debole/s.test(await p.textContent("#premio-corpo"))); ok("scheda dentro lo schermo", await largo(p));
+  // Partita di prova fino in fondo
+  await p.click("#btn-premio-prova"); await ordina(p); await foto(p, "p-ordine"); ok("si parte dalle mie combo con il pezzo nuovo", /Eclissi/.test(await p.textContent("#screen-order"))); await p.locator("#screen-order button", { hasText: "Gioca" }).click();
+  let spiegato = false;
+  for (let n = 1; n < 30; n++) {
+    await lancia(p); await p.waitForSelector("#round-result.show", { timeout: 40000 }); if (n === 1) { await foto(p, "p-battle"); spiegato = /Superpotere/.test(await p.textContent("#screen-battle")); ok("prima battle: si vede la combo «Eclissi»", /Eclissi/.test(await p.textContent("#scoreboard"))); }
+    await p.click("#btn-next"); await sleep(600); const s = await schermo(p); if (s === "screen-match-end") break; if (s === "screen-order") { await ordina(p); await p.locator("#screen-order button", { hasText: "Gioca" }).click(); }
+  }
+  ok("partita di prova finita", (await schermo(p)) === "screen-match-end"); ok("il riepilogo spiega il superpotere", spiegato); await foto(p, "p-fine");
+  await p.click("#btn-rematch"); await ordina(p); ok("rigioca: ancora con il premio", /Eclissi/.test(await p.textContent("#screen-order")));
+  await p.evaluate(() => document.querySelector("#screen-order [data-nav-back-fn]").click()); await sleep(600); ok("indietro: si torna al premio", (await schermo(p)) === "screen-premio", await schermo(p));
+  ok("le combo salvate non cambiano", (await locali()) === prima && JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck) === salvate);
+  for (const n of ["Supernova Natale", "Vortice", "7-70"]) { await apri(p, n); await p.click("#btn-premio-prova"); await p.waitForSelector("#screen-order.active .order-btn"); ok(`«${n}» si prova`, (await p.textContent("#screen-order")).includes(n)); if (n === "Supernova Natale") await foto(p, "p-skin"); await p.evaluate(() => document.querySelector("#screen-order [data-nav-back-fn]").click()); await sleep(400); }
+  // Fuori dalla prova tutto come sempre
+  await p.evaluate(() => { document.getElementById("btn-qm-cpu").click(); document.getElementById("btn-cpu-start").click(); }); await aspetta(p, "screen-deck"); ok("partita normale: combo di sempre, nessun premio", !/Eclissi|Vortice|7-70|Natale/.test(await p.textContent("#screen-deck")));
+  ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
+} catch (e) { ok("eccezione", false, e.message.slice(0, 500)); } finally { await browser.close(); server.kill(); }
+fine();

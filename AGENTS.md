@@ -64,6 +64,13 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    nuove in `valori_gioco` e ogni partita tiene la sua (`valori_v`). I numeri della Wiki vanno
    aggiornati a mano. Blocchi (sospesi, interruttori, manutenzione): `blocco_regia()` nel database.
 
+15. **Premi** (tabella `premi`, immagini nel deposito pubblico `premi`, solo JPEG scritti dal server): li crea
+   la Regia. Nel gioco stanno in `PARTS_EXTRA`, mai in `PARTS`: così editor, computer e partite online non li
+   usano. Per ora sono in anteprima, solo contro il computer, e la funzione `gioca` non li carica. I superpoteri sono in `POTERI` e
+   `potereMod` (motore): piccoli e con un punto debole; l'equilibrio si prova con `_shared/premi.js`.
+   **Da fare per la versione finale (gennaio):** sblocchi salvati per sempre con i Punti del mese, controllo in
+   `gioca`, editor delle combo, XP che ripartono da una data senza cancellare partite, regalo a chi ha giocato nella beta.
+
 ## Come si modifica il database
 
 - Su Supabase online le tabelle nuove NON danno permessi in automatico (in locale sì):
@@ -97,6 +104,7 @@ node supabase/tests/tornei-programmati.mjs   # date, posti, club, inviti in bloc
 node supabase/tests/regia.mjs                # regia: accesso, ogni azione, annullamenti, blocchi, eliminazione
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-schermate.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs

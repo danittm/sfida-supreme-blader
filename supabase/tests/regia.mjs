@@ -102,6 +102,18 @@ const furbo = (await post("tournaments", { code: codice(), name: "furbo", organi
 ok("un giocatore non può accenderlo", (await torneoDi(furbo.id)).invita_nuovi === false);
 for (const id of [A1, A2, AClub, ASenza]) await R("torneo_elimina", { id });
 
+// Premi
+const vede = async (u) => (await rest("premi?select=*", {}, u.tok)).data, pz = { tipo: "pezzo", kind: "punte", nome: "Prova <b>", type: "attacco", a: 5, d: 4, s: 3, icona: "🌟", potere: "rimonta", punti: 80, stato: "bozza" };
+ok("premi in anteprima: li legge chi ha l'account, non gli sconosciuti", (await vede(a)).length >= 6 && (await fetch(API + "/rest/v1/premi", { headers: { apikey: ANON } })).status >= 400);
+r = await R("premio_salva", pz); const pid = r.data.extra?.id; ok("premio in bozza: nascosto ai giocatori", r.status === 200 && !(await vede(a)).some((x) => x.id === pid), r);
+await R("premio_salva", { ...pz, id: pid, stato: "anteprima" }); ok("pubblicato: i giocatori lo vedono", (await vede(a)).some((x) => x.id === pid && x.potere === "rimonta"));
+r = await R("premio_salva", { ...pz, id: pid, stato: "anteprima", a: 9 }); await R("annulla", { id: r.data.annulla }); ok("annulla: tornano i valori di prima", (await vede(a)).find((x) => x.id === pid).a === 5);
+r = await R("premio_togli", { id: pid }); ok("premio eliminato", !(await vede(a)).some((x) => x.id === pid)); await R("annulla", { id: r.data.annulla }); ok("annulla: il premio torna", (await vede(a)).some((x) => x.id === pid)); await R("premio_togli", { id: pid });
+for (const [n, x] of [["valore fuori scala", { a: 13 }], ["superpotere inventato", { potere: "toString" }], ["punti negativi", { punti: -1 }], ["lama senza immagine", { kind: "lame" }], ["immagine esterna", { immagine: "https://x.it/a.jpg" }], ["foto che non è una foto", { kind: "lame", foto: btoa("<svg onload=alert(1)>".repeat(20)) }]]) ok("premio rifiutato: " + n, (await R("premio_salva", { ...pz, ...x })).status === 400);
+r = await R("prova_premio", pz); ok("prova di equilibrio del premio", r.status === 200 && r.data.vittorie > 40 && r.data.vittorie < 60, r);
+ok("un giocatore non crea né modifica premi", (await post("premi", { id: "x-furbo", tipo: "skin", kind: "lame", base: "squalo", nome: "x", stato: "anteprima" }, a.tok)).status >= 400 && (await patch("premi?id=eq.x-eclissi", { a: 12 }, a.tok)).status >= 400);
+ok("un giocatore non carica immagini", (await fetch(API + "/storage/v1/object/premi/furbo.jpg", { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + a.tok, "Content-Type": "image/jpeg" }, body: "x" })).status >= 400);
+
 // Elimina giocatore: in torneo, con club e duelli
 ok("elimina: serve il nome esatto", (await R("elimina_giocatore", { id: b.id, conferma: "boh" })).status === 400 && !!(await prof(b)).username);
 r = await R("elimina_giocatore", { id: b.id, conferma: (await prof(b)).display_name }); let pb = await prof(b);

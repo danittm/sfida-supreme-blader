@@ -32,10 +32,47 @@ var PARTS = {
     ]
   };
 
+var PARTS_EXTRA = { lame: [], ratchet: [], punte: [] };
+
+var POTERI = {
+    scudo:    { nome: "Scudo",    icona: "🛡️", fa: "Nella prima battle è più resistente.", debole: "Dalla seconda battle in poi perde un po' di forza." },
+    rimonta:  { nome: "Rimonta",  icona: "🔥", fa: "È più forte quando sei sotto nel punteggio.", debole: "È più debole quando sei in vantaggio." },
+    finale:   { nome: "Gran finale", icona: "🏁", fa: "È più forte quando a uno dei due manca un solo punto.", debole: "Prima di quel momento perde un po' di forza." },
+    altalena: { nome: "Altalena", icona: "🎢", fa: "È più forte nelle battle dispari: prima, terza, quinta…", debole: "È più debole nelle battle pari." }
+  };
+
 function partById(kind, id){
-    var arr = PARTS[kind];
+    var arr = PARTS[kind], ex = PARTS_EXTRA[kind];
     for (var i=0;i<arr.length;i++) if (arr[i].id === id) return arr[i];
+    for (var j=0;j<ex.length;j++) if (ex[j].id === id) return ex[j];
     return arr[0];
+  }
+
+function pezzoDaPremio(r){
+    if (r.tipo === "skin"){
+      var b = partById("lame", r.base);
+      return { id: r.id, name: r.nome, type: b.type, a: b.a, d: b.d, s: b.s, w: b.w, icon: b.icon, base: b.id, immagine: r.immagine };
+    }
+    return { id: r.id, name: r.nome, type: r.type, a: r.a, d: r.d, s: r.s, w: { lame: 34, ratchet: 6, punte: 2 }[r.kind],
+      h: "medio", icon: r.icona || "✨", potere: r.potere || null, immagine: r.immagine };
+  }
+
+function caricaPezziExtra(righe){
+    ["lame", "ratchet", "punte"].forEach(function(kind){
+      PARTS_EXTRA[kind] = (righe || []).filter(function(r){ return r.kind === kind; }).map(pezzoDaPremio);
+    });
+  }
+
+function potereMod(bey, n, mie, sue, target){
+    var m = 0;
+    [["lame", bey.lama], ["ratchet", bey.ratchet], ["punte", bey.punta]].forEach(function(k){
+      var p = partById(k[0], k[1]).potere;
+      if (p === "scudo") m += n === 1 ? 0.06 : -0.02;
+      else if (p === "rimonta") m += mie < sue ? 0.05 : (mie > sue ? -0.05 : 0);
+      else if (p === "finale") m += Math.max(mie, sue) >= target - 1 ? 0.05 : -0.03;
+      else if (p === "altalena") m += n % 2 ? 0.04 : -0.04;
+    });
+    return Math.round(Math.max(-0.08, Math.min(0.08, m)) * 1000) / 1000;
   }
 
 function partDisplayName(kind, part){
@@ -175,7 +212,7 @@ function unwrapDeck(data){
     return null;
   }
 
-function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB){
+function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB, potA, potB){
     var cA = comboNorm(beyA, beyB), cB = comboNorm(beyB, beyA);
     var abA = 0.60 * cA + 0.40 * launchA;
     var abB = 0.60 * cB + 0.40 * launchB;
@@ -195,6 +232,9 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
     var tmB = tatticaModifier(beyStats(beyB).dom, tB, tA, urti);
     var legaModA = modA, legaModB = modB;
     modA += tmA; modB += tmB;
+    // Superpoteri (vedi potereMod): senza, l'esito resta quello di sempre
+    potA = potA || 0; potB = potB || 0;
+    modA += potA; modB += potB;
     var sum = pA + pB;
     var probA = sum > 0 ? pA / sum : 0.5;
     var adjProbA = Math.max(0.02, Math.min(0.98, probA + modA - modB));
@@ -216,7 +256,7 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
       winnerSide: winnerSide, finish: finish,
       legaA: validLega(legaA), legaB: validLega(legaB),
       legaModA: legaModA, legaModB: legaModB,
-      tattA: tA, tattB: tB, urti: urti, tattModA: tmA, tattModB: tmB,
+      tattA: tA, tattB: tB, urti: urti, tattModA: tmA, tattModB: tmB, potModA: potA, potModB: potB,
       probA: Math.round(adjProbA * 100)
     };
   }
@@ -336,4 +376,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames };

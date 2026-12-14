@@ -64,6 +64,9 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   dal menu Tornei e quelli ai club dal menu Club.
 - «Partite in attesa» è una scheda di navigazione: porta alla schermata con l'elenco delle
   partite da riprendere, con ingresso diretto a ciascuna.
+- «Premi» è una scheda di navigazione: riquadro scuro «Anteprima», Punti del mese con la stessa barra degli XP,
+  elenco dei traguardi e scheda del singolo premio (immagine grande, valori, superpotere e punto debole).
+  Le skin sono immagini quadrate come quelle delle Lame; Ratchet e Punte nuovi hanno un'emoji.
 - In fondo alla scheda «Come si gioca» ci sono i link «Guida veloce» (`inizia.html`) e
   «Wiki completa» (`wiki.html`), che si aprono in una nuova scheda.
 

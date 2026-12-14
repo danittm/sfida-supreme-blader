@@ -2,9 +2,10 @@
 // Passa solo chi è nella tabella "amministratori" E ha confermato il secondo
 // codice (TOTP) nelle ultime 12 ore. Ogni azione finisce in registro_regia.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { applicaValori, computeDeckBattle, gamesOfPlayer, PARTS, PARTS_BASE, randomLuck, scoreLaunch, unwrapDeck, valoreValido, validateDeck, validLega, xpFromGames, xpLevelInfo } from "../_shared/motore.js";
+import { applicaValori, computeDeckBattle, gamesOfPlayer, PARTS, PARTS_BASE, POTERI, randomLuck, scoreLaunch, unwrapDeck, valoreValido, validateDeck, validLega, xpFromGames, xpLevelInfo } from "../_shared/motore.js";
 import { avvia, controllaDate, elimina, giro, invitaInBlocco, leggi, spostaDate } from "../_shared/tornei-server.ts";
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
+import { equilibrioPremio } from "../_shared/premi.js";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -53,7 +54,7 @@ const ultimoSegno = (r: R) => r.updated_at ?? r.created_at;
 
 async function dati() {
   const campiP = "id, score_a, score_b, target, status, winner, a_tavolino, created_at, move_a, move_b, orders_a, orders_b, battles";
-  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia] = await Promise.all([
+  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi] = await Promise.all([
     q(admin.rpc("regia_giocatori")),
     tutte(() => admin.from("duels").select(campiP + ", challenger_id, opponent_id, updated_at").order("created_at", { ascending: false }).order("id")),
     tutte(() => admin.from("matches").select(campiP + ", tournament_id, phase, round, player_a, player_b").not("player_b", "is", null).order("created_at", { ascending: false }).order("id")),
@@ -66,6 +67,7 @@ async function dati() {
     q(admin.from("bacheca").select("id, titolo, testo, a_chi, creato_il, scade_il, per").order("creato_il", { ascending: false }).limit(20)),
     q(admin.from("valori_gioco").select("*").order("versione", { ascending: false }).limit(1).maybeSingle()),
     q(admin.from("sveglia").select("ultimo_giro, esito, url").eq("id", 1).maybeSingle()),
+    q(admin.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il")),
   ]);
   const finD = duelli.filter((d: R) => d.status === "finito"), finM = partite.filter((m: R) => m.status === "finito");
   const g = giocatori.map((p: R) => {
@@ -89,7 +91,7 @@ async function dati() {
     impostazioni: Object.fromEntries(imp.map((i: R) => [i.chiave, i.acceso])),
     registro: registro.map((r: R) => ({ id: r.id, quando: r.quando, testo: r.testo, annullata: !!r.annullata_il, annullabile: !!r.annulla && !r.annullata_il })),
     bacheca: bacheca.map((b: R) => ({ ...b, per: undefined, quanti: b.per ? b.per.length : null })),
-    valori: { versione: valori?.versione ?? 0, valori: valori?.valori ?? {} }, pezzi: PARTS_BASE,
+    valori: { versione: valori?.versione ?? 0, valori: valori?.valori ?? {} }, pezzi: PARTS_BASE, premi, poteri: POTERI,
     sveglia: { attiva: !!sveglia?.url, ultimo_giro: sveglia?.ultimo_giro ?? null, esito: sveglia?.esito ?? null },
   };
 }
@@ -121,6 +123,31 @@ function equilibrio(valori: R) {
   }
   applicaValori({});
   return out;
+}
+// Controlla un premio scritto nella Regia e lo riduce ai soli campi validi
+function pulisciPremio(b: R): R {
+  const nome = testo(b.nome, 24) || no("Scrivi il nome del premio."), skin = b.tipo === "skin";
+  if (!skin && b.tipo !== "pezzo") no("tipo di premio non valido");
+  const kind = skin ? "lame" : ["lame", "ratchet", "punte"].includes(b.kind) ? b.kind : no("Scegli che pezzo è.");
+  const num = (v: unknown, min: number, max: number, m: string) => typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : no(m);
+  const immagine = b.immagine ? (/^(assets\/premio-[a-z0-9-]+|[a-z0-9-]+)\.jpg$/.test(String(b.immagine)) ? b.immagine : no("immagine non valida")) : null;
+  const r: R = { tipo: b.tipo, kind, nome, immagine, stato: b.stato === "anteprima" ? "anteprima" : "bozza",
+    punti: b.punti == null ? null : num(b.punti, 1, 100000, "I punti devono essere un numero intero da 1 in su."),
+    base: null, type: null, a: null, d: null, s: null, icona: null, potere: null };
+  if (skin) return { ...r, base: (PARTS_BASE as R).lame.some((p: R) => p.id === b.base) ? b.base : no("Scegli la Lama da cambiare.") };
+  const v = "I valori vanno da 0 a 12.";
+  return { ...r, type: ["attacco", "difesa", "resistenza"].includes(b.type) ? b.type : no("Scegli il tipo."), a: num(b.a, 0, 12, v), d: num(b.d, 0, 12, v), s: num(b.s, 0, 12, v),
+    icona: testo(b.icona, 8) || null, potere: b.potere ? (Object.hasOwn(POTERI, b.potere) ? b.potere : no("superpotere non valido")) : null };
+}
+// Foto già ridotta dalla pagina: qui si controlla che sia davvero un JPEG piccolo
+async function salvaFoto(foto: unknown): Promise<string> {
+  let dati: Uint8Array;
+  try { dati = Uint8Array.from(atob(String(foto).slice(0, 560000)), (c) => c.charCodeAt(0)); } catch { return no("immagine non valida"); }
+  if (dati.length < 100 || dati.length > 400000 || dati[0] !== 0xff || dati[1] !== 0xd8 || dati[2] !== 0xff) no("L'immagine non va bene: prova con un'altra foto.");
+  const nome = crypto.randomUUID() + ".jpg";
+  const { error } = await admin.storage.from("premi").upload(nome, dati, { contentType: "image/jpeg", cacheControl: "31536000" });
+  if (error) throw new Error(error.message);
+  return nome;
 }
 async function avvisa(titolo: string, corpo: string, per: string[] | null, aChi: string, push: boolean) {
   await q(admin.from("bacheca").insert({ titolo, testo: corpo, per, a_chi: aChi }));
@@ -296,6 +323,25 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
     await q(admin.from("valori_gioco").insert({ versione, valori: v }));
     return { testo: `Valori dei pezzi pubblicati (versione ${versione})`, annulla: { azione: "pubblica", valori: ora?.valori ?? {} } };
   },
+  async premio_salva(b) {
+    const r = pulisciPremio(b), id = b.id ? String(b.id) : null;
+    const prima = id ? await q(admin.from("premi").select("*").eq("id", id).maybeSingle()) ?? no("premio non trovato", 404) : null;
+    if (r.kind === "lame" && !r.immagine && !b.foto) no("Scegli un'immagine.");
+    if (b.foto) r.immagine = await salvaFoto(b.foto);
+    if (prima) await q(admin.from("premi").update(r).eq("id", id));
+    const nuovo = id ?? "x-" + crypto.randomUUID().slice(0, 13);
+    if (!prima) await q(admin.from("premi").insert({ ...r, id: nuovo }));
+    return { testo: `Premio «${r.nome}» ${r.stato === "bozza" ? "salvato in bozza" : prima?.stato === "anteprima" ? "aggiornato" : "pubblicato in anteprima"}`,
+      annulla: prima ? { ...prima, azione: "premio_salva" } : { azione: "premio_togli", id: nuovo }, extra: { id: nuovo } };
+  },
+  async premio_togli(b) {
+    const p = await q(admin.from("premi").delete().eq("id", String(b.id ?? "")).select().maybeSingle()) ?? no("premio non trovato", 404);
+    return { testo: `Premio «${p.nome}» eliminato`, annulla: { azione: "_premio_rimetti", premio: p } };
+  },
+  async _premio_rimetti(b) {
+    await q(admin.from("premi").insert(b.premio));
+    return { testo: `Premio «${b.premio.nome}» rimesso` };
+  },
   // Solo come annullamento di "vittoria" e "annulla_duello"
   async _riapri(b) {
     const { tab, r } = await partita(b.tipo, b.id);
@@ -326,6 +372,7 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     if (b.azione === "dati") return risposta(await dati());
     if (b.azione === "prova") { const v = pulisciValori(b.valori), ora = pulisciValori(b.attuali); return risposta({ prima: equilibrio(ora), dopo: equilibrio(v) }); }
+    if (b.azione === "prova_premio") return risposta({ vittorie: equilibrioPremio({ ...pulisciPremio({ ...b, nome: "Prova" }), id: "x-prova" }, 4000) });
     let cosa = b, riga: R = null;
     if (b.azione === "annulla") {
       riga = await q(admin.from("registro_regia").update({ annullata_il: new Date().toISOString() }).eq("id", Number(b.id) || 0).is("annullata_il", null).not("annulla", "is", null).select().maybeSingle()) ?? no("Questa azione non si può più annullare.", 409);
