@@ -111,6 +111,7 @@ node supabase/tests/tornei-programmati.mjs   # date, posti, club, inviti in bloc
 node supabase/tests/regia.mjs                # regia: accesso, ogni azione, annullamenti, blocchi, eliminazione
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-schermate.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-aperti.mjs
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/barra-sezioni.mjs   # barra in basso, scelte in alto, pagine senza barra
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
 python3 supabase/scripts/estrai_motore.py --check
@@ -129,6 +130,13 @@ La correzione di sicurezza è completamente online (parti A e B del database, fu
 server (funzione `gioca` + migrazioni `20261216*`), CSP, tornei programmati e Regia
 (funzioni `torneo` e `regia` + migrazioni `20261217*`). Dettagli in `supabase/PUBBLICAZIONE.md`. Le prossime modifiche al
 database partono da `supabase/migrations/` come descritto sopra.
+
+## Blocco delle pubblicazioni
+
+**Blocco del 14/12/2026 (chiesto da Daniele, vale per tutta la giornata):** dopo la versione 3.6 non si cambia nulla
+di ciò che è online (sito, database, funzioni), **nemmeno se lo chiede lui**, salvo emergenze estreme: gioco che non si
+apre, dati persi o esposti, problema di sicurezza. Ogni idea o modifica si scrive in `IDEE.md`, «Versione 4.0B», e gli
+si ricorda il blocco. Dal giorno dopo le idee raccolte restano destinate tutte insieme alla **4.0B**.
 
 ## Pubblicazione
 

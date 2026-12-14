@@ -4,6 +4,16 @@ Elenco delle idee ragionate con Daniele e **non ancora implementate**.
 Stato al 13/12/2026. Sono solo ragionamenti: **nessuna va implementata senza il via esplicito di Daniele**.
 Per sicurezza e pubblicazione valgono `AGENTS.md` e `supabase/PUBBLICAZIONE.md`; per grafica e UX vale `GRAFICA.md`.
 
+## Versione 4.0B: idee da fare tutte insieme
+
+Raccolta aperta il 14/12/2026. Daniele ha chiesto di segnare qui ogni idea nuova e di realizzarle in un'unica
+versione, la **4.0B**, invece di pubblicarle una alla volta. Formato: data · idea · note.
+
+- (ancora nessuna)
+
+Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
+premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
+
 ## 1. File unico dei nomi/testi (visione «motore + skin»)
 
 Portare alle estreme conseguenze la separazione già esistente tra id interni e nomi mostrati: **un unico file di riferimento** con tutti i nomi e i testi del gioco (Lame, Ratchet/razze, Punte, tipi, Leghe, finish, nomi greci, telecronache, etichette, titolo) e il codice che legge solo da lì.

@@ -103,11 +103,11 @@ try {
   await sleep(500);
   ok("…con la scheda inviti ai club aperta", await aperta(A.page, "ccard-invites"));
 
-  // Barra in Home: Tornei → scheda inviti aperta
+  // Barra in basso: Tornei → elenco dei tornei aperti
   await A.page.goto(SITE); await sleep(3000);
-  await A.page.evaluate(() => document.getElementById("bar-inviti").click());
+  await A.page.evaluate(() => document.getElementById("tab-tornei").click());
   await sleep(500);
-  ok("barra «Tornei»: pagina tornei con gli inviti aperti", (await attiva(A.page)) === "screen-online-menu" && await aperta(A.page, "tcard-invites"));
+  ok("barra «Tornei»: pagina tornei sui tornei aperti", (await attiva(A.page)) === "screen-online-menu" && await aperta(A.page, "tcard-open"));
 
   // Guida passo passo: non si apre sopra una notifica
   const C = await browser.newContext({ viewport: { width: 390, height: 844 } });

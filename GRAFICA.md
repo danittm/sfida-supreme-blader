@@ -48,21 +48,25 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 
 - In alto la scheda giocatore snella: avatar (con anello Lega), nome, @nome, Livello/XP in
   vista; il resto è collassato.
-- Sotto Livello/XP una barra sempre visibile: **Sfide · Tornei · Club · Da finire**, con i
-  conteggi e lo stato delle richieste (es. «Nessuna richiesta in arrivo»).
-- **Prima ciò che aspetta te, poi il resto:** le pagine aperte dalla barra (o da una
-  notifica) mostrano in cima gli inviti ricevuti e le partite in corso, e solo dopo la
-  possibilità di crearne di nuovi. Duelli: Sfide ricevute → I miei duelli → «Sfida un
-  giocatore» → Sfide inviate. Tornei e Club: la scheda «Inviti» è la prima della pila e si
-  apre da sola quando si arriva da barra o notifica.
+- **Barra delle sezioni, fissa in basso** (`#tabbar`, dalla 3.6): **Home · Sfide · Tornei · Club · Combo**, un tocco
+  e si è dentro. Numero rosso su Sfide (ricevute), Tornei (a cui ci si può iscrivere) e Club (inviti). Le pagine
+  principali delle sezioni non hanno «Indietro» e «Home» in alto. La barra sparisce nelle partite e quando ci sono
+  combo modificate e non salvate (`TAB_DI` e `tabAggiorna`: una schermata nuova va aggiunta lì).
+- **Scelte in alto di una sezione** (`.subtabs.seg` + `.seg-grid`): pillole che mostrano una sola scheda, già aperta.
+  Sfide: Online · Computer · Stesso telefono. Tornei: Aperti · I miei · Inviti. Club: I miei club · Inviti.
+- **«Tocca a te»** è la prima scheda in Home e c'è solo se ci sono partite da riprendere.
+- **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la
+  possibilità di creare cose nuove. Duelli: Sfide ricevute → I miei duelli → «Sfida un
+  giocatore» → Sfide inviate. Tornei e Club: «Inviti» porta il numero accanto e si
+  apre da sola quando si arriva da una notifica.
 - **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;
   turno in un duello → quel duello; turno in un torneo → quella partita; invito a un
   torneo o a un club → scheda Inviti aperta.
-- Le sezioni sono schede impilate con apertura esclusiva: Le mie combo, Statistiche,
+- Le sezioni sono schede impilate con apertura esclusiva: Statistiche,
   Classifiche, Come si gioca.
 - La sezione «Richieste in arrivo» in Home non esiste più: gli inviti ai tornei si gestiscono
   dal menu Tornei e quelli ai club dal menu Club.
-- «Partite in attesa» è una scheda di navigazione: porta alla schermata con l'elenco delle
+- «Tocca a te» è una scheda di navigazione: porta alla schermata con l'elenco delle
   partite da riprendere, con ingresso diretto a ciascuna.
 - «Premi» è una scheda di navigazione: riquadro scuro «Anteprima», Punti del mese con la stessa barra degli XP,
   elenco dei traguardi e scheda del singolo premio (immagine grande, valori, superpotere, punto debole e «La combo di prova» con i menu a tendina).
@@ -105,8 +109,8 @@ Non toglierle da una delle due.
 
 ## Sfida rapida
 
-- Menu a schede impilate: Contro il computer, Online contro un amico, Sullo stesso telefono,
-  Partite in attesa (navigazione all'elenco delle partite da riprendere).
+- Sezione **Sfide** con tre scelte in alto: Online (pagina dei duelli), Computer, Stesso telefono. Chi non ha
+  l'account parte da Computer. Sotto, «Partite in attesa» (elenco delle partite da riprendere).
 - Nella scheda «Contro il computer» la **difficoltà è sempre da scegliere e sempre visibile**:
   Facile / Normale / Difficile, con una riga che spiega cosa cambia. Non è solo grafica: ha
   effetti reali sul computer.
@@ -124,11 +128,12 @@ Non toglierle da una delle due.
 
 ## Tornei
 
-- Menu Tornei a schede impilate: Inviti ai tornei, Tornei aperti, I miei tornei, Tornei in corso.
+- Sezione Tornei: si apre su **Aperti**, con «Iscriviti» già in vista; accanto I miei (prima quelli in corso) e Inviti.
+  Sotto, la scheda «Sullo stesso telefono». Chi non ha l'account vede la scelta online / stesso telefono.
 - «Tornei aperti» e la pagina del link (`?torneo=CODICE`) usano la stessa scheda (`torneoScheda`): nome, posti liberi,
   date, «Iscriviti» e sotto «Manda su WhatsApp» e «Copia il link» affiancati (`condividiHtml`, anche nella sala).
 - L'anteprima del link nelle chat è `assets/anteprima-link.jpg` (1200×630, scritte al centro).
-- Dentro «Tornei in corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
+- Dentro «I miei», parte «In corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
   torneo, con lo stesso stile visivo; ogni sotto-tab ha la sua sala d'attesa/iscritti e le
   sue azioni.
 - Date, chiusura iscrizioni, club e tempo per turno si leggono con le stesse righe in invito, sala,
@@ -145,7 +150,7 @@ Non toglierle da una delle due.
 
 ## Club
 
-- Menu Club a schede impilate: I miei club, Inviti ai club.
+- Sezione Club: I miei club · Inviti.
 - La creazione di un club si apre dal pulsante **«+» in alto a destra** nella schermata Club
   (stesso stile degli altri «+»), in posizione meno facile da toccare per sbaglio. Non va
   rimessa come scheda/modulo nella pila.
@@ -199,7 +204,7 @@ Non toglierle da una delle due.
   fumetto spiega cosa fare. Il passo avanza da solo quando l'azione è fatta; i passi già
   fatti (account, Lega, combo valide) si saltano.
 - Percorso: benvenuto → come si vince → account (o «Gioca senza account») → profilo e Lega →
-  Le mie combo → SFIDA RAPIDA → contro il computer fino alla fine della partita, oppure
+  Combo → Sfide (dalla barra in basso) → contro il computer fino alla fine della partita, oppure
   online fino alla prima sfida inviata → «Sei dentro!».
 - Fumetto: «Guida passo passo» in piccolo, titolo, testo breve, × per chiudere; pulsanti
   «Avanti» nei passi da leggere, «Salta questo passo» in quelli da fare. Sta sotto o sopra
@@ -215,8 +220,9 @@ Non toglierle da una delle due.
   incasinato» da Daniele; vale la Proposta C.
 - Scheda «Crea un torneo» o modulo di creazione club dentro le pile: la creazione sta sul
   «+» in alto a destra.
-- Sezione «Richieste in arrivo» in Home e dicitura «Tocca a te»: sostituite dalla barra
-  sempre visibile.
+- Sezione «Richieste in arrivo», barra dei contatori e schede SFIDA RAPIDA / TORNEO / CLUB / Le mie combo in
+  Home: sostituite dalla barra in basso (3.6). «Tocca a te» è tornata solo come nome della scheda delle partite
+  da riprendere, approvata da Daniele il 14/12/2026.
 - Qualsiasi selettore che lasci intendere la scelta di una combo singola per la partita: si
   gioca con il deck intero.
 - Schermate di privacy/passaggio telefono fuori dalla modalità sullo stesso telefono.

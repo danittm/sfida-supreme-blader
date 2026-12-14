@@ -152,7 +152,7 @@ try {
     await page.waitForSelector("#ring-overlay:not(.show)", { state: "attached", timeout: 5000 });
   }
   async function giocaDalSito(page) {
-    await page.evaluate(() => document.getElementById("bar-sfide").click());
+    await page.evaluate(() => document.getElementById("tab-sfide").click());
     await page.waitForSelector("#duel-mine .duel-open", { timeout: 15000 });
     await page.click("#duel-mine .duel-open");
     await page.waitForSelector("#screen-online-duel .order-btn", { timeout: 15000 });
@@ -203,7 +203,7 @@ try {
   // Una battle della partita giocata dall'interfaccia vera
   async function apriPartita(page) {
     await page.reload(); await sleep(3000);
-    await page.evaluate(() => document.getElementById("bar-turno").click());
+    await page.evaluate(() => document.getElementById("card-waiting-head").click());
     await page.waitForSelector("#waiting-matches .duel-open", { timeout: 15000 });
     await page.click("#waiting-matches .duel-open");
     await page.waitForSelector("#screen-online-match .order-btn", { timeout: 15000 }).catch(async (e) => {
