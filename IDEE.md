@@ -23,10 +23,11 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
 - 14/12/2026 · **Combo: schede chiuse e modifica sul posto** · proposta di Daniele, gli piace; seconda prova da guardare nel
   cantiere. Le 3 combo chiuse mostrano solo immagine, nome e natura; un tocco apre una riga sola con Lama, Ratchet e Punta
   (titolo e nome sotto) e i valori. Toccando un pezzo compaiono solo le sue miniature, da scorrere di lato. In fondo alla
-  fila i premi ancora chiusi: sbiaditi, con lucchetto e punti che servono. Da confermare: un pezzo già usato in un'altra
-  combo si scambia, invece di lasciarla «Da sistemare». Gli piace. In più vuole vedere a colpo d'occhio se la combo
-  va verso Attacco, Difesa o Stamina: tre proposte nella prova (A barra divisa in tre, consigliata; B tre barre;
-  C triangolo), sempre con una frase («Va decisamente verso l'Attacco», «Va verso…», «Equilibrata»). Da scegliere.
+  fila i premi ancora chiusi: sbiaditi, con lucchetto e punti che servono. Un pezzo già usato in un'altra
+  combo si scambia, invece di lasciarla «Da sistemare». Sotto i pezzi, una **barra divisa in tre colori** (scelta A di
+  Daniele) con i tre valori e una frase: «Va decisamente verso l'Attacco», «Va verso la Stamina», «Equilibrata, un po' più
+  verso la Difesa». **Confermata il 14/12**, da costruire dal 17. Bozza funzionante in `strumenti/bozze/combo.*`
+  (da togliere quando è nel gioco).
 
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
