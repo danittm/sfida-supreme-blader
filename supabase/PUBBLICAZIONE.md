@@ -66,6 +66,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 | 14/12/2026 | Invito automatico ai nuovi iscritti per i tornei ufficiali aperti a tutti: backup `2026-12-14_pre-invito-nuovi_*`, migrazione `20261218000000`, funzione `regia`, sito (`regia.js`, Wiki) | prove locali passate; trigger presente online; funzione senza login → 401. Annullamento: `drop trigger invita_nuovo_iscritto on public.profiles` in una migrazione nuova |
 | 14/12/2026 | Avvisi nella campanella in Home (versione 3.1): funzione `regia` (notifica con `?apri=avvisi`) e sito. Nessuna modifica al database | prove locali passate; funzione senza login → 401; sito online senza errori |
 | 14/12/2026 | Premi in anteprima, creazione dalla Regia, ultimi iscritti (versione 3.2): backup `2026-12-14_pre-premi_*`, migrazione `20261219000000` (tabella e deposito `premi`), funzioni `gioca` (motore rigenerato, esiti identici) e `regia`, sito | prove locali passate; 6 premi online; funzioni senza login → 401; sconosciuti senza accesso alla tabella |
+| 14/12/2026 | Premi in bozza visibili nel gioco solo a chi lo gestisce (versione 3.3): backup `2026-12-14_pre-bozze_*`, migrazione `20261220000000`, sito | prove locali passate; funzioni invariate |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
