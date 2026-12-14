@@ -138,8 +138,11 @@ Non toglierle da una delle due.
   del club si apre lo stesso, con il club già scelto.
 - Avvisi della Regia: **campanella** tonda nella testata della Home, accanto alla «i», solo per chi ha
   fatto l'accesso, con badge rosso dei non letti (massimo «9+»). Toccandola si apre una finestra sopra la
-  pagina (`#avvisi-ov`) con gli avvisi degli ultimi 14 giorni; aprirla li segna come letti. Nessun avviso
+  pagina (`#avvisi-ov`) con gli avvisi degli ultimi 14 giorni; aprirla li segna come letti. Ogni avviso ha «Cancella»;
+  quelli bloccati dalla Regia mostrano invece «📌 Importante» e fino a quando restano. Nessun avviso
   occupa spazio in Home. Sospensione e manutenzione restano schede bianche in cima alla Home (`#regia-box`).
+- Classifiche in Home: in alto la scelta «Giocatori | Pezzi e combo». Il podio dei pezzi (`rankPezzi`, `.rp-*`) usa righe con posizione,
+  miniatura, nome e battle vinte, con la percentuale sotto.
 - `regia.html` (pannello del proprietario): stessi colori e caratteri del gioco, cinque voci in basso
   (Oggi, Giocatori, Partite, Gioco, Avvisi), dettagli in un foglio dal basso, «Annulla» dopo ogni azione annullabile.
 - La creazione di un torneo non è una scheda: si apre dal pulsante **«+» in alto a destra**

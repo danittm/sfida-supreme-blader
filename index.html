@@ -1284,6 +1284,10 @@
 
   /* ---------- Avvisi: campanella in Home e finestra sopra la pagina ---------- */
   .avvisi-btn{ position:relative; }
+  /* Podio dei pezzi (Home, Classifiche) */
+  .rp-riga{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); } .rp-riga:first-child{ border-top:0; }
+  .rp-n{ flex:0 0 18px; font-size:18px; text-align:center; } .rp-fig{ flex:0 0 44px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-size:26px; overflow:hidden; border-radius:12px; }
+  .rp-fig .pc-thumbwrap{ position:relative; display:flex; align-items:center; justify-content:center; width:44px; height:44px; } .rp-fig .pc-thumb{ position:absolute; inset:0; width:44px; height:44px; border-radius:12px; object-fit:cover; } .rp-txt{ flex:1; min-width:0; overflow-wrap:anywhere; } .rp-riga small{ display:block; color:var(--muted); font-size:13px; font-weight:600; } .rp-v{ text-align:right; white-space:nowrap; }
   .avvisi-n{
     position:absolute; top:-5px; right:-5px; min-width:22px; height:22px; padding:0 6px; border-radius:999px;
     background:var(--red); color:#fff; border:2px solid var(--bg); font-family:-apple-system, system-ui, sans-serif;
@@ -1299,6 +1303,9 @@
   .avviso b{ font-size:17px; }
   .avviso p{ margin:4px 0 0; line-height:1.45; white-space:pre-line; }
   .avviso small{ display:block; margin-top:6px; color:var(--muted); font-size:13px; }
+  .avviso-via{ min-height:44px; padding:0; border:0; background:none; color:var(--accent); font:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+  .avviso small.avviso-fisso{ color:var(--ink); font-weight:700; }
+  .avvisi-card .msg:empty{ display:none; }
   .avviso-new{ display:inline-block; margin-right:8px; padding:2px 8px; border-radius:999px; background:var(--red); color:#fff; font-size:12px; font-weight:800; vertical-align:2px; }
 
   /* ---------- Lancio: anello che si riempie (vedi GRAFICA.md) ----------
@@ -1800,14 +1807,21 @@
             <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.4 7 21l5-2.6L17 21l-1.8-7.6"/></svg></span>
             <span class="mode-head-txt">
               <span class="mname">Classifiche</span>
-              <span class="mess">Globale, per Lega e dei club</span>
+              <span class="mess">Giocatori, pezzi e combo più vincenti</span>
             </span>
             <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
           <div class="mode-body">
+            <div class="subtabs seg" role="group" aria-label="Quale classifica">
+              <button class="subtab sel" type="button" data-rank="giocatori" aria-pressed="true">Giocatori</button>
+              <button class="subtab" type="button" data-rank="pezzi" aria-pressed="false">Pezzi e combo</button>
+            </div>
+            <div id="rank-pezzi" style="display:none"></div>
+            <div id="rank-giocatori">
             <p class="hint" style="text-align:left;margin:0 0 4px">Globale e per Lega contano gli <b>XP</b> delle partite online finite (duelli e tornei); quelle dei club contano le <b>vittorie</b> nei duelli tra membri.</p>
             <div id="rankings-box"><p class="stats-empty">Carico le classifiche…</p></div>
             <button class="btn ghost small" id="btn-rank-refresh" type="button" style="margin-top:12px">Aggiorna le classifiche</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2015,6 +2029,7 @@
       </div>
     </div>
     </div>
+    <p class="hint" style="text-align:left">Il gioco conta quanto tempo passi nelle sue sezioni e con che tipo di dispositivo (per esempio iPhone o Android). Serve a migliorarlo: lo vede solo chi gestisce il gioco e si cancella dopo 30 giorni.</p>
     <div class="setup-actions">
       <button class="btn ghost" id="btn-account-logout" type="button">Esci</button>
       <button class="btn ghost" id="btn-profile-back" type="button">Indietro</button>
@@ -3213,6 +3228,8 @@
   <div class="tc-ov-card avvisi-card" role="dialog" aria-modal="true" aria-labelledby="avvisi-tit">
     <div class="avvisi-top"><h3 id="avvisi-tit">Avvisi</h3><button class="info-btn" id="avvisi-x" type="button" aria-label="Chiudi">✕</button></div>
     <div class="avvisi-list" id="avvisi-list" tabindex="-1"></div>
+    <div class="msg" id="avvisi-msg" role="status"></div>
+    <button class="btn ghost small" id="avvisi-tutti" type="button" style="display:none">Cancella tutti</button>
   </div>
 </div>
 
@@ -4150,6 +4167,7 @@
 
   var MATCH_SCREENS = { "screen-pass":1, "screen-battle":1, "screen-order":1 };
   function show(screenId){
+    attSchermata(screenId);
     var screens = document.querySelectorAll(".screen");
     for (var i=0;i<screens.length;i++) screens[i].classList.remove("active");
     $(screenId).classList.add("active");
@@ -6101,12 +6119,24 @@
       orD.push("challenger_id.eq." + id, "opponent_id.eq." + id);
       orM.push("player_a.eq." + id, "player_b.eq." + id);
     });
+    // Con molti giocatori l'elenco non starebbe in un indirizzo web: si leggono tutte, ma solo le colonne che servono
+    var molti = ids.length > 40, campi = "id, score_a, score_b, target, winner, a_tavolino, created_at, ";
+    async function leggi(tab, lati, filtro){
+      var righe = [], q, r;
+      do {
+        q = sb.from(tab).select(molti ? campi + lati : "*").eq("status", "finito");
+        if (!molti) q = q.or(filtro.join(","));
+        r = await q.order("created_at").order("id").range(righe.length, righe.length + 999);
+        if (r.error) throw r.error;
+        righe = righe.concat(r.data);
+      } while (r.data.length === 1000);
+      return righe;
+    }
     try {
-      var rd = await sb.from("duels").select("*").eq("status", "finito").or(orD.join(","));
-      out.duels = rd.data || [];
-      var rm = await sb.from("matches").select("*").eq("status", "finito").or(orM.join(","));
-      out.matches = rm.data || [];
-      var rc = await sb.from("xp_correzioni").select("*").in("profile_id", ids);
+      out.duels = await leggi("duels", "challenger_id, opponent_id", orD);
+      out.matches = await leggi("matches", "player_a, player_b", orM);
+      var rc = sb.from("xp_correzioni").select("*");
+      rc = await (molti ? rc : rc.in("profile_id", ids));
       (rc.data || []).forEach(function(c){ out.corr[c.profile_id] = c; });
     } catch(e){}
     return out;
@@ -8099,13 +8129,13 @@
       var r = await Promise.all([
         sb.from("impostazioni").select("chiave, acceso"),
         sb.from("sospensioni").select("fino, motivo").eq("profile_id", sbUser.id).maybeSingle(),
-        sb.from("bacheca").select("id, titolo, testo, creato_il").order("creato_il", { ascending: false }).limit(50),
-        sb.from("bacheca_letti").select("avviso_id"),
+        sb.from("bacheca").select("id, titolo, testo, creato_il, scade_il, bloccato_fino").order("creato_il", { ascending: false }).limit(50),
+        sb.from("bacheca_letti").select("avviso_id, nascosto_il"),
         sb.from("valori_gioco").select("versione, valori").order("versione", { ascending: false }).limit(1).maybeSingle()
       ]);
       var imp = {}, letti = {};
       (r[0].data || []).forEach(function(x){ imp[x.chiave] = x.acceso; });
-      (r[3].data || []).forEach(function(x){ letti[x.avviso_id] = true; });
+      (r[3].data || []).forEach(function(x){ letti[x.avviso_id] = x.nascosto_il ? "via" : true; });
       if (r[4].data){
         applicaValori(r[4].data.valori); caricaPezziExtra(premi);
         try { localStorage.setItem("ssb_valori", JSON.stringify(r[4].data.valori)); } catch(e){}
@@ -8116,7 +8146,7 @@
       if (!sbProfile && imp.iscrizioni === false) html += regiaCartaHtml("Iscrizioni chiuse", "Per ora non si possono creare nuovi profili. Riprova più avanti.");
       $("regia-box").innerHTML = html;
       if (!r[2].error && !r[3].error){
-        avvisi = (r[2].data || []).map(function(a){ a.letto = !!letti[a.id]; return a; });
+        avvisi = (r[2].data || []).filter(function(a){ return letti[a.id] !== "via"; }).map(function(a){ a.letto = !!letti[a.id]; return a; });
         avvisiBadge();
         if (avvisiAperti()) avvisiMostra();
       }
@@ -8140,8 +8170,11 @@
     $("avvisi-list").innerHTML = avvisi.map(function(a){
       if (!a.letto) a.nuovo = true;
       return "<div class=\"avviso\">" + (a.nuovo ? "<span class=\"avviso-new\">Nuovo</span>" : "") + "<b>" + esc(a.titolo) + "</b>" +
-        (a.testo ? "<p>" + esc(a.testo) + "</p>" : "") + "<small>" + esc(dataLunga(a.creato_il)) + "</small></div>";
+        (a.testo ? "<p>" + esc(a.testo) + "</p>" : "") + "<small>" + esc(dataLunga(a.creato_il)) + "</small>" +
+        (avvisoLibero(a) ? "<button type=\"button\" class=\"avviso-via\" data-via=\"" + a.id + "\">Cancella</button>"
+          : "<small class=\"avviso-fisso\">📌 Importante: " + (a.bloccato_fino === a.scade_il ? "resta qui fino a " : "si può cancellare da ") + esc(dataLunga(a.bloccato_fino)) + "</small>") + "</div>";
     }).join("") || "<p class=\"hint\" style=\"text-align:left\">Nessun avviso. Qui trovi le novità degli ultimi 14 giorni.</p>";
+    $("avvisi-tutti").style.display = avvisi.filter(avvisoLibero).length > 1 ? "" : "none";
     var nuovi = avvisi.filter(function(a){ return !a.letto; });
     if (!nuovi.length || !sb || !sbUser) return;
     nuovi.forEach(function(a){ a.letto = true; });
@@ -8149,6 +8182,23 @@
     sb.from("bacheca_letti").upsert(nuovi.map(function(a){ return { avviso_id: a.id, profile_id: sbUser.id }; }),
       { onConflict: "avviso_id,profile_id", ignoreDuplicates: true }).then(function(){}, function(){});
   }
+  function avvisoLibero(a){ return !a.bloccato_fino || new Date(a.bloccato_fino) <= new Date(); }
+  // Il blocco lo controlla il database: qui spariscono solo quelli che ha cancellato davvero
+  async function avvisiCancella(ids, b){
+    b.disabled = true; $("avvisi-msg").textContent = "";
+    var r = null;
+    try { r = await sb.rpc("avvisi_cancella", { p_ids: ids }); } catch(e){}
+    b.disabled = false;
+    if (!r || r.error){ $("avvisi-msg").textContent = "Non riesco a cancellare. Controlla la connessione e riprova."; return; }
+    avvisi = avvisi.filter(function(a){ return (r.data || []).indexOf(a.id) < 0; });
+    avvisiBadge(); avvisiMostra();
+    $("avvisi-x").focus({ preventScroll: true });
+  }
+  $("avvisi-ov").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-via]") : null;
+    if (b) avvisiCancella([b.getAttribute("data-via")], b);
+    else if (e.target.id === "avvisi-tutti") avvisiCancella(avvisi.filter(avvisoLibero).map(function(a){ return a.id; }), e.target);
+  });
   function avvisiApri(){
     var ov = $("avvisi-ov");
     avvisiMostra();
@@ -8168,9 +8218,65 @@
   document.addEventListener("keydown", function(e){
     if (!avvisiAperti()) return;
     if (e.key === "Escape") avvisiChiudi();
-    else if (e.key === "Tab"){ e.preventDefault(); $("avvisi-x").focus(); }
+    else if (e.key === "Tab"){
+      var l = [].slice.call($("avvisi-ov").querySelectorAll("button")).filter(function(b){ return b.getClientRects().length; }), i = l.indexOf(document.activeElement);
+      e.preventDefault(); l[(i + (e.shiftKey ? l.length - 1 : 1)) % l.length].focus();
+    }
   });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
+
+  /* ---------------- Attività ----------------
+     Secondi passati in ogni sezione, per chi ha un account: li vede solo la
+     Regia e si cancellano dopo 30 giorni. Conta solo con il gioco in vista e
+     un tocco negli ultimi 2 minuti. Dopo 10 minuti di pausa è un nuovo accesso. */
+  var att = { sez: "home", quando: Date.now(), tocco: Date.now(), conto: {}, inviato: 0, invio: false };
+  var ATT_DI = { home: "home profile", sfide: "quick-menu setup-quick setup-cpu online-duels waiting", tornei: "tourney-menu setup-tourney online-menu online-create online-link online-join online-mine online-room online-standings",
+    club: "clubs club", combo: "deck", premi: "premi premio", online: "online-duel online-match online-spectate" };
+  function attSchermata(id){
+    if (!ATT_DI) return; // durante l'avvio
+    attConta();
+    var n = id.replace("screen-", ""), s = n === "profile" ? "profilo" : null;
+    if (!s) Object.keys(ATT_DI).forEach(function(k){ if ((" " + ATT_DI[k] + " ").indexOf(" " + n + " ") >= 0) s = k; });
+    // Schermate della partita (battle, ordine, risultato): online se ci si arriva da una partita online
+    att.sez = s || (att.sez === "online" ? "online" : "offline");
+  }
+  function attConta(){
+    var ora = Date.now(), s = (ora - att.quando) / 1000;
+    att.quando = ora;
+    // Se il telefono dormiva, i timer erano fermi: quel tempo non conta
+    if (document.hidden || s > 15 || ora - att.tocco > 120000) return;
+    if (sbUser && sbProfile) att.conto[att.sez] = (att.conto[att.sez] || 0) + s;
+  }
+  function attSistema(){
+    var u = navigator.userAgent;
+    if (/iPhone|iPod/.test(u)) return "iPhone";
+    if (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "iPad";
+    return /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Macintosh/.test(u) ? "Mac" : "Altro";
+  }
+  async function attInvia(){
+    var tot = 0, sez = {}, me = sbUser && sbUser.id, k;
+    for (k in att.conto) if (att.conto[k] >= 1){ sez[k] = Math.round(att.conto[k]); tot += sez[k]; }
+    if (!sb || !me || !sbProfile || tot < 5 || att.invio) return;
+    att.invio = true; att.inviato = Date.now();
+    for (k in sez) att.conto[k] -= sez[k];
+    var a = null; try { a = JSON.parse(localStorage.getItem("ssb_accesso") || "null"); } catch(e){}
+    if (!a || a.chi !== me || Date.now() - a.t > 600000) a = { id: crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); }), chi: me };
+    a.t = Date.now(); try { localStorage.setItem("ssb_accesso", JSON.stringify(a)); } catch(e){}
+    var r = null;
+    try { r = await sb.rpc("attivita_segna", { p_id: a.id, p_sezioni: sez, p_sistema: attSistema(), p_icona: !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) }); } catch(e){}
+    if ((!r || r.error) && sbUser && sbUser.id === me) for (k in sez) att.conto[k] = Math.min(600, (att.conto[k] || 0) + sez[k]);
+    att.invio = false;
+  }
+  ["pointerdown", "keydown", "scroll"].forEach(function(n){ document.addEventListener(n, function(){ att.tocco = Date.now(); }, { passive: true, capture: true }); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){
+      // Si sta uscendo: gli ultimi secondi contano ancora
+      var s = (Date.now() - att.quando) / 1000;
+      if (sbUser && sbProfile && s <= 15 && Date.now() - att.tocco <= 120000) att.conto[att.sez] = (att.conto[att.sez] || 0) + s;
+      att.quando = Date.now(); attInvia();
+    } else { att.quando = att.tocco = Date.now(); }
+  });
+  setInterval(function(){ attConta(); if (Date.now() - att.inviato > 60000) attInvia(); }, 5000);
   // Ultimi valori conosciuti, anche senza rete
   try { applicaValori(JSON.parse(localStorage.getItem("ssb_valori") || "{}")); } catch(e){}
 
@@ -8469,6 +8575,37 @@
     var fold = $("rank-fold");
     if (fold && fold.classList.contains("open")) loadRankings(false);
   });
+  document.querySelectorAll("[data-rank]").forEach(function(b){ b.addEventListener("click", function(){
+    var k = b.getAttribute("data-rank");
+    document.querySelectorAll("[data-rank]").forEach(function(x){ x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); });
+    $("rank-giocatori").style.display = k === "giocatori" ? "" : "none"; $("rank-pezzi").style.display = k === "pezzi" ? "" : "none";
+    if (k === "pezzi") rankPezzi();
+  }); });
+  /* Podio di Lame, Ratchet, Punte e combo: battle vinte negli ultimi 7 giorni.
+     Il conto lo fa il database (classifica_pezzi), senza nomi di giocatori. */
+  async function rankPezzi(){
+    var box = $("rank-pezzi"), r = null;
+    if (!sb || !sbUser){ box.innerHTML = "<p class=\"stats-empty\">Entra con il tuo account per vedere la classifica.</p>"; return; }
+    if (!box.innerHTML) box.innerHTML = "<p class=\"stats-empty\">Carico la classifica…</p>";
+    try { r = await sb.rpc("classifica_pezzi"); } catch(e){}
+    if (!r || r.error){ box.innerHTML = "<p class=\"stats-empty\">Non riesco a caricare la classifica. Controlla la connessione e riprova.</p>"; return; }
+    var d = r.data || {};
+    function riga(x, i, fig, nome, sotto){
+      return "<div class=\"rp-riga\"><b class=\"rp-n\">" + (i + 1) + "</b><span class=\"rp-fig\">" + fig + "</span><span class=\"rp-txt\"><b>" + esc(nome) + "</b>" + (sotto ? "<small>" + esc(sotto) + "</small>" : "") + "</span>" +
+        "<span class=\"rp-v\"><b>" + x.vinte + (x.vinte === 1 ? " vinta" : " vinte") + "</b><small>" + Math.round(100 * x.vinte / x.giocate) + "% su " + x.giocate + "</small></span></div>";
+    }
+    function podio(k, tit){
+      var l = (d[k] || []).filter(function(x){ return k === "combo" ? c(x, "lame", "lama") && c(x, "ratchet", "ratchet") && c(x, "punte", "punta") : c(x, k, "id"); });
+      return "<div class=\"rank-sub\">" + tit + "</div><div class=\"rp\">" + l.map(function(x, i){
+        if (k === "combo") return riga(x, i, partLeadHtml("lame", partById("lame", x.lama)), comboNome(x), partById("ratchet", x.ratchet).name);
+        var p = partById(k, x.id); return riga(x, i, partLeadHtml(k, p), p.name, PART_TYPE_NAME[p.type]);
+      }).join("") + "</div>";
+    }
+    // Un premio tolto dalla Regia non ha più un nome: non si mostra
+    function c(x, kind, key){ return PARTS[kind].concat(PARTS_EXTRA[kind]).some(function(p){ return p.id === x[key]; }); }
+    box.innerHTML = "<p class=\"hint\" style=\"text-align:left;margin:0 0 4px\">Chi ha vinto più <b>battle</b> negli ultimi <b>7 giorni</b>, nelle partite online finite. Le skin contano come la loro Lama.</p>" +
+      (d.battle ? podio("combo", "Combo") + podio("lame", "Lame") + podio("ratchet", "Ratchet") + podio("punte", "Punte") : "<p class=\"stats-empty\">Nessuna battle online negli ultimi 7 giorni: gioca una sfida per aprire la classifica!</p>");
+  }
   var rankRefreshBtn = $("btn-rank-refresh");
   if (rankRefreshBtn) rankRefreshBtn.addEventListener("click", function(){ loadRankings(true); });
 
@@ -9694,7 +9831,7 @@
   $("btn-onl-logout").addEventListener("click", async function(){
     onlLeaveRoom();
     if (sb) { try { await sb.auth.signOut(); } catch(e){} }
-    sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci();
+    sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {};
     updateAccountView();
     show("screen-home");
   });
@@ -9715,7 +9852,7 @@
           }
         });
       } else if (event === "SIGNED_OUT"){
-        sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci();
+        sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {};
       }
     });
   }

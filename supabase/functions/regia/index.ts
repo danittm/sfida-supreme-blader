@@ -55,7 +55,7 @@ const ultimoSegno = (r: R) => r.updated_at ?? r.created_at;
 
 async function dati() {
   const campiP = "id, score_a, score_b, target, status, winner, a_tavolino, created_at, move_a, move_b, orders_a, orders_b, battles";
-  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi, stagione, corr] = await Promise.all([
+  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi, stagione, corr, attivita] = await Promise.all([
     q(admin.rpc("regia_giocatori")),
     tutte(() => admin.from("duels").select(campiP + ", challenger_id, opponent_id, updated_at").order("created_at", { ascending: false }).order("id")),
     tutte(() => admin.from("matches").select(campiP + ", tournament_id, phase, round, player_a, player_b").not("player_b", "is", null).order("created_at", { ascending: false }).order("id")),
@@ -65,11 +65,12 @@ async function dati() {
     tutte(() => admin.from("club_members").select("club_id, profile_id").order("joined_at")),
     q(admin.from("impostazioni").select("*")),
     q(admin.from("registro_regia").select("id, quando, testo, annullata_il, annulla").order("id", { ascending: false }).limit(40)),
-    q(admin.from("bacheca").select("id, titolo, testo, a_chi, creato_il, scade_il, per").order("creato_il", { ascending: false }).limit(20)),
+    q(admin.from("bacheca").select("id, titolo, testo, a_chi, creato_il, scade_il, bloccato_fino, per").order("creato_il", { ascending: false }).limit(20)),
     q(admin.from("valori_gioco").select("*").order("versione", { ascending: false }).limit(1).maybeSingle()),
     q(admin.from("sveglia").select("ultimo_giro, esito, url").eq("id", 1).maybeSingle()),
     q(admin.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il")),
     q(admin.from("stagione").select("da").eq("id", 1).maybeSingle()), q(admin.from("xp_correzioni").select("profile_id, dal")),
+    q(admin.rpc("regia_attivita")),
   ]);
   const da = stagione && new Date(stagione.da) <= new Date() ? stagione.da : null, dal = Object.fromEntries(corr.map((c: R) => [c.profile_id, c.dal]));
   const finD = duelli.filter((d: R) => d.status === "finito"), finM = partite.filter((m: R) => m.status === "finito");
@@ -87,6 +88,9 @@ async function dati() {
     .sort((x, y) => String(y.segno).localeCompare(String(x.segno)));
   const giorno = (d: Date) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
   const grafico = Array.from({ length: 7 }, (_, i) => { const k = giorno(new Date(Date.now() - (6 - i) * 864e5)); return { giorno: k, n: elenco.filter((x) => x.stato === "finito" && giorno(new Date(x.segno)) === k).length }; });
+  // Partite online finite negli ultimi 7 giorni, per la classifica dell'attività
+  const sett = Date.now() - 7 * 864e5, recenti = elenco.filter((x) => x.stato === "finito" && !x.tavolino && new Date(x.segno).getTime() > sett);
+  for (const p of g) { const { id: _, ...a } = attivita.find((x: R) => x.id === p.id) ?? {}; p.attivita = { ...a, partite7: recenti.filter((x) => x.a === p.id || x.b === p.id).length }; }
   return {
     giocatori: g, partite: [...elenco.filter((x) => ["pending", "in_corso", "da_giocare"].includes(x.stato)), ...elenco.filter((x) => x.stato === "finito").slice(0, 40)], grafico,
     tornei: tornei.map((t: R) => ({ ...t, iscritti: iscritti.filter((i: R) => i.tournament_id === t.id).map((i: R) => ({ id: i.profile_id, ritirato: i.ritirato })) })),
@@ -159,8 +163,10 @@ async function salvaFoto(foto: unknown): Promise<string> {
   if (error) throw new Error(error.message);
   return nome;
 }
-async function avvisa(titolo: string, corpo: string, per: string[] | null, aChi: string, push: boolean) {
-  await q(admin.from("bacheca").insert({ titolo, testo: corpo, per, a_chi: aChi }));
+async function avvisa(titolo: string, corpo: string, per: string[] | null, aChi: string, push: boolean, blocco = 0) {
+  // blocco: giorni in cui il giocatore non può cancellarlo; 14 = finché non scade
+  const scade_il = new Date(Date.now() + 14 * 864e5).toISOString();
+  await q(admin.from("bacheca").insert({ titolo, testo: corpo, per, a_chi: aChi, scade_il, bloccato_fino: blocco >= 14 ? scade_il : blocco ? new Date(Date.now() + blocco * 864e5).toISOString() : null }));
   if (!push) return 0;
   const chi = per ?? (await tutte(() => admin.from("profiles").select("id").eq("eliminato", false).order("id"))).map((p: R) => p.id);
   return (await inviaPush(admin, chi, { title: titolo, body: corpo, url: `${SITO}?apri=avvisi`, tag: "bacheca" })).length;
@@ -320,8 +326,13 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
       per = (await q(admin.from("club_members").select("profile_id").eq("club_id", c.id))).map((m: R) => m.profile_id); nome = c.name;
     } else if (a.startsWith("id:")) { const p = await profilo(a.slice(3)); per = [p.id]; nome = p.display_name; } else if (a !== "tutti") no("destinatari non validi");
     if (per && !per.length) no("Nessun giocatore in questo gruppo.", 409);
-    const n = await avvisa(titolo, corpo, per, nome, !!b.push);
+    const blocco = [0, 1, 3, 7, 14].includes(Number(b.blocco ?? 0)) ? Number(b.blocco ?? 0) : no("Scegli per quanto tempo resta.");
+    const n = await avvisa(titolo, corpo, per, nome, !!b.push, blocco);
     return { testo: `Avviso «${titolo}» a: ${nome}${b.push ? `, ${n} notifiche arrivate` : ""}`, extra: { notifiche: n } };
+  },
+  async avviso_sblocca(b) {
+    const a = await q(admin.from("bacheca").update({ bloccato_fino: null }).eq("id", uuid(b.id)).select("titolo"));
+    return { testo: `Avviso «${a[0]?.titolo ?? ""}»: ora si può cancellare` };
   },
   async avviso_togli(b) {
     const a = await q(admin.from("bacheca").delete().eq("id", uuid(b.id)).select("titolo"));

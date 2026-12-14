@@ -244,7 +244,7 @@ async function risolvi(tipo: Tipo, id: string) {
   else if (res.winnerSide === 1) sB += res.finish.pts;
   const [idA, idB] = giocatori(tipo, r);
   const battle = {
-    n,
+    n, quando: new Date().toISOString(),
     bey_a: beyA, bey_b: beyB,
     lega_a: res.legaA, lega_b: res.legaB,
     lega_mod_a: res.legaModA, lega_mod_b: res.legaModB,

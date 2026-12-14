@@ -32,6 +32,17 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   regola in `NOMI.md`, migrazione `20261222000000_nomi.sql`, funzioni `regia` e `gioca` da ripubblicare con la 4.0B.
   Da decidere: i simboli dei Ratchet sono ancora alieni e astronavi. «Atlante dei mondi»: aggiornamento del 2 febbraio.
 
+- 14/12/2026 · **Cancellare gli avvisi** · richiesta di Daniele. **Nel cantiere dal 14/12**. Nella campanella «Cancella» e «Cancella tutti».
+  Dalla Regia, per ogni avviso: cancellabile subito, dopo 1, 3 o 7 giorni, oppure mai (resta fino alla scadenza dei 14 giorni);
+  «Sblocca» lo libera prima. Il blocco lo controlla il database.
+- 14/12/2026 · **Attività dei giocatori in Regia** · richiesta di Daniele. **Nel cantiere dal 14/12**. Scheda del giocatore: media al giorno,
+  accessi, ultimi 5 accessi con durata, sezioni, dispositivo (iPhone, iPad, Android, Windows, Mac; il modello non si può sapere).
+  Giocatori → Attività: classifica degli ultimi 7 giorni per tempo, accessi o partite. Dati minimi, niente servizi esterni,
+  li legge solo la Regia, cancellati dopo 30 giorni e con l'account; frase di avviso nel Profilo e nella Wiki.
+  **Da decidere prima di andare online:** informativa sulla privacy (i giocatori possono essere bambini).
+- 14/12/2026 · **Pezzi e combo più vincenti** · richiesta di Daniele. **Nel cantiere dal 14/12**. Home → Classifiche → «Pezzi e combo»: prime 3 combo,
+  Lame, Ratchet e Punte per battle vinte negli ultimi 7 giorni, con la percentuale. Le skin contano come la loro Lama.
+
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
 
