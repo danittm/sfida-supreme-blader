@@ -250,8 +250,74 @@ function scoreLaunch(pos){
     return { pos: Math.round(pos), accuracy: accuracy, label: label, sub: sub, perfect: pos >= 78 && pos <= 92 };
   }
 
-var COMBO_MIN = Infinity, COMBO_MAX = -Infinity, BEY_W_MIN = Infinity, BEY_W_MAX = -Infinity;
-  (function(){
+function valoreValido(chiave, v){
+    var k = String(chiave).split("|"), el = null;
+    (PARTS_BASE[k[0]] || []).forEach(function(p){ if (p.id === k[1]) el = p; });
+    return !!el && k.length === 3 && /^[ads]$/.test(k[2]) && typeof v === "number" && v === Math.round(v) && v >= 0 && v <= 12;
+  }
+
+function applicaValori(valori){
+    ["lame", "ratchet", "punte"].forEach(function(kind){
+      PARTS[kind].forEach(function(p, i){
+        ["a", "d", "s"].forEach(function(c){
+          var chiave = kind + "|" + p.id + "|" + c, v = valori ? valori[chiave] : undefined;
+          p[c] = valoreValido(chiave, v) ? v : PARTS_BASE[kind][i][c];
+        });
+      });
+    });
+    ricalcolaLimiti();
+  }
+
+function xpThreshold(n){ return n <= 1 ? 0 : Math.round(50 * Math.pow(n - 1, 1.6)); }
+
+function xpLevelInfo(xp){
+    var lvl = 1;
+    while (lvl < 200 && xpThreshold(lvl + 1) <= xp) lvl++;
+    var cur = xpThreshold(lvl), next = xpThreshold(lvl + 1);
+    return {
+      level: lvl, xp: xp, next: next, missing: next - xp,
+      pct: next > cur ? Math.max(0, Math.min(100, Math.round(100 * (xp - cur) / (next - cur)))) : 100
+    };
+  }
+
+function xpDayKey(iso){
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) return "senza-data";
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+function gamesOfPlayer(duels, matches, pid){
+    var games = [];
+    (duels || []).forEach(function(d){
+      if (d.a_tavolino || (d.challenger_id !== pid && d.opponent_id !== pid)) return;
+      var iAmA = d.challenger_id === pid;
+      games.push({ day: xpDayKey(d.created_at), won: d.winner === pid, target: d.target || 4, opp: iAmA ? (d.score_b || 0) : (d.score_a || 0) });
+    });
+    (matches || []).forEach(function(m){
+      if (m.a_tavolino || !m.player_a || !m.player_b) return; // a tavolino: niente XP
+      if (m.player_a !== pid && m.player_b !== pid) return;
+      var iAmA = m.player_a === pid;
+      games.push({ day: xpDayKey(m.created_at), won: m.winner === pid, target: m.target || 4, opp: iAmA ? (m.score_b || 0) : (m.score_a || 0) });
+    });
+    return games;
+  }
+
+function xpFromGames(games){
+    var perDay = {}, xp = 0, won = 0;
+    games.forEach(function(g){ perDay[g.day] = (perDay[g.day] || 0) + 1; });
+    Object.keys(perDay).forEach(function(k){ xp += Math.min(perDay[k], 10); });
+    games.forEach(function(g){
+      if (!g.won) return;
+      won++;
+      xp += 10 + (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3);
+    });
+    return { xp: xp, played: games.length, won: won };
+  }
+
+var COMBO_MIN, COMBO_MAX, BEY_W_MIN, BEY_W_MAX, COMBO_NORM_MIN, COMBO_NORM_MAX;
+
+function ricalcolaLimiti(){
+    COMBO_MIN = Infinity; COMBO_MAX = -Infinity; BEY_W_MIN = Infinity; BEY_W_MAX = -Infinity;
     PARTS.lame.forEach(function(l){
       PARTS.ratchet.forEach(function(r){
         PARTS.punte.forEach(function(p){
@@ -264,7 +330,10 @@ var COMBO_MIN = Infinity, COMBO_MAX = -Infinity, BEY_W_MIN = Infinity, BEY_W_MAX
         });
       });
     });
-  })();
-  var COMBO_NORM_MIN = COMBO_MIN * 0.90, COMBO_NORM_MAX = COMBO_MAX * 1.15;
+    COMBO_NORM_MIN = COMBO_MIN * 0.90; COMBO_NORM_MAX = COMBO_MAX * 1.15;
+  }
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier };
+var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
+ricalcolaLimiti();
+
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames };

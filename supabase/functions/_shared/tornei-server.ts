@@ -90,7 +90,9 @@ export async function avvia(admin: any, t: any) {
 
 // Porta avanti un torneo di tutto quello che è maturo adesso.
 export async function giro(admin: any, id: string) {
-  for (let passo = 0; passo < 12; passo++) {
+  const { data: man } = await admin.from("impostazioni").select("acceso").eq("chiave", "manutenzione").maybeSingle();
+  if (man?.acceso) return; // in manutenzione il tempo è fermo
+  for (let passo = 0; passo < 24; passo++) {
     const t = await leggi(admin, id);
     if (!t || t.status === "finito") return;
     const ora = Date.now();
@@ -125,6 +127,14 @@ export async function giro(admin: any, id: string) {
       continue;
     }
     const aperte = ms.filter((m) => m.status !== "finito");
+    // Chi è stato ritirato dal torneo perde subito a tavolino
+    const via = new Set(players.filter((p: any) => p.ritirato).map((p: any) => p.profile_id));
+    const ferme = aperte.filter((m) => via.has(m.player_a) || via.has(m.player_b));
+    for (const m of ferme) {
+      const winner = via.has(m.player_a) === via.has(m.player_b) ? aTavolino(m, players, tutte) : via.has(m.player_a) ? m.player_b : m.player_a;
+      errore((await admin.from("matches").update({ status: "finito", winner, a_tavolino: true, move_a: null, move_b: null }).eq("id", m.id).neq("status", "finito")).error);
+    }
+    if (ferme.length) continue;
     if (aperte.length) {
       if (!t.turno_scade) return;
       const scade = new Date(t.turno_scade).getTime();

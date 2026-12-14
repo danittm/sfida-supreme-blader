@@ -30,7 +30,7 @@ export async function utente(n) {
   const u = await (await fetch(API + "/auth/v1/admin/users", { method: "POST", headers: adminH, body: JSON.stringify({ email, password: PW, email_confirm: true }) })).json();
   const p = await post("profiles", { id: u.id, display_name: n + "-" + run.slice(-4), username: n.toLowerCase() + run });
   if (p.status >= 300) throw new Error(JSON.stringify(p));
-  return { id: u.id, nome: n, email, tok: await accedi(email) };
+  return { id: u.id, nome: p.data[0].display_name, email, tok: await accedi(email) };
 }
 export const DECK = { combos: [{ lama: "squalo", ratchet: "5-70", punta: "rush" }, { lama: "cavaliere", ratchet: "4-60", punta: "needle" }, { lama: "mago", ratchet: "3-60", punta: "ball" }], lega: null };
 let k = 0;

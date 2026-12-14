@@ -24,10 +24,13 @@ FUNZIONI = [
     "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems",
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
     "onlineBeyForBattle", "randomLuck", "scoreLaunch",
+    "valoreValido", "applicaValori",
+    "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpFromGames",
 ]
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
-           "validTattica", "tatticaUrti", "tatticaModifier"]
+           "validTattica", "tatticaUrti", "tatticaModifier",
+           "PARTS_BASE", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames"]
 
 
 def blocco_graffe(testo, inizio):
@@ -69,11 +72,14 @@ def estrai(testo):
             raise SystemExit("Non trovo 'function %s' in index.html" % nome)
         fine = blocco_graffe(testo, m.start())
         pezzi.append(testo[m.start() + 1:fine].strip())
-    # Minimi e massimi calcolati dal catalogo (blocco "var COMBO_MIN ... COMBO_NORM_MAX")
-    m = re.search(r"\n  var COMBO_MIN = .*?\n  var COMBO_NORM_MIN = [^\n]*\n", testo, re.S)
+    # Minimi e massimi calcolati dal catalogo (variabili COMBO_* e ricalcolaLimiti)
+    m = re.search(r"\n  var COMBO_MIN, .*?\n", testo)
     if not m:
-        raise SystemExit("Non trovo il blocco COMBO_MIN in index.html")
+        raise SystemExit("Non trovo le variabili COMBO_MIN in index.html")
     pezzi.append(m.group(0).strip())
+    inizio = testo.index("\n  function ricalcolaLimiti(")
+    pezzi.append(testo[inizio + 1:blocco_graffe(testo, inizio)].strip())
+    pezzi.append("var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));\nricalcolaLimiti();")
     return pezzi
 
 

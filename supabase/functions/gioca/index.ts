@@ -13,7 +13,7 @@
 // più { battle } se in questa chiamata è stata risolta una battle.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
-  computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  applicaValori, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -153,12 +153,22 @@ async function mossa(tipo: Tipo, r: any, lato: "a" | "b", pos: unknown, incl: un
   if (!data || !data.length) throw new Errore(409, "hai già lanciato in questa battle");
 }
 
+// Valori dei pezzi con cui è nata la partita (versione 0 = catalogo del gioco)
+const VALORI: Record<number, any> = { 0: {} };
+async function valoriDi(v: number) {
+  if (VALORI[v]) return VALORI[v];
+  const { data, error } = await admin.from("valori_gioco").select("valori").eq("versione", v).maybeSingle();
+  if (error || !data) throw new Error("valori " + v + " non letti");
+  return VALORI[v] = data.valori;
+}
+
 async function risolvi(tipo: Tipo, id: string) {
   let r = await leggiRiga(tipo, id);
   if (!r.move_a || !r.move_b || !giocabile(tipo, r)) return null;
   const decks = decksDi(r);
   if (!decks.a || !decks.b) return null;
   r = await fortuna(tipo, r);
+  const valori = await valoriDi(r.valori_v || 0);
   const segreti = await leggiSegreti(tipo, id);
   const n = (r.battles || []).length + 1;
   const mA = (segreti.a?.mossa_n === n && segreti.a?.mossa) || mossaInRiga(r.move_a);
@@ -173,6 +183,7 @@ async function risolvi(tipo: Tipo, id: string) {
   const ordA = ordiniDi(r, segreti.a, "a"), ordB = ordiniDi(r, segreti.b, "b");
   const beyA = onlineBeyForBattle(decks.a, ordA, n);
   const beyB = onlineBeyForBattle(decks.b, ordB, n);
+  applicaValori(valori); // da qui al risultato niente attese: i valori sono di questa partita
   const res = computeDeckBattle(beyA, beyB, lanciaDa(mA), lanciaDa(mB), r.luck_a, r.luck_b, decks.a.lega, decks.b.lega,
     tatticaDa(mA), tatticaDa(mB));
   let sA = r.score_a, sB = r.score_b;
@@ -224,6 +235,11 @@ Deno.serve(async (req) => {
     const lato: "a" | "b" | null = io === idA ? "a" : io === idB ? "b" : null;
     if (!lato) return risposta({ error: "non autorizzato" }, 403);
 
+    if (body.azione === "ordine" || body.azione === "mossa") {
+      const { data: perche, error } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: "gioca" });
+      if (error) throw new Error(error.message);
+      if (perche) throw new Errore(423, perche);
+    }
     if (body.azione === "ordine") await ordine(tipo, r, lato, body.gruppo, body.perm);
     else if (body.azione === "mossa") await mossa(tipo, r, lato, body.pos, body.incl, body.dir);
     else if (body.azione !== "risolvi") throw new Errore(400, "azione non valida");

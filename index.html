@@ -3667,8 +3667,9 @@
   // Minimo e massimo teorici del valore combinazione, calcolati dal catalogo:
   // servono a normalizzare C tra 0 e 100 (il triangolo può portare C fuori
   // dall'intervallo grezzo: x0,90 nel caso peggiore, x1,15 nel migliore).
-  var COMBO_MIN = Infinity, COMBO_MAX = -Infinity, BEY_W_MIN = Infinity, BEY_W_MAX = -Infinity;
-  (function(){
+  var COMBO_MIN, COMBO_MAX, BEY_W_MIN, BEY_W_MAX, COMBO_NORM_MIN, COMBO_NORM_MAX;
+  function ricalcolaLimiti(){
+    COMBO_MIN = Infinity; COMBO_MAX = -Infinity; BEY_W_MIN = Infinity; BEY_W_MAX = -Infinity;
     PARTS.lame.forEach(function(l){
       PARTS.ratchet.forEach(function(r){
         PARTS.punte.forEach(function(p){
@@ -3681,8 +3682,28 @@
         });
       });
     });
-  })();
-  var COMBO_NORM_MIN = COMBO_MIN * 0.90, COMBO_NORM_MAX = COMBO_MAX * 1.15;
+    COMBO_NORM_MIN = COMBO_MIN * 0.90; COMBO_NORM_MAX = COMBO_MAX * 1.15;
+  }
+  // Valori dei pezzi cambiati dalla Regia: { "lame|squalo|a": 8, ... }.
+  // Il catalogo qui sopra resta la versione 0: si riparte sempre da lì.
+  var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
+  function valoreValido(chiave, v){
+    var k = String(chiave).split("|"), el = null;
+    (PARTS_BASE[k[0]] || []).forEach(function(p){ if (p.id === k[1]) el = p; });
+    return !!el && k.length === 3 && /^[ads]$/.test(k[2]) && typeof v === "number" && v === Math.round(v) && v >= 0 && v <= 12;
+  }
+  function applicaValori(valori){
+    ["lame", "ratchet", "punte"].forEach(function(kind){
+      PARTS[kind].forEach(function(p, i){
+        ["a", "d", "s"].forEach(function(c){
+          var chiave = kind + "|" + p.id + "|" + c, v = valori ? valori[chiave] : undefined;
+          p[c] = valoreValido(chiave, v) ? v : PARTS_BASE[kind][i][c];
+        });
+      });
+    });
+    ricalcolaLimiti();
+  }
+  ricalcolaLimiti();
   function comboNorm(bey, oppBey){
     var st = beyStats(bey), os = beyStats(oppBey);
     var c = beyComboBase(bey);
