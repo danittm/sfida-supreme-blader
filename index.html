@@ -4014,7 +4014,8 @@
     var startDeck = unwrapDeck(opts.deck);
     deckEdit = {
       deck: startDeck ? cloneDeck(startDeck) : defaultDeck(),
-      lega: validLega(startDeck && startDeck.lega),
+      // Senza combo salvate vale la Lega già scelta nel Profilo
+      lega: startDeck ? validLega(startDeck.lega) : accountLega(),
       view: "overview",
       wizIdx: 0,
       wizStep: 0,
