@@ -9491,7 +9491,7 @@
       var r = await sb.from("clubs").select("id, name").eq("owner_id", sbUser.id);
       (r.data || []).forEach(function(c){
         var o = document.createElement("option");
-        o.value = c.id; o.textContent = "Solo il club " + c.name;
+        o.value = c.id; o.textContent = "Solo membri di «" + c.name + "»";
         sel.appendChild(o);
       });
       if (r.data && r.data.length) $("onl-who-wrap").style.display = "block";

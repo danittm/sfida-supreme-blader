@@ -37,3 +37,18 @@ let k = 0;
 export const codice = () => ("Z" + (k++).toString(36) + run).slice(0, 6).toUpperCase();
 export const iscrivi = (t, u) => post("tournament_players", { tournament_id: t.id, profile_id: u.id, display_name: u.nome, bey_type: "attacco", deck: DECK }, u.tok);
 export const torneoDi = async (id) => (await rest("tournaments?id=eq." + id)).data[0];
+// Apre il sito locale a misura di iPhone, già dentro con l'account dato.
+export async function apriSito(browser, url, u, errori) {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, deviceScaleFactor: 2, timezoneId: "Europe/Rome", locale: "it-IT" });
+  const page = await ctx.newPage();
+  page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/i.test(m.text())) errori.push(m.text()); });
+  page.on("pageerror", (e) => errori.push(e.message));
+  await page.addInitScript(() => { try { localStorage.setItem("ssb_tutorial", JSON.stringify({ never: true })); } catch (e) {} });
+  await page.goto(url);
+  await page.waitForFunction(() => window.supabase);
+  await page.evaluate(async ({ email, pw, api, anon }) => {
+    await window.supabase.createClient(api, anon).auth.signInWithPassword({ email, password: pw });
+  }, { email: u.email, pw: PW, api: API, anon: ANON });
+  await page.reload(); await sleep(2500);
+  return page;
+}
