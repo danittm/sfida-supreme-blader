@@ -51,6 +51,18 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    (meta `Content-Security-Policy` in cima). Una risorsa esterna nuova va aggiunta lì,
    altrimenti il browser la blocca. Niente `eval`/`new Function` nel codice del gioco.
 
+12. **Tornei**: avvio, turni, scadenze e date li decide la funzione `torneo` (regole pure in
+   `_shared/torneo.js`, vita del torneo in `_shared/tornei-server.ts`). Ogni 5 minuti `pg_cron` la
+   sveglia (`sveglia_tornei()`, indirizzo e segreto nella tabella privata `sveglia`). Ogni passo
+   deve poter essere ripetuto senza danni. Non rimettere accoppiamenti nel browser.
+13. **Regia** (`regia.html`, `assets/regia.js`, funzione `regia`): entra solo chi è in
+   `amministratori` e ha confermato il codice TOTP nelle ultime 12 ore. Ogni azione nuova va in
+   `AZIONI`, si registra in `registro_regia` e, se si può, dice come annullarsi. I dati protetti
+   si leggono solo uno alla volta e restano nel registro. `amministratori` si cambia solo a mano.
+14. **Valori dei pezzi**: il catalogo in `index.html` è la versione 0; la Regia pubblica versioni
+   nuove in `valori_gioco` e ogni partita tiene la sua (`valori_v`). I numeri della Wiki vanno
+   aggiornati a mano. Blocchi (sospesi, interruttori, manutenzione): `blocco_regia()` nel database.
+
 ## Come si modifica il database
 
 - Su Supabase online le tabelle nuove NON danno permessi in automatico (in locale sì):
@@ -80,8 +92,12 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/torneo-locale.mjs   # torneo
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs  # anello del lancio contro il computer
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tutorial-locale.mjs  # guida passo passo (ospite, accessi, account)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/notifiche-locale.mjs  # tocco sulle notifiche (?apri=…) e ordine inviti/crea
+node supabase/tests/tornei-programmati.mjs   # date, posti, club, inviti in blocco, turni e scadenze dal server
+node supabase/tests/regia.mjs                # regia: accesso, ogni azione, annullamenti, blocchi, eliminazione
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-schermate.mjs
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo un db reset
 python3 supabase/scripts/estrai_motore.py --check
-node supabase/tests/tattica.mjs   # tattica di lancio: regole, limiti ±5%, simulazione di equilibrio
+node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 ```
 Una funzione nuova in `supabase/functions/` la copia locale la vede solo dopo

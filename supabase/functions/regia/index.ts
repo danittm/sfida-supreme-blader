@@ -27,7 +27,7 @@ const testo = (v: unknown, max: number) => String(v ?? "").replace(/\s+/g, " ").
 const UUID = /^[0-9a-f-]{36}$/i;
 const uuid = (v: unknown) => typeof v === "string" && UUID.test(v) ? v : no("id mancante");
 const motivoDi = (b: R) => { const m = testo(b.motivo, 140); return m ? ` (${m})` : ""; };
-const CHIAVI: Record<string, string> = { iscrizioni: "Nuove iscrizioni", duelli: "Duelli online", tornei: "Tornei", club: "Club", tutorial: "Guida ai primi accessi", manutenzione: "Manutenzione" };
+const CHIAVI: Record<string, string> = { iscrizioni: "Nuove iscrizioni", duelli: "Duelli online", tornei: "Tornei", club: "Club", manutenzione: "Manutenzione" };
 
 async function profilo(id: string) {
   const p = await q(admin.from("profiles").select("*").eq("id", uuid(id)).maybeSingle());

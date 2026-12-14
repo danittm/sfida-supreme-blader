@@ -18,12 +18,12 @@ create table if not exists public.registro_regia (
 
 -- 2. Cose che il gioco legge -------------------------------------------
 create table if not exists public.impostazioni (
-  chiave text primary key check (chiave in ('iscrizioni', 'duelli', 'tornei', 'club', 'tutorial', 'manutenzione')),
+  chiave text primary key check (chiave in ('iscrizioni', 'duelli', 'tornei', 'club', 'manutenzione')),
   acceso boolean not null,
   dal timestamptz not null default now()
 );
 insert into public.impostazioni (chiave, acceso) values
-  ('iscrizioni', true), ('duelli', true), ('tornei', true), ('club', true), ('tutorial', true), ('manutenzione', false)
+  ('iscrizioni', true), ('duelli', true), ('tornei', true), ('club', true), ('manutenzione', false)
 on conflict do nothing;
 
 create table if not exists public.sospensioni (

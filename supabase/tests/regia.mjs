@@ -48,7 +48,7 @@ r = await R("protetti", { id: a.id }); ok("dati protetti su richiesta e nel regi
 // Partite
 let D = du.data[0]; await patch("duels?id=eq." + D.id, { status: "in_corso", deck_b: DECK }, b.tok);
 const riga = async (t, id) => (await rest(`${t}?id=eq.${id}`)).data[0];
-ok("sollecito senza notifiche: va in bacheca", (await R("sollecita", { tipo: "duello", id: D.id })).status === 200 && (await rest("bacheca", {}, a.tok).then((x) => x.status >= 400)) && (await rest("bacheca?select=id,titolo", {}, a.tok)).data.length === 1 && (await rest("bacheca?select=id,titolo", {}, c.tok)).data.length === 0);
+ok("sollecito senza notifiche: va in bacheca", (await R("sollecita", { tipo: "duello", id: D.id })).status === 200 && (await rest("bacheca", {}, a.tok).then((x) => x.status >= 400)) && (await rest("bacheca?select=id,titolo&titolo=eq.Tocca a te!", {}, a.tok)).data.length === 1 && (await rest("bacheca?select=id,titolo&titolo=eq.Tocca a te!", {}, c.tok)).data.length === 0);
 r = await R("vittoria", { tipo: "duello", id: D.id, vincitore: a.id }); let z = await riga("duels", D.id); ok("assegna vittoria", z.status === "finito" && z.winner === a.id && z.score_a === 4, z);
 await R("annulla", { id: r.data.annulla }); z = await riga("duels", D.id); ok("annulla: la partita si riapre com'era", z.status === "in_corso" && !z.winner && z.score_a === 0);
 r = await R("annulla_duello", { id: D.id }); ok("annulla duello", (await riga("duels", D.id)).status === "rifiutato"); await R("annulla", { id: r.data.annulla }); ok("duello ripristinato", (await riga("duels", D.id)).status === "in_corso");

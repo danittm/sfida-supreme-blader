@@ -1847,6 +1847,7 @@
     </div>
 
     <div id="account-logged" style="display:none">
+      <div id="regia-box" aria-live="polite"></div>
       <div class="setup-card">
         <div class="acct-head tappable" id="acct-head" role="button" tabindex="0" aria-label="Apri il tuo profilo">
           <div class="avatar-circle" id="acct-avatar">?</div>
@@ -6429,8 +6430,14 @@
     });
     return { xp: xp, played: games.length, won: won };
   }
+  // XP dalle partite più l'eventuale correzione decisa dalla Regia
+  function xpConCorrezione(data, pid){
+    var agg = xpFromGames(gamesOfPlayer(data.duels, data.matches, pid));
+    agg.xp = Math.max(0, agg.xp + ((data.corr && data.corr[pid]) || 0));
+    return agg;
+  }
   async function fetchFinishedGames(ids){
-    var out = { duels: [], matches: [] };
+    var out = { duels: [], matches: [], corr: {} };
     if (!sb || !ids || !ids.length) return out;
     var orD = [], orM = [];
     ids.forEach(function(id){
@@ -6442,6 +6449,8 @@
       out.duels = rd.data || [];
       var rm = await sb.from("matches").select("*").eq("status", "finito").or(orM.join(","));
       out.matches = rm.data || [];
+      var rc = await sb.from("xp_correzioni").select("profile_id, xp").in("profile_id", ids);
+      (rc.data || []).forEach(function(c){ out.corr[c.profile_id] = c.xp; });
     } catch(e){}
     return out;
   }
@@ -6464,7 +6473,7 @@
     if (!todo.length || !sb) return;
     var data = await fetchFinishedGames(todo);
     todo.forEach(function(id){
-      xpCache[id] = xpLevelInfo(xpFromGames(gamesOfPlayer(data.duels, data.matches, id)).xp);
+      xpCache[id] = xpLevelInfo(xpConCorrezione(data, id).xp);
     });
     var bs = $("screen-battle");
     if (bs && bs.classList.contains("active") && match){
@@ -6478,8 +6487,7 @@
     if (!sb || !sbUser) return;
     var me = sbUser.id;
     var data = await fetchFinishedGames([me]);
-    var games = gamesOfPlayer(data.duels, data.matches, me);
-    var agg = xpFromGames(games);
+    var agg = xpConCorrezione(data, me);
     var info = xpLevelInfo(agg.xp);
     myCareer = { duels: data.duels, matches: data.matches, agg: agg, info: info };
     xpCache[me] = info;
@@ -7103,6 +7111,7 @@
   /* ================================================================
      TORNEO ONLINE (Supabase)
      ================================================================ */
+  var ultimoBlocco = null;
   var SB_URL = "https://mhurjgrusecpkpdvlfvt.supabase.co";
   var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1odXJqZ3J1c2VjcGtwZHZsZnZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODI1MDIsImV4cCI6MjExMjY1ODUwMn0.JcNt7kwUFmPA1HPXPCGXReXtwjhtSaznz5LJm9m4CKM";
   // Prove in locale: aperto da 127.0.0.1 o localhost il gioco usa la copia
@@ -7116,7 +7125,18 @@
   var ONL_STATUS = { iscrizione:"Iscrizioni aperte", svizzera:"Fase svizzera", finale:"Fase finale", finito:"Torneo finito" };
 
   var sb = null;
-  try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_ANON); } catch(e){ sb = null; }
+  try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_ANON, { global: { fetch: async function(u, o){
+    var r = await fetch(u, o);
+    // Il database spiega perché ha detto di no (sospeso, in pausa, manutenzione):
+    // lo si tiene da parte per mostrarlo al posto del messaggio generico.
+    if (r.status === 400 || r.status === 423){
+      try {
+        var j = await r.clone().json();
+        if (j && (j.code === "P0001" || r.status === 423)) ultimoBlocco = { testo: j.message || j.error, quando: Date.now() };
+      } catch(e){}
+    }
+    return r;
+  } } }); } catch(e){ sb = null; }
 
   var sbUser = null, sbProfile = null;
   // Età e comune stanno in una tabella a parte (profiles_private) che
@@ -7908,6 +7928,7 @@
   }
   function onlMsg(id, text, ok){
     var el = $(id); if (!el) return;
+    if (text && !ok && ultimoBlocco && Date.now() - ultimoBlocco.quando < 4000 && text.indexOf("Non sono riuscito") === 0) text = ultimoBlocco.testo;
     el.textContent = text || "";
     el.className = "msg" + (text ? " show " + (ok ? "ok" : "err") : "");
   }
@@ -8273,6 +8294,7 @@
           if (fixed) sbProfile = fixed;
         }
         await loadSbPrivate();
+        regiaCarica(true);
         return sbProfile;
       }
       var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
@@ -8315,8 +8337,55 @@
       }
     } catch(e){}
     await loadSbPrivate();
+    regiaCarica(true);
     return sbProfile;
   }
+
+  /* ---------------- Regia: avvisi, pause, sospensioni, valori ----------------
+     Quello che il proprietario decide da regia.html. Il blocco vero sta nel
+     database e nella funzione "gioca"; qui lo si spiega al giocatore. */
+  var regiaQuando = 0;
+  async function regiaCarica(subito){
+    if (!sb || !sbUser || (!subito && Date.now() - regiaQuando < 60000)) return;
+    regiaQuando = Date.now();
+    try {
+      var r = await Promise.all([
+        sb.from("impostazioni").select("chiave, acceso"),
+        sb.from("sospensioni").select("fino, motivo").eq("profile_id", sbUser.id).maybeSingle(),
+        sb.from("bacheca").select("id, titolo, testo, creato_il").order("creato_il", { ascending: false }).limit(20),
+        sb.from("bacheca_letti").select("avviso_id"),
+        sb.from("valori_gioco").select("versione, valori").order("versione", { ascending: false }).limit(1).maybeSingle()
+      ]);
+      var imp = {}, letti = {};
+      (r[0].data || []).forEach(function(x){ imp[x.chiave] = x.acceso; });
+      (r[3].data || []).forEach(function(x){ letti[x.avviso_id] = true; });
+      if (r[4].data){
+        applicaValori(r[4].data.valori);
+        try { localStorage.setItem("ssb_valori", JSON.stringify(r[4].data.valori)); } catch(e){}
+      }
+      var html = "", sos = r[1].data;
+      if (imp.manutenzione) html += regiaCartaHtml("Torniamo tra poco", "Il gioco online è in manutenzione. Nel frattempo puoi giocare sullo stesso telefono.");
+      if (sos && new Date(sos.fino) > new Date()) html += regiaCartaHtml("Account sospeso", "Puoi tornare a giocare online " + dataLunga(sos.fino) + "." + (sos.motivo ? " Motivo: " + sos.motivo : ""));
+      if (!sbProfile && imp.iscrizioni === false) html += regiaCartaHtml("Iscrizioni chiuse", "Per ora non si possono creare nuovi profili. Riprova più avanti.");
+      (r[2].data || []).filter(function(a){ return !letti[a.id]; }).slice(0, 3).forEach(function(a){ html += regiaCartaHtml(a.titolo, a.testo, a.id); });
+      $("regia-box").innerHTML = html;
+    } catch(e){}
+  }
+  function regiaCartaHtml(titolo, testo, id){
+    return "<div class=\"setup-card\"><div style=\"font-weight:800;font-size:19px;overflow-wrap:anywhere\">" + esc(titolo) + "</div>" +
+      (testo ? "<p class=\"hint\" style=\"text-align:left;margin:6px 0 0;overflow-wrap:anywhere\">" + esc(testo) + "</p>" : "") +
+      (id ? "<div class=\"duel-actions\"><button class=\"btn small\" type=\"button\" data-letto=\"" + esc(id) + "\">Ho letto</button></div>" : "") + "</div>";
+  }
+  $("regia-box").addEventListener("click", async function(e){
+    var b = e.target.closest ? e.target.closest("[data-letto]") : null;
+    if (!b || !sb || !sbUser) return;
+    b.disabled = true;
+    try { await sb.from("bacheca_letti").insert({ avviso_id: b.getAttribute("data-letto"), profile_id: sbUser.id }); } catch(err){}
+    regiaCarica(true);
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
+  // Ultimi valori conosciuti, anche senza rete
+  try { applicaValori(JSON.parse(localStorage.getItem("ssb_valori") || "{}")); } catch(e){}
 
   /* ---------------- Deck dell'account ---------------- */
   function syncMyDeckFromProfile(){
@@ -8566,7 +8635,7 @@
     rankingsLoading = true;
     box.innerHTML = "<p class=\"stats-empty\">Carico le classifiche…</p>";
     try {
-      var pr = await sb.from("profiles").select("id, display_name, username, avatar, deck");
+      var pr = await sb.from("profiles").select("id, display_name, username, avatar, deck").eq("eliminato", false);
       var profiles = pr.data || [];
       profiles.forEach(function(p){
         avatarCache[p.id] = validAvatarId(p.avatar);
@@ -8575,7 +8644,7 @@
       var ids = profiles.map(function(p){ return p.id; });
       var data = await fetchFinishedGames(ids);
       var rows = profiles.map(function(p){
-        var agg = xpFromGames(gamesOfPlayer(data.duels, data.matches, p.id));
+        var agg = xpConCorrezione(data, p.id);
         return {
           id: p.id, name: p.display_name || "Blader", username: p.username || "",
           lega: legaOfDeckData(p.deck), xp: agg.xp, level: xpLevelInfo(agg.xp).level,
@@ -9122,7 +9191,7 @@
         if (my !== seq) return;
         (r1.data || []).forEach(function(p){ if (p && !seen[p.id]){ seen[p.id] = 1; found.push(p); } });
         if (found.length < 6){
-          var r2 = await sb.from("profiles").select("id, display_name, username, avatar").ilike("display_name", like).limit(10);
+          var r2 = await sb.from("profiles").select("id, display_name, username, avatar").eq("eliminato", false).ilike("display_name", like).limit(10);
           if (my !== seq) return;
           (r2.data || []).forEach(function(p){ if (p && !seen[p.id]){ seen[p.id] = 1; found.push(p); } });
         }

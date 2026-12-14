@@ -34,7 +34,7 @@ export async function utente(n) {
 }
 export const DECK = { combos: [{ lama: "squalo", ratchet: "5-70", punta: "rush" }, { lama: "cavaliere", ratchet: "4-60", punta: "needle" }, { lama: "mago", ratchet: "3-60", punta: "ball" }], lega: null };
 let k = 0;
-export const codice = () => ("Z" + (k++).toString(36) + run).slice(0, 6).toUpperCase();
+export const codice = () => ("Z" + (k++).toString(36).padStart(2, "0") + run.slice(-3)).toUpperCase();
 export const iscrivi = (t, u) => post("tournament_players", { tournament_id: t.id, profile_id: u.id, display_name: u.nome, bey_type: "attacco", deck: DECK }, u.tok);
 export const torneoDi = async (id) => (await rest("tournaments?id=eq." + id)).data[0];
 // Apre il sito locale a misura di iPhone, già dentro con l'account dato.
