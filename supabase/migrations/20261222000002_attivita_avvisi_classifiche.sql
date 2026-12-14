@@ -15,8 +15,25 @@ returns setof uuid language sql security definer set search_path = public as $$
   returning avviso_id;
 $$;
 
--- 2. Uso del gioco, solo come statistica: secondi e accessi di tutti sommati per giorno.
--- Non si salva chi ha giocato, né quando: nessun identificativo. Sezioni e dispositivi restano separati, mai incrociati.
+-- 2. Uso del gioco, senza sapere di chi. Due tabelle, nessuna con l'account:
+--  uso_gioco: secondi e accessi di tutti sommati per giorno;
+--  uso_accessi: i singoli accessi con un codice casuale, creato sul telefono, che cambia ogni lunedì e all'uscita dall'account.
+--  Niente ora esatta: confrontandola con partite e ultimo accesso si capirebbe chi è. Dopo 90 giorni si cancellano.
+create table if not exists public.uso_accessi (
+  id uuid primary key,
+  codice uuid not null,
+  giorno date not null default (now() at time zone 'Europe/Rome')::date,
+  fascia text not null check (fascia in ('mattina', 'pomeriggio', 'sera', 'notte')),
+  secondi integer not null,
+  sezioni jsonb not null,
+  sistema text not null,
+  icona boolean not null default false
+);
+create index if not exists uso_accessi_giorno on public.uso_accessi (giorno);
+alter table public.uso_accessi enable row level security;
+revoke all on public.uso_accessi from anon, authenticated;
+grant select, insert, update, delete on public.uso_accessi to service_role;
+select cron.schedule('uso-pulizia', '17 3 * * *', $$delete from public.uso_accessi where giorno < current_date - 90$$);
 create table if not exists public.uso_gioco (
   giorno date not null default (now() at time zone 'Europe/Rome')::date,
   tipo text not null check (tipo in ('sezione', 'sistema')),
@@ -29,25 +46,36 @@ alter table public.uso_gioco enable row level security;
 revoke all on public.uso_gioco from anon, authenticated;
 grant select, insert, update, delete on public.uso_gioco to service_role;
 
-create or replace function public.uso_segna(p_sezioni jsonb, p_sistema text, p_nuovo boolean)
+create or replace function public.uso_segna(p_accesso uuid, p_codice uuid, p_sezioni jsonb, p_sistema text, p_icona boolean)
 returns void language plpgsql security definer set search_path = public as $$
-declare oggi date := (now() at time zone 'Europe/Rome')::date; tot numeric := 0; k text; v numeric;
+declare oggi date := (now() at time zone 'Europe/Rome')::date; ora integer := extract(hour from now() at time zone 'Europe/Rome');
+  sis text := case when p_sistema in ('iPhone', 'iPad', 'Android', 'Windows', 'Mac') then p_sistema else 'Altro' end;
+  tot numeric := 0; k text; v numeric; piu jsonb := '{}'; a uso_accessi; nuovo boolean;
 begin
-  -- L'accesso serve solo a tenere fuori gli estranei: chi chiama non viene scritto da nessuna parte
-  if auth.uid() is null or jsonb_typeof(p_sezioni) is distinct from 'object' then return; end if;
+  -- L'account serve solo a tenere fuori gli estranei: chi chiama non viene scritto da nessuna parte
+  if auth.uid() is null or p_accesso is null or p_codice is null or jsonb_typeof(p_sezioni) is distinct from 'object' then return; end if;
   foreach k in array array['club', 'combo', 'home', 'offline', 'online', 'premi', 'profilo', 'sfide', 'tornei'] loop
     if jsonb_typeof(p_sezioni -> k) = 'number' then
       v := least(600 - tot, greatest(0, round((p_sezioni ->> k)::numeric))); -- al massimo 10 minuti per invio
-      if v > 0 then
-        insert into uso_gioco as u (giorno, tipo, voce, secondi) values (oggi, 'sezione', k, v)
-          on conflict (giorno, tipo, voce) do update set secondi = u.secondi + excluded.secondi;
-        tot := tot + v;
-      end if;
+      if v > 0 then piu := piu || jsonb_build_object(k, v); tot := tot + v; end if;
     end if;
   end loop;
   if tot = 0 then return; end if;
-  insert into uso_gioco as u (giorno, tipo, voce, secondi, accessi)
-    values (oggi, 'sistema', case when p_sistema in ('iPhone', 'iPad', 'Android', 'Windows', 'Mac') then p_sistema else 'Altro' end, tot, case when p_nuovo then 1 else 0 end)
+  select * into a from uso_accessi where id = p_accesso for update;
+  nuovo := a.id is null;
+  if nuovo then
+    if (select count(*) from uso_accessi where giorno = oggi) >= 5000 then return; end if;
+    insert into uso_accessi (id, codice, fascia, secondi, sezioni, sistema, icona)
+      values (p_accesso, p_codice, case when ora < 6 then 'notte' when ora < 13 then 'mattina' when ora < 19 then 'pomeriggio' else 'sera' end, tot, piu, sis, coalesce(p_icona, false))
+      on conflict (id) do nothing;
+  else
+    if a.codice <> p_codice or a.secondi > 43200 then return; end if;
+    update uso_accessi set secondi = secondi + tot, sezioni = a.sezioni ||
+      (select jsonb_object_agg(key, value::text::numeric + coalesce((a.sezioni ->> key)::numeric, 0)) from jsonb_each(piu)) where id = p_accesso;
+  end if;
+  insert into uso_gioco as u (giorno, tipo, voce, secondi) select oggi, 'sezione', key, value::text::numeric from jsonb_each(piu) order by key
+    on conflict (giorno, tipo, voce) do update set secondi = u.secondi + excluded.secondi;
+  insert into uso_gioco as u (giorno, tipo, voce, secondi, accessi) values (oggi, 'sistema', sis, tot, nuovo::int)
     on conflict (giorno, tipo, voce) do update set secondi = u.secondi + excluded.secondi, accessi = u.accessi + excluded.accessi;
 end $$;
 
@@ -80,5 +108,5 @@ returns jsonb language sql stable security definer set search_path = public as $
     coalesce((select jsonb_object_agg(k, l) from (select k, jsonb_agg(d || jsonb_build_object('vinte', vinte, 'giocate', giocate) order by n) l from podio where n <= 3 group by k) z), '{}');
 $$;
 
-revoke all on function public.avvisi_cancella(uuid[]), public.uso_segna(jsonb, text, boolean), public.classifica_pezzi() from public, anon, authenticated;
-grant execute on function public.avvisi_cancella(uuid[]), public.uso_segna(jsonb, text, boolean), public.classifica_pezzi() to authenticated;
+revoke all on function public.avvisi_cancella(uuid[]), public.uso_segna(uuid, uuid, jsonb, text, boolean), public.classifica_pezzi() from public, anon, authenticated;
+grant execute on function public.avvisi_cancella(uuid[]), public.uso_segna(uuid, uuid, jsonb, text, boolean), public.classifica_pezzi() to authenticated;

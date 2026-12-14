@@ -37,8 +37,9 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   «Sblocca» lo libera prima. Il blocco lo controlla il database.
 - 14/12/2026 · **Attività in Regia** · richiesta di Daniele. **Nel cantiere dal 14/12**. Giocatori → Attività: chi ha finito più partite online
   negli ultimi 7 giorni, poi tempo al giorno, accessi, sezioni e dispositivi di tutti insieme. **Scelta di Daniele del 14/12:** il tempo è una
-  statistica, non un dato del singolo. Tabella `uso_gioco`: solo somme per giorno, nessun identificativo; niente ultimi 5 accessi o
-  tempo per giocatore. Informativa come link, **senza caselle da accettare**: l'accesso deve restare semplice.
+  statistica, non un dato del singolo. Tabelle `uso_gioco` (somme di
+  tutti per giorno) e `uso_accessi` (singoli accessi, 90 giorni) con un **codice casuale per dispositivo**, creato sul telefono, che cambia ogni lunedì
+  e all'uscita: mai salvato con l'account, né con l'ora esatta, perché dalle partite si capirebbe chi è. Informativa come link, **senza caselle da accettare**: l'accesso deve restare semplice.
 - 14/12/2026 · **Pezzi e combo più vincenti** · richiesta di Daniele. **Nel cantiere dal 14/12**. Home → Classifiche → «Pezzi e combo»: prime 3 combo,
   Lame, Ratchet e Punte per battle vinte negli ultimi 7 giorni, con la percentuale. Le skin contano come la loro Lama.
 

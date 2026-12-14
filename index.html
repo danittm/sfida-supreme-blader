@@ -8225,8 +8225,9 @@
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
 
   /* ---------------- Uso del gioco ----------------
-     Statistica: secondi passati in ogni sezione, sommati a quelli di tutti per
-     giorno. Non si manda e non si salva chi gioca. Conta solo con il gioco in vista
+     Secondi passati in ogni sezione, sommati a quelli di tutti e segnati con un
+     codice casuale che nasce qui, cambia ogni lunedì e all'uscita dall'account.
+     Il server non salva mai il codice insieme all'account. Conta solo con il gioco in vista
      e un tocco negli ultimi 2 minuti. Dopo 10 minuti di pausa è un nuovo accesso. */
   var att = { sez: "home", quando: Date.now(), tocco: Date.now(), conto: {}, inviato: 0, invio: false };
   var ATT_DI = { home: "home profile", sfide: "quick-menu setup-quick setup-cpu online-duels waiting", tornei: "tourney-menu setup-tourney online-menu online-create online-link online-join online-mine online-room online-standings",
@@ -8252,17 +8253,21 @@
     if (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "iPad";
     return /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Macintosh/.test(u) ? "Mac" : "Altro";
   }
+  function attCaso(){
+    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
+  }
   async function attInvia(){
     var tot = 0, sez = {}, me = sbUser && sbUser.id, k;
     for (k in att.conto) if (att.conto[k] >= 1){ sez[k] = Math.round(att.conto[k]); tot += sez[k]; }
     if (!sb || !me || !sbProfile || tot < 5 || att.invio) return;
     att.invio = true; att.inviato = Date.now();
     for (k in sez) att.conto[k] -= sez[k];
-    // Sul telefono resta solo l'ora dell'ultimo invio, per contare gli accessi
-    var ultimo = 0, r = null;
-    try { ultimo = +localStorage.getItem("ssb_uso") || 0; } catch(e){}
-    try { r = await sb.rpc("uso_segna", { p_sezioni: sez, p_sistema: attSistema(), p_nuovo: Date.now() - ultimo > 600000 }); } catch(e){}
-    if (r && !r.error) try { localStorage.setItem("ssb_uso", Date.now()); } catch(e){}
+    var u = null, r = null, d = new Date(), sett; d.setDate(d.getDate() - (d.getDay() + 6) % 7); sett = d.toDateString();
+    try { u = JSON.parse(localStorage.getItem("ssb_uso") || "null"); } catch(e){}
+    if (!u || u.s !== sett) u = { s: sett, c: attCaso(), t: 0 };
+    if (Date.now() - u.t > 600000) u.a = attCaso(); // nuovo accesso
+    u.t = Date.now(); try { localStorage.setItem("ssb_uso", JSON.stringify(u)); } catch(e){}
+    try { r = await sb.rpc("uso_segna", { p_accesso: u.a, p_codice: u.c, p_sezioni: sez, p_sistema: attSistema(), p_icona: !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) }); } catch(e){}
     if ((!r || r.error) && sbUser && sbUser.id === me) for (k in sez) att.conto[k] = Math.min(600, (att.conto[k] || 0) + sez[k]);
     att.invio = false;
   }
@@ -9830,7 +9835,7 @@
   $("btn-onl-logout").addEventListener("click", async function(){
     onlLeaveRoom();
     if (sb) { try { await sb.auth.signOut(); } catch(e){} }
-    sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {};
+    sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {}; try { localStorage.removeItem("ssb_uso"); } catch(e){}
     updateAccountView();
     show("screen-home");
   });
@@ -9851,7 +9856,7 @@
           }
         });
       } else if (event === "SIGNED_OUT"){
-        sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {};
+        sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {}; try { localStorage.removeItem("ssb_uso"); } catch(e){}
       }
     });
   }
