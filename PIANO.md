@@ -28,6 +28,7 @@ in quale versione finisce. Non si realizza subito.
 3. Regalo a chi ha giocato nella beta.
 4. XP che ripartono da una data senza cancellare partite: pronto, da accendere il 5 gennaio.
 5. «Sfida un amico su WhatsApp», anche per chi non è iscritto (`IDEE.md`, idea 2, fase 1).
+6. XP e Punti del mese spiegati: in Home, elenco delle partite con i punti, riepilogo a fine partita (`IDEE.md`).
 
 Dopo il lancio: classifiche per zona, albo d'oro, torneo della settimana, sfide tra club, risponditore, contenuti a pagamento.
 
