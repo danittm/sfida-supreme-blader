@@ -126,7 +126,7 @@ async function avvisa(titolo: string, corpo: string, per: string[] | null, aChi:
   await q(admin.from("bacheca").insert({ titolo, testo: corpo, per, a_chi: aChi }));
   if (!push) return 0;
   const chi = per ?? (await tutte(() => admin.from("profiles").select("id").eq("eliminato", false).order("id"))).map((p: R) => p.id);
-  return (await inviaPush(admin, chi, { title: titolo, body: corpo, url: SITO, tag: "bacheca" })).length;
+  return (await inviaPush(admin, chi, { title: titolo, body: corpo, url: `${SITO}?apri=avvisi`, tag: "bacheca" })).length;
 }
 
 // Ogni azione restituisce { testo, annulla?, extra? }. "annulla" è l'azione contraria.
@@ -219,7 +219,7 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
     if (!t) throw new Error("codice torneo non trovato");
     if (b.gioco) { const p = await profilo(io); await q(admin.from("tournament_players").insert({ tournament_id: t.id, profile_id: io, display_name: p.display_name, bey_type: "attacco", deck: p.deck })); }
     const esito = b.invita ? await invitaInBlocco(admin, t, io, club) : null;
-    return { testo: `Torneo «${nome}» creato${esito ? `, ${esito.inviti} inviti` : ""}`, extra: { id: t.id, ...(esito ?? {}) } };
+    return { testo: `Torneo «${nome}» creato${esito ? `, ${esito.inviti} inviti` : ""}${b.gioco ? ". Tu sei già iscritto" : ""}`, extra: { id: t.id, ...(esito ?? {}) } };
   },
   async torneo_invita(b, io) {
     const t = await leggi(admin, uuid(b.id)) ?? no("torneo non trovato", 404);

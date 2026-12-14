@@ -1417,6 +1417,24 @@
   @media (prefers-reduced-motion: reduce){
     .tc-overlay, .tc-ov-card{ transition:none; }
   }
+  /* ---------- Avvisi: campanella in Home e finestra sopra la pagina ---------- */
+  .avvisi-btn{ position:relative; }
+  .avvisi-n{
+    position:absolute; top:-5px; right:-5px; min-width:22px; height:22px; padding:0 6px; border-radius:999px;
+    background:var(--red); color:#fff; border:2px solid var(--bg); font-family:-apple-system, system-ui, sans-serif;
+    font-size:12px; line-height:18px; font-weight:800; font-style:normal; text-align:center; box-sizing:border-box;
+  }
+  .avvisi-card{ text-align:left; cursor:default; padding:20px 20px 18px; display:flex; flex-direction:column; max-height:min(76vh, 620px); }
+  .avvisi-top{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .avvisi-top h3{ flex:1; margin:0; font-size:24px; }
+  .avvisi-top .info-btn{ margin:0; font-style:normal; font-family:inherit; }
+  .avvisi-list{ overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+  .avviso{ padding:14px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+  .avviso:first-child{ border-top:0; }
+  .avviso b{ font-size:17px; }
+  .avviso p{ margin:4px 0 0; line-height:1.45; white-space:pre-line; }
+  .avviso small{ display:block; margin-top:6px; color:var(--muted); font-size:13px; }
+  .avviso-new{ display:inline-block; margin-right:8px; padding:2px 8px; border-radius:999px; background:var(--red); color:#fff; font-size:12px; font-weight:800; vertical-align:2px; }
 
   /* ---------- Lancio: anello che si riempie (vedi GRAFICA.md) ----------
      Schermata vuota: solo l'anello. Il 3-2-1 compare al centro dell'anello
@@ -1790,6 +1808,10 @@
       <div class="over">Sfida Supreme Blader</div>
       <div class="sec-title-row">
         <h2>Home</h2>
+        <button class="info-btn avvisi-btn" id="avvisi-btn" type="button" aria-haspopup="dialog" aria-label="Avvisi" style="display:none">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>
+          <span class="avvisi-n" id="avvisi-n" style="display:none"></span>
+        </button>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-home" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-home">
@@ -3308,6 +3330,14 @@
   </div>
 </div>
 
+<!-- Avvisi della Regia: si apre dalla campanella in Home (avvisiApri). -->
+<div class="tc-overlay" id="avvisi-ov" aria-hidden="true">
+  <div class="tc-ov-card avvisi-card" role="dialog" aria-modal="true" aria-labelledby="avvisi-tit">
+    <div class="avvisi-top"><h3 id="avvisi-tit">Avvisi</h3><button class="info-btn" id="avvisi-x" type="button" aria-label="Chiudi">✕</button></div>
+    <div class="avvisi-list" id="avvisi-list" tabindex="-1"></div>
+  </div>
+</div>
+
 <!-- Lancio: anello che si riempie, con il 3-2-1 al centro (runLaunchRing). -->
 <div class="ring-ov" id="ring-overlay" aria-hidden="true">
   <div class="ring-box">
@@ -3360,7 +3390,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "3.0";
+  var APP_VERSION = "3.1";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -7796,7 +7826,7 @@
      La «i» accanto al titolo apre/chiude il pannello con la spiegazione
      della sezione e rivela i testi di aiuto dentro le schede della
      stessa schermata (descrizioni delle modalità comprese). */
-  document.querySelectorAll(".info-btn").forEach(function(btn){
+  document.querySelectorAll(".info-btn:not(#avvisi-btn):not(#avvisi-x)").forEach(function(btn){
     btn.addEventListener("click", function(){
       var panelId = btn.getAttribute("aria-controls");
       var panel = panelId ? $(panelId) : null;
@@ -8352,7 +8382,7 @@
       var r = await Promise.all([
         sb.from("impostazioni").select("chiave, acceso"),
         sb.from("sospensioni").select("fino, motivo").eq("profile_id", sbUser.id).maybeSingle(),
-        sb.from("bacheca").select("id, titolo, testo, creato_il").order("creato_il", { ascending: false }).limit(20),
+        sb.from("bacheca").select("id, titolo, testo, creato_il").order("creato_il", { ascending: false }).limit(50),
         sb.from("bacheca_letti").select("avviso_id"),
         sb.from("valori_gioco").select("versione, valori").order("versione", { ascending: false }).limit(1).maybeSingle()
       ]);
@@ -8367,21 +8397,61 @@
       if (imp.manutenzione) html += regiaCartaHtml("Torniamo tra poco", "Il gioco online è in manutenzione. Nel frattempo puoi giocare sullo stesso telefono.");
       if (sos && new Date(sos.fino) > new Date()) html += regiaCartaHtml("Account sospeso", "Puoi tornare a giocare online " + dataLunga(sos.fino) + "." + (sos.motivo ? " Motivo: " + sos.motivo : ""));
       if (!sbProfile && imp.iscrizioni === false) html += regiaCartaHtml("Iscrizioni chiuse", "Per ora non si possono creare nuovi profili. Riprova più avanti.");
-      (r[2].data || []).filter(function(a){ return !letti[a.id]; }).slice(0, 3).forEach(function(a){ html += regiaCartaHtml(a.titolo, a.testo, a.id); });
       $("regia-box").innerHTML = html;
+      if (!r[2].error && !r[3].error){
+        avvisi = (r[2].data || []).map(function(a){ a.letto = !!letti[a.id]; return a; });
+        avvisiBadge();
+        if (avvisiAperti()) avvisiMostra();
+      }
     } catch(e){}
   }
-  function regiaCartaHtml(titolo, testo, id){
+  function regiaCartaHtml(titolo, testo){
     return "<div class=\"setup-card\"><div style=\"font-weight:800;font-size:19px;overflow-wrap:anywhere\">" + esc(titolo) + "</div>" +
-      (testo ? "<p class=\"hint\" style=\"text-align:left;margin:6px 0 0;overflow-wrap:anywhere\">" + esc(testo) + "</p>" : "") +
-      (id ? "<div class=\"duel-actions\"><button class=\"btn small\" type=\"button\" data-letto=\"" + esc(id) + "\">Ho letto</button></div>" : "") + "</div>";
+      (testo ? "<p class=\"hint\" style=\"text-align:left;margin:6px 0 0;overflow-wrap:anywhere\">" + esc(testo) + "</p>" : "") + "</div>";
   }
-  $("regia-box").addEventListener("click", async function(e){
-    var b = e.target.closest ? e.target.closest("[data-letto]") : null;
-    if (!b || !sb || !sbUser) return;
-    b.disabled = true;
-    try { await sb.from("bacheca_letti").insert({ avviso_id: b.getAttribute("data-letto"), profile_id: sbUser.id }); } catch(err){}
-    regiaCarica(true);
+  /* Avvisi: campanella in Home con il numero di quelli da leggere. Aprendo la
+     finestra si segnano come letti; restano rileggibili finché non scadono. */
+  var avvisi = [];
+  function avvisiAperti(){ return $("avvisi-ov").classList.contains("show"); }
+  function avvisiBadge(){
+    var n = avvisi.filter(function(a){ return !a.letto; }).length, el = $("avvisi-n");
+    el.textContent = n > 9 ? "9+" : n;
+    el.style.display = n ? "" : "none";
+    $("avvisi-btn").setAttribute("aria-label", n ? "Avvisi, " + n + " da leggere" : "Avvisi");
+  }
+  function avvisiMostra(){
+    $("avvisi-list").innerHTML = avvisi.map(function(a){
+      if (!a.letto) a.nuovo = true;
+      return "<div class=\"avviso\">" + (a.nuovo ? "<span class=\"avviso-new\">Nuovo</span>" : "") + "<b>" + esc(a.titolo) + "</b>" +
+        (a.testo ? "<p>" + esc(a.testo) + "</p>" : "") + "<small>" + esc(dataLunga(a.creato_il)) + "</small></div>";
+    }).join("") || "<p class=\"hint\" style=\"text-align:left\">Nessun avviso. Qui trovi le novità degli ultimi 14 giorni.</p>";
+    var nuovi = avvisi.filter(function(a){ return !a.letto; });
+    if (!nuovi.length || !sb || !sbUser) return;
+    nuovi.forEach(function(a){ a.letto = true; });
+    avvisiBadge();
+    sb.from("bacheca_letti").upsert(nuovi.map(function(a){ return { avviso_id: a.id, profile_id: sbUser.id }; }),
+      { onConflict: "avviso_id,profile_id", ignoreDuplicates: true }).then(function(){}, function(){});
+  }
+  function avvisiApri(){
+    var ov = $("avvisi-ov");
+    avvisiMostra();
+    ov.classList.add("show"); ov.setAttribute("aria-hidden", "false");
+    $("avvisi-x").focus({ preventScroll: true });
+  }
+  function avvisiChiudi(){
+    var ov = $("avvisi-ov");
+    if (!avvisiAperti()) return;
+    ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true");
+    avvisi.forEach(function(a){ a.nuovo = false; });
+    $("avvisi-btn").focus({ preventScroll: true });
+  }
+  $("avvisi-btn").addEventListener("click", avvisiApri);
+  $("avvisi-x").addEventListener("click", avvisiChiudi);
+  $("avvisi-ov").addEventListener("click", function(e){ if (e.target === this) avvisiChiudi(); });
+  document.addEventListener("keydown", function(e){
+    if (!avvisiAperti()) return;
+    if (e.key === "Escape") avvisiChiudi();
+    else if (e.key === "Tab"){ e.preventDefault(); $("avvisi-x").focus(); }
   });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
   // Ultimi valori conosciuti, anche senza rete
@@ -8702,7 +8772,8 @@
     var g = $("account-guest"), l = $("account-logged");
     if (g) g.style.display = logged ? "none" : "block";
     if (l) l.style.display = logged ? "block" : "none";
-    if (!logged) return;
+    $("avvisi-btn").style.display = logged ? "" : "none";
+    if (!logged){ avvisi = []; avvisiBadge(); avvisiChiudi(); return; }
     rankingsLoaded = false;
     var rankFoldEl = $("rank-fold");
     if (rankFoldEl && rankFoldEl.classList.contains("open")) loadRankings(false);
@@ -9078,6 +9149,7 @@
       if (p.apri === "sfide") openDuels();
       else if (p.apri === "tornei") openTourneyInvites();
       else if (p.apri === "club") openClubInvites();
+      else if (p.apri === "avvisi") regiaCarica(true).then(avvisiApri);
       else if (p.apri === "duello" && p.id) openWaitingDuel(p.id);
       else if (p.apri === "partita" && p.id && p.t) openWaitingTourneyMatch(p.t, p.id);
       else openWaitingMatches();
