@@ -36,6 +36,7 @@ Costruito tutto nel cantiere il 14/12, su richiesta di Daniele: lo prova e **ent
 9. Avvisi che si cancellano, con blocco deciso dalla Regia (`IDEE.md`).
 10. Attività in Regia: classifica per partite giocate, più tempo, sezioni e dispositivi come **statistica senza nomi**, con codici casuali che cambiano ogni lunedì (scelta di Daniele del 14/12).
 11. Classifica di Lame, Ratchet, Punte e combo più vincenti, ultimi 7 giorni.
+12. Fascia d'età e provincia al posto di età esatta e comune.
 
 Dopo il lancio: classifiche per zona, albo d'oro, torneo della settimana, sfide tra club, risponditore, contenuti a pagamento.
 

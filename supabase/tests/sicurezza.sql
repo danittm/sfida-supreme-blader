@@ -18,7 +18,7 @@ do $$ begin
   if exists (select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='eta') then
     execute $q$update public.profiles set eta = 11, citta = 'Ravenna' where id = 'bbbbbbbb-0000-0000-0000-000000000002'$q$;
   else
-    execute $q$insert into public.profiles_private (id, eta, citta) values ('bbbbbbbb-0000-0000-0000-000000000002', 11, 'Ravenna')$q$;
+    execute $q$insert into public.profiles_private (id, fascia_eta, provincia) values ('bbbbbbbb-0000-0000-0000-000000000002', '10-13', 'Ravenna')$q$;
   end if;
 end $$;
 insert into public.tournaments (id, code, name, organizer, status) values

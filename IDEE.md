@@ -44,7 +44,9 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   Lame, Ratchet e Punte per battle vinte negli ultimi 7 giorni, con la percentuale. Le skin contano come la loro Lama.
 
 - 14/12/2026 · **Età e comune: a che cosa servono** · Daniele: il comune per club e tornei su base locale, l'età per capire come sviluppare il gioco.
-  Oggi nessuna funzione li usa ancora. Proposta da decidere: tenere solo la **provincia** (basta per la zona) e solo la **fascia d'età**.
+  **Fatto nel cantiere:** solo **provincia** e **fascia d'età**, facoltative, con i conteggi in Regia. Nessuna funzione usa ancora la provincia;
+  i club oggi non si possono cercare (si entra su invito): «club e tornei della mia zona» va progettato.
+- 14/12/2026 · **Vetrina del gioco e dominio** · Daniele: pagina pubblica con storia, schermate e accesso al gioco; storia da studiare insieme. Dominio `sbuniverse.it` da collegare a GitHub Pages.
 
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
@@ -100,8 +102,8 @@ modelli approvati da Meta, costi): da rivalutare solo con una community molto pi
 
 ## 3. Classifiche geografiche
 
-I dati di città, provincia e regione raccolti nel Profilo (comune scelto dall'elenco dei comuni italiani) sono già salvati apposta: in futuro potranno nascere **classifiche per zona** (comune, provincia, regione). Non ancora implementate.
-Nota: dopo la correzione di sicurezza, età e comune sono in `profiles_private` e li legge solo il proprietario — le classifiche geografiche andranno pensate tenendo conto di questa privacy.
+La provincia scelta nel Profilo (con la sua regione) è salvata apposta: in futuro potranno nascere **classifiche per zona** (provincia, regione). Non ancora implementate.
+Nota: dopo la correzione di sicurezza, fascia d'età e provincia sono in `profiles_private` e li legge solo il proprietario — le classifiche geografiche andranno pensate tenendo conto di questa privacy.
 
 ## 4. Risponditore AI alle domande sul gioco
 

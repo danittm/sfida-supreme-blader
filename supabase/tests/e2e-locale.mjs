@@ -78,23 +78,18 @@ try {
   ok("accesso con codice per due utenti", !!id1 && !!id2 && id1 !== id2);
   ok("profilo creato con nome", await conSb(u1.page, "const r = await sb.from('profiles').select('display_name').eq('id', me).maybeSingle(); return !!(r.data && r.data.display_name);"));
 
-  // Età e comune dal pannello del profilo (codice vero del gioco)
-  await u1.page.evaluate(() => { document.getElementById("profile-eta-input").value = "12"; document.getElementById("btn-profile-eta-save").click(); });
-  await sleep(1500);
-  ok("età salvata dal profilo", /Età salvata: 12/.test(await u1.page.textContent("#profile-place-msg")), await u1.page.textContent("#profile-place-msg"));
-  await u1.page.evaluate(() => { const i = document.getElementById("profile-city-input"); i.value = "Ravenna"; i.dispatchEvent(new Event("focus")); i.dispatchEvent(new Event("input")); });
-  await u1.page.waitForSelector(".comuni-item:not([disabled])", { state: "attached", timeout: 10000 }).catch(() => {});
-  await u1.page.evaluate(() => { const b = [...document.querySelectorAll("button.comuni-item")].find((x) => /Ravenna/.test(x.textContent)); if (b) b.click(); });
-  await sleep(1500);
-  ok("comune salvato dal profilo", /Ravenna/.test(await u1.page.textContent("#profile-place-msg")), await u1.page.textContent("#profile-place-msg"));
-  const priv = await conSb(u1.page, "const r = await sb.from('profiles_private').select('eta, citta').eq('id', me).maybeSingle(); return r.data;");
-  ok("età e comune nella tabella privata", priv && priv.eta === 12 && priv.citta === "Ravenna", JSON.stringify(priv));
+  // Fascia d'età e provincia dal pannello del profilo
+  await u1.page.evaluate(() => document.getElementById("acct-displayname").click()); await u1.page.waitForFunction(() => document.getElementById("profile-prov").options.length > 100);
+  await u1.page.selectOption("#profile-fascia", "10-13"); await sleep(1200); ok("fascia d'età salvata", /Fascia d'età salvata/.test(await u1.page.textContent("#profile-place-msg")));
+  await u1.page.selectOption("#profile-prov", "Ravenna"); await sleep(1200); ok("provincia salvata", /Ravenna/.test(await u1.page.textContent("#profile-place-msg")));
+  const priv = await conSb(u1.page, "const r = await sb.from('profiles_private').select('*').eq('id', me).maybeSingle(); return r.data;");
+  ok("nella tabella privata: fascia, provincia, regione, niente età esatta né comune", priv && priv.fascia_eta === "10-13" && priv.provincia === "Ravenna" && priv.regione === "Emilia-Romagna" && !("eta" in priv) && !("citta" in priv), JSON.stringify(priv));
   await u1.page.reload(); await sleep(3000);
   await u1.page.evaluate(() => document.getElementById("acct-displayname").click()); await sleep(1500);
   const sum = await u1.page.textContent("#prof-sum-dati");
-  ok("dopo ricarica il Profilo mostra età e comune", /12 anni/.test(sum) && /Ravenna/.test(sum), sum);
-  ok("dopo ricarica il campo età è compilato", (await u1.page.inputValue("#profile-eta-input")) === "12");
-  ok("l'altro utente NON vede età e comune", await conSb(u2.page, "const r = await sb.from('profiles_private').select('*').eq('id', arg); return !r.data || r.data.length === 0;", id1));
+  ok("dopo ricarica il Profilo mostra fascia e provincia", /10–13 anni/.test(sum) && /Ravenna/.test(sum), sum);
+  ok("dopo ricarica le scelte sono compilate", (await u1.page.inputValue("#profile-fascia")) === "10-13" && (await u1.page.inputValue("#profile-prov")) === "Ravenna");
+  ok("l'altro utente NON vede età e provincia", await conSb(u2.page, "const r = await sb.from('profiles_private').select('*').eq('id', arg); return !r.data || r.data.length === 0;", id1));
 
   // Duello: crea, accetta; un terzo non può toccarlo
   const DECK = { combos: [{ lama: "squalo", ratchet: "5-70", punta: "rush" }, { lama: "cavaliere", ratchet: "4-60", punta: "needle" }, { lama: "mago", ratchet: "3-60", punta: "ball" }], lega: null };

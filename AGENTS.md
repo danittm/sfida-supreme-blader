@@ -22,7 +22,7 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    - tornei, partite, iscritti: solo organizzatore e iscritti (`is_tournament_member(...)`);
    - club: modifica solo il proprietario (`is_club_owner(...)`), si entra solo con invito;
    - chi crea una riga deve essere sé stesso (`challenger_id = auth.uid()`, `owner_id = auth.uid()`...).
-2. **Dati personali** (età, comune, e qualsiasi dato nuovo sulla persona) vanno in
+2. **Dati personali** (fascia d'età, provincia, e qualsiasi dato nuovo sulla persona; mai età esatta né comune) vanno in
    `profiles_private`, leggibile solo dal proprietario. In `profiles` solo ciò che tutti
    possono vedere (nome, @nome, avatar, deck). I giocatori possono essere bambini.
 3. **Il ruolo `anon` non ha permessi** sulle tabelle. Nessun permesso TRUNCATE a nessuno.

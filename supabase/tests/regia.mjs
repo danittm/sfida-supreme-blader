@@ -23,7 +23,7 @@ for (const t of ["amministratori", "registro_regia"]) ok(`tabella ${t} chiusa al
 const f = await auth("factors", { factor_type: "totp", friendly_name: "regia" }, capo.tok), ch = await auth(`factors/${f.id}/challenge`, {}, capo.tok);
 const v = await auth(`factors/${f.id}/verify`, { challenge_id: ch.id, code: totp(f.totp.secret) }, capo.tok); tok = v.access_token;
 r = await R("dati"); ok("con il secondo codice entra", r.status === 200 && r.data.giocatori.length >= 6, r.data?.error);
-ok("i dati protetti non viaggiano nell'elenco", !/@test\.local|"eta"|"email"/.test(JSON.stringify(r.data)));
+ok("i dati protetti non viaggiano nell'elenco", !/@test\.local|"fascia_eta"|"email"/.test(JSON.stringify(r.data)));
 const solaEmail = await accedi(capo.email); tok = solaEmail; ok("un nuovo accesso con sola email non basta", (await R("dati")).status === 403); tok = v.access_token;
 
 // Giocatori
@@ -42,8 +42,8 @@ ok("sospeso: vede solo la sua sospensione", (await rest("sospensioni", {}, a.tok
 ok("sospeso: non se la toglie", !((await rest("sospensioni?profile_id=eq." + a.id, { method: "DELETE" }, a.tok)).status < 300) || (await rest("sospensioni?profile_id=eq." + a.id)).data.length === 1);
 await R("annulla", { id: r.data.annulla }); ok("sospensione tolta: sfida di nuovo", (du = await duello(a, b)).status === 201, du);
 ok("non può sospendere sé stesso", (await R("sospendi", { id: capo.id, giorni: 1 })).status === 400);
-await post("profiles_private", { id: a.id, eta: 12, citta: "Cesena" });
-r = await R("protetti", { id: a.id }); ok("dati protetti su richiesta e nel registro", r.data.extra.eta === 12 && (await rest("registro_regia?azione=eq.protetti")).data.length >= 1);
+await post("profiles_private", { id: a.id, fascia_eta: "10-13", provincia: "Ravenna" });
+r = await R("protetti", { id: a.id }); ok("dati protetti su richiesta e nel registro", r.data.extra.fascia_eta === "10-13" && r.data.extra.provincia === "Ravenna" && (await rest("registro_regia?azione=eq.protetti")).data.length >= 1);
 
 // Partite
 let D = du.data[0]; await patch("duels?id=eq." + D.id, { status: "in_corso", deck_b: DECK }, b.tok);

@@ -55,7 +55,7 @@ const ultimoSegno = (r: R) => r.updated_at ?? r.created_at;
 
 async function dati() {
   const campiP = "id, score_a, score_b, target, status, winner, a_tavolino, created_at, move_a, move_b, orders_a, orders_b, battles";
-  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi, stagione, corr, uso, accessi] = await Promise.all([
+  const [giocatori, duelli, partite, tornei, iscritti, club, membri, imp, registro, bacheca, valori, sveglia, premi, stagione, corr, uso, accessi, privati] = await Promise.all([
     q(admin.rpc("regia_giocatori")),
     tutte(() => admin.from("duels").select(campiP + ", challenger_id, opponent_id, updated_at").order("created_at", { ascending: false }).order("id")),
     tutte(() => admin.from("matches").select(campiP + ", tournament_id, phase, round, player_a, player_b").not("player_b", "is", null).order("created_at", { ascending: false }).order("id")),
@@ -72,6 +72,7 @@ async function dati() {
     q(admin.from("stagione").select("da").eq("id", 1).maybeSingle()), q(admin.from("xp_correzioni").select("profile_id, dal")),
     q(admin.from("uso_gioco").select("giorno, tipo, voce, secondi, accessi").gt("giorno", new Date(Date.now() - 7 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }))),
     tutte(() => admin.from("uso_accessi").select("id, codice, giorno, fascia, secondi, sezioni, sistema, icona").gt("giorno", new Date(Date.now() - 7 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" })).order("id")),
+    tutte(() => admin.from("profiles_private").select("id, fascia_eta, provincia").order("id")),
   ]);
   const da = stagione && new Date(stagione.da) <= new Date() ? stagione.da : null, dal = Object.fromEntries(corr.map((c: R) => [c.profile_id, c.dal]));
   const finD = duelli.filter((d: R) => d.status === "finito"), finM = partite.filter((m: R) => m.status === "finito");
@@ -92,8 +93,10 @@ async function dati() {
   // Partite online finite negli ultimi 7 giorni, per la classifica dei giocatori più attivi
   const sett = Date.now() - 7 * 864e5, recenti = elenco.filter((x) => x.stato === "finito" && !x.tavolino && new Date(x.segno).getTime() > sett);
   for (const p of g) p.partite7 = recenti.filter((x) => x.a === p.id || x.b === p.id).length;
+  // Solo conteggi: chi ha scelto che cosa si vede uno per uno soltanto con «dati protetti», che resta nel registro
+  const conta = (k: string) => privati.reduce((n: R, x: R) => { if (x[k]) n[x[k]] = (n[x[k]] ?? 0) + 1; return n; }, {});
   return {
-    giocatori: g, uso, accessi: accessi.map(({ id: _, ...x }: R) => x), partite: [...elenco.filter((x) => ["pending", "in_corso", "da_giocare"].includes(x.stato)), ...elenco.filter((x) => x.stato === "finito").slice(0, 40)], grafico,
+    fasce: conta("fascia_eta"), province: conta("provincia"), giocatori: g, uso, accessi: accessi.map(({ id: _, ...x }: R) => x), partite: [...elenco.filter((x) => ["pending", "in_corso", "da_giocare"].includes(x.stato)), ...elenco.filter((x) => x.stato === "finito").slice(0, 40)], grafico,
     tornei: tornei.map((t: R) => ({ ...t, iscritti: iscritti.filter((i: R) => i.tournament_id === t.id).map((i: R) => ({ id: i.profile_id, ritirato: i.ritirato })) })),
     club: club.map((c: R) => ({ ...c, membri: membri.filter((m: R) => m.club_id === c.id).map((m: R) => m.profile_id) })),
     impostazioni: Object.fromEntries(imp.map((i: R) => [i.chiave, i.acceso])),
@@ -210,7 +213,7 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
   },
   async protetti(b) {
     const p = await profilo(b.id);
-    const d = await q(admin.from("profiles_private").select("eta, citta, provincia, regione").eq("id", p.id).maybeSingle());
+    const d = await q(admin.from("profiles_private").select("fascia_eta, provincia, regione").eq("id", p.id).maybeSingle());
     const { data: u } = await admin.auth.admin.getUserById(p.id);
     return { testo: `Aperti i dati protetti di ${p.display_name}`, extra: { ...(d ?? {}), email: u?.user?.email ?? null } };
   },

@@ -79,8 +79,8 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 
 Il Profilo è una pila di schede impilate, stessa logica della Home, con riepilogo vivo da chiuse:
 
-1. **Dati del giocatore**, aperta di partenza: nome mostrato, età, città (provincia e
-   regione derivate dal comune scelto).
+1. **Dati del giocatore**, aperta di partenza: nome mostrato, fascia d'età e provincia
+   (due menu a tendina, salvati appena scelti).
 2. **La mia Lega**: scelta tra Attacco/Difesa/Stamina.
 3. **Il mio @nome**: incluso il flusso del @nome provvisorio assegnato dal gioco,
    sostituibile da qui.
