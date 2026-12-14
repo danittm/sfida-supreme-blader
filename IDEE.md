@@ -20,9 +20,11 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   2. in Premi, «Come li hai guadagnati»: le partite del mese una per una, con i punti di ciascuna e il perché;
   3. a fine partita online, quanto si è guadagnato e quanto manca al prossimo premio;
   4. spiegazione breve: XP = tutta la carriera, Punti del mese = solo questo mese; computer e stesso telefono non valgono.
-- 14/12/2026 · **Combo: schede chiuse e modifica sul posto** · proposta di Daniele, prova da guardare nel cantiere (in attesa
-  del suo parere). Le 3 combo chiuse mostrano solo immagine, nome e natura; un tocco apre i pezzi. «Modifica» non porta più
-  a un'altra schermata: nella scheda compaiono tre righe di miniature da scorrere di lato (Lama, Ratchet, Punta).
+- 14/12/2026 · **Combo: schede chiuse e modifica sul posto** · proposta di Daniele, gli piace; seconda prova da guardare nel
+  cantiere. Le 3 combo chiuse mostrano solo immagine, nome e natura; un tocco apre una riga sola con Lama, Ratchet e Punta
+  (titolo e nome sotto) e i valori. Toccando un pezzo compaiono solo le sue miniature, da scorrere di lato. In fondo alla
+  fila i premi ancora chiusi: sbiaditi, con lucchetto e punti che servono. Da confermare: un pezzo già usato in un'altra
+  combo si scambia, invece di lasciarla «Da sistemare».
 
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
