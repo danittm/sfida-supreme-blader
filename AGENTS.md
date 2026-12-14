@@ -69,6 +69,7 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    usano. Per ora sono in anteprima, solo contro il computer, e la funzione `gioca` non li carica. I superpoteri sono in `POTERI` e
    `potereMod` (motore): piccoli e con un punto debole; l'equilibrio si prova con `_shared/premi.js`.
    Le bozze le legge solo chi è in `amministratori` (`sono_amministratore()`), per provarle nel gioco.
+   La prova usa `premioTest`, una copia delle combo: non scrivere mai in `myDeck`.
    **Da fare per la versione finale (gennaio):** sblocchi salvati per sempre con i Punti del mese, controllo in
    `gioca` (con l'eccezione per gli amministratori, che provano tutto), editor delle combo, XP che ripartono da una data senza cancellare partite, regalo a chi ha giocato nella beta.
 

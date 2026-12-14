@@ -1435,6 +1435,10 @@
   .premio-pt{ flex:none; text-align:right; }
   .premio-val{ display:grid; grid-template-columns:76px 1fr 24px; gap:10px; align-items:center; }
   .premio-val .xp-bar{ margin:10px 0; }
+  #premio-combo h3{ margin:0; font-size:19px; }
+  #premio-combo .duel-sel{ width:100%; }
+  .premio-fisso{ display:flex; justify-content:space-between; gap:12px; margin:16px 0 0; overflow-wrap:anywhere; }
+  .premio-tot{ margin:16px 0 0; }
   .premio-pot{ display:flex; gap:12px; margin:0 0 12px; line-height:1.4; }
   .premio-pot:last-child{ margin:0; }
   .premio-pot b{ display:block; }
@@ -3074,6 +3078,7 @@
     </div>
     <div class="sec-head"><div class="over">Premi · Anteprima</div><div class="sec-title-row"><h2 id="premio-nome" style="overflow-wrap:anywhere">Premio</h2></div></div>
     <div id="premio-corpo"></div>
+    <div class="setup-card" id="premio-combo"></div>
     <button class="btn" id="btn-premio-prova" type="button">Provalo contro il computer</button>
     <p class="hint">In anteprima non si usa nelle sfide online e nei tornei. Le tue combo salvate non cambiano.</p>
     <button class="btn ghost" id="btn-premio-back" type="button">Torna ai premi</button>
@@ -3449,7 +3454,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "3.3";
+  var APP_VERSION = "3.4";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
@@ -9301,16 +9306,49 @@
       }).join("") + (r.tipo === "skin" ? "<p class=\"hint\" style=\"text-align:left;margin-bottom:0\">Gli stessi valori di " + esc(partById("lame", r.base).name) + ": nessun vantaggio in partita.</p>" : "") + "</div>" +
       (pot ? "<div class=\"setup-card\"><p class=\"premio-pot\"><span aria-hidden=\"true\">" + pot.icona + "</span><span><b>Superpotere: " + pot.nome + "</b>" + pot.fa + "</span></p><p class=\"premio-pot\"><span aria-hidden=\"true\">⚠️</span><span><b>Punto debole</b>" + pot.debole + "</span></p></div>" : "");
     $("btn-premio-prova").setAttribute("data-premio", id);
+    premioCombo(r);
     show("screen-premio");
   }
-  // Le tue combo con il premio dentro: solo per questa partita, niente si salva
-  function premioDeck(r){
-    var d = cloneDeck(myDeck && !validateDeck(myDeck) ? myDeck : defaultDeck()), campo = { lame: "lama", ratchet: "ratchet", punte: "punta" }[r.kind], i = 0;
-    if (r.tipo === "skin") for (var k = 0; k < 3; k++) if (d[k].lama === r.base) i = k;
-    d[i][campo] = r.id;
-    d.unshift(d.splice(i, 1)[0]);
-    return d;
+  /* Combo di prova: una copia delle tue 3 combo con il premio dentro. Si sceglie
+     in quale combo metterlo e con quali altri pezzi (anche altri premi). Vale
+     solo per la prova: niente si salva. */
+  var premioTest = null; // { id, i: combo scelta, deck }
+  var PREMIO_CAMPI = [["lame", "lama"], ["ratchet", "ratchet"], ["punte", "punta"]];
+  function premioMieCombo(){ return cloneDeck(myDeck && !validateDeck(myDeck) ? myDeck : defaultDeck()); }
+  // Mette un pezzo in una combo; se un'altra lo usa già (una skin vale come la sua Lama), se lo scambiano
+  function premioMetti(deck, i, kind, campo, id){
+    var chi = function(x){ return partById(kind, x).base || x; }, vecchio = deck[i][campo];
+    deck.forEach(function(b, k){ if (k !== i && chi(b[campo]) === chi(id)) b[campo] = vecchio; });
+    deck[i][campo] = id;
   }
+  function premioCombo(r, i){
+    var d = premioMieCombo(), k = PREMIO_CAMPI.filter(function(x){ return x[0] === r.kind; })[0];
+    if (i === undefined){ i = 0; if (r.tipo === "skin") d.forEach(function(b, n){ if (b.lama === r.base) i = n; }); }
+    premioMetti(d, i, k[0], k[1], r.id);
+    premioTest = { id: r.id, i: i, deck: d };
+    renderPremioCombo(r);
+  }
+  function renderPremioCombo(r){
+    var t = premioTest, b = t.deck[t.i], st = beyStats(b), opz = function(v, testo, scelto){ return "<option value=\"" + esc(v) + "\"" + (scelto ? " selected" : "") + ">" + esc(testo) + "</option>"; };
+    $("premio-combo").innerHTML = "<h3>La combo di prova</h3>" +
+      "<label class=\"field-label\" for=\"premio-dove\">In quale combo lo metti</label><select class=\"duel-sel\" id=\"premio-dove\">" +
+        premioMieCombo().map(function(c, n){ return opz(n, "Combo " + (n + 1) + " · " + comboGreekName(c), n === t.i); }).join("") + "</select>" +
+      PREMIO_CAMPI.map(function(k){
+        if (k[0] === r.kind) return "<p class=\"premio-fisso\"><span>" + PART_KIND_NAME[k[0]] + "</span><b>" + esc(r.nome) + "</b></p>";
+        return "<label class=\"field-label\" for=\"premio-" + k[1] + "\">" + PART_KIND_NAME[k[0]] + "</label><select class=\"duel-sel\" id=\"premio-" + k[1] + "\" data-kind=\"" + k[0] + "\" data-campo=\"" + k[1] + "\">" +
+          PARTS[k[0]].map(function(p){ return opz(p.id, partDisplayName(k[0], p), p.id === b[k[1]]); }).join("") +
+          (PARTS_EXTRA[k[0]].length ? "<optgroup label=\"Premi\">" + PARTS_EXTRA[k[0]].map(function(p){ return opz(p.id, p.name, p.id === b[k[1]]); }).join("") + "</optgroup>" : "") + "</select>";
+      }).join("") +
+      "<p class=\"premio-tot\" role=\"status\">Attacco <b>" + st.v.a + "</b> · Difesa <b>" + st.v.d + "</b> · Stamina <b>" + st.v.s + "</b></p>" +
+      "<p class=\"hint\" style=\"text-align:left;margin-bottom:0\">Le altre due combo restano le tue. Se scegli un pezzo che usano già, le combo se lo scambiano.</p>";
+  }
+  $("premio-combo").addEventListener("change", function(e){
+    var s = e.target, r = premi.filter(function(x){ return premioTest && x.id === premioTest.id; })[0];
+    if (!r) return;
+    if (s.id === "premio-dove") premioCombo(r, +s.value);
+    else { premioMetti(premioTest.deck, premioTest.i, s.getAttribute("data-kind"), s.getAttribute("data-campo"), s.value); renderPremioCombo(r); }
+    var f = $(s.id); if (f) f.focus({ preventScroll: true });
+  });
   $("card-premi-head").addEventListener("click", openPremi);
   $("btn-premi-back").addEventListener("click", function(){ show("screen-home"); });
   $("btn-premio-back").addEventListener("click", function(){ show("screen-premi"); });
@@ -9322,10 +9360,10 @@
     var id = this.getAttribute("data-premio"), r = premi.filter(function(x){ return x.id === id; })[0];
     if (!r) return;
     ensureAudio();
-    var d = premioDeck(r);
+    var d = cloneDeck(premioTest.deck);
     cpuType = cpuRandomType();
     players = [
-      { name: (sbProfile && sbProfile.display_name) || onlSavedName() || "Blader", type: beyStats(d[0]).dom, color: 0, deck: d, lega: validLega(d.lega) },
+      { name: (sbProfile && sbProfile.display_name) || onlSavedName() || "Blader", type: beyStats(d[premioTest.i]).dom, color: 0, deck: d, lega: validLega(d.lega) },
       { name: "Computer", type: cpuType, color: 1 }
     ];
     T = null;
