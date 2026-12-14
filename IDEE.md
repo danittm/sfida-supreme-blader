@@ -1,4 +1,4 @@
-# Sfida Supreme Blader — Idee annotate e direzione futura
+# SB Universe (ex Sfida Supreme Blader) — Idee annotate e direzione futura
 
 Elenco delle idee ragionate con Daniele e **non ancora implementate**.
 Stato al 13/12/2026. Sono solo ragionamenti: **nessuna va implementata senza il via esplicito di Daniele**.
@@ -50,8 +50,8 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   **Storia scelta da Daniele il 14/12:** le stelle si accendono giocando (il Grande Silenzio spegne le stelle, gli scontri nell'Arena le riaccendono),
   con le tre Leghe legate dal patto «niente guerre, solo sfide». **Bozza in `vetrina.html`**, schermate in `assets/vetrina/`.
 - 14/12/2026 · **Cambiare i nomi troppo vicini a giochi in commercio** · Daniele: «Blader» va cambiato, «trottole» e «Punta» restano.
-  Proposti, da confermare: gioco **SB Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
-  Burst → **Esplosione**, Xtreme → **Big Bang**. Gli id interni non cambiano. Prima di pubblicare la vetrina: ricerca nei registri dei marchi.
+  **Confermati da Daniele il 14/12 e fatti nel cantiere:** gioco **SB Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
+  Burst → **Esplosione**, Xtreme → **Big Bang**. Gli id interni non cambiano. Prima di pubblicare: ricerca nei registri dei marchi (EUIPO, UIBM).
 
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.

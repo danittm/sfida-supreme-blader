@@ -160,7 +160,7 @@ function weightNorm(bey){
 function beyMissing(bey){
     var miss = [];
     if (!bey || !bey.lama) miss.push("Lama");
-    if (!bey || !bey.ratchet) miss.push("Ratchet");
+    if (!bey || !bey.ratchet) miss.push("Orbita");
     if (!bey || !bey.punta) miss.push("Punta");
     return miss;
   }
@@ -172,7 +172,7 @@ function deckProblems(deck){
       var b = deck[i];
       var miss = beyMissing(b);
       miss.forEach(function(mn){
-        problems.push("Combo " + (i+1) + ": manca " + (mn === "Lama" ? "la Lama" : (mn === "Ratchet" ? "il Ratchet" : "la Punta")) + ".");
+        problems.push("Combo " + (i+1) + ": manca " + (mn === "Lama" ? "la Lama" : (mn === "Orbita" ? "l'Orbita" : "la Punta")) + ".");
       });
       if (!b) continue;
       var ids = [];
@@ -245,7 +245,7 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
     var winnerSide = null, finish = null;
     if (Math.abs(diff) >= 0.001){
       winnerSide = diff > 0 ? 0 : 1;
-      // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Spin Finish
+      // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Ultimo giro
       finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB);
     }
     return {
@@ -263,11 +263,11 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
 function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt){
     var wst = beyStats(winBey), lst = beyStats(loseBey);
     var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
-    if (delta < 10) return { type:"spin", name:"Spin Finish", pts:1 };
-    if (delta < 22) return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
+    if (delta < 10) return { type:"spin", name:"Ultimo giro", pts:1 };
+    if (delta < 22) return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
     // Xtreme solo con un lancio dritto: di rovescio la trottola scappa
-    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
-    return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
+    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
+    return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
   }
 
 function onlineBeyForBattle(deck, orders, battleNum){

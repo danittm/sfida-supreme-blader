@@ -5,7 +5,7 @@
 <!-- Sicurezza (CSP): niente script; immagini e stili solo da questo sito. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wiki — Sfida Supreme Blader</title>
+<title>Wiki — SB Universe</title>
 <style>
   :root{ --bg:#F2F2F7; --card:#FFFFFF; --text:#1C1C1E; --muted:#6E6E73; --border:#E5E5EA; --accent:#0071E3; }
   @media (prefers-color-scheme: dark){ :root{ --bg:#000000; --card:#1C1C1E; --text:#F5F5F7; --muted:#98989D; --border:#38383A; --accent:#2997FF; } }
@@ -47,7 +47,7 @@
 
 <header>
   <div class="logo">🌀</div>
-  <h1>Sfida Supreme Blader — Wiki</h1>
+  <h1>SB Universe — Wiki</h1>
   <p>Tutto quello che c'è da sapere sul gioco, in una pagina.</p>
 </header>
 
@@ -62,7 +62,7 @@
     <li><a href="#profilo">Immagine profilo</a></li>
     <li><a href="#deck">Il deck</a></li>
     <li><a href="#battle">Come si vince una battle</a></li>
-    <li><a href="#punti">Punti e finish</a></li>
+    <li><a href="#punti">Punti e colpi finali</a></li>
     <li><a href="#modalita">Le modalità</a></li>
     <li><a href="#duello">Duello online 1 contro 1</a></li>
     <li><a href="#torneo">Tornei</a></li>
@@ -79,7 +79,7 @@
 <section id="gioco">
   <h2>🌀 Il gioco in breve</h2>
   <ul>
-    <li>Costruisci un <b>deck di 3 trottole</b>, ognuna fatta di Lama, Ratchet e Punta.</li>
+    <li>Costruisci un <b>deck di 3 trottole</b>, ognuna fatta di Lama, Orbita e Punta.</li>
     <li>Sfidi gli amici <b>a distanza, a turni</b>: non serve essere online insieme.</li>
     <li>Ogni partita è <b>al meglio dei 4 punti</b> (7 nelle finali dei tornei).</li>
     <li>Vincono la <b>combinazione giusta</b>, il <b>tempismo di lancio</b>… e un pizzico di fortuna.</li>
@@ -108,13 +108,13 @@
     <li><b>Nome mostrato</b>: dal Profilo puoi cambiarlo, ma deve essere <b>unico</b> (nessun altro giocatore può averlo) e si cambia <b>al massimo una volta al mese</b>. L'@nome scelto da te invece non cambia più (quello provvisorio assegnato dal gioco puoi sostituirlo una volta, scegliendone uno tuo qui nel Profilo).</li>
     <li><b>Fascia d’età e provincia</b> sono facoltative e gli altri giocatori non le vedono. La fascia ci aiuta a capire come far crescere il gioco, la provincia servirà per club e tornei della tua zona. Non chiediamo l’età esatta né il comune. Gli altri vedono solo nome, @nome, immagine, Lega e combo.</li>
     <li><b>Lega</b>: si sceglie qui nel Profilo (Attacco, Difesa o Stamina), non più nella schermata delle combo.</li>
-    <li><b>Statistiche</b>: nella scheda «Le mie statistiche» del Profilo (e anche nella sezione Statistiche della Home: sono in entrambe le viste) trovi livello, partite, vittorie e finish (vedi le sezioni Livello XP e Statistiche).</li>
+    <li><b>Statistiche</b>: nella scheda «Le mie statistiche» del Profilo (e anche nella sezione Statistiche della Home: sono in entrambe le viste) trovi livello, partite, vittorie e colpi finali (vedi le sezioni Livello XP e Statistiche).</li>
   </ul>
 </section>
 
 <section id="deck">
   <h2>🧩 Il deck</h2>
-  <p>Il deck sono le tue <b>3 combo</b>. Ogni combo (la trottola assemblata) = <b>Lama + Ratchet + Punta</b>. Regola d'oro: <b>nessuna parte può ripetersi</b> tra le 3 trottole.</p>
+  <p>Il deck sono le tue <b>3 combo</b>. Ogni combo (la trottola assemblata) = <b>Lama + Orbita + Punta</b>. Regola d'oro: <b>nessuna parte può ripetersi</b> tra le 3 trottole.</p>
   <h3>Le Lame (tema spazio: decidono tipo e carattere)</h3>
   <table>
     <tr><th>Lama</th><th>Tipo</th><th>Peso</th></tr>
@@ -125,16 +125,16 @@
     <tr><td>Titano</td><td>Difesa</td><td>36 g</td></tr>
     <tr><td>Luna</td><td>Difesa</td><td>34 g</td></tr>
   </table>
-  <h3>I Ratchet (orbite: altezza e numero di denti)</h3>
+  <h3>Le Orbite (altezza e numero di denti)</h3>
   <p><span class="tag">Orbita Bassa 3</span><span class="tag">Orbita Bassa 4</span><span class="tag">Orbita Media 5</span><span class="tag">Orbita Alta 9</span></p>
   <h3>Le Punte (tema elementi: movimento nell'arena)</h3>
   <p><span class="tag">Fiamma</span><span class="tag">Fulmine</span><span class="tag">Aria</span><span class="tag">Acqua</span><span class="tag">Terra</span><span class="tag">Luce</span></p>
   <h3>La tua Lega</h3>
   <p>La tua <b>Lega</b> (<b>Attacco</b>, <b>Difesa</b> o <b>Stamina</b>) si sceglie nella schermata <b>Profilo</b>. Alla fine di tutti i calcoli di una battle, la Lega dà un piccolo aiuto o svantaggio alle tue combo: <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega. La Lega degli avversari è visibile a inizio partita, e l'effetto compare nella spiegazione di ogni battle.</p>
-  <p>La scheda di ogni combo ha come copertina l'<b>illustrazione della sua Lama</b>, con un anello luminoso nel colore dell'elemento della Punta e il distintivo del Ratchet.</p>
+  <p>La scheda di ogni combo ha come copertina l'<b>illustrazione della sua Lama</b>, con un anello luminoso nel colore dell'elemento della Punta e il distintivo dell'Orbita.</p>
   <p>Puoi <b>salvare anche un deck incompleto</b>: il controllo scatta a inizio partita, dove per giocare servono tutte e 3 le combo complete e senza doppioni.</p>
   <h3>Come si modifica una combo</h3>
-  <p>Le 3 combo sono schede chiuse con immagine, nome e natura. <b>Tocca una scheda</b> per aprirla: trovi Lama, Ratchet e Punta in una riga. Tocca un pezzo e scorri di lato le sue <b>miniature</b>; un altro tocco le chiude. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. Sotto, una <b>barra divisa in tre colori</b> mostra Attacco, Difesa e Stamina, con una frase che dice verso dove va la combo, e il peso. Nome e valori cambiano mentre scegli; alla fine tocca <b>Salva le combo</b>. Anche da <b>Sfide → Computer</b> trovi «Il tuo deck» con il collegamento <b>«Modifica il deck →»</b>: ti porta qui e, salvando o tornando indietro, rientri dov'eri.</p>
+  <p>Le 3 combo sono schede chiuse con immagine, nome e natura. <b>Tocca una scheda</b> per aprirla: trovi Lama, Orbita e Punta in una riga. Tocca un pezzo e scorri di lato le sue <b>miniature</b>; un altro tocco le chiude. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. Sotto, una <b>barra divisa in tre colori</b> mostra Attacco, Difesa e Stamina, con una frase che dice verso dove va la combo, e il peso. Nome e valori cambiano mentre scegli; alla fine tocca <b>Salva le combo</b>. Anche da <b>Sfide → Computer</b> trovi «Il tuo deck» con il collegamento <b>«Modifica il deck →»</b>: ti porta qui e, salvando o tornando indietro, rientri dov'eri.</p>
   <h3>I tipi: il triangolo dei vantaggi</h3>
   <ul>
     <li><b>Attacco</b> batte <b>Stamina</b></li>
@@ -142,7 +142,7 @@
     <li><b>Difesa</b> batte <b>Attacco</b></li>
   </ul>
   <p>Il nome di una combo <b>nasce dai suoi pezzi</b>: prima la Punta, poi la Lama, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti. Nella scheda della combo una <b>barra a tre colori</b> mostra i suoi valori di Attacco, Difesa e Stamina.</p>
-  <p class="muted">Ratchet e Punta spostano i valori della trottola: una buona terna di combo mescola i tipi e copre le debolezze. Puoi cambiare deck a ogni nuova sfida; durante una partita si cambia solo al Reshuffle (vedi sotto).</p>
+  <p class="muted">Orbita e Punta spostano i valori della trottola: una buona terna di combo mescola i tipi e copre le debolezze. Puoi cambiare deck a ogni nuova sfida; durante una partita si cambia solo al Reshuffle (vedi sotto).</p>
 </section>
 
 <section id="battle">
@@ -153,28 +153,28 @@
     <li><b>La tattica di lancio</b> (si sceglie a ogni lancio, in segreto): la <b>direzione</b> è <b>dritto</b> (frecce in alto, verso l'avversario) o <b>rovescio</b> (frecce in basso, la trottola si allontana); l'<b>inclinazione</b> è a sinistra, piatta o a destra. Conta come si incrociano le due scelte:
       <ul>
         <li>inclinati <b>dallo stesso lato</b>: traiettorie incrociate, <b>molti urti</b> e finali più violenti: aiuta l'<b>Attacco</b>;</li>
-        <li>inclinati <b>da lati opposti</b>: le trottole si sfiorano, <b>pochi urti</b> e più Spin Finish: aiuta la <b>Stamina</b>; se uno dei due lancia piatto gli urti sono normali;</li>
+        <li>inclinati <b>da lati opposti</b>: le trottole si sfiorano, <b>pochi urti</b> e più Ultimo giro: aiuta la <b>Stamina</b>; se uno dei due lancia piatto gli urti sono normali;</li>
         <li><b>rovescio contro dritto</b>: contrattacco, bene la <b>Difesa</b> (e un po' la Stamina), male l'Attacco;</li>
         <li><b>rovescio contro rovescio</b>: partita d'attesa, bene la Stamina, male Attacco e Difesa;</li>
-        <li>lo <b>Xtreme Finish</b> si ottiene solo con un lancio <b>dritto</b>.</li>
+        <li>il <b>Big Bang</b> si ottiene solo con un lancio <b>dritto</b>.</li>
       </ul>
       L'effetto è piccolo (al massimo ±5%, come la Lega): conta di più il tempismo. Piatto e dritto è la scelta neutra. Contro il computer, la sua tattica la sceglie lui <b>in base alla difficoltà</b>.</li>
     <li><b>Chi conta di più</b>: la combinazione delle parti vale circa il 60%, il lancio il 40%.</li>
     <li><b>La fortuna</b>: a ogni partita il gioco mescola le carte con una quota di fortuna diversa per ciascun giocatore. Non si vede e non si controlla: serve a rendere ogni sfida incerta. Anche il deck migliore può perdere una battle.</li>
     <li><b>Reshuffle</b>: se dopo 3 battle nessuno ha vinto la partita, puoi <b>riordinare in segreto</b> le stesse 3 combo. Poi di nuovo ogni 3 battle.</li>
     <li><b>Telecronaca</b>: ogni battle è raccontata in diretta, frase dopo frase. A fine scontro la telecronaca si chiude e <b>collassa in un pulsante tondo con lo speaker</b>, al centro sotto i nomi dei due giocatori, tra i due segnapunti: toccalo per rivederla in sovraimpressione.</li>
-    <li><b>Il punteggio si muove alla fine</b>: prima si guarda tutto lo scontro, poi la telecronaca annuncia il finish e solo in quel momento i punti si aggiornano. A fine scontro vedi <b>tipo di vittoria, vincitore e punti guadagnati</b>; i dettagli del calcolo (combinazioni, lanci, prestazione ed effetto Lega) sono nascosti dietro il piccolo <b>«(*)»</b> in basso: toccalo solo se vuoi vedere come è andata davvero. Anche chi guarda da spettatore non vede il risultato prima di aver guardato la battle.</li>
+    <li><b>Il punteggio si muove alla fine</b>: prima si guarda tutto lo scontro, poi la telecronaca annuncia il colpo finale e solo in quel momento i punti si aggiornano. A fine scontro vedi <b>tipo di vittoria, vincitore e punti guadagnati</b>; i dettagli del calcolo (combinazioni, lanci, prestazione ed effetto Lega) sono nascosti dietro il piccolo <b>«(*)»</b> in basso: toccalo solo se vuoi vedere come è andata davvero. Anche chi guarda da spettatore non vede il risultato prima di aver guardato la battle.</li>
   </ul>
 </section>
 
 <section id="punti">
-  <h2>🏆 Punti e finish</h2>
+  <h2>🏆 Punti e colpi finali</h2>
   <table>
-    <tr><th>Finish</th><th>Punti</th><th>Come succede</th></tr>
-    <tr><td><b>Spin Finish</b></td><td>1</td><td>L'avversario si ferma per primo: battle equilibrata</td></tr>
-    <tr><td><b>Over Finish</b></td><td>2</td><td>L'avversario viene spinto fuori dall'arena</td></tr>
-    <tr><td><b>Burst Finish</b></td><td>2</td><td>L'avversario esplode in pezzi: serve un colpo secco, tipico dell'Attacco contro la Difesa</td></tr>
-    <tr><td><b>Xtreme Finish</b></td><td>3</td><td>Schienata alla Xtreme Line: solo con Lame d'Attacco, un lancio quasi perfetto e un <b>lancio dritto</b></td></tr>
+    <tr><th>Colpo finale</th><th>Punti</th><th>Come succede</th></tr>
+    <tr><td><b>Ultimo giro</b></td><td>1</td><td>L'avversario si ferma per primo: battle equilibrata</td></tr>
+    <tr><td><b>Fuori orbita</b></td><td>2</td><td>L'avversario viene spinto fuori dall'arena</td></tr>
+    <tr><td><b>Esplosione</b></td><td>2</td><td>La trottola avversaria va in pezzi: serve un colpo secco, tipico dell'Attacco contro la Difesa</td></tr>
+    <tr><td><b>Big Bang</b></td><td>3</td><td>Il colpo più forte, nel cuore dell'arena: solo con Lame d'Attacco, un lancio quasi perfetto e un <b>lancio dritto</b></td></tr>
   </table>
   <p>Primo a <b>4 punti</b> vince la partita. Nelle <b>finali dei tornei</b> si arriva a <b>7 punti</b>.</p>
 </section>
@@ -272,10 +272,10 @@
 <section id="statistiche">
   <h2>📊 Statistiche e classifiche</h2>
   <ul>
-    <li>A <b>fine partita</b> compare il pannello <b>«Statistiche del match»</b>: andamento dei punti battle per battle e finish di ciascun giocatore.</li>
-    <li>A <b>fine torneo</b> trovi <b>«Il torneo in numeri»</b>: partite giocate, finish totali e giocatore con più vittorie.</li>
-    <li>Nel <b>Profilo</b>, la scheda <b>«Le mie statistiche»</b> (presente anche come sezione Statistiche nella Home) raccoglie tutte le tue partite online: giocate e vinte, percentuale di vittorie, finish dati e subiti, e la tua combo più usata.</li>
-    <li>In «Classifiche», <b>«Pezzi e combo»</b> mostra le 3 combo, Lame, Ratchet e Punte che hanno vinto più battle online negli ultimi <b>7 giorni</b>. Le skin contano come la loro Lama.</li>
+    <li>A <b>fine partita</b> compare il pannello <b>«Statistiche del match»</b>: andamento dei punti battle per battle e colpi finali di ciascun giocatore.</li>
+    <li>A <b>fine torneo</b> trovi <b>«Il torneo in numeri»</b>: partite giocate, colpi finali e giocatore con più vittorie.</li>
+    <li>Nel <b>Profilo</b>, la scheda <b>«Le mie statistiche»</b> (presente anche come sezione Statistiche nella Home) raccoglie tutte le tue partite online: giocate e vinte, percentuale di vittorie, colpi finali dati e subiti, e la tua combo più usata.</li>
+    <li>In «Classifiche», <b>«Pezzi e combo»</b> mostra le 3 combo, Lame, Orbite e Punte che hanno vinto più battle online negli ultimi <b>7 giorni</b>. Le skin contano come la loro Lama.</li>
     <li><b>Statistiche senza nomi:</b> il gioco registra quanto durano gli accessi, in quali sezioni e con che tipo di dispositivo, con un <b>codice casuale</b> che cambia ogni lunedì. Non salva mai a chi appartiene.</li>
   </ul>
 </section>
@@ -317,7 +317,7 @@
 </section>
 
 <footer>
-  🌀 Sfida Supreme Blader — <a href="https://tinyurl.com/3w72cu6k">Gioca ora</a> · <a href="inizia.html">Guida veloce</a>
+  🌀 SB Universe — <a href="https://tinyurl.com/3w72cu6k">Gioca ora</a> · <a href="inizia.html">Guida veloce</a>
 </footer>
 
 </div>

@@ -7,6 +7,8 @@ import { avvia, controllaDate, elimina, giro, invitaInBlocco, leggi, spostaDate 
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import { equilibrioPremio } from "../_shared/premi.js";
 import { NOMI } from "../_shared/nomi.js";
+// Nomi dei colpi finali dal tipo: valgono anche per le partite salvate prima del cambio dei nomi (14/12/2026)
+const FINALI: Record<string, string> = { spin: "Ultimo giro", over: "Fuori orbita", burst: "Esplosione", xtreme: "Big Bang" };
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -85,7 +87,7 @@ async function dati() {
   });
   const scheda = (r: R, tipo: string, a: string, b: string) => ({ id: r.id, tipo, a, b, sa: r.score_a, sb: r.score_b, target: r.target, stato: r.status,
     vince: r.winner, tavolino: r.a_tavolino, segno: ultimoSegno(r), creata: r.created_at, tocca: tocca(r, a, b), torneo: r.tournament_id ?? null, fase: r.phase ?? null, round: r.round ?? null,
-    battle: (r.battles || []).map((x: R) => ({ v: x.winner, f: x.finish ? `${x.finish.name}, ${x.finish.pts} ${x.finish.pts === 1 ? "punto" : "punti"}` : "Pareggio" })) });
+    battle: (r.battles || []).map((x: R) => ({ v: x.winner, f: x.finish ? `${FINALI[x.finish.type] || x.finish.name}, ${x.finish.pts} ${x.finish.pts === 1 ? "punto" : "punti"}` : "Pareggio" })) });
   const elenco = [...duelli.map((d: R) => scheda(d, "duello", d.challenger_id, d.opponent_id)), ...partite.map((m: R) => scheda(m, "partita", m.player_a, m.player_b))]
     .sort((x, y) => String(y.segno).localeCompare(String(x.segno)));
   const giorno = (d: Date) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });

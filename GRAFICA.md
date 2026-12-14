@@ -1,4 +1,4 @@
-# Sfida Supreme Blader: scelte grafiche e UX concordate
+# SB Universe (ex Sfida Supreme Blader): scelte grafiche e UX concordate
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 
@@ -35,7 +35,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   per natura (A rosso, D verde, S blu).
 - Nomi mostrati originali, id interni invariati:
   - **Lame:** Supernova, Cometa, Meteora, Titano, Nebulosa, Luna
-  - **Ratchet:** Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9
+  - **Orbite** (nel codice `ratchet`): Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9
   - **Combo:** «[Punta] di [Lama]»; pezzi nuovi secondo `NOMI.md`
   - **Punte:** Fiamma, Fulmine, Aria, Acqua, Terra, Luce
 - La parola «Beyblade» non deve comparire nel gioco.
@@ -43,7 +43,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   - illustrazioni Lame in `assets/lama-*.jpg` (supernova, cometa, meteora, titano, nebulosa, pulsar — è la Luna);
   - 9 avatar in `assets/avatars/avatar-1.jpg … avatar-9.jpg`.
 - La scheda di una combo ha come copertina l'illustrazione della sua Lama, con anello
-  luminoso nel colore dell'elemento della Punta e distintivo del Ratchet.
+  luminoso nel colore dell'elemento della Punta e distintivo dell'Orbita.
 
 ## Home
 
@@ -71,7 +71,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   partite da riprendere, con ingresso diretto a ciascuna.
 - «Premi» è una scheda di navigazione: riquadro scuro «Anteprima», Punti del mese con la stessa barra degli XP,
   elenco dei traguardi e scheda del singolo premio (immagine grande, valori, superpotere, punto debole e «La combo di prova» con i menu a tendina).
-  Le skin sono immagini quadrate come quelle delle Lame; Ratchet e Punte nuovi hanno un'emoji.
+  Le skin sono immagini quadrate come quelle delle Lame; Orbite e Punte nuove hanno un'emoji.
 - In fondo alla scheda «Come si gioca» ci sono i link «Guida veloce» (`inizia.html`) e
   «Wiki completa» (`wiki.html`), che si aprono in una nuova scheda.
 
@@ -95,7 +95,7 @@ Non toglierle da una delle due.
 
 - Scelta di Daniele del 14/12/2026 (versione 4.0B), al posto della vecchia modifica guidata a passi.
 - **Schede chiuse:** immagine con l'aura della natura, nome, distintivo, «+». Un tocco apre, una alla volta.
-- **Scheda aperta:** Lama, Ratchet e Punta in una riga sola. Toccando un pezzo compaiono le sue miniature, da
+- **Scheda aperta:** Lama, Orbita e Punta in una riga sola. Toccando un pezzo compaiono le sue miniature, da
   scorrere di lato; sotto il nome, la natura o «È nella 2ª». Un pezzo di un'altra combo si scambia.
 - **Premi chiusi** in fondo alla fila: grigi, con lucchetto e punti che servono. Quelli sbloccati stanno con gli altri.
 - **Tendenza:** barra divisa in tre colori (rosso, verde, blu) con i tre valori e una frase; peso con il pesetto.
@@ -189,7 +189,7 @@ Non toglierle da una delle due.
   (altoparlante), in sovrimpressione al centro sotto i nomi dei due giocatori; toccandolo la
   telecronaca si rivede in sovraimpressione.
 - Contemporaneamente i segnapunti si dividono in due: uno a sinistra e uno a destra dello speaker.
-- A fine scontro si vedono in chiaro solo: **tipo di vittoria** (es. «Over Finish»), **nome
+- A fine scontro si vedono in chiaro solo: **tipo di vittoria** (es. «Fuori orbita»), **nome
   del vincitore** e **punteggio guadagnato**. Questi tre elementi vanno bene così e non vanno
   ridisegnati.
 - Niente ripetizione testuale della cronaca nel riepilogo di fine scontro.

@@ -76,7 +76,7 @@ try {
   {
     const { ctx, page } = await nuovaPagina(browser, errori, "ospite");
     await page.goto(SITE);
-    ok("primo accesso: la guida si apre da sola sul benvenuto", await aspettaTitolo(page, "Benvenuto, Blader!", 6000));
+    ok("primo accesso: la guida si apre da sola sul benvenuto", await aspettaTitolo(page, "Benvenuto, Custode!", 6000));
     ok("benvenuto: Iniziamo, Più tardi, Non mostrarla più", (await page.locator("#tut-actions button").allTextContents()).join("|") === "Iniziamo|Più tardi|Non mostrarla più");
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-1-benvenuto.png" });
     await bottone(page, "Iniziamo");
@@ -118,7 +118,7 @@ try {
     await page.evaluate(() => { const b = document.getElementById("btn-tutorial-open"); b.closest(".mode-card").querySelector(".mode-head").click(); });
     await sleep(300);
     await page.click("#btn-tutorial-open");
-    ok("si riapre da «Come si gioca» (senza «Non mostrarla più»)", await aspettaTitolo(page, "Benvenuto, Blader!") &&
+    ok("si riapre da «Come si gioca» (senza «Non mostrarla più»)", await aspettaTitolo(page, "Benvenuto, Custode!") &&
       (await page.locator("#tut-actions button").allTextContents()).join("|") === "Iniziamo|Più tardi");
     await page.click("#tut-close");
     ok("× chiude la guida", (await titolo(page)) === "");
@@ -131,16 +131,16 @@ try {
     let volte = 0;
     for (let i = 0; i < 4; i++) {
       await page.goto(SITE);
-      if (await aspettaTitolo(page, "Benvenuto, Blader!", 3500)) { volte++; await bottone(page, "Più tardi"); }
+      if (await aspettaTitolo(page, "Benvenuto, Custode!", 3500)) { volte++; await bottone(page, "Più tardi"); }
     }
     ok("proposta da sola ai primi 3 accessi, non al quarto", volte === 3, "volte " + volte);
     await ctx.close();
     const n = await nuovaPagina(browser, errori, "mai");
     await n.page.goto(SITE);
-    await aspettaTitolo(n.page, "Benvenuto, Blader!", 4000);
+    await aspettaTitolo(n.page, "Benvenuto, Custode!", 4000);
     await bottone(n.page, "Non mostrarla più");
     await n.page.reload();
-    ok("«Non mostrarla più»: al nuovo accesso non compare", !(await aspettaTitolo(n.page, "Benvenuto, Blader!", 3500)));
+    ok("«Non mostrarla più»: al nuovo accesso non compare", !(await aspettaTitolo(n.page, "Benvenuto, Custode!", 3500)));
     await n.ctx.close();
   }
 
@@ -148,7 +148,7 @@ try {
   {
     const { ctx, page } = await nuovaPagina(browser, errori, "account");
     await page.goto(SITE);
-    await aspettaTitolo(page, "Benvenuto, Blader!", 6000);
+    await aspettaTitolo(page, "Benvenuto, Custode!", 6000);
     await bottone(page, "Iniziamo"); await bottone(page, "Avanti");
     await aspettaTitolo(page, "Il tuo account");
     const email = "tut" + run + "@test.local";

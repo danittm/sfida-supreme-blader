@@ -103,7 +103,7 @@ for (let i = 0; i < 3000; i++) {
   if (p.finish && p.finish.type === "spin") spinPochi++;
   if (r.winnerSide === 0 && r.finish.type === "xtreme") xtremeRov++;
 }
-ok("pochi urti ⇒ più Spin Finish", spinPochi > spinMolti, spinPochi + " vs " + spinMolti);
+ok("pochi urti ⇒ più Ultimo giro", spinPochi > spinMolti, spinPochi + " vs " + spinMolti);
 ok("niente Xtreme con lancio di rovescio", xtremeRov === 0);
 
 console.log(`${pass} passati, ${fail} falliti`);

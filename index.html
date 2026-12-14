@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Sfida Supreme Blader</title>
+<title>SB Universe</title>
 <!-- Anteprima quando il link viene mandato su WhatsApp e simili -->
 <meta name="description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Sfida Supreme Blader" />
+<meta property="og:title" content="SB Universe" />
 <meta property="og:description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
-<meta property="og:image" content="https://danittm.github.io/sfida-supreme-blader/assets/anteprima-link.jpg" />
+<meta property="og:image" content="https://danittm.github.io/sfida-supreme-blader/assets/anteprima-sb-universe.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <style>
@@ -884,7 +884,7 @@
      si carica, onerror rimuove l'immagine e marca la copertina .no-img,
      nascondendo anello, velo e distintivo). Sopra l'immagine il gioco
      compone l'anello luminoso nel colore dell'elemento della Punta e
-     il distintivo con il Ratchet (codice · razza). */
+     il distintivo con l'Orbita (codice · razza). */
   .combo-cover .cc-img{
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
   }
@@ -1669,7 +1669,7 @@
   <!-- HOME: IL MIO ACCOUNT -->
   <section class="screen active" id="screen-home">
     <div class="sec-head">
-      <div class="over">Sfida Supreme Blader</div>
+      <div class="over">SB Universe</div>
       <div class="sec-title-row">
         <h2>Home</h2>
         <button class="info-btn avvisi-btn" id="avvisi-btn" type="button" aria-haspopup="dialog" aria-label="Avvisi" style="display:none">
@@ -1740,7 +1740,7 @@
         <div class="acct-head tappable" id="acct-head" role="button" tabindex="0" aria-label="Apri il tuo profilo">
           <div class="avatar-circle" id="acct-avatar">?</div>
           <div style="min-width:0">
-            <div class="acct-name" id="acct-displayname">Blader</div>
+            <div class="acct-name" id="acct-displayname">Custode</div>
             <div class="acct-user" id="acct-username">@nome</div>
             <div class="acct-edit-hint">Tocca per il profilo e le personalizzazioni</div>
           </div>
@@ -1777,7 +1777,7 @@
             <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-9"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M2.5 20h19"/></svg></span>
             <span class="mode-head-txt">
               <span class="mname">Statistiche</span>
-              <span class="mess">Vittorie, finish e le tue combo più usate</span>
+              <span class="mess">Vittorie, colpi finali e le tue combo più usate</span>
             </span>
             <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
@@ -1820,7 +1820,7 @@
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
           <span class="mode-head-txt">
             <span class="mname">Come si gioca</span>
-            <span class="mess">Regole, punti dei finish e chi batte chi</span>
+            <span class="mess">Regole, punti dei colpi finali e chi batte chi</span>
           </span>
           <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
@@ -1828,22 +1828,22 @@
           <button class="btn mode-enter" id="btn-tutorial-open" type="button" style="margin:0 0 14px">Guida passo passo</button>
           <div class="rules-content">
       <ol>
-        <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
+        <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Attacco</b>, <b>Difesa</b> o <b>Stamina</b> — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
-        <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il finish e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
+        <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b>. Oltre, nella zona rossa, la trottola sbanda.</li>
-        <li>Tattica: inclinati dallo stesso lato dell'avversario = molti urti (bene l'Attacco); da lati opposti = pochi urti (bene la Stamina); rovescio contro dritto = contrattacco (bene la Difesa). Effetto massimo ±5%; lo Xtreme Finish solo con lancio dritto.</li>
-        <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Luna), i <b>Ratchet</b> sono orbite, con l'altezza e il numero di denti (Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
+        <li>Tattica: inclinati dallo stesso lato dell'avversario = molti urti (bene l'Attacco); da lati opposti = pochi urti (bene la Stamina); rovescio contro dritto = contrattacco (bene la Difesa). Effetto massimo ±5%; il Big Bang solo con lancio dritto.</li>
+        <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Luna), le <b>Orbite</b> hanno altezza e numero di denti (Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
         <li>Le partite online finite danno <b>XP</b> per il livello e <b>Punti del mese</b> per sbloccare i <b>Premi</b>. In <b>Classifiche</b> trovi i giocatori e i <b>pezzi e le combo più vincenti</b> degli ultimi 7 giorni.</li>
         <li>Per giocare con un amico tocca <b>Sfide</b>: cercalo per @nome oppure mandagli la sfida su <b>WhatsApp</b>, anche se non ha ancora il gioco.</li>
       </ol>
-      <table class="finish-table" aria-label="Punti dei finish">
-        <tr><td>Spin Finish — l'avversario si ferma per primo</td><td>1 punto</td></tr>
-        <tr><td>Over Finish — l'avversario vola fuori dall'arena</td><td>2 punti</td></tr>
-        <tr><td>Burst Finish — la trottola avversaria esplode in pezzi</td><td>2 punti</td></tr>
-        <tr><td>Xtreme Finish — KO devastante nella zona Xtreme</td><td>3 punti</td></tr>
+      <table class="finish-table" aria-label="Punti dei colpi finali">
+        <tr><td>Ultimo giro — l'avversario si ferma per primo</td><td>1 punto</td></tr>
+        <tr><td>Fuori orbita — l'avversario vola fuori dall'arena</td><td>2 punti</td></tr>
+        <tr><td>Esplosione — la trottola avversaria va in pezzi</td><td>2 punti</td></tr>
+        <tr><td>Big Bang — il colpo più forte, nel cuore dell'arena</td><td>3 punti</td></tr>
       </table>
       <div class="triangle" aria-label="Chi batte chi">
         <span>Attacco</span><span class="arr">batte →</span><span>Stamina</span><span class="arr">batte →</span><span>Difesa</span><span class="arr">batte →</span><span>Attacco</span>
@@ -1859,7 +1859,7 @@
         <a class="help-link" href="wiki.html" target="_blank" rel="noopener">
           <span class="help-link-txt">
             <span class="hname">Wiki completa</span>
-            <span class="hdesc">Regole e dettagli completi: finish, punti, combo, Lega, tornei e club.</span>
+            <span class="hdesc">Regole e dettagli completi: colpi finali, punti, combo, Lega, tornei e club.</span>
           </span>
           <span class="hchev" aria-hidden="true">›</span>
         </a>
@@ -1906,7 +1906,7 @@
         <div class="acct-head" style="margin-bottom:6px">
           <span class="avatar-circle" id="profile-avatar">?</span>
           <span style="min-width:0">
-            <span class="acct-name" id="profile-displayname">Blader</span>
+            <span class="acct-name" id="profile-displayname">Custode</span>
             <span class="acct-user" id="profile-username">@nome</span>
           </span>
         </div>
@@ -1988,7 +1988,7 @@
         <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-9"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M2.5 20h19"/></svg></span>
         <span class="mode-head-txt">
           <span class="mname">Le mie statistiche</span>
-          <span class="mess">Livello, vittorie, finish e combo più usate</span>
+          <span class="mess">Livello, vittorie, colpi finali e combo più usate</span>
         </span>
         <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
@@ -2225,7 +2225,7 @@
     <div class="sec-head">
       <div class="over">Torneo · da 4 a 32 giocatori</div>
       <div class="sec-title-row">
-        <h2>Iscrivete <span class="gold">i blader</span></h2>
+        <h2>Iscrivete <span class="gold">i Custodi</span></h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-setup-tourney" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-setup-tourney">
@@ -2327,7 +2327,7 @@
 
     <div class="round-result" id="round-result">
       <div class="rr-banner" id="rr-banner">
-        <div class="ko" id="rr-ko" style="display:none">Finish</div>
+        <div class="ko" id="rr-ko" style="display:none">Colpo finale</div>
         <h2 id="rr-title">Battle finita!</h2>
         <div class="pts" id="rr-pts"></div>
       </div>
@@ -2361,7 +2361,7 @@
       <div class="final-score" id="match-end-score">4 – 2</div>
       <div class="final-stats">
         <div class="stat"><div class="n" id="mstat-rounds">0</div><div class="l">Battle giocate</div></div>
-        <div class="stat"><div class="n" id="mstat-xtreme">0</div><div class="l">Xtreme Finish</div></div>
+        <div class="stat"><div class="n" id="mstat-xtreme">0</div><div class="l">Big Bang</div></div>
         <div class="stat"><div class="n" id="mstat-perfect-0">0</div><div class="l" id="mstat-perfect-0-l">Lanci perfetti</div></div>
         <div class="stat"><div class="n" id="mstat-perfect-1">0</div><div class="l" id="mstat-perfect-1-l">Lanci perfetti</div></div>
       </div>
@@ -2439,7 +2439,7 @@
   <!-- ONLINE: MENU -->
   <section class="screen" id="screen-online-menu">
     <div class="sec-head">
-      <div class="over">Ciao, <span id="onl-menu-name">Blader</span>!</div>
+      <div class="over">Ciao, <span id="onl-menu-name">Custode</span>!</div>
       <div class="sec-title-row">
         <h2>Tornei</h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-online-menu" aria-label="Spiegazione di questa sezione">i</button>
@@ -2938,7 +2938,7 @@
         <button class="plus-btn" id="btn-club-plus" type="button" aria-label="Crea un nuovo club">+</button>
       </div>
       <div class="info-panel" id="info-clubs">
-        <p class="hint">Un club è una piccola lega privata tra amici: chi è dentro può invitare altri blader con il loro @nome, sfidarli in duelli online e scalare la classifica interna del club.</p>
+        <p class="hint">Un club è una piccola lega privata tra amici: chi è dentro può invitare altri Custodi con il loro @nome, sfidarli in duelli online e scalare la classifica interna del club.</p>
       </div>
     </div>
     <div class="subtabs seg" data-seg-grid="clubs-grid" role="group" aria-label="Quali club vedere">
@@ -2984,7 +2984,7 @@
       <div class="club-limit-note" id="club-ownership-note" style="display:none" role="status"></div>
       <div id="club-create-fields">
       <div class="field-label" style="margin-top:0">Nome del club</div>
-      <input class="name-input" id="club-new-name" type="text" maxlength="30" placeholder="Esempio: Blader del Sabato" aria-label="Nome del nuovo club" />
+      <input class="name-input" id="club-new-name" type="text" maxlength="30" placeholder="Esempio: Custodi del Sabato" aria-label="Nome del nuovo club" />
       <p class="hint info-gated" style="text-align:left;margin-top:8px">Diventi tu il proprietario del club: poi inviti gli amici dalla pagina del club.</p>
       <div class="field-label">Ambito del club</div>
       <div class="scope-picker" role="group" aria-label="Ambito del club">
@@ -3040,9 +3040,9 @@
         <div class="mode-body">
           <div id="club-members"><p class="hint" style="text-align:left">Carico i membri…</p></div>
     <div class="setup-card">
-      <div class="p-tag" style="color:var(--gold)">Invita un blader</div>
-      <div class="field-label" style="margin-top:0">Cerca il blader da invitare</div>
-      <input class="name-input" id="club-invite-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca il blader da invitare nel club" autocomplete="off" autocapitalize="none" />
+      <div class="p-tag" style="color:var(--gold)">Invita un Custode</div>
+      <div class="field-label" style="margin-top:0">Cerca il Custode da invitare</div>
+      <input class="name-input" id="club-invite-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca il Custode da invitare nel club" autocomplete="off" autocapitalize="none" />
       <p class="hint info-gated" style="text-align:left;margin-top:8px">Tutti i membri del club possono invitare: cerca l'amico per nome o @nome, toccalo nella lista e gli arriva l'invito.</p>
       <div class="duel-actions">
         <button class="btn small" id="btn-club-invite-send" type="button">Invita nel club</button>
@@ -3154,7 +3154,7 @@
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-deck" aria-label="Spiegazione di questa sezione">i</button>
       </div>
       <div class="info-panel" id="info-deck">
-        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. <b>Tocca una combo</b> per aprirla, poi tocca il pezzo da cambiare: le miniature si scorrono di lato. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. La <b>barra a tre colori</b> dice se la combo va verso l'Attacco, la Difesa o la Stamina. Puoi salvare quando vuoi: le combo devono essere complete solo per giocare.</p>
+        <p class="hint" id="deck-hint">Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. <b>Tocca una combo</b> per aprirla, poi tocca il pezzo da cambiare: le miniature si scorrono di lato. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. La <b>barra a tre colori</b> dice se la combo va verso l'Attacco, la Difesa o la Stamina. Puoi salvare quando vuoi: le combo devono essere complete solo per giocare.</p>
       </div>
     </div>
     <div id="deck-lega"></div>
@@ -3201,7 +3201,7 @@
 <div class="tc-overlay" id="tc-overlay" aria-hidden="true">
   <div class="tc-ov-card">
     <span class="tc-ov-live"><span class="tc-dot" aria-hidden="true"></span>TELECRONACA</span>
-    <div class="tc-ov-finish" id="tc-ov-finish">Finish!</div>
+    <div class="tc-ov-finish" id="tc-ov-finish">Colpo finale!</div>
     <p class="tc-ov-quote" id="tc-ov-quote"></p>
     <div class="tc-ov-lines" id="tc-ov-lines"></div>
     <div class="tc-ov-tap" id="tc-ov-tap">Tocca per continuare</div>
@@ -3333,7 +3333,7 @@
   var PART_TYPE_NAME = { attacco:"Attacco", difesa:"Difesa", resistenza:"Stamina" };
   /* Nomi mostrati originali a tema — gli id interni NON cambiano, così i
      deck/combo già salvati restano validi:
-     Lame = corpi celesti in scala di peso, Ratchet = orbite (altezza e
+     Lame = corpi celesti in scala di peso, Orbite = (altezza e
      denti), Punte = elementi naturali. Regola completa in NOMI.md. Tipi, pesi e statistiche restano quelli di sempre. */
   var PARTS = {
     lame: [
@@ -3364,7 +3364,7 @@
      Il server delle partite non li carica: in anteprima si provano solo
      contro il computer. */
   var PARTS_EXTRA = { lame: [], ratchet: [], punte: [] };
-  var PART_KIND_NAME = { lame:"Lama", ratchet:"Ratchet", punte:"Punta" };
+  var PART_KIND_NAME = { lame:"Lama", ratchet:"Orbita", punte:"Punta" };
   // Una skin vale come la sua Lama: le due insieme sarebbero lo stesso pezzo
   function pezzoBase(kind, id){ return partById(kind, id).base || id; }
   function partById(kind, id){
@@ -3431,7 +3431,7 @@
      assets/lama-<nome>.jpg con percorsi relativi, come gli avatar
      (AVATAR_BASE). La copertina di ogni combo si compone da sola:
      illustrazione della Lama + anello nel colore dell'elemento della
-     Punta + distintivo del Ratchet. Se un'immagine non si carica
+     Punta + distintivo dell'Orbita. Se un'immagine non si carica
      (rete assente o file mancante) ogni punto che la usa la rimuove
      con onerror e resta la grafica attuale (icona + gradiente).
      ================================================================ */
@@ -3630,7 +3630,7 @@
   function beyMissing(bey){
     var miss = [];
     if (!bey || !bey.lama) miss.push("Lama");
-    if (!bey || !bey.ratchet) miss.push("Ratchet");
+    if (!bey || !bey.ratchet) miss.push("Orbita");
     if (!bey || !bey.punta) miss.push("Punta");
     return miss;
   }
@@ -3645,7 +3645,7 @@
       var b = deck[i];
       var miss = beyMissing(b);
       miss.forEach(function(mn){
-        problems.push("Combo " + (i+1) + ": manca " + (mn === "Lama" ? "la Lama" : (mn === "Ratchet" ? "il Ratchet" : "la Punta")) + ".");
+        problems.push("Combo " + (i+1) + ": manca " + (mn === "Lama" ? "la Lama" : (mn === "Orbita" ? "l'Orbita" : "la Punta")) + ".");
       });
       if (!b) continue;
       var ids = [];
@@ -3760,7 +3760,7 @@
      scorrere con i premi chiusi in fondo. Un pezzo di un'altra combo si
      scambia. Le modifiche restano nella copia di lavoro: «Annulla» le
      scarta, «Salva le combo» le salva. */
-  var DECK_HINT_DEFAULT = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Ratchet + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. <b>Tocca una combo</b> per aprirla, poi tocca il pezzo da cambiare: le miniature si scorrono di lato. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. La <b>barra a tre colori</b> dice se la combo va verso l'Attacco, la Difesa o la Stamina. Puoi salvare quando vuoi: le combo devono essere complete solo per giocare.";
+  var DECK_HINT_DEFAULT = "Hai <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e il nome nasce dai pezzi, per esempio <b>Fiamma di Supernova</b>. <b>Tocca una combo</b> per aprirla, poi tocca il pezzo da cambiare: le miniature si scorrono di lato. Se scegli un pezzo che è in un'altra combo, le due <b>se lo scambiano</b>. In fondo alla fila, con il lucchetto, ci sono i <b>premi ancora chiusi</b> e i punti che servono. La <b>barra a tre colori</b> dice se la combo va verso l'Attacco, la Difesa o la Stamina. Puoi salvare quando vuoi: le combo devono essere complete solo per giocare.";
   var deckEdit = null; // { deck, lega, aperta, pezzo, titleText, legaNav, onSave, onCancel }
   function openDeckBuilder(opts){
     var startDeck = unwrapDeck(opts.deck);
@@ -4108,7 +4108,7 @@
     var winnerSide = null, finish = null;
     if (Math.abs(diff) >= 0.001){
       winnerSide = diff > 0 ? 0 : 1;
-      // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Spin Finish
+      // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Ultimo giro
       finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB);
     }
     return {
@@ -4125,11 +4125,11 @@
   function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt){
     var wst = beyStats(winBey), lst = beyStats(loseBey);
     var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
-    if (delta < 10) return { type:"spin", name:"Spin Finish", pts:1 };
-    if (delta < 22) return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
+    if (delta < 10) return { type:"spin", name:"Ultimo giro", pts:1 };
+    if (delta < 22) return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
     // Xtreme solo con un lancio dritto: di rovescio la trottola scappa
-    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Xtreme Finish", pts:3 };
-    return burst ? { type:"burst", name:"Burst Finish", pts:2 } : { type:"over", name:"Over Finish", pts:2 };
+    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
+    return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
   }
   function battleExplain(res, beyA, beyB, launchA, launchB, nameA, nameB){
     var pA = res.pA != null ? res.pA : (res.totals ? res.totals[0] : "—");
@@ -4287,7 +4287,7 @@
   $("btn-quick-back").addEventListener("click", function(){ renderQuickDeckSummaries(); show("screen-quick-menu"); });
   $("btn-quick-start").addEventListener("click", function(){
     players = quickSetup.map(function(q, i){
-      return { name: cleanName(q.input.value, "Blader " + (i+1)), type: q.picker.get(), color: i };
+      return { name: cleanName(q.input.value, "Custode " + (i+1)), type: q.picker.get(), color: i };
     });
     onlSaveName(players[0].name);
     T = null;
@@ -4316,7 +4316,7 @@
   });
   $("btn-cpu-back").addEventListener("click", function(){ renderQuickDeckSummaries(); show("screen-quick-menu"); });
   $("btn-cpu-start").addEventListener("click", function(){
-    var name = cleanName($("cpu-name").value, "Blader");
+    var name = cleanName($("cpu-name").value, "Custode");
     onlSaveName(name);
     players = [
       { name: name, type: cpuPicker ? cpuPicker.get() : "attacco", color: 0 },
@@ -4572,7 +4572,7 @@
   $("btn-tourney-back").addEventListener("click", function(){ vaiTab("tornei"); });
   $("btn-tourney-start").addEventListener("click", function(){
     players = tourneyRows.map(function(r, i){
-      return { name: cleanName(r.name, "Blader " + (i+1)), type: r.type, color: i };
+      return { name: cleanName(r.name, "Custode " + (i+1)), type: r.type, color: i };
     });
     var f = tourneyFormat(players.length);
     T = {
@@ -5151,24 +5151,24 @@
   /* ---------------- Battle ---------------- */
   var FINISH_LINES = {
     spin: [
-      "{LT} di {L} si ferma per primo: {WT} di {W} gira ancora fortissimo. Spin Finish!",
-      "{L} resta senza energia e si spegne al centro dell'arena. {W} si prende il round con uno Spin Finish!",
-      "Finale al cardiopalma: {LT} barcolla e si ferma. Spin Finish per {W}!"
+      "{LT} di {L} si ferma per primo: {WT} di {W} gira ancora fortissimo. Ultimo giro!",
+      "{L} resta senza energia e si spegne al centro dell'arena. Ultimo giro: il round è di {W}!",
+      "Finale al cardiopalma: {LT} barcolla e si ferma. Era l'ultimo giro: punto a {W}!"
     ],
     over: [
-      "BOOM! {LT} di {L} vola fuori dall'arena: Over Finish per {W}, che colpi!",
-      "{W} scaraventa {LT} oltre il bordo con un impatto perfetto. Over Finish!",
-      "L'arena trattiene il fiato: {LT} è fuori! Over Finish e due punti per {W}."
+      "BOOM! {LT} di {L} vola fuori dall'arena. Fuori orbita! Che colpo di {W}!",
+      "{W} scaraventa {LT} oltre il bordo con un impatto perfetto. Fuori orbita!",
+      "L'arena trattiene il fiato: {LT} è fuori orbita! Due punti per {W}."
     ],
     burst: [
-      "INCREDIBILE! {LT} di {L} ESPLODE in tre pezzi: Burst Finish per {W}!",
-      "Colpo devastante di {WT}: la trottola di {L} si apre in pezzi davanti a tutti. Burst Finish!",
-      "Non ci si crede: {LT} scoppia in mille frammenti. Burst Finish, due punti per {W}!"
+      "INCREDIBILE! {LT} di {L} ESPLODE in tre pezzi: due punti per {W}!",
+      "Colpo devastante di {WT}: la trottola di {L} si apre in pezzi davanti a tutti. Esplosione!",
+      "Non ci si crede: {LT} scoppia in mille frammenti. Esplosione, due punti per {W}!"
     ],
     xtreme: [
-      "XTREME FINISH! {WT} di {W} centra la zona Xtreme e annienta {LT}: tre punti in un colpo solo!",
-      "L'arena esplode: impatto nella zona Xtreme! {W} demolisce {L} e si prende 3 punti!",
-      "Questo è il colpo dei campioni: Xtreme Finish di {W}! {L} non ha nemmeno visto partire il colpo."
+      "BIG BANG! {WT} di {W} colpisce nel cuore dell'arena e travolge {LT}: tre punti in un colpo solo!",
+      "L'arena trema: è un Big Bang! {W} travolge {L} e si prende 3 punti!",
+      "Questo è il colpo dei campioni: Big Bang di {W}! {L} non ha nemmeno visto partire il colpo."
     ],
     tie: [
       "Incredibile: le due trottole si fermano insieme! Pareggio totale, nessuno segna.",
@@ -5451,7 +5451,7 @@
     var quote = isTie ? pick(FINISH_LINES.tie)
       : fillLine(pick(FINISH_LINES[result.finish.type]), result.winnerSide);
     var announce = isTie ? "Pareggio incredibile! Le trottole si fermano insieme!"
-      : result.finish.name + " per " + sidePlayer(result.winnerSide).name + "!";
+      : finNome(result.finish) + "! Vince " + sidePlayer(result.winnerSide).name;
     // L'animazione è finita: prima la telecronaca annuncia l'esito, poi
     // il punteggio si aggiorna con la sua animazione, infine il riepilogo.
     tcFinishSequence(announce, quote, function(){
@@ -5484,7 +5484,7 @@
         banner.style.background = c.main + "22";
         var ko = $("rr-ko");
         ko.style.display = "block";
-        ko.textContent = result.finish.name;
+        ko.textContent = finNome(result.finish);
         $("rr-title").textContent = "Battle a " + w.name + "!";
         $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
           " · Punteggio " + match.scores[0] + " – " + match.scores[1];
@@ -5859,7 +5859,7 @@
     champEl.style.color = pal(first).main;
     $("podium-sub").textContent = first.name + " vince il torneo con le sue combo" +
       (first.deck && !validateDeck(first.deck) ? " (prima combo: " + beyStats(first.deck[0]).name + ")" : "") +
-      ": è il Supreme Blader di questa arena!";
+      ": è il Custode supremo di questa arena!";
     [ ["1", T.podium.first], ["2", T.podium.second], ["3", T.podium.third] ].forEach(function(pair){
       var p = players[pair[1]];
       var nm = $("podium-" + pair[0]);
@@ -5888,13 +5888,16 @@
 
   /* ---------------- Statistiche grafiche ----------------
      Grafici SVG semplici, stile Aria, con i valori numerici sempre
-     visibili. Le voci dei finish sono le quattro ufficiali. */
+     visibili. Le voci dei finish sono le quattro del gioco. */
   var FINISH_META = [
-    { key: "spin", name: "Spin Finish", color: "#8E8E93" },
-    { key: "over", name: "Over Finish", color: "#007AFF" },
-    { key: "burst", name: "Burst Finish", color: "#FF9500" },
-    { key: "xtreme", name: "Xtreme Finish", color: "#FF3B30" }
+    { key: "spin", name: "Ultimo giro", color: "#8E8E93" },
+    { key: "over", name: "Fuori orbita", color: "#007AFF" },
+    { key: "burst", name: "Esplosione", color: "#FF9500" },
+    { key: "xtreme", name: "Big Bang", color: "#FF3B30" }
   ];
+  /* Nome del colpo finale dal tipo: anche le partite salvate prima del
+     cambio dei nomi (14/12/2026) mostrano quelli nuovi. */
+  function finNome(f){ var m = FINISH_META.filter(function(x){ return f && x.key === f.type; })[0]; return m ? m.name : (f && f.name) || ""; }
   function emptyFinishCounts(){ return { spin: 0, over: 0, burst: 0, xtreme: 0 }; }
 
   /* Andamento dei punti battle per battle: linee a gradini per i due
@@ -5985,7 +5988,7 @@
     return open +
       "<div class=\"stats-sub\">Andamento dei punti</div>" +
       statStepChart(entries, nameA, nameB, colA, colB, target) +
-      "<div class=\"stats-sub\">Finish della partita</div>" +
+      "<div class=\"stats-sub\">Colpi finali della partita</div>" +
       statFinishHist(entries, nameA, nameB, colA, colB) +
       "</div>";
   }
@@ -5999,7 +6002,7 @@
       "<div class=\"stat-kv\"><span class=\"k\">Partite giocate</span><span class=\"v\">" + played + "</span></div>";
     if (topName)
       html += "<div class=\"stat-kv\"><span class=\"k\">Giocatore con più vittorie</span><span class=\"v\">" + esc2(topName) + " · " + topWins + "</span></div>";
-    html += "<div class=\"stats-sub\">Finish totali del torneo</div>" +
+    html += "<div class=\"stats-sub\">Colpi finali del torneo</div>" +
       statFinishBars(finCounts || emptyFinishCounts()) + "</div>";
     return html;
   }
@@ -6238,8 +6241,8 @@
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Lega attuale</span><span class=\"v\">" + (lega ? PART_TYPE_NAME[lega] : "Nessuna") + "</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Combo più usata</span><span class=\"v\">" + (bestKey ? lamaThumbHtml(comboBey[bestKey], true) + esc2(comboNome(comboBey[bestKey])) + " · " + bestN + " battle" : "—") + "</span></div>";
     var html = statsSubFoldHtml("Riepilogo", riepilogo) +
-      statsSubFoldHtml("Finish inflitti", statFinishBars(given)) +
-      statsSubFoldHtml("Finish subiti", statFinishBars(taken));
+      statsSubFoldHtml("Colpi finali dati", statFinishBars(given)) +
+      statsSubFoldHtml("Colpi finali subiti", statFinishBars(taken));
     setStatsHtml(html);
   }
 
@@ -6440,7 +6443,7 @@
   }
 
   /* I tre pezzi di una trottola andata in Burst, ognuno con la sua
-     forma: 0 = Lama (frammento dentato), 1 = Ratchet (anello con i
+     forma: 0 = Lama (frammento dentato), 1 = Orbita (anello con i
      perni), 2 = Punta (cono nel colore dell'elemento). */
   function drawBurstPiece(kind, x, y, r, angle, p, elColor){
     if (kind === 0){ drawFragment(x, y, r, angle, p, 0); return; }
@@ -6542,7 +6545,7 @@
           y = CY + (side===0?-1:1) * ARENA_R * 0.16 * e2;
         } else if (isWinner){
           if (finishType === "xtreme"){
-            // Xtreme Finish: il vincente carica all'indietro, poi scatta
+            // Big Bang: il vincente carica all'indietro, poi scatta
             // in linea retta attraverso la zona X (il centro) fino a
             // travolgere il perdente, e si assesta al centro.
             var wx0 = CX + sideSign * ARENA_R * 0.30;
@@ -6587,7 +6590,7 @@
       return { x:x, y:y };
     }
 
-    /* Burst Finish: i tre pezzi del perdente (Lama, Ratchet, Punta)
+    /* Esplosione: i tre pezzi del perdente (Lama, Orbita, Punta)
        si separano e schizzano in direzioni diverse, ruotando, con un
        leggero arco verso il basso. */
     function drawBurstPieces(p, ang, player, elColor, t){
@@ -6675,7 +6678,7 @@
             tcSay(CLASH_LINES[linesShown++]);
           } else if (idx === clashTimes.length-1){
             tcSay(
-              finishType === "xtreme" ? "IMPATTO NELLA ZONA XTREME!" :
+              finishType === "xtreme" ? "IMPATTO NEL CUORE DELL'ARENA!" :
               finishType === "burst" ? "IMPATTO FINALE DEVASTANTE!" :
               finishType === "over" ? "Colpo finale: una trottola vola verso il bordo!" :
               (winnerSide !== null ? "Colpo finale! Una trottola sta cedendo…" : "Ultimo impatto… si fermano insieme?!"));
@@ -6975,7 +6978,7 @@
   function renderAccountAvatar(){
     var el = $("acct-avatar");
     if (!el) return;
-    var dn = sbProfile ? (sbProfile.display_name || "Blader") : "Blader";
+    var dn = sbProfile ? (sbProfile.display_name || "Custode") : "Custode";
     var initial = dn.trim().charAt(0).toUpperCase() || "?";
     if (myAvatar){
       el.innerHTML = "<span>" + esc(initial) + "</span><img class=\"avatar-img\" src=\"" + avatarUrl(myAvatar) + "\" alt=\"\" onerror=\"this.remove()\">";
@@ -7166,7 +7169,7 @@
   function updateProfileSummaries(){
     var dati = $("prof-sum-dati");
     if (dati && sbProfile){
-      var bits = [sbProfile.display_name || "Blader"];
+      var bits = [sbProfile.display_name || "Custode"];
       if (sbPrivate.fascia_eta) bits.push(fasciaTesto(sbPrivate.fascia_eta));
       if (sbPrivate.provincia) bits.push(sbPrivate.provincia);
       dati.textContent = bits.join(" · ");
@@ -7878,7 +7881,7 @@
      Finché un giocatore non sceglie il suo @nome, ne ha uno provvisorio
      ricavato dal nome dato alla registrazione (nome mostrato
      normalizzato: minuscolo, solo lettere/numeri/_, da 3 a 20 caratteri;
-     se è troppo corto si aggiunge «blader»). Se è già preso da un altro
+     se è troppo corto si aggiunge «custode»). Se è già preso da un altro
      profilo, si aggiunge un numero finale (nome1, nome2, ...). Il
      provvisorio è un @nome a tutti gli effetti — si può usare per
      sfidare, invitare a tornei e club — e il profilo lo porta salvato
@@ -7886,7 +7889,7 @@
      uno proprio (username_default = false). */
   function defaultUsernameBase(name){
     var base = normalizeUsername(name || "");
-    if (base.length < 3) base = base + "blader";
+    if (base.length < 3) base = base + "custode";
     if (base.length > 20) base = base.slice(0, 20);
     return base;
   }
@@ -7963,7 +7966,7 @@
         regiaCarica(true);
         return sbProfile;
       }
-      var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
+      var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Custode");
       var uname = onlFieldUsername();
       if (uname && usernameError(uname)) uname = "";
       var payload = { id: sbUser.id, display_name: nm };
@@ -8240,7 +8243,7 @@
     deckGate({
       over: "Le mie combo",
       title: "Prima costruisci le tue combo",
-      hint: "Per giocare online servono 3 combo salvate, ognuna con Lama, Ratchet e Punta, senza parti ripetute. Le salvi una volta e le confermi a ogni sfida.",
+      hint: "Per giocare online servono 3 combo salvate, ognuna con Lama, Orbita e Punta, senza parti ripetute. Le salvi una volta e le confermi a ogni sfida.",
       ready: function(){ next(myDeck); },
       back: function(){ show("screen-home"); }
     });
@@ -8289,7 +8292,7 @@
       if (sbProfile){
         res = await sb.from("profiles").update({ username: u, username_default: false }).eq("id", sbUser.id).select();
       } else {
-        var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Blader");
+        var nm = cleanName(onlSavedName(), "") || (sbUser.email ? sbUser.email.split("@")[0].slice(0,18) : "Custode");
         res = await nuovoProfilo({ id: sbUser.id, display_name: nm, username: u, username_default: false });
       }
     } catch(e){ res = null; }
@@ -8313,7 +8316,7 @@
     activePlayersCache = {};
     loadTourneyHub();
     var nm = $("onl-menu-name");
-    nm.textContent = sbProfile ? sbProfile.display_name : "Blader";
+    nm.textContent = sbProfile ? sbProfile.display_name : "Custode";
     var banner = $("onl-menu-username");
     if (banner){
       if (sbProfile && sbProfile.username){
@@ -8379,7 +8382,7 @@
     } catch(e){}
     var rows = memberIds.map(function(id){
       var p = profiles[id];
-      return { id: id, name: p ? (p.display_name || "Blader") : "Blader", played: stats[id].played, won: stats[id].won };
+      return { id: id, name: p ? (p.display_name || "Custode") : "Custode", played: stats[id].played, won: stats[id].won };
     });
     rows.sort(function(a, b){
       if (b.won !== a.won) return b.won - a.won;
@@ -8426,7 +8429,7 @@
       var rows = profiles.map(function(p){
         var agg = xpConCorrezione(data, p.id);
         return {
-          id: p.id, name: p.display_name || "Blader", username: p.username || "",
+          id: p.id, name: p.display_name || "Custode", username: p.username || "",
           lega: legaOfDeckData(p.deck), xp: agg.xp, level: xpLevelInfo(agg.xp).level,
           played: agg.played, won: agg.won
         };
@@ -8475,7 +8478,7 @@
     $("rank-giocatori").style.display = k === "giocatori" ? "" : "none"; $("rank-pezzi").style.display = k === "pezzi" ? "" : "none";
     if (k === "pezzi") rankPezzi();
   }); });
-  /* Podio di Lame, Ratchet, Punte e combo: battle vinte negli ultimi 7 giorni.
+  /* Podio di Lame, Orbite, Punte e combo: battle vinte negli ultimi 7 giorni.
      Il conto lo fa il database (classifica_pezzi), senza nomi di giocatori. */
   async function rankPezzi(){
     var box = $("rank-pezzi"), r = null;
@@ -8498,7 +8501,7 @@
     // Un premio tolto dalla Regia non ha più un nome: non si mostra
     function c(x, kind, key){ return PARTS[kind].concat(PARTS_EXTRA[kind]).some(function(p){ return p.id === x[key]; }); }
     box.innerHTML = "<p class=\"hint\" style=\"text-align:left;margin:0 0 4px\">Chi ha vinto più <b>battle</b> negli ultimi <b>7 giorni</b>, nelle partite online finite. Le skin contano come la loro Lama.</p>" +
-      (d.battle ? podio("combo", "Combo") + podio("lame", "Lame") + podio("ratchet", "Ratchet") + podio("punte", "Punte") : "<p class=\"stats-empty\">Nessuna battle online negli ultimi 7 giorni: gioca una sfida per aprire la classifica!</p>");
+      (d.battle ? podio("combo", "Combo") + podio("lame", "Lame") + podio("ratchet", "Orbite") + podio("punte", "Punte") : "<p class=\"stats-empty\">Nessuna battle online negli ultimi 7 giorni: gioca una sfida per aprire la classifica!</p>");
   }
   var rankRefreshBtn = $("btn-rank-refresh");
   if (rankRefreshBtn) rankRefreshBtn.addEventListener("click", function(){ loadRankings(true); });
@@ -8519,7 +8522,7 @@
     var rankFoldEl = $("rank-fold");
     if (rankFoldEl && rankFoldEl.classList.contains("open")) loadRankings(false);
     clubSubscribe();
-    var dn = sbProfile.display_name || "Blader";
+    var dn = sbProfile.display_name || "Custode";
     $("acct-displayname").textContent = dn;
     $("acct-username").textContent = sbProfile.username ? "@" + sbProfile.username : "Scegli il tuo @nome per giocare online";
     syncMyAvatarFromProfile();
@@ -9053,7 +9056,7 @@
     var d = cloneDeck(premioTest.deck);
     cpuType = cpuRandomType();
     players = [
-      { name: (sbProfile && sbProfile.display_name) || onlSavedName() || "Blader", type: beyStats(d[premioTest.i]).dom, color: 0, deck: d, lega: validLega(d.lega) },
+      { name: (sbProfile && sbProfile.display_name) || onlSavedName() || "Custode", type: beyStats(d[premioTest.i]).dom, color: 0, deck: d, lega: validLega(d.lega) },
       { name: "Computer", type: cpuType, color: 1 }
     ];
     T = null;
@@ -9171,7 +9174,7 @@
   // Pulsanti per mandare il torneo su WhatsApp: solo finché ci si può iscrivere
   function condividiHtml(t){
     if (t.status !== "iscrizione" || iscrizioniChiuse(t)) return "";
-    var righe = ["🏆 Torneo «" + t.name + "» su Sfida Supreme Blader!"];
+    var righe = ["🏆 Torneo «" + t.name + "» su SB Universe!"];
     if (t.riservato) righe.push("È riservato ai membri del club.");
     if (t.inizio_il) righe.push("📅 Si comincia " + dataLunga(t.inizio_il) + ".", "⏳ Iscrizioni fino a " + dataLunga(t.iscrizioni_fino) + ".");
     righe.push("", "Iscriviti qui: " + torneoUrl(t), "", "Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: " + t.code);
@@ -9277,7 +9280,7 @@
     return base + "?sfida=" + c;
   }
   function sfidaLinkPulsanti(c){
-    var u = sfidaLinkUrl(c), t = "⚔️ Ti sfido su Sfida Supreme Blader! Vince chi arriva prima a 4 punti.\n\nAccetta qui: " + u + "\n\nIl link vale una volta sola, per 7 giorni.";
+    var u = sfidaLinkUrl(c), t = "⚔️ Ti sfido su SB Universe! Vince chi arriva prima a 4 punti.\n\nAccetta qui: " + u + "\n\nIl link vale una volta sola, per 7 giorni.";
     return "<div class=\"condividi\"><a class=\"btn small\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text=" + encodeURIComponent(t) + "\">Manda su WhatsApp</a>" +
       "<button class=\"btn ghost small\" type=\"button\" data-copia=\"" + esc(u) + "\">Copia il link</button></div>";
   }
@@ -9402,8 +9405,8 @@
     var selected = null, seq = 0, timer = null;
 
     function rowHtml(p){
-      return avatarChipHtml(p.id, p.display_name || "Blader") +
-        "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p.display_name || "Blader") + "</div>" +
+      return avatarChipHtml(p.id, p.display_name || "Custode") +
+        "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p.display_name || "Custode") + "</div>" +
         "<div class=\"psub\">@" + esc(p.username) + "</div></div>";
     }
     function renderSelected(){
@@ -9667,7 +9670,7 @@
     if (!sb) return;
     var name = cleanName($("onl-name").value, "");
     var email = ($("onl-email").value || "").trim();
-    if (!name){ onlMsg("onl-auth-msg", "Scrivi il tuo nome da giocatore: è quello che vedranno gli altri blader.", false); return; }
+    if (!name){ onlMsg("onl-auth-msg", "Scrivi il tuo nome da giocatore: è quello che vedranno gli altri Custodi.", false); return; }
     var uname = onlFieldUsername();
     if (uname){
       var uerr = usernameError(uname);
@@ -9881,7 +9884,7 @@
       hint: "Per iscriverti al torneo servono 3 combo, nessuna parte ripetuta. Le confermi adesso e puoi cambiarle dalla sala finché il torneo non parte.",
       back: function(){ show("screen-online-create"); }
     })) return;
-    var name = cleanName($("onl-tourney-name").value, "") || "Torneo dei Blader";
+    var name = cleanName($("onl-tourney-name").value, "") || "Torneo dei Custodi";
     var btn = this;
     btn.disabled = true; btn.textContent = "Creo il torneo…";
     var created = null, createErr = "";
@@ -10315,7 +10318,7 @@
     if (onlT.status === "iscrizione" && onlT.inizio_il) hint = "Il torneo parte da solo nella data scelta, con almeno 4 iscritti: non serve tenere aperto il gioco.";
     else if (onlT.status === "svizzera") hint = "Fase svizzera: turno " + onlT.current_round + " di " + onlT.swiss_rounds + ". Match a 4 punti, nessuno viene eliminato. I primi " + onlT.cut_size + " passeranno alla fase finale.";
     else if (onlT.status === "finale") hint = "Fase finale a eliminazione diretta: match a 7 punti, chi perde è fuori. Qui si decide il campione!";
-    else if (onlT.status === "finito") hint = "Il torneo è finito: ecco il podio. Complimenti a tutti i blader!";
+    else if (onlT.status === "finito") hint = "Il torneo è finito: ecco il podio. Complimenti a tutti i Custodi!";
     $("onl-room-hint").textContent = hint;
 
     var cntEl = $("onl-room-count");
@@ -10507,7 +10510,7 @@
       var b = battles[battles.length - 1];
       if (b.winner === null || !b.winner) return "Ultima battle: pareggio, nessun punto";
       var bw = onlPlayerById(b.winner);
-      return "Ultima battle: vince " + (bw ? bw.display_name : "—") + (b.finish ? " con " + b.finish.name : "");
+      return "Ultima battle: vince " + (bw ? bw.display_name : "—") + (b.finish ? " · " + finNome(b.finish) : "");
     }
     return "In attesa delle mosse";
   }
@@ -10959,7 +10962,7 @@
       var quote = isTie ? fillLine(pick(FINISH_LINES.tie), 0)
         : fillLine(pick(FINISH_LINES[result.finish.type]), result.winnerSide);
       var announce = isTie ? "Pareggio incredibile! Le trottole si fermano insieme!"
-        : result.finish.name + " per " + sidePlayer(result.winnerSide).name + "!";
+        : finNome(result.finish) + "! Vince " + sidePlayer(result.winnerSide).name;
       // Animazione finita: annuncio in telecronaca, poi il punteggio si
       // aggiorna con la sua animazione, infine il riepilogo della battle.
       tcFinishSequence(announce, quote, function(){
@@ -10984,7 +10987,7 @@
           banner.style.background = cw.main + "22";
           var ko = $("rr-ko");
           ko.style.display = "block";
-          ko.textContent = result.finish.name;
+          ko.textContent = finNome(result.finish);
           $("rr-title").textContent = "Battle a " + w.name + "!";
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
@@ -11062,7 +11065,7 @@
           (b.winner === sbUser.id ? "Vinta da te" : "Vinta da " + (oppRow ? oppRow.display_name : "avversario"));
         var hb = battleBeysOf(b);
         hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb[0], true) + esc(comboNome(hb[0])) + " vs " + lamaThumbHtml(hb[1], true) + esc(comboNome(hb[1])) + "</span>" +
-          "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(b.finish.name) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
+          "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(finNome(b.finish)) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
       });
       hist.innerHTML = hh;
     } else hist.innerHTML = "";
@@ -11091,7 +11094,7 @@
       main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
         "<div class=\"ko\">Partita finita</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(oppRow ? oppRow.display_name : "l'avversario")) + "</h2>" +
         "<div class=\"pts\">Punteggio finale " + m.score_a + " – " + m.score_b + "</div>" +
-        "<p class=\"quote\">" + (iWon ? "Grande, blader! Torna alla sala: quando tutte le partite del turno sono finite, l'app prepara il turno successivo." :
+        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Torna alla sala: quando tutte le partite del turno sono finite, l'app prepara il turno successivo." :
           "Bella partita! Torna alla sala per seguire il resto del torneo e la classifica.") + "</p></div><div id=\"match-punti\"></div>";
       puntiFinePartita($("match-punti"), m.id);
       var paRow = onlPlayerById(m.player_a), pbRow = onlPlayerById(m.player_b);
@@ -11706,7 +11709,7 @@
       var quote = isTie ? fillLine(pick(FINISH_LINES.tie), 0)
         : fillLine(pick(FINISH_LINES[result.finish.type]), result.winnerSide);
       var announce = isTie ? "Pareggio incredibile! Le trottole si fermano insieme!"
-        : result.finish.name + " per " + sidePlayer(result.winnerSide).name + "!";
+        : finNome(result.finish) + "! Vince " + sidePlayer(result.winnerSide).name;
       // Animazione finita: annuncio in telecronaca, poi il punteggio si
       // aggiorna con la sua animazione, infine il riepilogo della battle.
       tcFinishSequence(announce, quote, function(){
@@ -11731,7 +11734,7 @@
           banner.style.background = cw.main + "22";
           var ko = $("rr-ko");
           ko.style.display = "block";
-          ko.textContent = result.finish.name;
+          ko.textContent = finNome(result.finish);
           $("rr-title").textContent = "Battle a " + w.name + "!";
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
@@ -11818,7 +11821,7 @@
           (b.winner === sbUser.id ? "Vinta da te" : "Vinta da " + opp.name);
         var hb2 = battleBeysOf(b);
         hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb2[0], true) + esc(comboNome(hb2[0])) + " vs " + lamaThumbHtml(hb2[1], true) + esc(comboNome(hb2[1])) + "</span>" +
-          "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(b.finish.name) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
+          "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(finNome(b.finish)) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
       });
       hist.innerHTML = hh;
     } else hist.innerHTML = "";
@@ -11842,7 +11845,7 @@
       main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
         "<div class=\"ko\">Duello finito</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(opp.name)) + "</h2>" +
         "<div class=\"pts\">Punteggio finale " + d.score_a + " – " + d.score_b + "</div>" +
-        "<p class=\"quote\">" + (iWon ? "Grande, blader! Vuoi la rivincita? Manda una nuova sfida allo stesso avversario: dovrà accettarla." :
+        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita? Manda una nuova sfida allo stesso avversario: dovrà accettarla." :
           "Bella partita! Puoi chiedere subito la rivincita: l'avversario dovrà accettare la nuova sfida.") + "</p></div>" +
         "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:14px\">Rivincita</button><div id=\"duel-punti\"></div>";
       puntiFinePartita($("duel-punti"), d.id);
@@ -12112,7 +12115,7 @@
 
   function clubProfileName(pid){
     var p = currentClubProfiles[pid];
-    return p ? (p.display_name || "Blader") : "Blader";
+    return p ? (p.display_name || "Custode") : "Custode";
   }
 
   /* ---------------- Ambito del club (nazionale / locale) ----------------
@@ -12678,7 +12681,7 @@
     if (!currentClub) return;
     var ownerP = currentClubProfiles[currentClub.owner_id];
     $("club-title").innerHTML = esc(currentClub.name || "Club") + clubScopeTagHtml(currentClub);
-    $("club-hint").textContent = "Proprietario: " + (ownerP ? (ownerP.display_name || "Blader") : "Blader") +
+    $("club-hint").textContent = "Proprietario: " + (ownerP ? (ownerP.display_name || "Custode") : "Custode") +
       " · " + currentClubMembers.length + (currentClubMembers.length === 1 ? " membro" : " membri");
     var zonesEl = $("club-zones");
     if (zonesEl){
@@ -12705,14 +12708,14 @@
       var row = document.createElement("div");
       row.className = "prow";
       row.innerHTML = avatarChipHtml(m.profile_id, p ? p.display_name : "?") +
-        "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p ? (p.display_name || "Blader") : "Blader") + (isMe ? " (tu)" : "") + "</div>" +
+        "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p ? (p.display_name || "Custode") : "Custode") + (isMe ? " (tu)" : "") + "</div>" +
         "<div class=\"psub\">" + (p && p.username ? "@" + esc(p.username) : "Senza @nome") + " · " + (isOwnerRow ? "Proprietario" : "Membro") + "</div></div>";
       if (!isMe && p && chBox){
         chCount++;
         var crow = document.createElement("div");
         crow.className = "prow";
         crow.innerHTML = avatarChipHtml(m.profile_id, p.display_name) +
-          "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p.display_name || "Blader") + "</div>" +
+          "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p.display_name || "Custode") + "</div>" +
           "<div class=\"psub\">" + (p.username ? "@" + esc(p.username) : "Senza @nome") + "</div></div>";
         var sf = document.createElement("button");
         sf.type = "button"; sf.className = "btn small"; sf.style.width = "auto"; sf.textContent = "Sfida";
@@ -12733,7 +12736,7 @@
       box.appendChild(row);
     });
     if (chBox && !chCount){
-      chBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Sei l'unico membro per ora: invita un blader dalla scheda «Membri» e potrai sfidarlo da qui.</p>";
+      chBox.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Sei l'unico membro per ora: invita un Custode dalla scheda «Membri» e potrai sfidarlo da qui.</p>";
     }
     $("btn-club-leave").style.display = (role === "member") ? "block" : "none";
     $("btn-club-dissolve").style.display = iAmOwner ? "block" : "none";
@@ -12759,7 +12762,7 @@
     } catch(e){}
     var rows = memberIds.map(function(id){
       var p = currentClubProfiles[id];
-      return { id: id, name: p ? (p.display_name || "Blader") : "Blader", played: stats[id].played, won: stats[id].won };
+      return { id: id, name: p ? (p.display_name || "Custode") : "Custode", played: stats[id].played, won: stats[id].won };
     });
     rows.sort(function(a, b){
       if (b.won !== a.won) return b.won - a.won;
@@ -12804,7 +12807,7 @@
         var row = document.createElement("div");
         row.className = "prow";
         row.innerHTML = avatarChipHtml(inv.to_profile, p ? p.display_name : "?") +
-          "<div class=\"pinfo\"><div class=\"pname2\">" + (p && p.username ? "@" + esc(p.username) : esc(p ? (p.display_name || "Blader") : "Blader")) + "</div>" +
+          "<div class=\"pinfo\"><div class=\"pname2\">" + (p && p.username ? "@" + esc(p.username) : esc(p ? (p.display_name || "Custode") : "Custode")) + "</div>" +
           "<div class=\"psub\">Invito in sospeso</div></div>";
         box.appendChild(row);
       });
@@ -12846,7 +12849,7 @@
       onlNotifyClubInvite(ins.data[0].id);
       tone(660, 0.12, "square", 0.05);
       searchClubInvite.clear();
-      onlMsg("club-invite-msg", "Invito mandato a " + (opp.display_name || "Blader") + " (@" + opp.username + ")! Lo trova nella sua sezione Club.", true);
+      onlMsg("club-invite-msg", "Invito mandato a " + (opp.display_name || "Custode") + " (@" + opp.username + ")! Lo trova nella sua sezione Club.", true);
       loadClubSentInvites();
     } catch(e){
       onlMsg("club-invite-msg", "Non sono riuscito a mandare l'invito. Controlla la connessione e riprova.", false);
@@ -12903,7 +12906,7 @@
       onlNotifyDuel(ins.data[0].id);
       tone(660, 0.12, "square", 0.05);
       await openDuels();
-      onlMsg("duel-msg", "Sfida inviata a " + (opp.display_name || "Blader") + " (@" + opp.username + ")! Ora deve accettarla: la trova nelle sue «Sfide ricevute».", true);
+      onlMsg("duel-msg", "Sfida inviata a " + (opp.display_name || "Custode") + " (@" + opp.username + ")! Ora deve accettarla: la trova nelle sue «Sfide ricevute».", true);
     } catch(e){
       onlMsg("club-detail-msg", "Non sono riuscito a mandare la sfida. Controlla la connessione e riprova.", false);
     }
@@ -12989,10 +12992,10 @@
   function tutNoAccount(){ return !tutLogged(); }
 
   var TUT_STEPS = [
-    { id: "benvenuto", center: true, kind: "welcome", title: "Benvenuto, Blader!",
+    { id: "benvenuto", center: true, kind: "welcome", title: "Benvenuto, Custode!",
       text: "In pochi passi ti porto dentro il gioco: <b>account</b>, <b>Lega</b>, le tue <b>3 combo</b> e la <b>prima partita</b>. Puoi chiudere la guida quando vuoi e riaprirla da <b>«Come si gioca»</b> in Home." },
     { id: "regole", center: true, title: "Come si vince",
-      text: "Hai <b>3 combo</b>, ognuna è una trottola: <b>Lama + Ratchet + Punta</b>. A ogni battle scegli in segreto l'<b>ordine</b> delle combo, poi la <b>tattica</b> e il <b>lancio</b>: tocca quando l'anello è nel verde.<br>Vince chi arriva per primo a <b>4 punti</b>: Spin Finish 1, Over e Burst 2, Xtreme 3." },
+      text: "Hai <b>3 combo</b>, ognuna è una trottola: <b>Lama + Orbita + Punta</b>. A ogni battle scegli in segreto l'<b>ordine</b> delle combo, poi la <b>tattica</b> e il <b>lancio</b>: tocca quando l'anello è nel verde.<br>Vince chi arriva per primo a <b>4 punti</b>: Ultimo giro 1, Fuori orbita ed Esplosione 2, Big Bang 3." },
     { id: "account", skip: function(){ return tutLogged() || tut.guest; }, done: tutLogged, kind: "account",
       target: function(){ return tutFirst(["#account-guest .auth-tabs"]); },
       title: "Il tuo account",
@@ -13013,7 +13016,7 @@
       title: "Le tue 3 combo", text: "Tocca <b>Combo</b> nella barra in basso: sono le trottole con cui giochi." },
     { id: "editor", skip: tutNoAccount, done: function(){ return tutDeckOk() && tutScreen() !== "screen-deck"; },
       title: "Costruisci le combo",
-      text: "Ogni combo è <b>Lama + Ratchet + Punta</b> e nessuna parte si ripete. Tocca una combo per cambiarne le parti, oppure <b>«Combo casuali»</b> per partire subito. Poi <b>«Salva le combo»</b>." },
+      text: "Ogni combo è <b>Lama + Orbita + Punta</b> e nessuna parte si ripete. Tocca una combo per cambiarne le parti, oppure <b>«Combo casuali»</b> per partire subito. Poi <b>«Salva le combo»</b>." },
     { id: "rapida", done: function(){ return !tutIn(["screen-home", "screen-profile", "screen-deck"]); },
       target: function(){ return tutFirst(["#tab-sfide"]); },
       title: "La prima partita", text: "Tocca <b>Sfide</b> nella barra in basso." },
@@ -13045,7 +13048,7 @@
       text: "1. Scegli la <b>tattica</b> con una freccia (in alto verso l'avversario, in basso si allontana, di lato inclini).<br>2. Dopo il 3-2-1 l'anello accelera: <b>tocca lo schermo</b> quando è nel verde!" },
     { id: "scontro", skip: tutCpu, place: "top", kind: "ok", done: function(){ return tutScreen() === "screen-match-end"; },
       title: "Lo scontro",
-      text: "Guarda la telecronaca: alla fine vedi il finish e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a 4 punti." },
+      text: "Guarda la telecronaca: alla fine vedi il colpo finale e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a 4 punti." },
     { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
     { id: "amico", skip: tutOnline,
       done: function(){ var m = $("duel-msg"); return !!(m && m.classList.contains("ok") && /Sfida inviata/.test(m.textContent)); },

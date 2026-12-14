@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
         return Response.json({ sent: 0, recipients: [] }, { headers: corsHeaders });
       }
       const title = "Sei stato invitato a un torneo!";
-      const bodyText = inviterName + ' ti invita al torneo "' + t.name + '" su Sfida Supreme Blader!';
+      const bodyText = inviterName + ' ti invita al torneo "' + t.name + '" su SB Universe!';
       const payload = JSON.stringify({ title, body: bodyText, url: "https://danittm.github.io/sfida-supreme-blader/?apri=tornei", tag: "invito-" + inviteId });
       let sent = 0;
       for (const sub of subs) {

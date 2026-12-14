@@ -1,7 +1,7 @@
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {}
-  var title = data.title || 'Sfida Supreme Blader';
+  var title = data.title || 'SB Universe';
   var options = {
     body: data.body || 'È il tuo turno!',
     tag: data.tag || 'turno',
