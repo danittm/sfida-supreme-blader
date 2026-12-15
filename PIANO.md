@@ -14,12 +14,19 @@ in quale versione finisce. Non si realizza subito.
 
 | Quando | Cosa |
 |---|---|
-| 14–16 dicembre | Raccolta idee (chiusa mercoledì 16 sera) |
-| 17–20 dicembre | Ritocchi secondo le scelte di Daniele, prove in locale |
-| 21 dicembre | Daniele prova la 4.0B nel cantiere |
-| 22 dicembre | Esce la 4.0B, prima del torneo di Natale |
+| 15 dicembre | Daniele approva tutta la 4.0B e il nome **Astrospin Universe**; compra **astrospin.it** (casella privacy@astrospin.it) |
+| 16 dicembre, 00:15 | Esce la 4.0B (anticipata dal 22, su richiesta di Daniele) |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
+
+**Lancio del 5 gennaio (decisioni di Daniele del 15/12):**
+- passaggio a **astrospin.it** solo al lancio (gioco e vetrina; cambiare gli indirizzi elencati in `AGENTS.md`/`IDEE.md`);
+- quando si passa al dominio, **repository GitHub privato**. Attenzione: con un account gratuito GitHub Pages non pubblica da un
+  repository privato; servono GitHub Pro (a pagamento) oppure un altro servizio gratuito che pubblica da repository privati
+  (per esempio Cloudflare Pages). Da scegliere prima del lancio;
+- strategia per avvisare bene tutti i giocatori (campanella, email, link vecchio che porta al nuovo) e uscita sui social;
+- app **Android** sul Play Store se conviene (iscrizione da sviluppatore: 25 dollari una volta sola); **iPhone** resta come ora,
+  aggiunto alla Home dal browser, finché non si superano alcune centinaia di giocatori attivi e non è chiaro il modello di business.
 
 ## Dentro la 4.0B
 
