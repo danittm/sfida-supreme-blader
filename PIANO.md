@@ -1,4 +1,4 @@
-# Sfida Supreme Blader: piano delle versioni
+# Astrospin Universe: piano delle versioni e roadmap
 
 Confermato da Daniele il 14/12/2026. I tempi li gestisce Claude: se arriva un'idea, si segna in `IDEE.md` e si dice
 in quale versione finisce. Non si realizza subito.
@@ -19,18 +19,10 @@ in quale versione finisce. Non si realizza subito.
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
-**Lancio del 5 gennaio (decisioni di Daniele del 15/12):**
-- passaggio a **astrospin.it** solo al lancio (gioco e vetrina; cambiare gli indirizzi elencati in `AGENTS.md`/`IDEE.md`);
-- quando si passa al dominio, **repository GitHub privato**. Attenzione: con un account gratuito GitHub Pages non pubblica da un
-  repository privato; servono GitHub Pro (a pagamento) oppure un altro servizio gratuito che pubblica da repository privati
-  (per esempio Cloudflare Pages). Da scegliere prima del lancio;
-- strategia per avvisare bene tutti i giocatori (campanella, email, link vecchio che porta al nuovo) e uscita sui social;
-- app **Android** sul Play Store se conviene (iscrizione da sviluppatore: 25 dollari una volta sola); **iPhone** resta come ora,
-  aggiunto alla Home dal browser, finché non si superano alcune centinaia di giocatori attivi e non è chiaro il modello di business.
 
 ## Dentro la 4.0B
 
-Costruito tutto nel cantiere il 14/12, su richiesta di Daniele: lo prova e **entro mercoledì 16 dice cosa entra e cosa no**.
+Costruito tutto nel cantiere il 14/12. **Approvata tutta da Daniele il 15/12**, esce il 16/12 alle 00:15 (con il nome Astrospin Universe e l'informativa).
 
 1. Sblocchi veri dei premi, salvati per sempre, con i Punti del mese.
 2. Premi nelle partite online (controllo in `gioca`, eccezione per gli amministratori) e nell'editor delle combo.
@@ -45,7 +37,39 @@ Costruito tutto nel cantiere il 14/12, su richiesta di Daniele: lo prova e **ent
 11. Classifica di Lame, Ratchet, Punte e combo più vincenti, ultimi 7 giorni.
 12. Fascia d'età e provincia al posto di età esatta e comune.
 
-Dopo il lancio: classifiche per zona, albo d'oro, torneo della settimana, sfide tra club, risponditore, contenuti a pagamento.
+## Roadmap
+
+Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in ciascuna si decide nel mese prima.
+
+**Adesso – 4 gennaio**
+- 16/12: esce la 4.0B. Poi, dopo qualche giorno senza problemi: migrazione `…04` che cancella età esatta e comune.
+- Daniele cambia il nome del gioco nelle email di accesso (pannello Supabase, modelli e mittente).
+- Controllo dei marchi «Astrospin» nei registri europeo e italiano (EUIPO, UIBM), meglio con un esperto.
+- Informativa fatta rileggere a un esperto.
+- Torneo di Natale (25/12–4/1): solo correzioni.
+- Durante il torneo: preparare il lancio (punti qui sotto).
+
+**Lancio, 5 gennaio 2027**
+- XP da zero (`stagione.da`), 4.0 stabile.
+- Passaggio a **astrospin.it** (comprato da Daniele il 15/12, casella privacy@astrospin.it): gioco e vetrina; cambiare gli
+  indirizzi github.io e tinyurl elencati in `IDEE.md`; il link vecchio deve portare al nuovo.
+- **Repository GitHub privato** insieme al dominio. Con l'account gratuito GitHub Pages non pubblica da un repository privato:
+  GitHub Pro (a pagamento) oppure un servizio gratuito che pubblica da repository privati, per esempio Cloudflare Pages
+  (proposta di Claude). Da scegliere prima del lancio.
+- **Strategia per avvisare bene tutti**: campanella, email, vetrina, link vecchio che rimanda al nuovo.
+- **Uscita sui social.**
+- Vetrina pubblicata (togliere «Bozza» e `noindex`).
+
+**Dopo il lancio**
+- **App Android** sul Play Store, se conviene: iscrizione da sviluppatore 25 dollari una volta sola; Google chiede alcuni giorni
+  di prova con un gruppo di tester, quindi va preparata in anticipo.
+- **iPhone** resta come ora (gioco aggiunto alla Home dal browser) finché non si superano alcune centinaia di giocatori attivi
+  e non è chiaro il modello di business.
+- 2 febbraio: «Atlante dei mondi» e simboli delle Orbite.
+- Da mettere nei mesi successivi (`IDEE.md`): **skin a pacchetto** su tutti i pezzi; **immagine del profilo caricata** (si vede
+  subito, la Regia la toglie dopo); simboli e personaggi dei popoli Ardax, Petrax, Eonax; club e tornei per provincia;
+  classifiche per zona, albo d'oro, torneo della settimana, sfide tra club; risponditore; sigle interne dei pezzi;
+  «Incolla una sfida ricevuta» (proposta, in attesa di sì); contenuti a pagamento e modello di business.
 
 ## Due versioni, un solo progetto (niente fork)
 
