@@ -13,7 +13,7 @@ la Regia le usa per proporre il nome di ogni pezzo nuovo e il server rifiuta i d
 | **Combo** | «[Punta] di [Lama]»; con una skin si usa il nome della Lama | Fiamma di Supernova |
 
 Gioco e colpi finali (deciso il 14/12/2026, al posto di nomi troppo vicini a un gioco in commercio):
-- **Gioco:** SB Universe (era Sfida Supreme Blader). **Giocatori:** Custodi (erano Blader).
+- **Gioco:** Astrospin Universe (era Sfida Supreme Blader). **Giocatori:** Custodi (erano Blader).
 - **Leghe = popoli**, scritti sempre col tipo: **Ardax · Attacco** (da ardere), **Petrax · Difesa** (da pietra), **Eonax · Stamina** (da eone).
   Solo le Leghe: trottole e combo restano di tipo Attacco, Difesa o Stamina. Nel gioco una riga per popolo, la storia intera in Wiki e vetrina.
 - **Colpi finali**, con il tipo salvato nelle partite che non cambia: `spin` Ultimo giro (1 punto), `over` Fuori orbita (2),

@@ -1,4 +1,4 @@
-# SB Universe (ex Sfida Supreme Blader): scelte grafiche e UX concordate
+# Astrospin Universe (ex Sfida Supreme Blader): scelte grafiche e UX concordate
 
 Documento di riferimento per chi lavora alla grafica del gioco (persona o agente AI).
 

@@ -1,4 +1,4 @@
-# SB Universe (ex Sfida Supreme Blader) — Idee annotate e direzione futura
+# Astrospin Universe (ex Sfida Supreme Blader) — Idee annotate e direzione futura
 
 Elenco delle idee ragionate con Daniele e **non ancora implementate**.
 Stato al 13/12/2026. Sono solo ragionamenti: **nessuna va implementata senza il via esplicito di Daniele**.
@@ -52,8 +52,9 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   gli scontri nelle Arene spaziali creano l'energia che tiene in vita l'universo. **Bozza in `vetrina.html`**, schermate in `assets/vetrina/`.
 - 14/12/2026 · **I popoli delle Leghe** (Ardax, Petrax, Eonax) · fatto nel cantiere. Da valutare dopo il lancio: un simbolo e personaggi propri per ogni popolo.
 - 14/12/2026 · **Cambiare i nomi troppo vicini a giochi in commercio** · Daniele: «Blader» va cambiato, «trottole» e «Punta» restano.
-  **Confermati da Daniele il 14/12 e fatti nel cantiere:** gioco **SB Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
+  **Confermati da Daniele il 14/12 e fatti nel cantiere:** gioco **Astrospin Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
   Burst → **Esplosione**, Xtreme → **Big Bang**. Gli id interni non cambiano. Prima di pubblicare: ricerca nei registri dei marchi (EUIPO, UIBM).
+  **15/12: Daniele sceglie Astrospin Universe** al posto del nome con «SB» (troppi battle royale con «Universe»). Ricerca veloce: nessun gioco con questo nome; negli USA una domanda ASTROSPIN (classe 28, giocattoli) del 2025 risulta abbandonata. Registri europei e italiani da controllare.
 
 - 15/12/2026 · **Skin a pacchetto** · idea di Daniele. Una skin può essere un pacchetto che cambia l'aspetto di tutti i pezzi
   (Lama, Orbita e Punta) insieme, non solo della Lama. Solo aspetto: valori e classifiche restano quelli dei pezzi veri.

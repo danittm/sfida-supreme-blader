@@ -1,4 +1,4 @@
-# SB Universe (ex Sfida Supreme Blader): istruzioni per chi modifica il progetto (AI o persona)
+# Astrospin Universe (ex Sfida Supreme Blader): istruzioni per chi modifica il progetto (AI o persona)
 
 Gioco web statico (`index.html`, `wiki.html`, `inizia.html`, `sw.js`) pubblicato con
 GitHub Pages da `main` su https://danittm.github.io/sfida-supreme-blader/.

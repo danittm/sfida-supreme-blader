@@ -1,4 +1,4 @@
-// Regia di SB Universe: la pagina mostra e chiede, decide la funzione
+// Regia di Astrospin Universe: la pagina mostra e chiede, decide la funzione
 // "regia" sul server (supabase/functions/regia). Qui non c'è nessun segreto.
 (function(){
 "use strict";
@@ -47,7 +47,7 @@ async function portaCodice(){
   const f=(data.totp||[])[0];
   if(f){A._f=f.id;porta(`<p>Scrivi il codice a 6 cifre della tua app dei codici (su iPhone: app Password).</p><label for="tc6">Codice</label><input id="tc6" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="p" data-a="verifica">Entra</button>`);$("#tc6").focus();return}
   for(const x of data.all||[])if(x.status!=="verified")await sb.auth.mfa.unenroll({factorId:x.id});
-  const n=await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"Regia "+Date.now(),issuer:"SB Universe"});
+  const n=await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"Regia "+Date.now(),issuer:"Astrospin Universe"});
   if(n.error)return er(n.error.message);
   A._f=n.data.id;A._s=n.data.totp.secret;
   const qr=n.data.totp.qr_code,i=qr.indexOf("<svg"),src=i<0?qr:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(qr.slice(i));
@@ -128,7 +128,7 @@ function moduloP(){const prop=nomeP(),skin=pr.tipo==="skin",lama=skin||pr.kind==
   <div class="g" style="margin-top:14px"><button class="b" ${bg} data-a="prs" data-i="bozza">${pr.id&&pr.stato==="anteprima"?"Nascondi":"Salva in bozza"}</button><button class="p" data-a="prs" data-i="anteprima">${pr.id&&pr.stato==="anteprima"?"Salva":"Pubblica"}</button>${pr.id?`<button class="r" ${bg} data-a="prx">Elimina</button>`:""}</div>`)}
 
 // Messaggio pronto per WhatsApp, come nel gioco (condividiHtml in index.html)
-const waT=t=>"https://wa.me/?text="+encodeURIComponent([`🏆 Torneo «${t.name}» su SB Universe!`,...(t.riservato?["È riservato ai membri del club."]:[]),...(t.inizio_il?[`📅 Si comincia ${dt(t.inizio_il)}.`,`⏳ Iscrizioni fino a ${dt(t.iscrizioni_fino)}.`]:[]),"","Iscriviti qui: https://danittm.github.io/sfida-supreme-blader/?torneo="+t.code,"","Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: "+t.code].join("\n"));
+const waT=t=>"https://wa.me/?text="+encodeURIComponent([`🏆 Torneo «${t.name}» su Astrospin Universe!`,...(t.riservato?["È riservato ai membri del club."]:[]),...(t.inizio_il?[`📅 Si comincia ${dt(t.inizio_il)}.`,`⏳ Iscrizioni fino a ${dt(t.iscrizioni_fino)}.`]:[]),"","Iscriviti qui: https://danittm.github.io/sfida-supreme-blader/?torneo="+t.code,"","Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: "+t.code].join("\n"));
 const V={
 oggi(){const al=[],M=S.partite;
   if(S.impostazioni.manutenzione)al.push(row("go",0,`<span class="ic no">${svg("al")}</span>`,"Il gioco è in manutenzione","Tocca per riaprirlo"));
@@ -156,7 +156,7 @@ gioco(){let h;if(sg.gioco==="Pezzi"){const nb=cambi(),f=(kk,n)=>{const o=nPezzo(
   return`<h1>Gioco</h1>${seg("gioco",["Pezzi","Premi","Interruttori"])}${h}`},
 avv(){return`<h1>Avvisi</h1><div class="pad"><label for="at" style="margin-top:0">Titolo</label><input id="at" maxlength="40" placeholder="Per esempio: Torneo di Natale"><label for="ax">Testo</label><textarea id="ax" rows="3" maxlength="140"></textarea><label for="aw">A chi</label><select id="aw"><option value="tutti">Tutti</option><option value="fermi">Fermi da più di 7 giorni</option>${S.club.map(c=>`<option value="club:${c.id}">Club ${E(c.name)}</option>`).join("")}</select><label for="ab">Chi lo riceve può cancellarlo?</label><select id="ab"><option value="0">Sì, quando vuole</option><option value="1">No, per 1 giorno</option><option value="3">No, per 3 giorni</option><option value="7">No, per 7 giorni</option><option value="14">No, mai: resta finché non scade</option></select><label class="ck"><input type="checkbox" id="ah" checked>Manda anche la notifica sul telefono</label></div><button class="p" style="width:100%;margin-top:14px" data-a="inv">Invia l’avviso</button><p class="m" style="margin-top:10px">L’avviso resta 14 giorni nella campanella in alto nella Home del gioco, con il numero di quelli da leggere. Per invitare tutti a un torneo usa Partite, Tornei: riceveranno un invito vero.</p>
   <h2>In bacheca</h2>${list(S.bacheca.map(a=>`<div class="row"><div><b>${E(a.titolo)}</b><small>A: ${E(a.a_chi)}, ${fa(a.creato_il)}${new Date(a.scade_il)<new Date()?", scaduto":a.bloccato_fino&&new Date(a.bloccato_fino)>new Date()?`. Non si cancella ${a.bloccato_fino===a.scade_il?"finché non scade":"fino al "+dt(a.bloccato_fino)}`:""}</small></div>${a.bloccato_fino&&new Date(a.bloccato_fino)>new Date()?`<button class="b" data-a="avs" data-i="${a.id}">Sblocca</button>`:""}<button class="b" data-a="avt" data-i="${a.id}">Togli</button></div>`).join(""),"Nessun avviso")}`}};
-function draw(){document.querySelector("nav").hidden=false;$("#v").innerHTML=`<div class="top"><span>SB Universe</span><button class="b" data-a="ricarica" style="font-size:14px">Aggiorna</button></div>`+V[tab]();$("#nav").innerHTML=[["oggi","Oggi"],["gioc","Giocatori"],["part","Partite"],["gioco","Gioco"],["avv","Avvisi"]].map(([k,t])=>`<button data-a="tab" data-i="${k}" ${tab===k?'aria-current="page"':""}>${svg(k)}${t}</button>`).join("")}
+function draw(){document.querySelector("nav").hidden=false;$("#v").innerHTML=`<div class="top"><span>Astrospin Universe</span><button class="b" data-a="ricarica" style="font-size:14px">Aggiorna</button></div>`+V[tab]();$("#nav").innerHTML=[["oggi","Oggi"],["gioc","Giocatori"],["part","Partite"],["gioco","Gioco"],["avv","Avvisi"]].map(([k,t])=>`<button data-a="tab" data-i="${k}" ${tab===k?'aria-current="page"':""}>${svg(k)}${t}</button>`).join("")}
 
 /* ---------- azioni ---------- */
 const sheet=(t,s,h,l="")=>{$("#s").innerHTML=`<header>${l}<div><h3>${t}</h3><small>${s}</small></div><button class="x" data-a="chiudi" aria-label="Chiudi">${svg("x")}</button></header>${h}<p class="err" id="se" role="alert"></p>`;if(!$("#d").open)$("#d").showModal();$("#d").scrollTop=0};

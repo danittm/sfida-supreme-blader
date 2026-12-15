@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>SB Universe</title>
+<title>Astrospin Universe</title>
 <!-- Anteprima quando il link viene mandato su WhatsApp e simili -->
 <meta name="description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SB Universe" />
+<meta property="og:title" content="Astrospin Universe" />
 <meta property="og:description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
-<meta property="og:image" content="https://danittm.github.io/sfida-supreme-blader/assets/anteprima-sb-universe.jpg" />
+<meta property="og:image" content="https://danittm.github.io/sfida-supreme-blader/assets/anteprima-astrospin.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <style>
@@ -1669,7 +1669,7 @@
   <!-- HOME: IL MIO ACCOUNT -->
   <section class="screen active" id="screen-home">
     <div class="sec-head">
-      <div class="over">SB Universe</div>
+      <div class="over">Astrospin Universe</div>
       <div class="sec-title-row">
         <h2>Home</h2>
         <button class="info-btn avvisi-btn" id="avvisi-btn" type="button" aria-haspopup="dialog" aria-label="Avvisi" style="display:none">
@@ -9189,7 +9189,7 @@
   // Pulsanti per mandare il torneo su WhatsApp: solo finché ci si può iscrivere
   function condividiHtml(t){
     if (t.status !== "iscrizione" || iscrizioniChiuse(t)) return "";
-    var righe = ["🏆 Torneo «" + t.name + "» su SB Universe!"];
+    var righe = ["🏆 Torneo «" + t.name + "» su Astrospin Universe!"];
     if (t.riservato) righe.push("È riservato ai membri del club.");
     if (t.inizio_il) righe.push("📅 Si comincia " + dataLunga(t.inizio_il) + ".", "⏳ Iscrizioni fino a " + dataLunga(t.iscrizioni_fino) + ".");
     righe.push("", "Iscriviti qui: " + torneoUrl(t), "", "Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: " + t.code);
@@ -9295,7 +9295,7 @@
     return base + "?sfida=" + c;
   }
   function sfidaLinkPulsanti(c){
-    var u = sfidaLinkUrl(c), t = "⚔️ Ti sfido su SB Universe! Vince chi arriva prima a 4 punti.\n\nAccetta qui: " + u + "\n\nIl link vale una volta sola, per 7 giorni.";
+    var u = sfidaLinkUrl(c), t = "⚔️ Ti sfido su Astrospin Universe! Vince chi arriva prima a 4 punti.\n\nAccetta qui: " + u + "\n\nIl link vale una volta sola, per 7 giorni.";
     return "<div class=\"condividi\"><a class=\"btn small\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text=" + encodeURIComponent(t) + "\">Manda su WhatsApp</a>" +
       "<button class=\"btn ghost small\" type=\"button\" data-copia=\"" + esc(u) + "\">Copia il link</button></div>";
   }

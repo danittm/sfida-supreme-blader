@@ -1,7 +1,7 @@
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {}
-  var title = data.title || 'SB Universe';
+  var title = data.title || 'Astrospin Universe';
   var options = {
     body: data.body || 'È il tuo turno!',
     tag: data.tag || 'turno',
