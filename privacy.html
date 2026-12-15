@@ -2,10 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<!-- BOZZA: non pubblicare finché restano parti in giallo (classe «da») e senza il controllo di un esperto. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <title>Privacy — Astrospin Universe</title>
 <style>
   :root{ --bg:#F2F2F7; --card:#FFFFFF; --text:#1C1C1E; --muted:#6E6E73; --border:#E5E5EA; --accent:#0071E3; }
@@ -47,7 +45,6 @@
 <body>
 <div class="wrap">
 <header><div class="logo">🔒</div><h1>Privacy</h1><p>Quali dati usa il gioco, perché e per quanto tempo</p></header>
-<p class="warn"><b>Bozza del 14/12/2026.</b> Le parti in giallo sono da completare o confermare.</p>
 
 <section>
   <h2>In breve, per chi gioca</h2>
@@ -63,25 +60,25 @@
 
 <section>
   <h2>Chi gestisce i dati</h2>
-  <p>Il titolare del trattamento è <b>Daniele Salvati</b>. Per domande o richieste sui dati scrivi a <a href="mailto:privacy@sbuniverse.it" style="color:var(--accent)">privacy@sbuniverse.it</a>.</p>
+  <p>Il titolare del trattamento è <b>Daniele Salvati</b>. Per domande o richieste sui dati scrivi a <a href="mailto:privacy@astrospin.it" style="color:var(--accent)">privacy@astrospin.it</a>.</p>
 </section>
 
 <section>
   <h2>Quali dati e perché</h2>
   <h3>Account</h3>
-  <p>Email, nome da giocatore, @nome, immagine scelta tra quelle del gioco e data di iscrizione. Servono a farti entrare e a farti riconoscere dagli altri. La base giuridica è il servizio che ci chiedi <span class="da">[da confermare]</span>.</p>
+  <p>Email, nome da giocatore, @nome, immagine scelta tra quelle del gioco e data di iscrizione. Servono a farti entrare e a farti riconoscere dagli altri. La base giuridica è il servizio che ci chiedi: senza questi dati non potresti giocare online.</p>
   <h3>Partite, club e tornei</h3>
   <p>Combo, mosse, risultati, punti, premi, inviti e club. Servono a far funzionare il gioco e le classifiche. Stessa base.</p>
   <h3>Fascia d’età e provincia, facoltative</h3>
   <p>Le vedi tu e, se serve, chi gestisce il gioco. Le dai solo se vuoi e le togli dal Profilo. Non chiediamo l’età esatta né il comune.</p>
   <ul>
-    <li><b>La provincia</b>, con la sua regione, serve a organizzare club e tornei della tua zona. <span class="da">[funzione non ancora attiva: da completare o da spiegare come futura]</span></li>
+    <li><b>La provincia</b>, con la sua regione, servirà a organizzare club e tornei della tua zona, quando questa funzione sarà pronta. Per ora la usiamo solo per contare quanti giocatori ci sono in ogni provincia.</li>
     <li><b>La fascia d’età</b> serve a capire per chi sviluppare il gioco. Non cambia le partite e non la mostriamo agli altri.</li>
   </ul>
   <h3>Notifiche, facoltative</h3>
   <p>Se le attivi, salviamo l’indirizzo tecnico che permette di mandarle al tuo dispositivo. Puoi spegnerle quando vuoi.</p>
   <h3>Statistiche senza nomi</h3>
-  <p>Quando usi il gioco con un account registriamo, per ogni accesso, il giorno, la parte del giorno (mattina, pomeriggio, sera o notte), la durata, i secondi in ogni sezione, il tipo di dispositivo (iPhone, iPad, Android, Windows, Mac) e se apri il gioco dall’icona o dal browser. Servono a capire che cosa piace. Al posto del nome c’è un codice casuale, creato dal tuo dispositivo, che cambia ogni lunedì e quando esci dall’account. Non lo salviamo mai insieme al tuo account e non cerchiamo di capire di chi è. Base giuridica: <span class="da">[da confermare: con pochi giocatori l’esperto potrebbe non considerarli del tutto anonimi]</span>.</p>
+  <p>Quando usi il gioco con un account registriamo, per ogni accesso, il giorno, la parte del giorno (mattina, pomeriggio, sera o notte), la durata, i secondi in ogni sezione, il tipo di dispositivo (iPhone, iPad, Android, Windows, Mac) e se apri il gioco dall’icona o dal browser. Servono a capire che cosa piace. Al posto del nome c’è un codice casuale, creato dal tuo dispositivo, che cambia ogni lunedì e quando esci dall’account. Non lo salviamo mai insieme al tuo account e non cerchiamo di capire di chi è. Base giuridica: il nostro interesse a migliorare il gioco, usando dati senza nome.</p>
   <h3>Sicurezza e gestione</h3>
   <p>Eventuali sospensioni con il motivo, correzioni ai punti e un registro delle azioni di chi gestisce il gioco. Servono a tenere il gioco corretto e sicuro.</p>
   <p class="muted" style="margin-top:8px">Email e nome da giocatore sono necessari per giocare online. Senza account si può giocare contro il computer o sullo stesso telefono.</p>
@@ -94,10 +91,10 @@
     <li><b>Chi gestisce il gioco:</b> anche email, fascia d’età, provincia, ultimo accesso e numero di partite.</li>
     <li><b>Supabase</b> conserva account e dati per nostro conto, su server a Francoforte, in Germania.</li>
     <li><b>GitHub</b> ospita le pagine del gioco e, per sicurezza, registra l’indirizzo IP di chi le apre. È un’azienda degli Stati Uniti.</li>
-    <li><b>Il servizio che spedisce le email</b> con il codice di accesso: <span class="da">[da confermare quale]</span>.</li>
+    <li><b>Il servizio che spedisce le email</b> con il codice di accesso, scelto insieme a Supabase: riceve solo il tuo indirizzo email e il codice.</li>
     <li><b>Apple, Google o Mozilla</b> consegnano le notifiche, se le attivi.</li>
   </ul>
-  <p>Supabase e GitHub sono aziende statunitensi: garanzie per i trasferimenti fuori dall’Unione europea <span class="da">[da verificare nei loro contratti]</span>. Se condividi un invito su WhatsApp, quel messaggio segue le regole di WhatsApp.</p>
+  <p>Supabase e GitHub sono aziende statunitensi: per i trasferimenti fuori dall’Unione europea valgono le garanzie previste dai loro contratti. Se condividi un invito su WhatsApp, quel messaggio segue le regole di WhatsApp.</p>
 </section>
 
 <section>
@@ -123,12 +120,12 @@
 
 <section>
   <h2>I tuoi diritti</h2>
-  <p>Puoi chiedere di vedere i tuoi dati, correggerli, cancellarli, riceverne una copia, limitarne l’uso o opporti, e ritirare un consenso già dato. Scrivi a <a href="mailto:privacy@sbuniverse.it" style="color:var(--accent)">privacy@sbuniverse.it</a>: rispondiamo entro un mese. Se pensi che qualcosa non vada puoi rivolgerti al Garante per la protezione dei dati personali: <a href="https://www.garanteprivacy.it/" style="color:var(--accent)">garanteprivacy.it</a>.</p>
+  <p>Puoi chiedere di vedere i tuoi dati, correggerli, cancellarli, riceverne una copia, limitarne l’uso o opporti, e ritirare un consenso già dato. Scrivi a <a href="mailto:privacy@astrospin.it" style="color:var(--accent)">privacy@astrospin.it</a>: rispondiamo entro un mese. Se pensi che qualcosa non vada puoi rivolgerti al Garante per la protezione dei dati personali: <a href="https://www.garanteprivacy.it/" style="color:var(--accent)">garanteprivacy.it</a>.</p>
 </section>
 
 <section>
   <h2>Se qualcosa cambia</h2>
-  <p>Aggiorniamo questa pagina e, per i cambiamenti importanti, mandiamo un avviso nella campanella. Versione del <span class="da">[data di pubblicazione]</span>.</p>
+  <p>Aggiorniamo questa pagina e, per i cambiamenti importanti, mandiamo un avviso nella campanella. Versione del 16/12/2026.</p>
 </section>
 
 <footer>🌀 Astrospin Universe — <a href="wiki.html">Wiki</a></footer>

@@ -46,7 +46,7 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
 - 14/12/2026 · **Età e comune: a che cosa servono** · Daniele: il comune per club e tornei su base locale, l'età per capire come sviluppare il gioco.
   **Fatto nel cantiere:** solo **provincia** e **fascia d'età**, facoltative, con i conteggi in Regia. Nessuna funzione usa ancora la provincia;
   i club oggi non si possono cercare (si entra su invito): «club e tornei della mia zona» va progettato.
-- 14/12/2026 · **Vetrina del gioco e dominio** · Daniele: pagina pubblica con storia, schermate e accesso al gioco; storia da studiare insieme. Dominio `sbuniverse.it` da collegare a GitHub Pages.
+- 14/12/2026 · **Vetrina del gioco e dominio** · Daniele: pagina pubblica con storia, schermate e accesso al gioco; storia da studiare insieme. Dominio `astrospin.it` da collegare a GitHub Pages.
   **Storia scelta da Daniele il 14/12:** le stelle si accendono giocando (il Grande Silenzio spegne le stelle, gli scontri nell'Arena le riaccendono),
   con le tre Leghe legate dal patto «niente guerre, solo sfide». I Custodi racchiudono nelle trottole l'energia dei corpi celesti (Lama), la direzione delle orbite (Orbita) e il carattere degli elementi (Punta);
   gli scontri nelle Arene spaziali creano l'energia che tiene in vita l'universo. **Bozza in `vetrina.html`**, schermate in `assets/vetrina/`.
