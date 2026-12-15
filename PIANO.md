@@ -59,6 +59,10 @@ Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in c
 - **Strategia per avvisare bene tutti**: campanella, email, vetrina, link vecchio che rimanda al nuovo.
 - **Uscita sui social.**
 - Vetrina pubblicata (togliere «Bozza» e `noindex`).
+- **Assistenza nel gioco** (scelta di Daniele del 15/12): pulsante «Assistenza» nella guida e nel profilo; riquadro con
+  «Problema nel gioco», «Account», «Idea», «Altro» e testo libero; nome, versione e telefono allegati in automatico;
+  segnalazioni su Supabase, lette in Regia nella sezione «Segnalazioni» (segna come risolta). Niente Google Moduli.
+  Una riga nell'informativa. Assorbe il modulo «Suggerisci un'idea».
 
 **Dopo il lancio**
 - **App Android** sul Play Store, se conviene: iscrizione da sviluppatore 25 dollari una volta sola; Google chiede alcuni giorni

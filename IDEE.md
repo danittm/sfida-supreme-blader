@@ -179,6 +179,14 @@ Dentro il gioco (con GitHub Pages e Supabase gratuito), da preferire perché tie
 Attenzione ai minori: le chat aperte tra sconosciuti vanno moderate; gli strumenti nel gioco
 (bacheca, tornei, albo) non hanno chat libera e sono più sicuri.
 
+## 7. Assistenza nel gioco (decisa il 15/12/2026, per il lancio del 5 gennaio)
+
+Pulsante «Assistenza» nella guida e nel profilo che apre un riquadro con poche scelte (Problema nel gioco, Account, Idea,
+Altro) e uno spazio per scrivere. Il gioco allega nome, versione e tipo di telefono. Le segnalazioni restano su Supabase
+(tabella con RLS, scrive solo il giocatore autenticato, legge solo la Regia) e si leggono in Regia, sezione «Segnalazioni».
+Scartati Google Moduli (servizio in più nell'informativa, dati fuori UE, risposte anonime e spam) e il solo link email.
+Contiene anche le «Proposte dei giocatori» del punto 6.
+
 ## Decisioni aperte collegate
 
 - **Ambito club: etichetta o regola vera?** Per ora l'ambito (🌍 nazionale o LOCAL con regioni/province) è solo un'etichetta informativa e gli inviti non sono bloccati per zona. Da decidere più avanti se i club locali devono accettare solo giocatori con città nelle zone scelte, e cosa fare per chi non ha impostato la città.
