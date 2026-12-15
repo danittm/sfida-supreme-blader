@@ -255,7 +255,7 @@ implementa nel gioco vero.
 - L'ambra vuol dire sempre «questo mese»: anche in Premi e a fine partita.
 
 ## Icona sulla Home (dal 16/12/2026)
-Due pianeti (rosso-arancio e verde acqua) che si scontrano con una scintilla al centro, orbite e scritta **ASTROSPIN**, su fondo spaziale.
-Scelta di Daniele del 15/12: «meno trottole e più pianeti», con il nome dentro l'icona. Sorgente `strumenti/icona.svg`;
-file `assets/icona-180.png` (iPhone), `assets/icona-192.png` e `assets/icona-512.png` (Android, `manifest.webmanifest`).
-Nome sotto l'icona: «Astrospin». Per cambiarla: modificare l'SVG, renderlo a 1024 e ridurlo alle tre misure.
+La Lama **Titano** (pianeta con gli anelli) in un cerchio su fondo spaziale, con la scritta **ASTROSPIN** in basso.
+Scelta di Daniele del 15/12 tra le Lame e le skin del gioco (scartati l'immagine natalizia e un disegno con due pianeti).
+Si rifà con `node strumenti/icona.mjs` (scrive un'immagine 1024×1024), poi si riduce a `assets/icona-180.png` (iPhone),
+`assets/icona-192.png` e `assets/icona-512.png` (Android, `manifest.webmanifest`). Nome sotto l'icona: «Astrospin».
