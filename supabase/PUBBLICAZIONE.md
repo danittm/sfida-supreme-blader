@@ -52,7 +52,7 @@ Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento de
 
 ## In attesa: versione 4.0B (22/12/2026, solo dopo il sì di Daniele)
 
-Ordine: backup → migrazioni `20261222000000_nomi`, `20261222000001_premi_veri`, `20261222000002_attivita_avvisi_classifiche`, `20261222000003_fascia_provincia` (**non** la `…04`) → controllare che `stagione.da` sia il
+Ordine: backup → migrazioni `20261222000000_nomi`, `20261222000001_premi_veri`, `20261222000002_attivita_avvisi_classifiche`, `20261222000003_fascia_provincia` (**non** la `…04`) → controllare che il server legga i dati protetti (`select has_table_privilege('service_role','public.profiles_private','select')` deve dare `true`, permesso aggiunto nella `…03`) → controllare che `stagione.da` sia il
 5 gennaio 2027 (nel cantiere è diversa) → funzioni `gioca` e `regia` → sito → **per ultima** `20261222000004_via_eta_comune`, che cancella età esatta e comune
 (il sito vecchio li usa: prima verificare il nuovo; tenerla fuori dalla cartella durante il primo `db push`). Fino alla `…03` il sito vecchio funziona con il database nuovo; dopo la `…04` il suo Profilo no.
 Annullamento: sito con `git revert`, funzioni dal commit precedente; le tabelle nuove possono restare. Se Daniele scarta
