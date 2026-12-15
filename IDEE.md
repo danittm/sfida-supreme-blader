@@ -55,6 +55,14 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   **Confermati da Daniele il 14/12 e fatti nel cantiere:** gioco **SB Universe**, giocatori **Custodi**, Ratchet → **Orbita**, finish Spin → **Ultimo giro**, Over → **Fuori orbita**,
   Burst → **Esplosione**, Xtreme → **Big Bang**. Gli id interni non cambiano. Prima di pubblicare: ricerca nei registri dei marchi (EUIPO, UIBM).
 
+- 15/12/2026 · **Skin a pacchetto** · idea di Daniele. Una skin può essere un pacchetto che cambia l'aspetto di tutti i pezzi
+  (Lama, Orbita e Punta) insieme, non solo della Lama. Solo aspetto: valori e classifiche restano quelli dei pezzi veri.
+  **Da valutare**: troppo grande per la 4.0B, candidata a un aggiornamento mensile. Si lega alla visione «motore + skin» (idea 1).
+- 15/12/2026 · **Immagine del profilo caricata dal giocatore** · idea di Daniele: oltre alle 9 immagini pronte, caricarne una propria;
+  ogni caricamento viene segnalato alla Regia. **Da decidere** prima di costruirla: i giocatori possono essere bambini, quindi
+  serve stabilire se l'immagine si vede **subito** (e la Regia la toglie dopo) o **solo dopo l'approvazione** della Regia.
+  Proposta: solo dopo l'approvazione, con l'avviso «niente foto di persone». Va aggiunta all'informativa (dove si salva, per quanto).
+
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
 
