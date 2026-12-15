@@ -253,3 +253,9 @@ implementa nel gioco vero.
   corso in **ambra `#FF9F0A`** (colore non usato dalle Leghe). Se nel mese si è saliti di livello è tutta ambra.
 - Sotto la barra una riga con i Punti del mese e quanto manca al prossimo premio: un tocco apre Premi.
 - L'ambra vuol dire sempre «questo mese»: anche in Premi e a fine partita.
+
+## Icona sulla Home (dal 16/12/2026)
+Due pianeti (rosso-arancio e verde acqua) che si scontrano con una scintilla al centro, orbite e scritta **ASTROSPIN**, su fondo spaziale.
+Scelta di Daniele del 15/12: «meno trottole e più pianeti», con il nome dentro l'icona. Sorgente `strumenti/icona.svg`;
+file `assets/icona-180.png` (iPhone), `assets/icona-192.png` e `assets/icona-512.png` (Android, `manifest.webmanifest`).
+Nome sotto l'icona: «Astrospin». Per cambiarla: modificare l'SVG, renderlo a 1024 e ridurlo alle tre misure.

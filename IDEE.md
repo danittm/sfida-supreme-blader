@@ -70,6 +70,9 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   Spiegazione: nel tour, nella guida, nella Wiki e nella pagina che si apre in Safari («Hai il gioco sulla Home? Copia il link e usa Incolla
   una sfida ricevuta»). Aggiornamento del **2 febbraio**.
 
+- 15/12/2026 · **Cronologia delle novità** · sì di Daniele. **Fatto nel cantiere, esce con la 4.0B**: capitolo «Novità» nella Wiki dalla 3.7, link accanto alla versione.
+- 15/12/2026 · **Icona sulla Home** · Daniele ha proposto un'immagine natalizia; scelta finale: pianeti invece di trottole, nome dentro l'icona. **Fatto nel cantiere** (`GRAFICA.md`).
+
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
 

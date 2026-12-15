@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2a2f6e"/><stop offset=".55" stop-color="#121538"/><stop offset="1" stop-color="#05060f"/></radialGradient>
+ <radialGradient id="pR" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#ffd36b"/><stop offset=".35" stop-color="#ff6a2b"/><stop offset=".75" stop-color="#b3161c"/><stop offset="1" stop-color="#4a0610"/></radialGradient>
+ <radialGradient id="pG" cx="62%" cy="30%" r="78%"><stop offset="0" stop-color="#e9fffb"/><stop offset=".3" stop-color="#7fe6d4"/><stop offset=".7" stop-color="#169a7a"/><stop offset="1" stop-color="#06362f"/></radialGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffc83d" stop-opacity=".55"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+ <filter id="b6"><feGaussianBlur stdDeviation="6"/></filter><filter id="b18"><feGaussianBlur stdDeviation="18"/></filter>
+ <clipPath id="cR"><circle cx="330" cy="440" r="205"/></clipPath><clipPath id="cG"><circle cx="694" cy="440" r="205"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g fill="#fff">
+ <circle cx="120" cy="110" r="3"/><circle cx="260" cy="70" r="2"/><circle cx="880" cy="140" r="3"/><circle cx="760" cy="60" r="2"/><circle cx="940" cy="300" r="2"/><circle cx="70" cy="330" r="2"/><circle cx="520" cy="90" r="2.5"/><circle cx="400" cy="160" r="1.8"/><circle cx="640" cy="170" r="1.8"/><circle cx="90" cy="640" r="2"/><circle cx="950" cy="660" r="2.5"/><circle cx="180" cy="760" r="1.8"/><circle cx="860" cy="790" r="1.8"/>
+</g>
+<!-- orbite -->
+<g fill="none" stroke-width="7" opacity=".85">
+ <ellipse cx="512" cy="440" rx="470" ry="150" stroke="#ff8a3d" transform="rotate(-14 512 440)" stroke-dasharray="900 260"/>
+ <ellipse cx="512" cy="440" rx="470" ry="150" stroke="#55e6ff" transform="rotate(14 512 440)" stroke-dasharray="900 260" stroke-dashoffset="500"/>
+</g>
+<!-- pianeti -->
+<circle cx="330" cy="440" r="215" fill="#ff5a1f" opacity=".35" filter="url(#b18)"/>
+<circle cx="694" cy="440" r="215" fill="#3fe0c5" opacity=".35" filter="url(#b18)"/>
+<circle cx="330" cy="440" r="205" fill="url(#pR)"/>
+<g clip-path="url(#cR)" opacity=".35" fill="none" stroke="#5a0710" stroke-width="16">
+ <path d="M120 360 Q330 330 540 380"/><path d="M120 450 Q330 420 540 470"/><path d="M130 540 Q330 520 530 560"/>
+</g>
+<circle cx="694" cy="440" r="205" fill="url(#pG)"/>
+<g clip-path="url(#cG)" opacity=".35" fill="none" stroke="#043a33" stroke-width="16">
+ <path d="M490 380 Q700 340 900 390"/><path d="M490 470 Q700 440 900 480"/><path d="M500 560 Q700 530 890 560"/>
+</g>
+<!-- anello del pianeta rosso, davanti -->
+<ellipse cx="330" cy="440" rx="290" ry="62" fill="none" stroke="#ffd36b" stroke-width="12" transform="rotate(-18 330 440)" opacity=".9" stroke-dasharray="560 480" stroke-dashoffset="-60"/>
+<!-- fulmini -->
+<path d="M520 120 L470 250 L530 260 L455 410" fill="none" stroke="#ff6a4a" stroke-width="9" stroke-linejoin="round" filter="url(#b6)"/>
+<path d="M520 120 L470 250 L530 260 L455 410" fill="none" stroke="#ffe1d6" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M560 760 L600 620 L540 610 L590 470" fill="none" stroke="#4fe3ff" stroke-width="9" stroke-linejoin="round" filter="url(#b6)"/>
+<path d="M560 760 L600 620 L540 610 L590 470" fill="none" stroke="#e6fdff" stroke-width="3.5" stroke-linejoin="round"/>
+<!-- scintilla -->
+<circle cx="512" cy="440" r="230" fill="url(#glow)"/>
+<path d="M512 250 L530 420 L700 440 L530 460 L512 630 L494 460 L324 440 L494 420 Z" fill="#fff"/>
+<path d="M512 330 L522 430 L620 440 L522 450 L512 550 L502 450 L404 440 L502 430 Z" fill="#fff8d6" transform="rotate(45 512 440)"/>
+<!-- nome -->
+<text x="512" y="858" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial" font-weight="900" font-size="118" letter-spacing="3" fill="#000" opacity=".7" filter="url(#b18)">ASTROSPIN</text>
+<text x="512" y="858" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial" font-weight="900" font-size="118" letter-spacing="3" fill="#fff" stroke="#1a1d4a" stroke-width="6" paint-order="stroke">ASTROSPIN</text>
+</svg>

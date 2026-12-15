@@ -7,7 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://mhurjgrusecpkpdvlfvt.supabase.co http://127.0.0.1:54321 http://localhost:54321; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: https://mhurjgrusecpkpdvlfvt.supabase.co wss://mhurjgrusecpkpdvlfvt.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321 http://localhost:54321 ws://localhost:54321; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="assets/icona-192.png" />
+<link rel="apple-touch-icon" href="assets/icona-180.png" />
+<meta name="apple-mobile-web-app-title" content="Astrospin" />
+<link rel="manifest" href="manifest.webmanifest" />
 <title>Astrospin Universe</title>
 <!-- Anteprima quando il link viene mandato su WhatsApp e simili -->
 <meta name="description" content="Costruisci le tue combo, sfida gli amici e partecipa ai tornei. Gratis, dal telefono." />
@@ -3283,7 +3286,7 @@
   var APP_VERSION = "3.7";
   (function(){
     var els = document.querySelectorAll(".app-version");
-    for (var i = 0; i < els.length; i++) els[i].textContent = "Versione " + APP_VERSION;
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
   })();
 
   var TYPES = {

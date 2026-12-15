@@ -168,3 +168,5 @@ aggiornano anche le sezioni toccate di `wiki.html` (Wiki) e `inizia.html` (guida
 Il messaggio di commit dice quali sezioni di Wiki e guida sono state aggiornate, così
 l'allineamento resta tracciabile da chiunque. Fonti di verità: questo file per sicurezza
 e pubblicazione, `GRAFICA.md` per grafica e UX.
+
+**Novità per i giocatori:** a ogni versione pubblicata aggiungere in cima al capitolo «Novità» di `wiki.html` (`#novita`) cosa cambia, in parole semplici. Il link «Novità» sta accanto al numero di versione in Home e nel Profilo.
