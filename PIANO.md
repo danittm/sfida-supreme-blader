@@ -65,11 +65,10 @@ Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in c
   di prova con un gruppo di tester, quindi va preparata in anticipo.
 - **iPhone** resta come ora (gioco aggiunto alla Home dal browser) finché non si superano alcune centinaia di giocatori attivi
   e non è chiaro il modello di business.
-- 2 febbraio: «Atlante dei mondi» e simboli delle Orbite.
+- 2 febbraio: «Atlante dei mondi», simboli delle Orbite e **«Incolla una sfida ricevuta»** (sì di Daniele del 15/12, da spiegare bene).
 - Da mettere nei mesi successivi (`IDEE.md`): **skin a pacchetto** su tutti i pezzi; **immagine del profilo caricata** (si vede
   subito, la Regia la toglie dopo); simboli e personaggi dei popoli Ardax, Petrax, Eonax; club e tornei per provincia;
-  classifiche per zona, albo d'oro, torneo della settimana, sfide tra club; risponditore; sigle interne dei pezzi;
-  «Incolla una sfida ricevuta» (proposta, in attesa di sì); contenuti a pagamento e modello di business.
+  classifiche per zona, albo d'oro, torneo della settimana, sfide tra club; risponditore; sigle interne dei pezzi; contenuti a pagamento e modello di business.
 
 ## Due versioni, un solo progetto (niente fork)
 

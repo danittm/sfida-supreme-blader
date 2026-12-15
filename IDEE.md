@@ -63,6 +63,13 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   ogni caricamento viene segnalato alla Regia. **Scelta di Daniele del 15/12:** l'immagine si vede **subito** e la Regia la toglie dopo, se serve (tornando a un'immagine pronta).
   Al caricamento l'avviso «niente foto di persone». Va aggiunta all'informativa (dove si salva, per quanto).
 
+- 15/12/2026 · **Lancio spiegato nel tour** · richiesta arrivata a Daniele dai giocatori. **Fatto nel cantiere, esce con la 4.0B**: il tour,
+  la guida e la Wiki dicono che il verde è la potenza tra il 78% e il 92% (lancio perfetto, migliore verso l'85%), prima è più debole, dopo sbanda.
+- 15/12/2026 · **«Incolla una sfida ricevuta»** · **Sì di Daniele del 15/12, «ma bisogna spiegarla per bene»**. Su iPhone il link di WhatsApp
+  si apre in Safari, dove non si è entrati; nella sezione Sfide un pulsante incolla il link copiato e apre la sfida nel gioco della Home.
+  Spiegazione: nel tour, nella guida, nella Wiki e nella pagina che si apre in Safari («Hai il gioco sulla Home? Copia il link e usa Incolla
+  una sfida ricevuta»). Aggiornamento del **2 febbraio**.
+
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
 
