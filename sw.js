@@ -5,6 +5,7 @@ self.addEventListener('push', function (event) {
   var options = {
     body: data.body || 'È il tuo turno!',
     tag: data.tag || 'turno',
+    icon: 'assets/icona-192.png',
     data: { url: data.url || 'https://danittm.github.io/sfida-supreme-blader/' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
