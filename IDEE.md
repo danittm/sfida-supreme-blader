@@ -59,9 +59,8 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
   (Lama, Orbita e Punta) insieme, non solo della Lama. Solo aspetto: valori e classifiche restano quelli dei pezzi veri.
   **Da valutare**: troppo grande per la 4.0B, candidata a un aggiornamento mensile. Si lega alla visione «motore + skin» (idea 1).
 - 15/12/2026 · **Immagine del profilo caricata dal giocatore** · idea di Daniele: oltre alle 9 immagini pronte, caricarne una propria;
-  ogni caricamento viene segnalato alla Regia. **Da decidere** prima di costruirla: i giocatori possono essere bambini, quindi
-  serve stabilire se l'immagine si vede **subito** (e la Regia la toglie dopo) o **solo dopo l'approvazione** della Regia.
-  Proposta: solo dopo l'approvazione, con l'avviso «niente foto di persone». Va aggiunta all'informativa (dove si salva, per quanto).
+  ogni caricamento viene segnalato alla Regia. **Scelta di Daniele del 15/12:** l'immagine si vede **subito** e la Regia la toglie dopo, se serve (tornando a un'immagine pronta).
+  Al caricamento l'avviso «niente foto di persone». Va aggiunta all'informativa (dove si salva, per quanto).
 
 Da valutare insieme a queste: condivisione su WhatsApp anche di club e sfide (idea 2) e la parte di gennaio sui
 premi (sblocchi veri, Punti del mese, azzeramento XP), descritta in `AGENTS.md`.
