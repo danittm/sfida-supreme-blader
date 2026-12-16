@@ -255,9 +255,12 @@ Come si legherebbe a quello che c'è:
 - il conto dei giorni va fatto sull'ora italiana, come il resto degli XP;
 - le partite con i bot contano (vedi punto 8, massimo 3 al giorno).
 
-Da decidere: un giorno saltato azzera la serie o c'è un «giorno di grazia» a settimana? Dove si vede
-(contatore «🔥 3 giorni di fila» in Home, avviso la sera se oggi non hai ancora giocato)?
-Si lega ai titoli del punto 9 (es. i giorni di fila aiutano a tenere il titolo)?
+**Deciso da Daniele (16/12):**
+- **Giorno di grazia**: un giorno saltato a settimana non azzera la serie (il giorno saltato non conta come giorno di fila,
+  ma la serie continua); due giorni saltati, o due nella stessa settimana, la fanno ripartire.
+- **Contatore in Home**, vicino alla barra del Livello: «🔥 3 giorni di fila · domani +2 XP».
+
+Ancora da decidere: avviso la sera se oggi non hai ancora giocato? Legame con i titoli del punto 9?
 
 ## Decisioni aperte collegate
 
