@@ -58,8 +58,9 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   Sfide: Online · Computer · Stesso telefono. Tornei: Aperti · I miei · Inviti. Club: I miei club · Inviti.
 - **«Tocca a te»** è la prima scheda in Home e c'è solo se ci sono partite da riprendere.
 - **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la
-  possibilità di creare cose nuove. Duelli: Sfide ricevute → I miei duelli → «Sfida un
-  giocatore» → Sfide inviate. Tornei e Club: «Inviti» porta il numero accanto e si
+  possibilità di creare cose nuove. Duelli: Sfide ricevute (solo se ci sono) → due schede
+  chiuse «Duelli in corso» (con il numero) e «Duelli finiti» → «Sfida un giocatore», bordata per darle risalto →
+  Sfide inviate (dal 16/12, richiesta di Daniele). Tornei e Club: «Inviti» porta il numero accanto e si
   apre da sola quando si arriva da una notifica.
 - **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;
   turno in un duello → quel duello; turno in un torneo → quella partita; invito a un

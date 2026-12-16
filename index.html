@@ -680,6 +680,13 @@
   .duel-sel{ background:var(--input); border:1px solid var(--line); border-radius:12px; color:var(--ink); font-family:inherit; font-weight:700; font-size:15px; padding:0 8px; min-height:48px; outline:none; width:100%; }
   .duel-actions{ display:flex; gap:8px; margin-top:10px; }
   .duel-actions .btn{ margin-top:0; flex:1; }
+  .duel-folds{ margin:14px 0 4px; }
+  .duel-folds .mode-head{ padding:14px 18px; }
+  .duel-folds .mname{ font-size:19px; }
+  .duel-folds .mode-body{ padding:0 14px 18px; }
+  .duel-folds .badge-count{ flex:0 0 auto; }
+  .duel-folds .mode-card[style*="none"] + .mode-card{ margin-top:0; }
+  .setup-card.duel-new{ box-shadow:0 0 0 2px var(--accent), var(--shadow); }
   .duel-open{ cursor:pointer; width:100%; text-align:left; color:var(--ink); font-family:inherit; border:0; }
 
   /* ---------- Combo e ordine ---------- */
@@ -2810,14 +2817,39 @@
       <button class="subtab" type="button" data-seg="qm-card-local">Stesso telefono</button>
     </div>
     <div class="format-info username-banner" id="duel-my-username" style="display:none"></div>
-    <!-- Prima ciò che aspetta te (sfide ricevute, duelli in corso), poi la
-         possibilità di lanciare una sfida nuova (GRAFICA.md, «Richieste»). -->
-    <div class="field-label">Sfide ricevute</div>
-    <div id="duel-received"></div>
-    <div class="field-label">I miei duelli</div>
-    <div id="duel-mine"></div>
+    <!-- Prima ciò che aspetta te, ma compatto: le sfide ricevute compaiono
+         solo se ci sono; duelli in corso e finiti stanno in due schede chiuse
+         con il numero accanto. Subito sotto, in evidenza, la sfida nuova
+         (GRAFICA.md, «Sfide»). -->
+    <div id="duel-received-box" style="display:none">
+      <div class="field-label">Sfide ricevute</div>
+      <div id="duel-received"></div>
+    </div>
+    <div class="mode-grid duel-folds" id="duel-folds" style="display:none">
+      <div class="mode-card" id="duel-fold-live">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Duelli in corso</span>
+            <span class="mess">Tocca per vederli e riprenderli</span>
+          </span>
+          <span class="badge-count" id="duel-count-live">0</span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body"><div id="duel-mine"></div></div>
+      </div>
+      <div class="mode-card" id="duel-fold-done">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Duelli finiti</span>
+            <span class="mess" id="duel-done-sum">Risultati delle partite passate</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body"><div id="duel-done"></div></div>
+      </div>
+    </div>
     <div class="msg" id="duel-msg" role="status"></div>
-    <div class="setup-card">
+    <div class="setup-card duel-new">
       <div class="p-tag" style="color:var(--gold)">Sfida un giocatore</div>
       <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
       <input class="name-input" id="duel-opp-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca l'avversario" autocomplete="off" autocapitalize="none" />
@@ -11425,7 +11457,7 @@
     rec.innerHTML = "";
     var received = duelList.filter(function(d){ return d.status === "pending" && d.opponent_id === me; });
     $("bar-count-sfide").textContent = received.length; syncHomeBar();
-    if (!received.length) rec.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessuna sfida in arrivo. Quando un amico ti sfida con il tuo @nome, la trovi qui.</p>";
+    $("duel-received-box").style.display = received.length ? "block" : "none";
     received.forEach(function(d){
       var card = document.createElement("div");
       card.className = "setup-card";
@@ -11487,7 +11519,7 @@
       card.innerHTML =
         "<div style=\"font-weight:800;font-size:25px;line-height:1;text-transform:uppercase\">" + avatarChipHtml(d.opponent_id, d.opponent_name) + " " + esc(d.opponent_name) + "</div>" +
         "<div style=\"font-size:13.5px;color:var(--muted);font-weight:700;margin-top:4px\">@" + esc(d.opponent_username) + " · le tue combo: " + esc(deckLabelShort(d.deck_a)) + "</div>" +
-        "<p class=\"hint\" style=\"text-align:left;margin-top:8px\">In attesa che accetti: appena dice di sì, il duello parte e lo trovi in «I miei duelli».</p>";
+        "<p class=\"hint\" style=\"text-align:left;margin-top:8px\">In attesa che accetti: appena dice di sì, il duello parte e lo trovi in «Duelli in corso».</p>";
       var acts = document.createElement("div");
       acts.className = "duel-actions";
       var can = document.createElement("button");
@@ -11503,13 +11535,19 @@
     });
 
     /* --- I miei duelli --- */
-    var mine = $("duel-mine");
-    mine.innerHTML = "";
+    // Due schede chiuse: in corso (con il numero) e finiti
+    var mine = $("duel-mine"), done = $("duel-done");
+    mine.innerHTML = ""; done.innerHTML = "";
     var mineList = duelList.filter(function(d){
       return (d.status === "in_corso" || d.status === "finito") &&
         (d.challenger_id === me || d.opponent_id === me);
     });
-    if (!mineList.length) mine.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non hai ancora duelli: quando una sfida viene accettata, la partita compare qui.</p>";
+    var nLive = mineList.filter(function(d){ return d.status === "in_corso"; }).length, nDone = mineList.length - nLive;
+    $("duel-count-live").textContent = nLive;
+    $("duel-fold-live").style.display = nLive ? "" : "none";
+    $("duel-fold-done").style.display = nDone ? "" : "none";
+    $("duel-done-sum").textContent = nDone === 1 ? "1 partita giocata" : nDone + " partite giocate";
+    $("duel-folds").style.display = mineList.length ? "" : "none";
     mineList.forEach(function(d){
       var opp = duelOppOf(d);
       var iAmA = d.challenger_id === me;
@@ -11525,7 +11563,7 @@
         "<div class=\"psub\">@" + esc(opp.username) + " · " + esc(statusTxt) + "</div></div>" +
         "<div class=\"pstat\">" + myScore + " – " + opScore + "</div>";
       row.addEventListener("click", function(){ openDuel(d.id); });
-      mine.appendChild(row);
+      (d.status === "in_corso" ? mine : done).appendChild(row);
     });
   }
 

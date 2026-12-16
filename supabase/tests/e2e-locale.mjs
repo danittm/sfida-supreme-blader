@@ -148,7 +148,8 @@ try {
   }
   async function giocaDalSito(page) {
     await page.evaluate(() => document.getElementById("tab-sfide").click());
-    await page.waitForSelector("#duel-mine .duel-open", { timeout: 15000 });
+    await page.waitForSelector("#duel-mine .duel-open", { state: "attached", timeout: 15000 });
+    await page.click("#duel-fold-live .mode-head");
     await page.click("#duel-mine .duel-open");
     await page.waitForSelector("#screen-online-duel .order-btn", { timeout: 15000 });
     for (let i = 0; i < 3; i++) await page.locator("#screen-online-duel .order-btn:not(.picked)").first().click();

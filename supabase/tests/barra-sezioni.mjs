@@ -64,7 +64,10 @@ try {
   await tab(p, "sfide"); await seg(p, "screen-online-duels", "qm-card-cpu"); await p.click("#btn-qm-cpu"); await p.click("#btn-cpu-start"); await sleep(500);
   ok("partita: combo senza barra", (await schermo(p)) === "screen-deck" && !(await barra(p)));
   await p.locator("#screen-deck button", { hasText: "Scegli l'ordine" }).first().click(); await sleep(400); ok("partita: ordine senza barra", (await schermo(p)) === "screen-order" && !(await barra(p)));
-  await p.goto(URL_); await sleep(2500); await tab(p, "sfide"); await p.locator("#duel-mine .duel-open").first().click(); await sleep(900);
+  await p.goto(URL_); await sleep(2500); await tab(p, "sfide"); await foto(p, "b-sfide-chiuse");
+  ok("duelli: liste chiuse, sfida nuova in vista", !(await p.locator("#duel-folds .mode-card.open").count()) && await p.locator("#duel-opp-username").isVisible() && !(await p.locator("#duel-mine .duel-open").first().isVisible().catch(() => false)));
+  ok("duelli in corso: numero accanto", (await p.textContent("#duel-count-live")) === String(await p.locator("#duel-mine .duel-open").count()));
+  await p.locator("#duel-folds .mode-card:has(.duel-open) .mode-head").first().click(); await p.locator("#duel-folds .duel-open:visible").first().click(); await sleep(900);
   ok("duello online: senza barra", (await schermo(p)) === "screen-online-duel" && !(await barra(p)));
   await p.goto(URL_); await sleep(2500); await p.emulateMedia({ colorScheme: "dark" }); await foto(p, "b-scuro"); await p.emulateMedia({ colorScheme: "light" });
   await p.setViewportSize({ width: 320, height: 568 }); await tab(p, "sfide"); ok("telefono piccolo: Sfide dentro lo schermo", await largo(p)); await foto(p, "b-piccolo"); await tab(p, "tornei"); ok("telefono piccolo: Tornei dentro lo schermo", await largo(p));
