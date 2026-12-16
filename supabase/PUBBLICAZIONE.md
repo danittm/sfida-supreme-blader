@@ -98,6 +98,7 @@ precedente.
 | 16/12/2026 | Bot che si sfidano tra loro (storico): funzione `gioca` | `bot.mjs` 19/0, `gioca.mjs` 30/0 |
 | 16/12/2026 | Limiti dei bot: 3 partite al giorno per giocatore, una alla volta con lo stesso bot, tra bot una aperta e al massimo 4 al giorno. Funzione `gioca` | `bot.mjs` 23/0 |
 | 16/12/2026 | 🤖 sui bot visibile solo agli amministratori: migrazione `20261223000003_bot_regia`, sito | `bot-segno.mjs` 5/0, barra-sezioni 40/0, e2e 47/0 |
+| 16/12/2026 | Mittente delle email di accesso: Daniele passa da un indirizzo Gmail a **game@astrospin.it** (Astrospin Universe) via Brevo SMTP, dominio astrospin.it autenticato su Brevo (DKIM, DMARC); risposte inoltrate da Register.it. Pannello Supabase, nessun file | prova di accesso di Daniele: email arrivata da game@astrospin.it |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
