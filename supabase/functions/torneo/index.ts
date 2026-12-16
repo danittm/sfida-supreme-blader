@@ -22,9 +22,10 @@ Deno.serve(async (req) => {
       if (!data?.segreto || dato !== data.segreto) return risposta({ error: "non autorizzato" }, 403);
       // Stesso giro anche per gli avversari automatici (funzione "gioca")
       const bot = fetch(Deno.env.get("SUPABASE_URL") + "/functions/v1/gioca", {
-        method: "POST", body: JSON.stringify({ azione: "sveglia" }),
+        method: "POST", body: JSON.stringify({ azione: "sveglia", subito: body.solo_bot === true }),
         headers: { "Content-Type": "application/json", "x-sveglia": dato, Authorization: "Bearer " + Deno.env.get("SUPABASE_ANON_KEY") },
       }).then((r) => r.json()).catch((e) => ({ errore: String(e) }));
+      if (body.solo_bot === true) return risposta({ bot: await bot }); // sfida appena mandata a un bot
       const [tornei, avversari] = await Promise.all([giroTutti(admin), bot]);
       return risposta({ ...tornei, bot: avversari });
     }

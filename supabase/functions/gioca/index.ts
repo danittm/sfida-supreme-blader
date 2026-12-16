@@ -324,15 +324,17 @@ async function botGioca(id: string, risolvere: boolean) {
 }
 async function botProva(id: string, risolvere = true) { try { await botGioca(id, risolvere); } catch (e) { console.error("bot", id, e); } }
 
-async function botSveglia(forza = false) {
+async function botSveglia(forza = false, subito = false) {
   const leghe = await botLeghe(), ids = [...leghe.keys()];
   if (!ids.length) return { bot: 0 };
   const { data: profili } = await admin.from("profiles").select("id, display_name, username").in("id", ids);
   const nome = new Map((profili ?? []).map((p: any) => [p.id, p]));
   let accettate = 0, mandate = 0;
-  // 1. Sfide ricevute dai bot: accettate dopo almeno 2 minuti
-  const { data: ricevute } = await admin.from("duels").select("*").eq("status", "pending").in("opponent_id", ids)
-    .lt("created_at", new Date(Date.now() - 2 * 60000).toISOString());
+  // 1. Sfide ricevute dai bot: subito se la chiamata nasce dalla sfida stessa,
+  //    altrimenti (giro dei 5 minuti) quelle arrivate da almeno 2 minuti
+  let q = admin.from("duels").select("*").eq("status", "pending").in("opponent_id", ids);
+  if (!subito) q = q.lt("created_at", new Date(Date.now() - 2 * 60000).toISOString());
+  const { data: ricevute } = await q;
   for (const d of ricevute ?? []) {
     const deck = botDeck(leghe.get(d.opponent_id)!);
     const { data } = await admin.from("duels").update({ deck_b: deck, opponent_bey: beyStats(deck.combos[0]).dom, status: "in_corso" })
@@ -349,7 +351,7 @@ async function botSveglia(forza = false) {
   for (const d of inCorso ?? []) await botProva(d.id);
   // 3. Sfide nuove: tra le 9 e le 21, una ogni 2 giorni al massimo per chi ha giocato negli ultimi 7 giorni
   const ora = Number(new Intl.DateTimeFormat("it-IT", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Rome" }).format(new Date()));
-  if (forza || (ora >= 9 && ora < 21)) {
+  if (!subito && (forza || (ora >= 9 && ora < 21))) {
     const sette = new Date(Date.now() - 7 * 86400000).toISOString(), due = new Date(Date.now() - 2 * 86400000).toISOString();
     const [dd, mm, nuovi] = await Promise.all([
       admin.from("duels").select("challenger_id, opponent_id").gte("updated_at", sette),
@@ -403,7 +405,7 @@ Deno.serve(async (req) => {
     if (body.azione === "sveglia") {
       const { data } = await admin.from("sveglia").select("segreto").eq("id", 1).maybeSingle();
       if (!data?.segreto || (req.headers.get("x-sveglia") ?? "") !== data.segreto) return risposta({ error: "non autorizzato" }, 403);
-      return risposta(await botSveglia(body.forza === true)); // forza: solo per le prove, salta orario e sorteggio
+      return risposta(await botSveglia(body.forza === true, body.subito === true)); // forza: solo per le prove, salta orario e sorteggio
     }
     const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
     const { data: auth } = await admin.auth.getUser(jwt);

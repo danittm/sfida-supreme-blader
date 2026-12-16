@@ -84,6 +84,13 @@ try {
   ok("il duello contro il bot arriva alla fine", riga.status === "finito", riga.status + " " + riga.score_a + "-" + riga.score_b);
   ok("ogni lancio ha il risultato subito (il bot non fa aspettare)", battaglie > 0 && conRisultato === battaglie, conRisultato + "/" + battaglie);
   ok("il bot non prende premi", !(await rest("premi_presi?profile_id=eq." + LEO)).data.length);
+  // Sfida appena mandata: con «subito» (chiamata dal database alla nuova sfida) il bot accetta senza aspettare
+  const ins2 = await rest("duels", { method: "POST", body: JSON.stringify({ challenger_id: H, opponent_id: "b0700000-0000-4000-8000-000000000002", challenger_name: "BH", opponent_name: "Giuly",
+    challenger_username: "bh" + run, opponent_username: "giuly_star", deck_a: DECK, target: 4 }) }, TH);
+  const tr = await fetch(API + "/functions/v1/torneo", { method: "POST", headers: { "Content-Type": "application/json", "x-sveglia": SEG }, body: JSON.stringify({ azione: "sveglia", solo_bot: true }) });
+  const trd = await tr.json().catch(() => null);
+  ok("sfida a un bot: accettata subito (via torneo, solo bot)", tr.status === 200 && (await rest("duels?id=eq." + ins2.data[0].id)).data[0].status === "in_corso", JSON.stringify(trd));
+  ok("il giro «solo bot» non tocca i tornei", trd && !("tornei" in trd));
   // Sfida mandata da un bot (forza: salta orario e sorteggio)
   const s2 = await sveglia(SEG, { forza: true });
   ok("chi ha appena giocato con un bot non riceve subito un'altra sfida", !(await rest("duels?opponent_id=eq." + H + "&status=eq.pending")).data.length);
