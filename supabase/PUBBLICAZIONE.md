@@ -50,7 +50,7 @@ supabase db push --remote
 Poi verificare sul sito: profilo (età e comune), duello, club, torneo, notifiche.
 Dopo questo passo il sito vecchio non va più rimesso online e l'annullamento della parte A non vale più.
 
-## In attesa: versione 4.0B (22/12/2026, solo dopo il sì di Daniele)
+## Versione 4.0B: uscita il 16/12/2026, manca solo la `…04` (con il sì di Daniele)
 
 Ordine: backup → migrazioni `20261222000000_nomi`, `20261222000001_premi_veri`, `20261222000002_attivita_avvisi_classifiche`, `20261222000003_fascia_provincia` (**non** la `…04`) → controllare che il server legga i dati protetti (`select has_table_privilege('service_role','public.profiles_private','select')` deve dare `true`, permesso aggiunto nella `…03`) → controllare che `stagione.da` sia il
 5 gennaio 2027 (nel cantiere è diversa) → funzioni `gioca` e `regia` → sito → **per ultima** `20261222000004_via_eta_comune`, che cancella età esatta e comune
@@ -82,6 +82,7 @@ definitiva, collegarla con un semplice link da iscrizione, Profilo, Wiki e guida
 | 14/12/2026 | Barra delle sezioni in basso e Home più corta (versione 3.6): solo sito, più un avviso a tutti nella campanella | prove locali passate; database e funzioni invariati |
 | 14/12/2026 | Correzione urgente (versione 3.6.1), eccezione «dati persi» al blocco: le combo salvate venivano rimesse a quelle vecchie e, cambiando Lega, sovrascritte sul server. Solo sito, con l'ok di Daniele | `salva-combo.mjs` e prove locali passate; database e funzioni invariati |
 | 15/12/2026 | Correzioni (versione 3.7): chi si iscrive con un nome da giocatore già usato entra con un numero accanto, invece di restare fuori; inviti ai tornei mai contati due volte. Solo sito, pubblicato all'1:00 su richiesta di Daniele | prove locali passate; database e funzioni invariati |
+| 16/12/2026 | Versione 4.0B, Astrospin Universe: backup `~/SupremeBlader-backup/2026-12-16_pre-4.0B_*`, migrazioni `20261222000000`…`03` (non la `…04`), funzioni `gioca`, `notify-turn`, `regia` (`--no-verify-jwt`), sito `a11ba10` | prove locali passate (unico fallimento: nome «Pulsar» già usato da un premio di prova nel database locale, non un errore); online `has_table_privilege` service_role su `profiles_private` = true, `stagione.da` = 5/1/2027 00:00, 0 permessi ad `anon`, profili e premi invariati; funzioni senza login → 401; pagine online senza errori JavaScript, manifest e icone 200 |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una

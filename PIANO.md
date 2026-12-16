@@ -15,14 +15,14 @@ in quale versione finisce. Non si realizza subito.
 | Quando | Cosa |
 |---|---|
 | 15 dicembre | Daniele approva tutta la 4.0B e il nome **Astrospin Universe**; compra **astrospin.it** (casella privacy@astrospin.it) |
-| 16 dicembre, 00:15 | Esce la 4.0B (anticipata dal 22, su richiesta di Daniele) |
+| 16 dicembre | **Uscita la 4.0B** (anticipata dal 22, su richiesta di Daniele): migrazioni 00–03, funzioni gioca, notify-turn, regia, sito |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
 
 ## Dentro la 4.0B
 
-Costruito tutto nel cantiere il 14/12. **Approvata tutta da Daniele il 15/12**, esce il 16/12 alle 00:15 (con il nome Astrospin Universe e l'informativa).
+Costruito tutto nel cantiere il 14/12. **Approvata tutta da Daniele il 15/12**, **uscita il 16/12** (con il nome Astrospin Universe e l'informativa). Resta da fare la migrazione `…04`.
 
 1. Sblocchi veri dei premi, salvati per sempre, con i Punti del mese.
 2. Premi nelle partite online (controllo in `gioca`, eccezione per gli amministratori) e nell'editor delle combo.
@@ -42,7 +42,7 @@ Costruito tutto nel cantiere il 14/12. **Approvata tutta da Daniele il 15/12**, 
 Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in ciascuna si decide nel mese prima.
 
 **Adesso – 4 gennaio**
-- 16/12: esce la 4.0B. Poi, dopo qualche giorno senza problemi: migrazione `…04` che cancella età esatta e comune.
+- 16/12: uscita la 4.0B. Poi, dopo qualche giorno senza problemi: migrazione `…04` che cancella età esatta e comune.
 - Daniele cambia il nome del gioco nelle email di accesso (pannello Supabase, modelli e mittente).
 - Controllo dei marchi «Astrospin» nei registri europeo e italiano (EUIPO, UIBM), meglio con un esperto.
 - Informativa fatta rileggere a un esperto.
