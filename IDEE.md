@@ -220,8 +220,20 @@ Proposte sui vantaggi, da scegliere:
   accesso a tornei «solo Veterani», nome nel club evidenziato.
 - **Da evitare**: bonus sulle statistiche o sui lanci (romperebbero l'equilibrio delle Leghe).
 
-Domande aperte: i titoli seguono gli XP di carriera (non si perdono mai) o anche la Lega
-(es. «Veterano Ardax»)? Il passaggio di fascia ha una scena dedicata e una notifica?
+**16/12, orientamento di Daniele:**
+- **Non legato alla Lega**: cambiare Lega dovrebbe azzerare il titolo, troppo complicato.
+- **Legato a XP e Vittorie in una finestra di tempo**: il titolo non è definitivo, se non si gioca si scende.
+  È una dinamica seria: va spiegata bene (Wiki, guida, scheda Premi) prima di attivarla.
+
+Proposta da discutere:
+- Gli **XP** decidono il titolo **massimo raggiungibile** (la tabella sopra).
+- Le **vittorie online degli ultimi 30 giorni** decidono se lo si **tiene**: per esempio servono
+  3 vittorie per Iniziato, 5 per Custode, 8 per Veterano, 12 per Pacificatore, 15 per Leggenda.
+- Chi non le raggiunge **scende di una fascia per volta**, mai sotto Iniziato una volta raggiunto,
+  e risale subito quando torna a vincere. Avviso qualche giorno prima di scendere.
+- Accanto al titolo, nel Profilo: «Ti servono ancora 2 vittorie entro il 20 per restare Veterano».
+
+Domande aperte: le vittorie contro i bot contano? Il passaggio di titolo ha una scena e una notifica?
 Dal 5/1 gli XP ripartono da zero: i titoli partono con la stagione vera.
 
 ## Decisioni aperte collegate
