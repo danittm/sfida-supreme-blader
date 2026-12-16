@@ -46,7 +46,7 @@ Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in c
 
 **Adesso – 4 gennaio**
 - 16/12: uscita la 4.0B. Poi, dopo qualche giorno senza problemi: migrazione `…04` che cancella età esatta e comune.
-- Daniele cambia il nome del gioco nelle email di accesso (pannello Supabase, modelli e mittente). Mittente fatto il 16/12: game@astrospin.it via Brevo; restano i modelli.
+- ✅ 16/12: email di accesso con il nome Astrospin Universe (mittente game@astrospin.it via Brevo, modelli tradotti nel pannello Supabase). Resta: Daniele elimina su Brevo il vecchio mittente Gmail «Supreme Blader».
 - Controllo dei marchi «Astrospin» nei registri europeo e italiano (EUIPO, UIBM), meglio con un esperto.
 - Informativa fatta rileggere a un esperto.
 - Torneo di Natale (25/12–4/1): solo correzioni.
