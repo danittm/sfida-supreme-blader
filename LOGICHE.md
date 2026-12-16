@@ -1,0 +1,124 @@
+# Logiche del gioco (documento interno)
+
+Tutte le regole, i numeri e le «sfide» di Astrospin Universe in un posto solo, per tenerle coerenti.
+Per i giocatori le stesse regole sono spiegate in `wiki.html` e `inizia.html`; le idee non ancora fatte stanno in `IDEE.md`.
+
+**Regola di lavoro:** chi cambia una logica aggiorna nello stesso lavoro questo file, la Wiki, la guida veloce
+e le prove. Se due posti dicono cose diverse, vale il codice e si corregge il resto.
+Ultimo aggiornamento: 16/12/2026 (versione 4.0B.2).
+
+## 1. Principi
+
+- I giocatori possono essere bambini: niente vantaggi comprati, niente bonus di forza legati all'anzianità.
+  I pezzi speciali sono **diversi, non più forti**.
+- Una partita vale circa **60% combo e 40% lancio**, più una quota di fortuna nascosta.
+- Contano per XP, Punti e classifiche **solo le partite online** (duelli e tornei), non computer o stesso telefono.
+- Tutti i giorni si contano sull'**ora italiana**.
+
+## 2. La partita
+
+| Cosa | Regola |
+|---|---|
+| Deck | 3 combo = Lama + Orbita + Punta; nessun pezzo ripetuto tra le 3. Skin = stessa Lama |
+| Tipi | Attacco batte Stamina, Stamina batte Difesa, Difesa batte Attacco |
+| Lega (Ardax Attacco, Petrax Difesa, Eonax Stamina) | a fine calcolo: +4% stesso tipo, +2% tipo che la Lega batte, −3% tipo che batte la Lega |
+| Ordine | segreto, 3 combo a giro; **Reshuffle** ogni 3 battle se nessuno ha vinto |
+| Lancio | zona verde 78–92%, ottimo verso 85%, oltre 94% sbanda |
+| Tattica | dritto/rovescio × sinistra/piatto/destra: effetto massimo ±5% |
+| Colpi finali | Ultimo giro 1, Fuori orbita 2, Esplosione 2, Big Bang 3 (solo Lame d'Attacco, lancio dritto) |
+| Fine partita | primo a **4 punti**; finali dei tornei a **7** |
+
+Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide il risultato delle partite online.
+
+## 3. XP e Livello
+
+| Voce | Punti |
+|---|---|
+| Partita giocata | +1 (solo le prime **10 del giorno**) |
+| Vittoria | +10 |
+| Scarto (vittoria netta) | a 4 punti: (4 − punti avversario) × 3 → massimo +12 col 4-0; a 7 punti: (7 − punti avversario) × 2 |
+| Vittoria a tavolino | conta in classifica, **0 XP** |
+
+- Livello: soglia del Livello L = `50 × (L − 1)^1,6` XP (L2 50, L3 152, L4 290, L5 459, L10 1.680, L20 5.570). Massimo 200.
+- La Regia può correggere gli XP di un giocatore (`xp_correzioni`).
+- Barra del Livello: tratto verde = mesi passati, tratto ambra = mese in corso.
+- Codice: `xpDettaglio`, `xpThreshold`, `xpBlockHtml` in `index.html`.
+
+## 4. Punti del mese e Premi
+
+- **Punti del mese** = gli stessi punti degli XP, ma solo partite del mese in corso; ripartono da zero ogni mese.
+- Un premio si sblocca quando, in un mese qualsiasi dalla sua uscita, i Punti del mese arrivano al suo traguardo.
+  Quello che si sblocca resta per sempre.
+- Stati di un premio: `bozza` (invisibile), `anteprima` (si prova contro il computer), poi sbloccabile.
+- **Stagione vera dal 5/1/2027** (`stagione.da`): da quel giorno XP e Punti ripartono da zero per tutti e gli sblocchi sono veri.
+  Fino ad allora i testi dicono «Ne mancherebbero…».
+- Regalo: chi ha giocato online prima del lancio riceve la skin **Cometa Pioniere**.
+- Il server decide gli sblocchi (`assegnaPremi` in `gioca`); i bot non ricevono premi.
+
+## 5. Duelli online
+
+- Sfida per @nome, nome o dalla lista dei Custodi; l'altro accetta o rifiuta.
+- A turni, con notifica «È il tuo turno!»; rivincita con un tocco.
+- Link WhatsApp: vale per **una persona** e dura **7 giorni**.
+
+## 6. Tornei online
+
+- Da **4 a 32** giocatori; parte con almeno 4 iscritti, da solo al completo o alla data scelta.
+- Accesso: invito o codice, aperto a tutti, oppure solo membri del club.
+- Formato **svizzero**; finali a 7 punti.
+- Tempo per turno 1, 2, 3 giorni o senza limite: chi non gioca perde a tavolino (passa chi è avanti nei punti,
+  poi chi aveva già mosso, poi chi è meglio in classifica).
+- Il giro automatico (pg_cron ogni 5 minuti → `torneo`) fa partire i tornei e chiude i turni scaduti.
+
+## 7. Club
+
+- Limiti: proprietario di al massimo **2 club locali e 2 mondiali**; membro di al massimo **5 club di altri**.
+- Si entra su **invito** del proprietario o con **richiesta** da Club › Scopri, accettata dal proprietario.
+  Accettando una richiesta si chiudono anche gli inviti in sospeso.
+- Classifica del club: vittorie nei duelli online tra membri.
+
+## 8. Avversari automatici (bot)
+
+Cinque profili che giocano come Custodi veri (Leo, Giuly, Tommy, Sofi, Marco): **non dichiarati**, contano come
+giocatori normali (XP, classifiche, titoli). Tabella `bot`, spegnimento con `update public.bot set attivo=false`.
+
+| Cosa | Regola |
+|---|---|
+| Accettano una sfida | **subito** (il database li sveglia alla nuova sfida); riserva: giro dei 5 minuti |
+| Limite per giocatore | **3 partite al giorno** con i bot (tutti insieme), **una alla volta** con lo stesso bot; le altre aspettano, dopo 12 ore rifiutano |
+| Sfidano i giocatori | tra le 9 e le 21, chi ha giocato negli ultimi 7 giorni, **al massimo una volta ogni 2 giorni**; mai gli amministratori |
+| Tra loro | tra le 8 e le 23, in media una ogni 3 ore, **una aperta alla volta, al massimo 4 al giorno**, una battle ogni 5 minuti, nessuna notifica |
+| Combo | 3 nuove a caso a ogni sfida, senza pezzi ripetuti |
+| Lancio | intorno all'85% (± 9), tattica a caso |
+
+Codice: `botSveglia` e `botGioca` in `supabase/functions/gioca/index.ts`. Prova: `supabase/tests/bot.mjs`.
+Attenzione: finché il repository è pubblico chi legge il codice può scoprirli (repository privato previsto per il lancio).
+
+## 9. In arrivo (decise, non ancora fatte)
+
+**Bonus di costanza** (`IDEE.md` punto 10, dopo il lancio):
+- ogni giorno con almeno una partita online **+1 XP**; al 4° giorno di fila **+2**; al 7° **+5**; poi la serie riparte;
+- **giorno di grazia**: un giorno saltato a settimana non azzera la serie;
+- **contatore in Home** («🔥 3 giorni di fila · domani +2 XP») e **avviso la sera** verso le 19 a chi non ha ancora giocato;
+- **non** legato ai titoli. Vale anche per i Punti del mese.
+
+**Titoli del Custode** (`IDEE.md` punto 9, da definire):
+- legati a **XP** (titolo massimo) e **vittorie degli ultimi 30 giorni** (per tenerlo); **non** alla Lega;
+- se non si gioca si scende di una fascia per volta; vantaggi preferibilmente solo di aspetto;
+- va spiegato bene prima di attivarlo.
+
+**Assistenza nel gioco** (`IDEE.md` punto 7, per il lancio): modulo nel gioco, le richieste arrivano in Regia.
+
+## 10. Numeri da tenere d'occhio insieme
+
+Le «sfide» si sommano: quando se ne aggiunge una, controllare che resti in equilibrio con le altre.
+
+| Fonte | Quanto vale |
+|---|---|
+| Una vittoria netta 4-0 | 1 + 10 + 12 = **23** |
+| Una sconfitta | **1** |
+| Una settimana di fila (in arrivo) | 7 + 2 + 5 = **14** |
+| Un giorno pieno di sole partite | al massimo **10** dal «gioca» |
+| Partite con i bot | al massimo **3 al giorno** |
+
+Media di oggi (beta): circa **8 punti a partita**.
