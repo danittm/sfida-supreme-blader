@@ -197,6 +197,33 @@ tra le 9 e le 21 sfidano chi ha giocato negli ultimi 7 giorni, al massimo una sf
 gestisce il gioco). Elenco nella tabella `bot`, che vedono solo il server e la Regia. Claude ha consigliato di
 dichiararli; Daniele ha deciso di no. Nota: finché il repository è pubblico, chi legge il codice può scoprirli.
 
+## 9. Titoli del Custode per fasce di Livello (idea del 16/12/2026, da valutare dopo il lancio)
+
+Idea di Daniele: ogni fascia di Livello dà al Custode un **titolo** (tipo Novizio, Iniziato, Veterano,
+Pacificatore…), legato agli XP. Resta da capire quali **vantaggi o peculiarità** dà.
+
+Bozza di partenza (da discutere). Il Livello segue `50 × (L−1)^1,6` XP; oggi una partita online vale in media ~8 punti:
+
+| Titolo (provvisorio) | Livelli | XP circa | Partite circa |
+|---|---|---|---|
+| Novizio | 1–4 | 0–449 | fino a ~55 |
+| Iniziato | 5–9 | 459–1.679 | ~55–210 |
+| Custode | 10–14 | 1.680–3.419 | ~210–430 |
+| Veterano | 15–24 | 3.420–9.000 | ~430–1.100 |
+| Pacificatore | 25–39 | 9.000–17.500 | ~1.100–2.200 |
+| Leggenda | 40+ | oltre 17.500 | oltre 2.200 |
+
+Proposte sui vantaggi, da scegliere:
+- **Solo di aspetto** (consigliato, i giocatori possono essere bambini e la partita deve restare alla pari):
+  titolo sotto il nome, cornice dell'immagine del colore della fascia, distintivo nelle classifiche e nelle sfide.
+- **Peculiarità di gioco leggere, non di forza**: più club o tornei creabili, più combo salvate,
+  accesso a tornei «solo Veterani», nome nel club evidenziato.
+- **Da evitare**: bonus sulle statistiche o sui lanci (romperebbero l'equilibrio delle Leghe).
+
+Domande aperte: i titoli seguono gli XP di carriera (non si perdono mai) o anche la Lega
+(es. «Veterano Ardax»)? Il passaggio di fascia ha una scena dedicata e una notifica?
+Dal 5/1 gli XP ripartono da zero: i titoli partono con la stagione vera.
+
 ## Decisioni aperte collegate
 
 - **Ambito club: etichetta o regola vera?** Per ora l'ambito (🌍 nazionale o LOCAL con regioni/province) è solo un'etichetta informativa e gli inviti non sono bloccati per zona. Da decidere più avanti se i club locali devono accettare solo giocatori con città nelle zone scelte, e cosa fare per chi non ha impostato la città.
