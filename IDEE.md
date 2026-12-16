@@ -260,7 +260,8 @@ Come si legherebbe a quello che c'è:
   ma la serie continua); due giorni saltati, o due nella stessa settimana, la fanno ripartire.
 - **Contatore in Home**, vicino alla barra del Livello: «🔥 3 giorni di fila · domani +2 XP».
 
-Ancora da decidere: avviso la sera se oggi non hai ancora giocato? Legame con i titoli del punto 9?
+- **Avviso la sera** (notifica, solo a chi ha una serie in corso e oggi non ha ancora giocato), verso le 19, una volta sola.
+- **Non legato ai titoli** del punto 9: sono due cose separate.
 
 ## Decisioni aperte collegate
 
