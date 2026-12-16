@@ -1,5 +1,5 @@
 // Funzione "torneo": avvio, turni, date e inviti in blocco dei tornei.
-//   { azione: "sveglia" }            dal database, con il segreto x-sveglia
+//   { azione: "sveglia" }            dal database, con il segreto x-sveglia (gira anche i bot in "gioca")
 //   { azione: "avanza", id }         chiunque partecipi: controlla se c'è da andare avanti
 //   { azione: "avvia", id }          organizzatore, tornei senza data
 //   { azione: "invita_club", id }    proprietario del club, torneo del club
@@ -20,7 +20,13 @@ Deno.serve(async (req) => {
       const { data } = await admin.from("sveglia").select("segreto").eq("id", 1).maybeSingle();
       const dato = req.headers.get("x-sveglia") ?? "";
       if (!data?.segreto || dato !== data.segreto) return risposta({ error: "non autorizzato" }, 403);
-      return risposta(await giroTutti(admin));
+      // Stesso giro anche per gli avversari automatici (funzione "gioca")
+      const bot = fetch(Deno.env.get("SUPABASE_URL") + "/functions/v1/gioca", {
+        method: "POST", body: JSON.stringify({ azione: "sveglia" }),
+        headers: { "Content-Type": "application/json", "x-sveglia": dato, Authorization: "Bearer " + Deno.env.get("SUPABASE_ANON_KEY") },
+      }).then((r) => r.json()).catch((e) => ({ errore: String(e) }));
+      const [tornei, avversari] = await Promise.all([giroTutti(admin), bot]);
+      return risposta({ ...tornei, bot: avversari });
     }
     const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
     const { data: auth } = await admin.auth.getUser(jwt);

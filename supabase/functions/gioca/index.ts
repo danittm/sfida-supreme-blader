@@ -10,11 +10,14 @@
 //     (incl e dir = tattica di lancio; se mancano valgono piatto e dritto)
 //   { azione: "risolvi", tipo, id }
 //   { azione: "premi" }   sblocca i premi meritati da chi chiama; risposta { presi, nuovi }
+//   { azione: "sveglia" } dalla funzione "torneo" ogni 5 minuti, con il segreto x-sveglia:
+//     turno degli avversari automatici (tabella bot, vedi 20261223000000_bot.sql)
 // Risposta: { riga } con la partita aggiornata (e i miei segreti già inseriti),
 // più { battle } se in questa chiamata è stata risolta una battle.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import {
-  applicaValori, caricaPezziExtra, computeDeckBattle, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  PARTS, beyStats, applicaValori, caricaPezziExtra, computeDeckBattle, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -180,6 +183,7 @@ async function tutteLePartite(tabella: string, a: string, b: string, chi: string
   }
 }
 async function assegnaPremi(chi: string) {
+  if ((await botAttivi()).has(chi)) return { presi: [], nuovi: [] };
   const [{ data: st }, { data: gia, error }] = await Promise.all([
     admin.from("stagione").select("da").eq("id", 1).maybeSingle(),
     admin.from("premi_presi").select("premio_id").eq("profile_id", chi),
@@ -272,15 +276,140 @@ async function risolvi(tipo: Tipo, id: string) {
   return battle;
 }
 
+
+// ---------------- Avversari automatici ----------------
+// Giocano come una persona: ordine a caso, lancio vicino alla zona perfetta ma
+// non sempre preciso, tattica a caso. Fanno la loro mossa appena possono, così
+// chi gioca contro di loro non aspetta.
+let BOT: Map<string, string> | null = null; // id -> lega
+async function botLeghe(): Promise<Map<string, string>> {
+  if (BOT) return BOT;
+  const { data } = await admin.from("bot").select("profile_id, lega").eq("attivo", true);
+  return BOT = new Map((data ?? []).map((b: any) => [b.profile_id, b.lega]));
+}
+async function botAttivi(): Promise<Set<string>> { return new Set((await botLeghe()).keys()); }
+const caso = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+function mescola<T>(a: T[]): T[] { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function botDeck(lega: string) {
+  for (let t = 0; t < 50; t++) {
+    const l = mescola(PARTS.lame.map((x: any) => x.id)), r = mescola(PARTS.ratchet.map((x: any) => x.id)), p = mescola(PARTS.punte.map((x: any) => x.id));
+    const combos = [0, 1, 2].map((i) => ({ lama: l[i], ratchet: r[i], punta: p[i] }));
+    if (!validateDeck(combos)) return { combos, lega };
+  }
+  throw new Error("combo del bot non valide");
+}
+// Fa avanzare il bot finché può: ordine del gruppo, lancio e (dalla sveglia)
+// risoluzione. Durante la chiamata di chi gioca il bot prepara solo ordine e
+// lancio: la battle la risolve la chiamata stessa, che così la restituisce.
+async function botGioca(id: string, risolvere: boolean) {
+  const bot = await botAttivi();
+  for (let giro = 0; giro < 12; giro++) {
+    const r = await leggiRiga("duello", id);
+    if (!giocabile("duello", r)) return;
+    const dk = decksDi(r); if (!dk.a || !dk.b) return; // combo mancanti: il bot non può giocare
+    const lato: "a" | "b" | null = bot.has(r.challenger_id) ? "a" : bot.has(r.opponent_id) ? "b" : null;
+    if (!lato) return;
+    const segreti = await leggiSegreti("duello", id);
+    const gruppo = Math.floor((r.battles || []).length / 3);
+    if (!ordiniDi(r, segreti[lato], lato)[gruppo]) { await ordine("duello", r, lato, gruppo, mescola([0, 1, 2])); continue; }
+    const altro = lato === "a" ? "b" : "a";
+    if (!r[lato === "a" ? "move_a" : "move_b"] && ordiniDi(r, segreti[altro], altro)[gruppo]) {
+      const pos = Math.round(Math.max(35, Math.min(100, 84 + gauss() * 9)));
+      await mossa("duello", r, lato, pos, caso(["sx", "piatto", "piatto", "dx"]), caso(["dritto", "dritto", "rovescio"]));
+      continue;
+    }
+    if (!risolvere || !(await risolvi("duello", id))) return;
+  }
+}
+async function botProva(id: string, risolvere = true) { try { await botGioca(id, risolvere); } catch (e) { console.error("bot", id, e); } }
+
+async function botSveglia(forza = false) {
+  const leghe = await botLeghe(), ids = [...leghe.keys()];
+  if (!ids.length) return { bot: 0 };
+  const { data: profili } = await admin.from("profiles").select("id, display_name, username").in("id", ids);
+  const nome = new Map((profili ?? []).map((p: any) => [p.id, p]));
+  let accettate = 0, mandate = 0;
+  // 1. Sfide ricevute dai bot: accettate dopo almeno 2 minuti
+  const { data: ricevute } = await admin.from("duels").select("*").eq("status", "pending").in("opponent_id", ids)
+    .lt("created_at", new Date(Date.now() - 2 * 60000).toISOString());
+  for (const d of ricevute ?? []) {
+    const deck = botDeck(leghe.get(d.opponent_id)!);
+    const { data } = await admin.from("duels").update({ deck_b: deck, opponent_bey: beyStats(deck.combos[0]).dom, status: "in_corso" })
+      .eq("id", d.id).eq("status", "pending").select();
+    if (!data || !data.length) continue;
+    accettate++;
+    await botProva(d.id);
+    const b = nome.get(d.opponent_id);
+    await inviaPush(admin, [d.challenger_id], { title: "Sfida accettata!", body: (b?.display_name ?? "Il tuo avversario") + " ha accettato la tua sfida: tocca a te!", url: `${SITO}?apri=duello&id=${encodeURIComponent(d.id)}`, tag: "duello-" + d.id }).catch(() => {});
+  }
+  // 2. Duelli in corso con un bot: il bot fa la sua parte se manca
+  const { data: inCorso } = await admin.from("duels").select("id").eq("status", "in_corso")
+    .or(`challenger_id.in.(${ids.join(",")}),opponent_id.in.(${ids.join(",")})`);
+  for (const d of inCorso ?? []) await botProva(d.id);
+  // 3. Sfide nuove: tra le 9 e le 21, una ogni 2 giorni al massimo per chi ha giocato negli ultimi 7 giorni
+  const ora = Number(new Intl.DateTimeFormat("it-IT", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Rome" }).format(new Date()));
+  if (forza || (ora >= 9 && ora < 21)) {
+    const sette = new Date(Date.now() - 7 * 86400000).toISOString(), due = new Date(Date.now() - 2 * 86400000).toISOString();
+    const [dd, mm, nuovi] = await Promise.all([
+      admin.from("duels").select("challenger_id, opponent_id").gte("updated_at", sette),
+      admin.from("matches").select("player_a, player_b").gte("updated_at", sette),
+      admin.from("profiles").select("id").gte("created_at", sette),
+    ]);
+    const attivi = new Set<string>();
+    for (const x of dd.data ?? []) { attivi.add(x.challenger_id); attivi.add(x.opponent_id); }
+    for (const x of mm.data ?? []) { if (x.player_a) attivi.add(x.player_a); if (x.player_b) attivi.add(x.player_b); }
+    for (const x of nuovi.data ?? []) attivi.add(x.id);
+    for (const b of ids) attivi.delete(b);
+    if (attivi.size) {
+      const lista = [...attivi];
+      const pezzi: string[][] = []; for (let i = 0; i < lista.length; i += 100) pezzi.push(lista.slice(i, i + 100));
+      const [prof, { data: recenti }, { data: capi }] = await Promise.all([
+        Promise.all(pezzi.map((x) => admin.from("profiles").select("id, display_name, username, eliminato").in("id", x)))
+          .then((rr) => rr.flatMap((r: any) => r.data ?? [])),
+        admin.from("duels").select("challenger_id, opponent_id, status, created_at")
+          .or(`challenger_id.in.(${ids.join(",")}),opponent_id.in.(${ids.join(",")})`)
+          .or(`created_at.gte.${due},status.in.(pending,in_corso)`),
+        admin.from("amministratori").select("id"),
+      ]);
+      const occupati = new Set<string>();
+      for (const x of recenti ?? []) { occupati.add(x.challenger_id); occupati.add(x.opponent_id); }
+      for (const x of capi ?? []) occupati.add(x.id); // chi gestisce il gioco non riceve sfide dai bot
+      for (const p of mescola(prof)) {
+        if (p.eliminato || !p.username || occupati.has(p.id)) continue;
+        if (!forza && Math.random() > 1 / 12) continue; // in media entro un'ora: non tutti nello stesso momento
+        const b = caso(ids), bp = nome.get(b), deck = botDeck(leghe.get(b)!);
+        if (!bp?.username) continue;
+        const { data, error } = await admin.from("duels").insert({
+          challenger_id: b, opponent_id: p.id, challenger_name: bp.display_name, opponent_name: p.display_name,
+          challenger_username: bp.username, opponent_username: p.username,
+          challenger_bey: beyStats(deck.combos[0]).dom, deck_a: deck, luck_a: randomLuck(), luck_b: randomLuck(),
+          orders_a: [], orders_b: [], score_a: 0, score_b: 0, target: 4, battles: [], status: "pending",
+        }).select("id");
+        if (error || !data?.length) { if (error) console.error("bot sfida", error.message); continue; }
+        mandate++;
+        await inviaPush(admin, [p.id], { title: "Nuova sfida!", body: bp.display_name + " (@" + bp.username + ") ti ha sfidato in un Duello 1 contro 1!", url: `${SITO}?apri=sfide`, tag: "sfida-" + data[0].id }).catch(() => {});
+      }
+    }
+  }
+  return { bot: ids.length, accettate, in_corso: (inCorso ?? []).length, mandate };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
+    BOT = null; // l'elenco dei bot si rilegge a ogni chiamata
+    const body = await req.json().catch(() => ({}));
+    if (body.azione === "sveglia") {
+      const { data } = await admin.from("sveglia").select("segreto").eq("id", 1).maybeSingle();
+      if (!data?.segreto || (req.headers.get("x-sveglia") ?? "") !== data.segreto) return risposta({ error: "non autorizzato" }, 403);
+      return risposta(await botSveglia(body.forza === true)); // forza: solo per le prove, salta orario e sorteggio
+    }
     const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
     const { data: auth } = await admin.auth.getUser(jwt);
     const io = auth?.user?.id;
     if (!io) return risposta({ error: "login richiesto" }, 401);
 
-    const body = await req.json().catch(() => ({}));
     if (body.azione === "premi") return risposta(await assegnaPremi(io));
     const tipo = body.tipo as Tipo;
     if (tipo !== "duello" && tipo !== "partita") throw new Errore(400, "tipo non valido");
@@ -298,11 +427,14 @@ Deno.serve(async (req) => {
       if (perche) throw new Errore(423, perche);
       await controllaPremi(io, lato === "a" ? r.deck_a : r.deck_b);
     }
+    if (tipo === "duello" && body.azione === "mossa") { await botProva(body.id, false); r = await leggiRiga(tipo, body.id); }
     if (body.azione === "ordine") await ordine(tipo, r, lato, body.gruppo, body.perm);
     else if (body.azione === "mossa") await mossa(tipo, r, lato, body.pos, body.incl, body.dir);
     else if (body.azione !== "risolvi") throw new Errore(400, "azione non valida");
 
+    if (tipo === "duello") await botProva(body.id, false); // contro un bot: tocca subito a lui
     const battle = await risolvi(tipo, body.id);
+    if (battle && tipo === "duello") await botProva(body.id, false); // e prepara la battle dopo
     r = await leggiRiga(tipo, body.id);
     const segreti = await leggiSegreti(tipo, body.id);
     return risposta({ riga: conIMieiSegreti(r, segreti, lato), battle });

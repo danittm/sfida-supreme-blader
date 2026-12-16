@@ -187,6 +187,15 @@ Altro) e uno spazio per scrivere. Il gioco allega nome, versione e tipo di telef
 Scartati Google Moduli (servizio in più nell'informativa, dati fuori UE, risposte anonime e spam) e il solo link email.
 Contiene anche le «Proposte dei giocatori» del punto 6.
 
+## 8. Avversari automatici (deciso e fatto il 16/12/2026)
+
+Cinque profili che giocano da soli e sembrano giocatori veri (scelta di Daniele: servono a provare il gioco e a
+renderlo più vivo): Leo @leo_spin, Giuly @giuly_star, Tommy @tommy_vortice, Sofi @sofi_orbita, Marco @marco_titano.
+Accettano le sfide dopo qualche minuto, fanno la loro mossa subito (chi gioca non aspetta), non prendono premi e
+tra le 9 e le 21 sfidano chi ha giocato negli ultimi 7 giorni, al massimo una sfida ogni 2 giorni a testa (mai chi
+gestisce il gioco). Elenco nella tabella `bot`, che vedono solo il server e la Regia. Claude ha consigliato di
+dichiararli; Daniele ha deciso di no. Nota: finché il repository è pubblico, chi legge il codice può scoprirli.
+
 ## Decisioni aperte collegate
 
 - **Ambito club: etichetta o regola vera?** Per ora l'ambito (🌍 nazionale o LOCAL con regioni/province) è solo un'etichetta informativa e gli inviti non sono bloccati per zona. Da decidere più avanti se i club locali devono accettare solo giocatori con città nelle zone scelte, e cosa fare per chi non ha impostato la città.

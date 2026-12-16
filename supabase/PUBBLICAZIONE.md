@@ -60,6 +60,14 @@ qualcosa, toglierlo dal cantiere prima di unire.
 **Nomi nuovi (Astrospin Universe):** con la 4.0B ripubblicare anche `gioca`, `notify-turn` e `regia`, e cambiare a mano il nome del gioco nelle email di accesso (pannello Supabase, modelli e mittente). `vetrina.html` è una **bozza**: prima di pubblicarla servono i testi approvati e l'informativa pronta. `privacy.html` è una **bozza**: non va online con parti in giallo (`grep 'class="da"' privacy.html` deve essere vuoto). Quando è
 definitiva, collegarla con un semplice link da iscrizione, Profilo, Wiki e guida, senza caselle da accettare.
 
+## Avversari automatici (bot)
+Ordine: backup → migrazione `20261223000000_bot` (tabella `bot` e 5 profili) → funzioni `gioca` e `torneo`
+(`torneo` con `--no-verify-jwt`) → controllo: `gioca` con `{"azione":"sveglia"}` senza segreto → 403; dopo 5 minuti
+in `sveglia.esito`/risposta della sveglia c'è anche `bot`. Nessuna modifica al sito.
+Spegnere: `update public.bot set attivo = false;` (uno solo: `where profile_id = '…'`). Le sfide dei bot ancora in
+attesa restano: si possono rifiutare o cancellare. Annullamento completo: funzioni `gioca` e `torneo` dal commit
+precedente.
+
 ## Pubblicazioni successive
 | Data | Cosa | Verifica |
 |---|---|---|
