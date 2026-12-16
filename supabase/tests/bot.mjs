@@ -91,6 +91,20 @@ try {
   const trd = await tr.json().catch(() => null);
   ok("sfida a un bot: accettata subito (via torneo, solo bot)", tr.status === 200 && (await rest("duels?id=eq." + ins2.data[0].id)).data[0].status === "in_corso", JSON.stringify(trd));
   ok("il giro «solo bot» non tocca i tornei", trd && !("tornei" in trd));
+  // Limiti: al massimo 3 partite al giorno con i bot, una alla volta con lo stesso bot
+  const sfidaBot = async (n, user) => (await rest("duels", { method: "POST", body: JSON.stringify({ challenger_id: H, opponent_id: "b0700000-0000-4000-8000-00000000000" + n, challenger_name: "BH", opponent_name: "Bot",
+    challenger_username: "bh" + run, opponent_username: user, deck_a: DECK, target: 4 }) }, TH)).data[0];
+  const stato = async (d) => (await rest("duels?id=eq." + d.id)).data[0].status;
+  const ancoraGiuly = await sfidaBot(2, "giuly_star");
+  await sveglia(SEG, { subito: true });
+  ok("lo stesso bot non accetta una seconda partita mentre la prima è in corso", (await stato(ancoraGiuly)) === "pending");
+  const terza = await sfidaBot(4, "sofi_orbita"); await sveglia(SEG, { subito: true });
+  ok("terza partita del giorno con i bot: accettata", (await stato(terza)) === "in_corso");
+  const quarta = await sfidaBot(5, "marco_titano"); await sveglia(SEG, { subito: true });
+  ok("quarta partita del giorno con i bot: resta in attesa", (await stato(quarta)) === "pending");
+  await rest("duels?id=eq." + quarta.id, { method: "PATCH", body: JSON.stringify({ created_at: new Date(Date.now() - 13 * 3600000).toISOString() }) });
+  await sveglia(SEG, { subito: true });
+  ok("dopo 12 ore senza posto il bot rifiuta", (await stato(quarta)) === "rifiutato");
   // Sfida mandata da un bot (forza: salta orario e sorteggio)
   const s2 = await sveglia(SEG, { forza: true });
   ok("chi ha appena giocato con un bot non riceve subito un'altra sfida", !(await rest("duels?opponent_id=eq." + H + "&status=eq.pending")).data.length);

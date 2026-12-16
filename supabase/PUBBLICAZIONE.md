@@ -96,6 +96,7 @@ precedente.
 | 16/12/2026 | Versione 4.0B.2, su richiesta di Daniele: «Scopri» i club con richiesta di accesso (backup `2026-12-16_pre-club-richieste_*`, migrazione `20261223000001_richieste_club`), lista dei Custodi da sfidare, pulsante degli inviti che non resta più bloccato. Sito | prove locali passate (`club-richieste.mjs` 22/0 e le altre); online `club_richieste` con RLS e 3 regole, niente ad `anon` |
 | 16/12/2026 | Bot che accettano subito: funzioni `gioca` e `torneo`, migrazione `20261223000002_bot_subito` (alla nuova sfida a un bot il database chiama `torneo` con `solo_bot`) | `bot.mjs` 14/0, tornei e partite passate; trigger `sfida_a_bot` presente online |
 | 16/12/2026 | Bot che si sfidano tra loro (storico): funzione `gioca` | `bot.mjs` 19/0, `gioca.mjs` 30/0 |
+| 16/12/2026 | Limiti dei bot: 3 partite al giorno per giocatore, una alla volta con lo stesso bot, tra bot una aperta e al massimo 4 al giorno. Funzione `gioca` | `bot.mjs` 23/0 |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una

@@ -189,6 +189,7 @@ Contiene anche le «Proposte dei giocatori» del punto 6.
 
 ## 8. Avversari automatici (deciso e fatto il 16/12/2026)
    - 16/12: accettano **subito** (il database li sveglia alla nuova sfida). **Si sfidano anche tra loro** per creare storico: tra le 8 e le 23, in media una sfida ogni ora e mezza, al massimo 2 aperte; una battle ogni 5 minuti, nessuna notifica. A ogni sfida ogni bot sceglie 3 combo nuove a caso.
+   - 16/12, limiti (i bot contano come giocatori veri, quindi si limita quanto si gioca con loro): ogni giocatore al massimo **3 partite al giorno con i bot** (tutti insieme) e **una alla volta con lo stesso bot**; le sfide in più restano in attesa e dopo 12 ore il bot rifiuta. Tra bot: **una partita aperta alla volta, al massimo 4 al giorno**, in media una ogni 3 ore.
 
 Cinque profili che giocano da soli e sembrano giocatori veri (scelta di Daniele: servono a provare il gioco e a
 renderlo più vivo): Leo @leo_spin, Giuly @giuly_star, Tommy @tommy_vortice, Sofi @sofi_orbita, Marco @marco_titano.
@@ -233,7 +234,8 @@ Proposta da discutere:
   e risale subito quando torna a vincere. Avviso qualche giorno prima di scendere.
 - Accanto al titolo, nel Profilo: «Ti servono ancora 2 vittorie entro il 20 per restare Veterano».
 
-Domande aperte: le vittorie contro i bot contano? Il passaggio di titolo ha una scena e una notifica?
+Le vittorie contro i bot contano come le altre (16/12, Daniele: i bot sono giocatori come gli altri; si limitano le partite con loro, vedi punto 8).
+Domande aperte: Il passaggio di titolo ha una scena e una notifica?
 Dal 5/1 gli XP ripartono da zero: i titoli partono con la stagione vera.
 
 ## Decisioni aperte collegate

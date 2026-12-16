@@ -329,6 +329,7 @@ async function botGioca(id: string, risolvere: boolean) {
 }
 async function botProva(id: string, risolvere = true) { try { await botGioca(id, risolvere); } catch (e) { console.error("bot", id, e); } }
 
+const BOT_GIORNO = 3, BOT_TRA_GIORNO = 4; // partite al giorno: di un giocatore con i bot; dei bot tra loro
 async function botSveglia(forza = false, subito = false) {
   const leghe = await botLeghe(), ids = [...leghe.keys()];
   if (!ids.length) return { bot: 0 };
@@ -341,7 +342,28 @@ async function botSveglia(forza = false, subito = false) {
   if (!subito) q = q.lt("created_at", new Date(Date.now() - 2 * 60000).toISOString());
   const { data: ricevute } = await q;
   const giaMosse = new Set<string>();
-  for (const d of ricevute ?? []) {
+  // Come un giocatore vero, i bot non giocano all'infinito con la stessa persona:
+  // al massimo BOT_GIORNO partite al giorno con i bot (tutti insieme) e una alla volta con lo stesso bot.
+  // Le sfide in più restano in attesa; dopo 12 ore senza posto il bot rifiuta.
+  const umani = [...new Set((ricevute ?? []).map((d: any) => d.challenger_id).filter((x: string) => !leghe.has(x)))];
+  const giorno = new Date(Date.now() - 86400000).toISOString();
+  const { data: giocate } = umani.length ? await admin.from("duels").select("challenger_id, opponent_id, status, created_at")
+    .in("challenger_id", umani).in("opponent_id", ids).in("status", ["in_corso", "finito"]) .gte("created_at", giorno) : { data: [] };
+  const oggi = new Map<string, number>(), aperte = new Set<string>();
+  for (const g of giocate ?? []) {
+    oggi.set(g.challenger_id, (oggi.get(g.challenger_id) ?? 0) + 1);
+    if (g.status === "in_corso") aperte.add(g.challenger_id + "|" + g.opponent_id);
+  }
+  for (const d of (ricevute ?? []).sort((a: any, b: any) => a.created_at < b.created_at ? -1 : 1)) {
+    if (!leghe.has(d.challenger_id)) {
+      if ((oggi.get(d.challenger_id) ?? 0) >= BOT_GIORNO || aperte.has(d.challenger_id + "|" + d.opponent_id)) {
+        if (Date.parse(d.created_at) < Date.now() - 12 * 3600000)
+          await admin.from("duels").update({ status: "rifiutato" }).eq("id", d.id).eq("status", "pending");
+        continue;
+      }
+      oggi.set(d.challenger_id, (oggi.get(d.challenger_id) ?? 0) + 1);
+      aperte.add(d.challenger_id + "|" + d.opponent_id);
+    }
     const deck = botDeck(leghe.get(d.opponent_id)!);
     const { data } = await admin.from("duels").update({ deck_b: deck, opponent_bey: beyStats(deck.combos[0]).dom, status: "in_corso" })
       .eq("id", d.id).eq("status", "pending").select();
@@ -401,12 +423,17 @@ async function botSveglia(forza = false, subito = false) {
       }
     }
   }
-  // 4. Sfide tra bot, per lo storico: tra le 8 e le 23, in media una ogni ora e mezza, al massimo 2 aperte
+  // 4. Sfide tra bot, per lo storico: tra le 8 e le 23, in media una ogni 3 ore,
+  //    una sola aperta alla volta e al massimo BOT_TRA_GIORNO al giorno
   let traBot = 0;
-  if (!subito && ids.length > 1 && (forza || (ora >= 8 && ora < 23 && Math.random() < 1 / 18))) {
-    const { count } = await admin.from("duels").select("id", { count: "exact", head: true })
-      .in("status", ["pending", "in_corso"]).in("challenger_id", ids).in("opponent_id", ids);
-    if ((count ?? 0) < 2) {
+  if (!subito && ids.length > 1 && (forza || (ora >= 8 && ora < 23 && Math.random() < 1 / 36))) {
+    const [{ count: aperteTra }, { count: oggiTra }] = await Promise.all([
+      admin.from("duels").select("id", { count: "exact", head: true })
+        .in("status", ["pending", "in_corso"]).in("challenger_id", ids).in("opponent_id", ids),
+      admin.from("duels").select("id", { count: "exact", head: true })
+        .in("challenger_id", ids).in("opponent_id", ids).gte("created_at", new Date(Date.now() - 86400000).toISOString()),
+    ]);
+    if ((aperteTra ?? 0) < 1 && (oggiTra ?? 0) < BOT_TRA_GIORNO) {
       const [x, y] = mescola(ids), px = nome.get(x), py = nome.get(y), deck = botDeck(leghe.get(x)!);
       if (px?.username && py?.username) {
         const { error } = await admin.from("duels").insert({
