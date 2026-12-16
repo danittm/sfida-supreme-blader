@@ -61,7 +61,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   possibilità di creare cose nuove. Duelli: Sfide ricevute (solo se ci sono) → due schede
   chiuse «Duelli in corso» (con il numero) e «Duelli finiti» → «Sfida un giocatore», bordata per darle risalto (ricerca per nome e, sotto, la lista richiudibile di tutti i
   Custodi con «Sfida») →
-  Sfide inviate (dal 16/12, richiesta di Daniele). Tornei e Club: «Inviti» porta il numero accanto e si
+  Sfide inviate (dal 16/12, richiesta di Daniele; ogni sfida a un giocatore ha «Avvisalo su WhatsApp» accanto ad «Annulla la sfida»). Tornei e Club: «Inviti» porta il numero accanto e si
   apre da sola quando si arriva da una notifica.
 - **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;
   turno in un duello → quel duello; turno in un torneo → quella partita; invito a un
