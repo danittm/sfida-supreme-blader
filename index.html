@@ -8977,6 +8977,7 @@
       stagioneDa = r[1].data ? r[1].data.da : null;
       premiMiei = (r[2].data || []).map(function(x){ return x.premio_id; });
       ioGestisco = r[3].data === true;
+      if (ioGestisco) segnaBot();
       if (stagioneAttiva() && (forza || !premiChiesti)){
         premiChiesti = true;
         var g = await giocaServer("", "", { azione: "premi" });
@@ -8987,7 +8988,21 @@
     })();
     return premiCarico.catch(function(){ premiCarico = null; });
   }
-  function premiEsci(){ premiMiei = []; ioGestisco = false; premiCarico = null; premiChiesti = false; }
+  /* Solo per chi gestisce il gioco: 🤖 sull'immagine dei profili bot, ovunque
+     compaia (la tabella bot è leggibile solo dagli amministratori). */
+  async function segnaBot(){
+    if (segnaBot.fatto || !sb) return;
+    try {
+      var r = await sb.from("bot").select("profile_id");
+      if (!r.data || !r.data.length) return;
+      segnaBot.fatto = true;
+      var st = document.createElement("style"); st.id = "segna-bot";
+      st.textContent = r.data.map(function(b){ return ".mini-avatar[data-pid=\"" + b.profile_id + "\"]::after"; }).join(",") +
+        "{content:\"🤖\";position:absolute;right:-1px;bottom:-1px;z-index:2;font-size:13px;line-height:1;background:#fff;border-radius:50%;padding:1px;}";
+      document.head.appendChild(st);
+    } catch(e){}
+  }
+  function premiEsci(){ var sbt = document.getElementById("segna-bot"); if (sbt) sbt.remove(); segnaBot.fatto = false; premiMiei = []; ioGestisco = false; premiCarico = null; premiChiesti = false; }
   // Premi sbloccati e non ancora guardati: restano segnati «Nuovo»
   function premiNuovi(){
     var v = []; try { v = JSON.parse(localStorage.getItem("ssb_premi_visti_" + (sbUser && sbUser.id)) || "[]"); } catch(e){}

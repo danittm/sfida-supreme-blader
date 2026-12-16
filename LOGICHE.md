@@ -91,6 +91,7 @@ giocatori normali (XP, classifiche, titoli). Tabella `bot`, spegnimento con `upd
 | Combo | 3 nuove a caso a ogni sfida, senza pezzi ripetuti |
 | Lancio | intorno all'85% (± 9), tattica a caso |
 
+Chi gestisce il gioco (tabella `amministratori`) li riconosce: nel gioco vede 🤖 sulla loro immagine; per gli altri la tabella `bot` è vuota.
 Codice: `botSveglia` e `botGioca` in `supabase/functions/gioca/index.ts`. Prova: `supabase/tests/bot.mjs`.
 Attenzione: finché il repository è pubblico chi legge il codice può scoprirli (repository privato previsto per il lancio).
 
