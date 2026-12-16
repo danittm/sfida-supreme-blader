@@ -55,11 +55,12 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   principali delle sezioni non hanno «Indietro» e «Home» in alto. La barra sparisce nelle partite e quando ci sono
   combo modificate e non salvate (`TAB_DI` e `tabAggiorna`: una schermata nuova va aggiunta lì).
 - **Scelte in alto di una sezione** (`.subtabs.seg` + `.seg-grid`): pillole che mostrano una sola scheda, già aperta.
-  Sfide: Online · Computer · Stesso telefono. Tornei: Aperti · I miei · Inviti. Club: I miei club · Inviti.
+  Sfide: Online · Computer · Stesso telefono. Tornei: Aperti · I miei · Inviti. Club: I miei club · Inviti · Scopri (tutti i club, «Chiedi di entrare»).
 - **«Tocca a te»** è la prima scheda in Home e c'è solo se ci sono partite da riprendere.
 - **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la
   possibilità di creare cose nuove. Duelli: Sfide ricevute (solo se ci sono) → due schede
-  chiuse «Duelli in corso» (con il numero) e «Duelli finiti» → «Sfida un giocatore», bordata per darle risalto →
+  chiuse «Duelli in corso» (con il numero) e «Duelli finiti» → «Sfida un giocatore», bordata per darle risalto (ricerca per nome e, sotto, la lista richiudibile di tutti i
+  Custodi con «Sfida») →
   Sfide inviate (dal 16/12, richiesta di Daniele). Tornei e Club: «Inviti» porta il numero accanto e si
   apre da sola quando si arriva da una notifica.
 - **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;

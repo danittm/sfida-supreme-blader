@@ -333,8 +333,8 @@
   .mode-grid.seg-grid > .mode-card > .mode-head{ display:none; }
   .mode-grid.seg-grid > .mode-card > .mode-body{ padding:20px; }
   /* Elenchi fatti già di schede: niente scheda dentro la scheda */
-  #tcard-open, #tcard-invites, #ccard-invites{ background:none; border:0; box-shadow:none !important; }
-  .mode-grid.seg-grid > #tcard-open > .mode-body, .mode-grid.seg-grid > #tcard-invites > .mode-body, .mode-grid.seg-grid > #ccard-invites > .mode-body{ padding:0; }
+  #tcard-open, #tcard-invites, #ccard-invites, #ccard-scopri{ background:none; border:0; box-shadow:none !important; }
+  .mode-grid.seg-grid > #tcard-open > .mode-body, .mode-grid.seg-grid > #tcard-invites > .mode-body, .mode-grid.seg-grid > #ccard-invites > .mode-body, .mode-grid.seg-grid > #ccard-scopri > .mode-body{ padding:0; }
   @media (max-width:350px){ .subtabs.seg .subtab{ font-size:13px; } }
   @media (prefers-reduced-motion: reduce){ .tab:active{ transform:none; } }
 
@@ -687,6 +687,11 @@
   .duel-folds .badge-count{ flex:0 0 auto; }
   .duel-folds .mode-card[style*="none"] + .mode-card{ margin-top:0; }
   .setup-card.duel-new{ box-shadow:0 0 0 2px var(--accent), var(--shadow); }
+  #club-scopri .pname2{ white-space:normal; overflow:visible; text-overflow:clip; }
+  #club-scopri .btn{ font-size:15px; padding:9px 14px; min-height:40px; }
+  .duel-players{ max-height:360px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .duel-players .prow{ margin:6px 0; box-shadow:none; background:var(--input); }
+  .duel-players .btn{ width:auto; flex:0 0 auto; padding:9px 16px; min-height:40px; }
   .duel-open{ cursor:pointer; width:100%; text-align:left; color:var(--ink); font-family:inherit; border:0; }
 
   /* ---------- Combo e ordine ---------- */
@@ -2853,6 +2858,13 @@
       <div class="p-tag" style="color:var(--gold)">Sfida un giocatore</div>
       <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
       <input class="name-input" id="duel-opp-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca l'avversario" autocomplete="off" autocapitalize="none" />
+      <div class="fold" id="duel-players-fold">
+        <button class="fold-head" type="button" aria-expanded="false">
+          <span class="field-label">Oppure scegli dalla lista dei Custodi</span>
+          <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="fold-body"><div class="duel-players" id="duel-players"></div></div>
+      </div>
       <div class="field-label">Le tue combo</div>
       <p class="hint" style="text-align:left" id="duel-deck-state">Per sfidare servono 3 combo salvate, nessuna parte ripetuta.</p>
       <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Costruisci o modifica le combo</button>
@@ -2967,19 +2979,20 @@
   <!-- CLUB: ELENCO E INVITI -->
   <section class="screen" id="screen-clubs">
     <div class="sec-head">
-      <div class="over">Club · Leghe a invito</div>
+      <div class="over">Club · Leghe tra amici</div>
       <div class="sec-title-row">
         <h2>Club</h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-clubs" aria-label="Spiegazione di questa sezione">i</button>
         <button class="plus-btn" id="btn-club-plus" type="button" aria-label="Crea un nuovo club">+</button>
       </div>
       <div class="info-panel" id="info-clubs">
-        <p class="hint">Un club è una piccola lega privata tra amici: chi è dentro può invitare altri Custodi con il loro @nome, sfidarli in duelli online e scalare la classifica interna del club.</p>
+        <p class="hint">Un club è una piccola lega tra amici: chi è dentro può invitare altri Custodi con il loro @nome, sfidarli in duelli online e scalare la classifica interna del club. In «Scopri» trovi tutti i club e puoi chiedere di entrare: decide il proprietario.</p>
       </div>
     </div>
     <div class="subtabs seg" data-seg-grid="clubs-grid" role="group" aria-label="Quali club vedere">
       <button class="subtab" type="button" data-seg="ccard-mine">I miei club</button>
       <button class="subtab" type="button" data-seg="ccard-invites">Inviti<span class="seg-n" id="seg-n-club"></span></button>
+      <button class="subtab" type="button" data-seg="ccard-scopri">Scopri</button>
     </div>
     <div class="mode-grid seg-grid" id="clubs-grid">
       <div class="mode-card" id="ccard-invites">
@@ -2995,6 +3008,20 @@
           <p class="club-membership-note" id="club-membership-note" style="display:none"></p>
           <div id="club-invites-list"><p class="hint" style="text-align:left">Nessun invito in arrivo.</p></div>
           <div class="msg" id="club-invites-msg" role="status"></div>
+        </div>
+      </div>
+      <div class="mode-card" id="ccard-scopri">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Scopri i club</span>
+            <span class="mess">Chiedi di entrare: decide il proprietario</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <p class="hint" style="text-align:left;margin-top:0">Tutti i club del gioco. Tocca «Chiedi di entrare»: il proprietario trova la richiesta nella pagina del club e decide lui.</p>
+          <div id="club-scopri"><p class="hint" style="text-align:left">Carico i club…</p></div>
+          <div class="msg" id="club-scopri-msg" role="status"></div>
         </div>
       </div>
       <div class="mode-card open" id="ccard-mine">
@@ -3074,6 +3101,11 @@
           <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="mode-body">
+          <div id="club-richieste-box" style="display:none">
+            <div class="field-label" style="margin-top:0">Richieste di accesso</div>
+            <div id="club-richieste"></div>
+            <div class="msg" id="club-richieste-msg" role="status"></div>
+          </div>
           <div id="club-members"><p class="hint" style="text-align:left">Carico i membri…</p></div>
     <div class="setup-card">
       <div class="p-tag" style="color:var(--gold)">Invita un Custode</div>
@@ -3315,7 +3347,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.0B.1";
+  var APP_VERSION = "4.0B.2";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
@@ -6994,6 +7026,8 @@
       if (id && !(id in legaCache) && !legaFetching[id] && missing.indexOf(id) < 0) missing.push(id);
     });
     if (!missing.length) return;
+    // a gruppi: un indirizzo con troppi id viene rifiutato
+    if (missing.length > 80){ for (var g = 0; g < missing.length; g += 80) ensurePlayerLegas(missing.slice(g, g + 80)); return; }
     missing.forEach(function(id){ legaFetching[id] = true; });
     sb.from("profiles").select("id, deck").in("id", missing).then(function(r){
       missing.forEach(function(id){
@@ -9533,6 +9567,7 @@
     });
     var api = {
       get: function(){ return selected; },
+      select: function(p){ if (p) selectProfile(p); },
       clear: function(){
         selected = null;
         input.value = "";
@@ -9601,8 +9636,10 @@
       onlLoadRoomInvites();
     } catch(e){
       onlMsg("onl-invite-msg", "Non sono riuscito a mandare l'invito. Controlla la connessione e riprova.", false);
+    } finally {
+      // anche quando si esce prima (invito già in sospeso, già iscritto…)
+      btn.disabled = false; btn.textContent = "Invita";
     }
-    btn.disabled = false; btn.textContent = "Invita";
   });
 
   var onlPendingTarget = null;
@@ -11567,6 +11604,38 @@
     });
   }
 
+  /* Lista dei Custodi da sfidare: si carica quando si apre */
+  var duelPlayersAt = 0;
+  async function duelPlayersCarica(){
+    var box = $("duel-players");
+    if (!box || !sb || !sbUser) return;
+    if (Date.now() - duelPlayersAt < 60000 && box.children.length) return;
+    box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Carico i Custodi…</p>";
+    var r = await sb.from("profiles").select("id, display_name, username, avatar").eq("eliminato", false)
+      .not("username", "is", null).neq("id", sbUser.id).order("display_name").limit(1000);
+    var lista = r.data || [];
+    box.innerHTML = "";
+    if (!lista.length){ box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non ci sono ancora altri Custodi.</p>"; return; }
+    duelPlayersAt = Date.now();
+    lista.forEach(function(p){
+      avatarCache[p.id] = validAvatarId(p.avatar);
+      var row = document.createElement("div");
+      row.className = "prow";
+      row.innerHTML = avatarChipHtml(p.id, p.display_name || "Custode") + "<div class=\"pinfo\"><div class=\"pname2\">" + esc(p.display_name || "Custode") + "</div><div class=\"psub\">@" + esc(p.username) + "</div></div>";
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn small"; b.textContent = "Sfida";
+      b.addEventListener("click", function(){
+        searchDuelOpp.select(p);
+        var f = $("duel-players-fold"); if (f){ f.classList.remove("open"); var h = f.querySelector(".fold-head"); if (h) h.setAttribute("aria-expanded", "false"); }
+        $("btn-duel-challenge").click();
+      });
+      row.appendChild(b);
+      box.appendChild(row);
+    });
+    ensurePlayerLegas(lista.map(function(p){ return p.id; }));
+  }
+  (function(){ var h = $("duel-players-fold") && $("duel-players-fold").querySelector(".fold-head"); if (h) h.addEventListener("click", function(){ setTimeout(duelPlayersCarica, 0); }); })();
+
   /* ---------------- Invio di una sfida ---------------- */
   $("btn-duel-challenge").addEventListener("click", async function(){
     if (!sb || !sbUser || !sbProfile){ onlMsg("duel-msg", "Devi prima entrare con il codice via email.", false); return; }
@@ -12081,10 +12150,10 @@
   }
 
   /* ================================================================
-     CLUB (leghe a invito) — tabelle clubs, club_members, club_invites
+     CLUB (leghe tra amici: invito o richiesta) — tabelle clubs, club_members, club_invites
      sulla stessa centrale. Solo per chi è collegato con l'account.
      ================================================================ */
-  var myClubs = [], clubInvitesReceived = [];
+  var myClubs = [], clubInvitesReceived = [], clubRichiesteMie = []; // richieste ai club di cui sono proprietario
   var currentClubId = null, currentClub = null, currentClubMembers = [], currentClubProfiles = {};
   var clubChannel = null, clubReloadTimer = null;
   /* Limiti club: al massimo 2 club propri locali e 2 mondiali (🌍),
@@ -12333,7 +12402,7 @@
     if (clubZonesBuilt){ buildClubRegioniChips(); renderClubProvResults(); renderClubProvSel(); }
   }
   function setClubBadges(){
-    var n = clubInvitesReceived.length;
+    var n = clubInvitesReceived.length + clubRichiesteMie.length;
     var a = $("bar-count-club");
     if (a) a.textContent = n;
     syncHomeBar();
@@ -12383,6 +12452,12 @@
       }
     } catch(e){ clubInvitesReceived = []; }
     ensurePlayerLegas(clubInvitesReceived.map(function(e){ return e.inv.from_profile; }));
+    try {
+      var own = await sb.from("clubs").select("id").eq("owner_id", sbUser.id);
+      var oid = (own.data || []).map(function(c){ return c.id; });
+      var rq = oid.length ? await sb.from("club_richieste").select("*").in("club_id", oid) : { data: [] };
+      clubRichiesteMie = rq.data || [];
+    } catch(e){ clubRichiesteMie = []; }
     setClubBadges();
     renderClubInvites();
   }
@@ -12508,6 +12583,7 @@
       row.innerHTML = "<div class=\"pinfo\"><div class=\"pname2\">" + esc(c.name || "Club") + clubScopeTagHtml(c) + "</div>" +
         "<div class=\"psub\">" + (entry.role === "owner" ? "Sei tu il proprietario" : "Sei un membro") +
         " · " + entry.memberCount + (entry.memberCount === 1 ? " membro" : " membri") + "</div></div>" +
+        (function(){ var nr = clubRichiesteMie.filter(function(x){ return x.club_id === c.id; }).length; return nr ? "<span class=\"badge-count\" aria-label=\"" + nr + " richieste di accesso\">" + nr + "</span>" : ""; })() +
         "<div class=\"pstat\">Apri</div>";
       row.addEventListener("click", function(){ openClub(c.id); });
       box.appendChild(row);
@@ -12528,6 +12604,96 @@
     await loadClubInvitesReceived();
     await loadMyClubs();
     renderClubs();
+    clubScopriCarica();
+  }
+  /* ---------------- Scopri i club: chiedere di entrare ---------------- */
+  async function clubScopriCarica(){
+    var box = $("club-scopri");
+    if (!box || !sb || !sbUser) return;
+    try {
+      var cr = await sb.from("clubs").select("*").order("name").limit(200);
+      var miei = {}; myClubs.forEach(function(e){ if (e.club) miei[e.club.id] = 1; });
+      var lista = (cr.data || []).filter(function(c){ return !miei[c.id]; });
+      var ids = lista.map(function(c){ return c.id; }), counts = {}, chieste = {};
+      if (ids.length){
+        var cm = await sb.from("club_members").select("club_id").in("club_id", ids);
+        (cm.data || []).forEach(function(m){ counts[m.club_id] = (counts[m.club_id] || 0) + 1; });
+      }
+      var rq = await sb.from("club_richieste").select("id, club_id").eq("profile_id", sbUser.id);
+      (rq.data || []).forEach(function(x){ chieste[x.club_id] = x.id; });
+      box.innerHTML = "";
+      if (!lista.length){ box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Per ora non ci sono altri club: creane uno tu con il «+» in alto!</p>"; return; }
+      lista.forEach(function(c){
+        var n = counts[c.id] || 0;
+        var row = document.createElement("div");
+        row.className = "prow";
+        row.innerHTML = "<div class=\"pinfo\"><div class=\"pname2\">" + esc(c.name || "Club") + clubScopeTagHtml(c) + "</div><div class=\"psub\">" + n + (n === 1 ? " membro" : " membri") + (chieste[c.id] ? " · richiesta inviata" : "") + "</div></div>";
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn small" + (chieste[c.id] ? " ghost" : "");
+        b.style.width = "auto"; b.style.flex = "0 0 auto";
+        b.textContent = chieste[c.id] ? "Ritira" : "Chiedi di entrare";
+        b.addEventListener("click", function(){ clubChiedi(c, chieste[c.id], b); });
+        row.appendChild(b);
+        box.appendChild(row);
+      });
+    } catch(e){
+      box.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Non sono riuscito a caricare i club. Riprova con «Aggiorna».</p>";
+    }
+  }
+  async function clubChiedi(c, richiesta, btn){
+    btn.disabled = true;
+    try {
+      if (richiesta){
+        await sb.from("club_richieste").delete().eq("id", richiesta);
+        onlMsg("club-scopri-msg", "Richiesta per «" + (c.name || "Club") + "» ritirata.", true);
+      } else {
+        if (clubOtherCount() >= CLUB_OTHER_MAX){ onlMsg("club-scopri-msg", "Fai già parte di 5 club: per entrare in un altro devi prima lasciarne uno.", false); btn.disabled = false; return; }
+        var ins = await sb.from("club_richieste").insert({ club_id: c.id, profile_id: sbUser.id }).select();
+        if (!ins.data || !ins.data.length){ onlMsg("club-scopri-msg", "Non sono riuscito a mandare la richiesta. Controlla la connessione e riprova.", false); btn.disabled = false; return; }
+        tone(660, 0.12, "square", 0.05);
+        onlMsg("club-scopri-msg", "Richiesta mandata a «" + (c.name || "Club") + "»: quando il proprietario accetta, il club compare in «I miei club».", true);
+      }
+    } catch(e){ onlMsg("club-scopri-msg", "Non ci sono riuscito. Controlla la connessione e riprova.", false); }
+    clubScopriCarica();
+  }
+  /* Richieste di accesso nella pagina del club (solo il proprietario) */
+  async function loadClubRichieste(){
+    var wrap = $("club-richieste-box"), box = $("club-richieste");
+    if (!wrap || !currentClub || currentClub.owner_id !== sbUser.id){ if (wrap) wrap.style.display = "none"; return; }
+    var cid = currentClubId;
+    var r = await sb.from("club_richieste").select("*").eq("club_id", cid).order("created_at");
+    if (cid !== currentClubId) return;
+    var lista = r.data || [];
+    wrap.style.display = lista.length ? "" : "none";
+    box.innerHTML = "";
+    if (!lista.length) return;
+    var pr = await sb.from("profiles").select("id, display_name, username, avatar").in("id", lista.map(function(x){ return x.profile_id; }));
+    var pm = {}; (pr.data || []).forEach(function(p){ pm[p.id] = p; avatarCache[p.id] = validAvatarId(p.avatar); });
+    lista.forEach(function(x){
+      var p = pm[x.profile_id] || { display_name: "Custode", username: "" };
+      var card = document.createElement("div");
+      card.className = "setup-card";
+      card.innerHTML = "<div style=\"font-weight:800;font-size:20px\">" + avatarChipHtml(x.profile_id, p.display_name || "Custode") + " " + esc(p.display_name || "Custode") + "</div>" +
+        "<div class=\"psub\" style=\"margin-top:4px\">" + (p.username ? "@" + esc(p.username) + " · " : "") + "vuole entrare nel club</div>";
+      var acts = document.createElement("div"); acts.className = "duel-actions";
+      var si = document.createElement("button"); si.type = "button"; si.className = "btn small"; si.textContent = "Accetta";
+      var no = document.createElement("button"); no.type = "button"; no.className = "btn ghost small"; no.textContent = "Rifiuta";
+      si.addEventListener("click", async function(){
+        si.disabled = no.disabled = true;
+        var res = await sb.rpc("club_accetta_richiesta", { p_id: x.id });
+        if (res.error || res.data){ onlMsg("club-richieste-msg", res.data || "Non ci sono riuscito. Controlla la connessione e riprova.", false); }
+        else { tone(660, 0.12, "square", 0.05); onlMsg("club-richieste-msg", (p.display_name || "Il Custode") + " ora fa parte del club!", true); }
+        await loadClubInvitesReceived();
+        openClub(cid);
+      });
+      no.addEventListener("click", async function(){
+        si.disabled = no.disabled = true;
+        await sb.from("club_richieste").delete().eq("id", x.id);
+        await loadClubInvitesReceived();
+        loadClubRichieste();
+      });
+      acts.appendChild(si); acts.appendChild(no); card.appendChild(acts); box.appendChild(card);
+    });
   }
   function openClubsEntry(){
     ensureAudio(); tone(660, 0.1, "square", 0.05);
@@ -12544,6 +12710,7 @@
     await loadClubInvitesReceived();
     await loadMyClubs();
     renderClubs();
+    clubScopriCarica();
   });
   $("club-scope-naz").addEventListener("click", function(){ setClubFormAmbito("nazionale"); });
   $("club-scope-loc").addEventListener("click", function(){ setClubFormAmbito("locale"); });
@@ -12675,6 +12842,7 @@
       ensurePlayerLegas(ids);
       renderClubDetail();
       loadClubTourneys();
+      loadClubRichieste();
       await loadClubStandings(ids);
       await loadClubSentInvites();
     } catch(e){
@@ -12909,8 +13077,10 @@
       loadClubSentInvites();
     } catch(e){
       onlMsg("club-invite-msg", "Non sono riuscito a mandare l'invito. Controlla la connessione e riprova.", false);
+    } finally {
+      // anche quando si esce prima (già membro, invito già in sospeso)
+      btn.disabled = false; btn.textContent = "Invita nel club";
     }
-    btn.disabled = false; btn.textContent = "Invita nel club";
   });
 
   /* Sfida a un membro: crea il normale duello online 1 contro 1. */

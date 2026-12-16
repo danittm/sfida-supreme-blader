@@ -18,6 +18,7 @@ in quale versione finisce. Non si realizza subito.
 | 16 dicembre | **Uscita la 4.0B** (anticipata dal 22, su richiesta di Daniele): migrazioni 00–03, funzioni gioca, notify-turn, regia, sito |
 | 16 dicembre | 4.0B.1 (Sfide più ordinate). **Da qui blocco fino al lancio del 5 gennaio** (decisione di Daniele): solo idee da affinare e correzioni di comportamenti anomali |
 | 16 dicembre | Eccezione chiesta da Daniele: **avversari automatici** (5 bot, vedi `IDEE.md` punto 8) |
+| 16 dicembre | 4.0B.2, chiesta da Daniele: Scopri i club con richiesta di accesso, lista dei Custodi da sfidare, correzione del pulsante degli inviti |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
