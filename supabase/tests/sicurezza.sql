@@ -133,6 +133,34 @@ select pg_temp.prova('B legge i propri dati privati', 'bbbbbbbb-0000-0000-0000-0
 select pg_temp.prova('B legge i nomi degli altri giocatori', 'bbbbbbbb-0000-0000-0000-000000000002',
   $$select id, display_name, username, avatar, deck from public.profiles where id='cccccccc-0000-0000-0000-000000000003'$$, 1);
 
+-- Online ora (uso_ora): i giocatori non leggono né scrivono, contano solo i segnali di uso_segna
+select pg_temp.prova('A NON legge chi è online', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.uso_ora$$, 0);
+select pg_temp.prova('A NON scrive in uso_ora', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.uso_ora (codice) values (gen_random_uuid())$$, 0);
+select pg_temp.prova('A NON chiede il numero degli online', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select public.regia_online()$$, 0);
+select pg_temp.prova('A segna il suo uso del gioco', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select public.uso_segna(gen_random_uuid(), 'abababab-0000-0000-0000-000000000001', '{"home": 30}', 'iPhone', false)$$, 1);
+do $$ begin
+  perform set_config('request.jwt.claims', json_build_object('sub', 'aaaaaaaa-0000-0000-0000-000000000001', 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  perform public.uso_segna(gen_random_uuid(), 'abababab-0000-0000-0000-000000000001', '{"home": 30}', 'iPhone', false);
+  perform public.uso_segna(gen_random_uuid(), 'abababab-0000-0000-0000-000000000001', '{"sfide": 20}', 'iPhone', false); -- stesso telefono: conta una volta
+  perform public.uso_segna(gen_random_uuid(), 'abababab-0000-0000-0000-000000000002', '{}', 'iPhone', false);           -- nessun secondo: non conta
+  reset role;
+end $$;
+insert into public.uso_ora (codice, visto) values ('abababab-0000-0000-0000-000000000003', now() - interval '5 minutes');   -- vecchio: non conta
+insert into esiti (nome, ok) select 'La Regia conta 1 telefono online', public.regia_online() = 1;
+update public.uso_ora set visto = now() - interval '11 minutes' where codice = 'abababab-0000-0000-0000-000000000003';
+do $$ begin
+  perform set_config('request.jwt.claims', json_build_object('sub', 'aaaaaaaa-0000-0000-0000-000000000001', 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  perform public.uso_segna(gen_random_uuid(), 'abababab-0000-0000-0000-000000000001', '{"home": 30}', 'iPhone', false);
+  reset role;
+end $$;
+insert into esiti (nome, ok) select 'Un segnale cancella quelli di oltre 10 minuti', not exists (select 1 from public.uso_ora where codice = 'abababab-0000-0000-0000-000000000003');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

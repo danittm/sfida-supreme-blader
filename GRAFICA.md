@@ -261,3 +261,10 @@ La Lama **Titano** (pianeta con gli anelli) in un cerchio su fondo spaziale, con
 Scelta di Daniele del 15/12 tra le Lame e le skin del gioco (scartati l'immagine natalizia e un disegno con due pianeti).
 Si rifà con `node strumenti/icona.mjs` (scrive un'immagine 1024×1024), poi si riduce a `assets/icona-180.png` (iPhone),
 `assets/icona-192.png` e `assets/icona-512.png` (Android, `manifest.webmanifest`). Nome sotto l'icona: «Astrospin».
+
+## Regia, pagina «Oggi» (dal 16/12/2026)
+
+- Il riquadro in alto ha 4 numeri in 2 righe da 2 (su iPhone 4 in fila non stanno): **online ora** per primo,
+  con un pallino verde, poi iscritti, attivi in 7 giorni, partite oggi.
+- «Online ora» = telefoni con il gioco aperto e in uso negli ultimi 3 minuti, solo giocatori con account
+  (`uso_ora`, funzione `regia_online`). Si aggiorna entrando o con «Aggiorna».

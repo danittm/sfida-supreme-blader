@@ -24,6 +24,10 @@ const f = await auth("factors", { factor_type: "totp", friendly_name: "regia" },
 const v = await auth(`factors/${f.id}/verify`, { challenge_id: ch.id, code: totp(f.totp.secret) }, capo.tok); tok = v.access_token;
 r = await R("dati"); ok("con il secondo codice entra", r.status === 200 && r.data.giocatori.length >= 6, r.data?.error);
 ok("i dati protetti non viaggiano nell'elenco", !/@test\.local|"fascia_eta"|"email"/.test(JSON.stringify(r.data)));
+const n0 = r.data.online; ok("online ora: solo un numero", Number.isInteger(n0), r.data.online);
+await post("rpc/uso_segna", { p_accesso: crypto.randomUUID(), p_codice: crypto.randomUUID(), p_sezioni: { home: 30 }, p_sistema: "iPhone", p_icona: false }, b.tok);
+ok("online ora: chi usa il gioco si conta", (await R("dati")).data.online === n0 + 1);
+ok("online ora: tabella chiusa al browser", (await rest("uso_ora", {}, b.tok)).status >= 400);
 const solaEmail = await accedi(capo.email); tok = solaEmail; ok("un nuovo accesso con sola email non basta", (await R("dati")).status === 403); tok = v.access_token;
 
 // Giocatori
