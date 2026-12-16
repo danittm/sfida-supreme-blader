@@ -308,18 +308,23 @@ async function botGioca(id: string, risolvere: boolean) {
     const r = await leggiRiga("duello", id);
     if (!giocabile("duello", r)) return;
     const dk = decksDi(r); if (!dk.a || !dk.b) return; // combo mancanti: il bot non può giocare
-    const lato: "a" | "b" | null = bot.has(r.challenger_id) ? "a" : bot.has(r.opponent_id) ? "b" : null;
-    if (!lato) return;
+    // Lati in mano ai bot: uno contro un giocatore, tutti e due tra bot
+    const lati = (["a", "b"] as const).filter((l) => bot.has(l === "a" ? r.challenger_id : r.opponent_id));
+    if (!lati.length) return;
     const segreti = await leggiSegreti("duello", id);
     const gruppo = Math.floor((r.battles || []).length / 3);
-    if (!ordiniDi(r, segreti[lato], lato)[gruppo]) { await ordine("duello", r, lato, gruppo, mescola([0, 1, 2])); continue; }
-    const altro = lato === "a" ? "b" : "a";
-    if (!r[lato === "a" ? "move_a" : "move_b"] && ordiniDi(r, segreti[altro], altro)[gruppo]) {
+    const senzaOrdine = lati.find((l) => !ordiniDi(r, segreti[l], l)[gruppo]);
+    if (senzaOrdine) { await ordine("duello", r, senzaOrdine, gruppo, mescola([0, 1, 2])); continue; }
+    const pronti = ordiniDi(r, segreti.a, "a")[gruppo] && ordiniDi(r, segreti.b, "b")[gruppo];
+    const senzaLancio = pronti && lati.find((l) => !r[l === "a" ? "move_a" : "move_b"]);
+    if (senzaLancio) {
       const pos = Math.round(Math.max(35, Math.min(100, 84 + gauss() * 9)));
-      await mossa("duello", r, lato, pos, caso(["sx", "piatto", "piatto", "dx"]), caso(["dritto", "dritto", "rovescio"]));
+      await mossa("duello", r, senzaLancio, pos, caso(["sx", "piatto", "piatto", "dx"]), caso(["dritto", "dritto", "rovescio"]));
       continue;
     }
     if (!risolvere || !(await risolvi("duello", id))) return;
+    // Tra due bot una battle per giro (ogni 5 minuti): la partita dura come una vera
+    if (lati.length === 2) return;
   }
 }
 async function botProva(id: string, risolvere = true) { try { await botGioca(id, risolvere); } catch (e) { console.error("bot", id, e); } }
@@ -335,20 +340,22 @@ async function botSveglia(forza = false, subito = false) {
   let q = admin.from("duels").select("*").eq("status", "pending").in("opponent_id", ids);
   if (!subito) q = q.lt("created_at", new Date(Date.now() - 2 * 60000).toISOString());
   const { data: ricevute } = await q;
+  const giaMosse = new Set<string>();
   for (const d of ricevute ?? []) {
     const deck = botDeck(leghe.get(d.opponent_id)!);
     const { data } = await admin.from("duels").update({ deck_b: deck, opponent_bey: beyStats(deck.combos[0]).dom, status: "in_corso" })
       .eq("id", d.id).eq("status", "pending").select();
     if (!data || !data.length) continue;
-    accettate++;
+    accettate++; giaMosse.add(d.id);
     await botProva(d.id);
+    if (leghe.has(d.challenger_id)) continue; // sfida tra bot: nessuna notifica
     const b = nome.get(d.opponent_id);
     await inviaPush(admin, [d.challenger_id], { title: "Sfida accettata!", body: (b?.display_name ?? "Il tuo avversario") + " ha accettato la tua sfida: tocca a te!", url: `${SITO}?apri=duello&id=${encodeURIComponent(d.id)}`, tag: "duello-" + d.id }).catch(() => {});
   }
   // 2. Duelli in corso con un bot: il bot fa la sua parte se manca
   const { data: inCorso } = await admin.from("duels").select("id").eq("status", "in_corso")
     .or(`challenger_id.in.(${ids.join(",")}),opponent_id.in.(${ids.join(",")})`);
-  for (const d of inCorso ?? []) await botProva(d.id);
+  for (const d of inCorso ?? []) if (!giaMosse.has(d.id)) await botProva(d.id);
   // 3. Sfide nuove: tra le 9 e le 21, una ogni 2 giorni al massimo per chi ha giocato negli ultimi 7 giorni
   const ora = Number(new Intl.DateTimeFormat("it-IT", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Rome" }).format(new Date()));
   if (!subito && (forza || (ora >= 9 && ora < 21))) {
@@ -394,7 +401,25 @@ async function botSveglia(forza = false, subito = false) {
       }
     }
   }
-  return { bot: ids.length, accettate, in_corso: (inCorso ?? []).length, mandate };
+  // 4. Sfide tra bot, per lo storico: tra le 8 e le 23, in media una ogni ora e mezza, al massimo 2 aperte
+  let traBot = 0;
+  if (!subito && ids.length > 1 && (forza || (ora >= 8 && ora < 23 && Math.random() < 1 / 18))) {
+    const { count } = await admin.from("duels").select("id", { count: "exact", head: true })
+      .in("status", ["pending", "in_corso"]).in("challenger_id", ids).in("opponent_id", ids);
+    if ((count ?? 0) < 2) {
+      const [x, y] = mescola(ids), px = nome.get(x), py = nome.get(y), deck = botDeck(leghe.get(x)!);
+      if (px?.username && py?.username) {
+        const { error } = await admin.from("duels").insert({
+          challenger_id: x, opponent_id: y, challenger_name: px.display_name, opponent_name: py.display_name,
+          challenger_username: px.username, opponent_username: py.username,
+          challenger_bey: beyStats(deck.combos[0]).dom, deck_a: deck, luck_a: randomLuck(), luck_b: randomLuck(),
+          orders_a: [], orders_b: [], score_a: 0, score_b: 0, target: 4, battles: [], status: "pending",
+        });
+        if (error) console.error("bot contro bot", error.message); else traBot++;
+      }
+    }
+  }
+  return { bot: ids.length, accettate, in_corso: (inCorso ?? []).length, mandate, tra_bot: traBot };
 }
 
 Deno.serve(async (req) => {

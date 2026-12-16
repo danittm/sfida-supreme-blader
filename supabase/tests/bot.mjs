@@ -98,7 +98,21 @@ try {
   ok("un bot sfida chi è attivo", s2.status === 200 && arrivata.length === 1 && ids5.includes(arrivata[0].challenger_id), JSON.stringify(s2.data));
   await sveglia(SEG, { forza: true });
   ok("non più di una sfida dai bot ogni 2 giorni", (await rest("duels?opponent_id=eq." + H2 + "&status=eq.pending")).data.length === 1);
+  // Bot contro bot: la sveglia forzata ne crea una, il bot sfidato accetta e si gioca una battle per giro
+  const traBot = `duels?challenger_id=in.(${ids5})&opponent_id=in.(${ids5})&status=in.(pending,in_corso)`;
+  const tb = (await rest(traBot)).data;
+  ok("i bot si sfidano tra loro (al massimo 2 alla volta)", tb.length >= 1 && tb.length <= 2, tb.length);
+  const x = tb[0];
+  ok("il bot sfidante sceglie combo nuove (3, pezzi diversi)", x.deck_a.combos.length === 3 && new Set(x.deck_a.combos.map((c) => c.lama)).size === 3);
+  await rest("duels?id=eq." + x.id, { method: "PATCH", body: JSON.stringify({ created_at: new Date(Date.now() - 5 * 60000).toISOString() }) });
+  await sveglia(SEG);
+  let y = (await rest("duels?id=eq." + x.id)).data[0];
+  ok("tra bot: accettata, con un'altra lista di combo", y.status === "in_corso" && y.deck_b.combos.length === 3, y.status);
+  ok("tra bot: una battle per giro", (y.battles || []).length === 1, (y.battles || []).length);
+  for (let i = 0; i < 25 && y.status === "in_corso"; i++) { await sveglia(SEG); y = (await rest("duels?id=eq." + x.id)).data[0]; }
+  ok("tra bot: la partita arriva alla fine", y.status === "finito" && !!y.winner, y.status);
 } finally {
+  await rest(`duels?challenger_id=in.(${ids5})&opponent_id=in.(${ids5})`, { method: "DELETE" });
   for (const X of [H, H2]) {
     await rest("duels?or=(challenger_id.eq." + X + ",opponent_id.eq." + X + ")", { method: "DELETE" });
     await rest("profiles?id=eq." + X, { method: "DELETE" });

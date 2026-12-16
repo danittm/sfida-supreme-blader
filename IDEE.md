@@ -188,6 +188,7 @@ Scartati Google Moduli (servizio in più nell'informativa, dati fuori UE, rispos
 Contiene anche le «Proposte dei giocatori» del punto 6.
 
 ## 8. Avversari automatici (deciso e fatto il 16/12/2026)
+   - 16/12: accettano **subito** (il database li sveglia alla nuova sfida). **Si sfidano anche tra loro** per creare storico: tra le 8 e le 23, in media una sfida ogni ora e mezza, al massimo 2 aperte; una battle ogni 5 minuti, nessuna notifica. A ogni sfida ogni bot sceglie 3 combo nuove a caso.
 
 Cinque profili che giocano da soli e sembrano giocatori veri (scelta di Daniele: servono a provare il gioco e a
 renderlo più vivo): Leo @leo_spin, Giuly @giuly_star, Tommy @tommy_vortice, Sofi @sofi_orbita, Marco @marco_titano.
