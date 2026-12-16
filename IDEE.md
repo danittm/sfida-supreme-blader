@@ -238,6 +238,27 @@ Le vittorie contro i bot contano come le altre (16/12, Daniele: i bot sono gioca
 Domande aperte: Il passaggio di titolo ha una scena e una notifica?
 Dal 5/1 gli XP ripartono da zero: i titoli partono con la stagione vera.
 
+## 10. Bonus di costanza: giorni di fila (idea del 16/12/2026, da valutare)
+
+Idea di Daniele: premiare chi gioca **tutti i giorni**.
+- **Ogni giorno** con almeno una partita online: **+1 XP**.
+- **4° giorno di fila**: **+2 XP** in più.
+- **7° giorno di fila** (una settimana): **+5 XP** in più.
+- Poi la serie **riparte**: ogni settimana di fila vale di nuovo così, e lo stesso vale quando si riprende dopo una pausa.
+
+In una settimana piena: 7 + 2 + 5 = **14 XP**, cioè meno di una vittoria e mezza (una vittoria vale 10 più lo scarto):
+spinge a tornare ogni giorno senza scavalcare chi vince.
+
+Come si legherebbe a quello che c'è:
+- oggi ogni partita dà già 1 punto «gioca» (le prime 10 del giorno), 10 per la vittoria e lo scarto: il bonus si aggiunge
+  una volta al giorno, sulla prima partita; contano anche i Punti del mese;
+- il conto dei giorni va fatto sull'ora italiana, come il resto degli XP;
+- le partite con i bot contano (vedi punto 8, massimo 3 al giorno).
+
+Da decidere: un giorno saltato azzera la serie o c'è un «giorno di grazia» a settimana? Dove si vede
+(contatore «🔥 3 giorni di fila» in Home, avviso la sera se oggi non hai ancora giocato)?
+Si lega ai titoli del punto 9 (es. i giorni di fila aiutano a tenere il titolo)?
+
 ## Decisioni aperte collegate
 
 - **Ambito club: etichetta o regola vera?** Per ora l'ambito (🌍 nazionale o LOCAL con regioni/province) è solo un'etichetta informativa e gli inviti non sono bloccati per zona. Da decidere più avanti se i club locali devono accettare solo giocatori con città nelle zone scelte, e cosa fare per chi non ha impostato la città.
