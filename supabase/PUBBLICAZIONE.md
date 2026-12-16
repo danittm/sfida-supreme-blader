@@ -94,6 +94,7 @@ precedente.
 | 16/12/2026 | Sfide online più ordinate (versione 4.0B.1): duelli in corso e finiti in schede chiuse con il numero, «Sfida un giocatore» in evidenza. Solo sito, su richiesta di Daniele | prove locali passate; database e funzioni invariati |
 | 16/12/2026 | Avversari automatici, su richiesta di Daniele: backup `2026-12-16_pre-bot_*`, migrazione `20261223000000_bot`, funzioni `gioca` e `torneo`. Sito invariato | prove locali passate (`bot.mjs` 12/0, `gioca`, `e2e-locale`, `premi-veri`, tornei); online 5 bot attivi, tabella `bot` invisibile ai giocatori, sveglia senza segreto → 403 |
 | 16/12/2026 | Versione 4.0B.2, su richiesta di Daniele: «Scopri» i club con richiesta di accesso (backup `2026-12-16_pre-club-richieste_*`, migrazione `20261223000001_richieste_club`), lista dei Custodi da sfidare, pulsante degli inviti che non resta più bloccato. Sito | prove locali passate (`club-richieste.mjs` 22/0 e le altre); online `club_richieste` con RLS e 3 regole, niente ad `anon` |
+| 16/12/2026 | Bot che accettano subito: funzioni `gioca` e `torneo`, migrazione `20261223000002_bot_subito` (alla nuova sfida a un bot il database chiama `torneo` con `solo_bot`) | `bot.mjs` 14/0, tornei e partite passate; trigger `sfida_a_bot` presente online |
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
