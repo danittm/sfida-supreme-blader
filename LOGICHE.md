@@ -5,7 +5,7 @@ Per i giocatori le stesse regole sono spiegate in `wiki.html` e `inizia.html`; l
 
 **Regola di lavoro:** chi cambia una logica aggiorna nello stesso lavoro questo file, la Wiki, la guida veloce
 e le prove. Se due posti dicono cose diverse, vale il codice e si corregge il resto.
-Ultimo aggiornamento: 16/12/2026 (versione 4.0B.3).
+Ultimo aggiornamento: 17/12/2026 (versione 4.0B.4).
 
 ## 1. Principi
 

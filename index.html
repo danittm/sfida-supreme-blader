@@ -3347,7 +3347,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.0B.3";
+  var APP_VERSION = "4.0B.4";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
@@ -9835,7 +9835,8 @@
 
   $("btn-onl-logout").addEventListener("click", async function(){
     onlLeaveRoom();
-    if (sb) { try { await sb.auth.signOut(); } catch(e){} }
+    // "local": esce solo da questo dispositivo, non chiude l'accesso sugli altri
+    if (sb) { try { await sb.auth.signOut({ scope: "local" }); } catch(e){} }
     sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {}; try { localStorage.removeItem("ssb_uso"); } catch(e){}
     updateAccountView();
     show("screen-home");
@@ -9870,8 +9871,9 @@
     var body = { azione: azione, id: id };
     for (var k in (dati || {})) body[k] = dati[k];
     try {
-      var r = await sb.functions.invoke("torneo", { body: body });
+      var r = await chiamaFunzione("torneo", body);
       if (r.error){
+        if (r.error.scaduto) return { error: "Il tuo accesso è scaduto: esci ed entra di nuovo con la tua email." };
         var msg = "";
         try { msg = (await r.error.context.json()).error || ""; } catch(e){}
         return { error: msg || "Connessione assente: riprova." };
@@ -10333,12 +10335,28 @@
   /* ---------------- Partite decise dal server ---------------- */
   // Ordini e lanci passano dalla funzione "gioca": il server tiene segreti
   // ordine e lancio, calcola la battle e il risultato.
+  // Chiama una funzione del server. Se il server non riconosce l'accesso
+  // (401: token scaduto mentre l'app era in pausa, o sessione chiusa da un
+  // altro dispositivo) rinnova l'accesso e riprova una volta sola.
+  var ACCESSO_SCADUTO = "il tuo accesso è scaduto: esci ed entra di nuovo con la tua email";
+  async function chiamaFunzione(nome, body){
+    var r = await sb.functions.invoke(nome, { body: body });
+    if (r.error && r.error.context && r.error.context.status === 401){
+      var rin = null;
+      try { rin = await sb.auth.refreshSession(); } catch(e){}
+      if (!rin || rin.error || !rin.data || !rin.data.session) return { error: { scaduto: true } };
+      r = await sb.functions.invoke(nome, { body: body });
+      if (r.error && r.error.context && r.error.context.status === 401) return { error: { scaduto: true } };
+    }
+    return r;
+  }
   async function giocaServer(tipo, id, dati){
     var body = { tipo: tipo, id: id };
     for (var k in dati) body[k] = dati[k];
     try {
-      var r = await sb.functions.invoke("gioca", { body: body });
+      var r = await chiamaFunzione("gioca", body);
       if (r.error){
+        if (r.error.scaduto) return { error: ACCESSO_SCADUTO };
         var msg = "";
         try { msg = (await r.error.context.json()).error || ""; } catch(e){}
         return { error: msg || "errore di rete" };
