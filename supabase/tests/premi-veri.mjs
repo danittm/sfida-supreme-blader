@@ -25,9 +25,17 @@ try {
   await inizio("2099-01-01T00:00:00Z"); await finita(a, b, giorni(60));
   for (let i = 0; i < 4; i++) await finita(a, b, new Date(ORA - 1000 * (i + 1)).toISOString());
   let r = await premi(a); ok("prima dell'inizio nessun premio", r.status === 200 && r.data.presi.length === 0, r);
-  // --- Dopo: regalo a chi ha giocato prima, premi con i punti del mese
+  // --- Dopo: regalo a chi ha giocato prima, premi con le stelle del cielo
   await inizio(giorni(30)); r = await premi(a);
-  ok("regalo della beta e premio da 50 punti (ne ha 92)", r.data.nuovi?.sort().join() === "x-cometa-pioniere,x-supernova-natale", r);
+  ok("4 vittorie oggi con la stessa persona: 6 stelle, nessun premio a 15", r.data.nuovi?.sort().join() === "x-cometa-pioniere", r);
+  ok("riepilogo del cielo scritto dal server", (await rest("cielo?profile_id=eq." + a.id)).data[0]?.stelle === 6);
+  // tre giorni di fila prima di oggi contro altri: 2 + (2+1) + (2+1) e oggi la Fiamma del 4° giorno (+2) = 16 stelle
+  await finita(a, g, giorni(3)); await finita(a, capo, giorni(2)); await finita(a, g, giorni(1));
+  r = await premi(a); ok("giorni di fila: arriva «Supernova Natale» (16 stelle su 15)", r.data.nuovi?.join() === "x-supernova-natale", r);
+  const ci = (await rest("cielo?profile_id=eq." + a.id)).data[0]; ok("stelle e Fiamma nel riepilogo", ci?.stelle === 16 && ci?.fiamma === 4 && ci?.capitolo === 0, ci);
+  ok("il riepilogo degli altri non si legge", (await rest("cielo?profile_id=eq." + a.id, {}, c.tok)).data.length === 0);
+  ok("il cielo non si scrive dal gioco", (await post("cielo", { profile_id: c.id, stelle: 999 }, c.tok)).status >= 400 && ((x) => x.status >= 400 || !x.data?.length)(await patch("cielo?profile_id=eq." + a.id, { stelle: 999 }, a.tok)));
+  const com = (await rpc("cielo_comune", {}, c.tok)).data; ok("obiettivo comune: solo il totale", com && typeof com.stelle === "number" && com.soglia === 10000 && Object.keys(com).length === 2, com);
   r = await premi(a); ok("sblocco una volta sola", r.data.nuovi.length === 0 && r.data.presi.length === 2, r);
   r = await premi(c); ok("chi non ha giocato non riceve nulla", r.data.presi.length === 0, r);
   await finita(c, b, giorni(0), { a_tavolino: true }); r = await premi(c); ok("a tavolino non conta", r.data.presi.length === 0);
@@ -59,16 +67,16 @@ try {
 
   // --- Schermate
   const p = await apriSito(browser, BASE + "index.html", a, errori), testo = (s) => p.textContent(s);
-  await sleep(1500); ok("Home: barra in due colori", await p.evaluate(() => { const i = document.querySelectorAll("#acct-xp .xp-bar.due .xp-fill"); return i.length === 2 && i[1].offsetWidth > 0; }));
-  const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /92 XP/.test(home) && /92 punti di/.test(home), home); ok("Home: prossimo premio", /Ne mancano 28 per «Vortice»/.test(home), home); await foto(p, "v-home");
-  await p.click("#acct-xp [data-premi]"); await sleep(1800); ok("Premi: quelli miei segnati", /È tuo|è tuo!/.test(await testo("#premi-lista")) && /PREMI VERI/.test(await testo("#premi-tag")));
-  const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => +x.textContent)); ok("«Come li hai guadagnati» torna con il totale", come.reduce((x, y) => x + y, 0) === 92 && come.length === 4, come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
+  await sleep(1500); ok("Home: barra del Livello in un colore", await p.evaluate(() => document.querySelectorAll("#acct-xp .xp-bar .xp-fill").length === 1 && !document.querySelector("#acct-xp .xp-bar.due")));
+  const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /161 XP/.test(home) && /⭐ 16 stelle · Cap\. 1 Ardax · 🔥 4/.test(home), home); ok("Home: prossimo premio", /Ne mancano 19 per «Vortice»/.test(home), home); await foto(p, "v-home");
+  await p.click("#acct-xp [data-premi]"); await sleep(1800); ok("Premi: quelli miei segnati", /È tuo|è tuo!/.test(await testo("#premi-lista")) && /STAGIONE 1/.test(await testo("#premi-tag")) && /Fiamma: 4 giorni di fila/.test(await testo("#cielo-fiamma")) && /Prima Luce/.test(await testo("#cielo-comune")));
+  const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => parseInt(x.textContent))); ok("«Come le hai riaccese» torna con il totale", come.reduce((x, y) => x + y, 0) === 16 && come.length === 7, come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
   await p.evaluate(() => document.getElementById("premi-come").scrollIntoView()); await foto(p, "v-come"); ok("Premi dentro lo schermo", await largo(p));
   // Combo
   await p.evaluate(() => document.getElementById("btn-premi-back").click()); await p.locator('[data-tab="combo"]').click(); await sleep(700); await foto(p, "v-combo0"); ok("Combo: tre schede chiuse", await p.locator(".cc-testa").count() === 3 && await p.locator(".cc-corpo").count() === 0);
   await p.locator(".cc-testa").first().click(); ok("barra della tendenza", await p.locator(".td-a i").count() === 3); await p.click(".cc-pz[data-k=lame]");
   ok("premi: miei usabili, gli altri chiusi in fondo", await p.evaluate(() => { const m = [...document.querySelectorAll(".cc-min")], i = m.findIndex((x) => x.classList.contains("chiuso")), q = m.findIndex((x) => x.dataset.pezzo === "lame:x-supernova-natale"); return i > 0 && q >= 0 && q < i && m.slice(i).every((x) => x.classList.contains("chiuso")); }));
-  await p.locator(".cc-min.chiuso").first().click(); ok("premio chiuso: dice come si sblocca e non si può usare", /si sblocca con/.test(await testo(".cc-nota")) && !await p.locator(".cc-prova").count()); await foto(p, "v-combo1");
+  await p.locator(".cc-min.chiuso").first().click(); ok("premio chiuso: dice come si sblocca e non si può usare", /si sblocca a \d+ stelle/.test(await testo(".cc-nota")) && !await p.locator(".cc-prova").count()); await foto(p, "v-combo1");
   await p.locator('[data-pezzo="lame:x-supernova-natale"]').click(); ok("skin scelta", /sel/.test(await p.getAttribute('[data-pezzo="lame:x-supernova-natale"]', "class"))); await p.locator(".cc-min:has(.cc-uso)").first().click(); ok("pezzo di un'altra combo: scambio", /Scambio fatto/.test(await testo(".cc-nota")) && !await p.locator(".ov-combo.fix").count()); await foto(p, "v-combo2"); ok("Combo dentro lo schermo", await largo(p));
   await p.click("#btn-deck-save"); await sleep(1200); ok("combo con il premio salvata", JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck).includes("x-supernova-natale"));
   // Fine partita: punti guadagnati
@@ -81,7 +89,7 @@ try {
   await o.click("#btn-sfida-accetta"); await sleep(700); ok("senza combo: prima le combo", await o.isVisible("#screen-deck.active")); await patch("profiles?id=eq." + g.id, { deck: DECK }); await o.reload(); await o.waitForSelector("#btn-sfida-accetta", { timeout: 15000 }); await sleep(800); await o.click("#btn-sfida-accetta"); await o.waitForSelector("#screen-online-duel.active", { timeout: 15000 }); await sleep(1200); await foto(o, "v-duello"); ok("sfida accettata: duello aperto", true);
   // Duello finito
   const ult = (await finita(a, g, new Date().toISOString())).data[0]; await p.reload(); await sleep(2500); await p.locator('[data-tab="sfide"]').click(); await sleep(1500);
-  await p.click("#duel-fold-done .mode-head"); const bott = p.locator("#duel-done .duel-open", { hasText: g.nome }).filter({ hasText: "Duello finito" }).first(); await bott.click(); await sleep(2500); const dp = await p.textContent("#duel-punti").catch(() => ""); ok("fine duello: punti guadagnati", /\+23 punti/.test(dp), dp || ult.id); await foto(p, "v-fine");
+  await p.click("#duel-fold-done .mode-head"); const bott = p.locator("#duel-done .duel-open", { hasText: g.nome }).filter({ hasText: "Duello finito" }).first(); await bott.click(); await sleep(2500); const dp = await p.textContent("#duel-punti").catch(() => ""); ok("fine duello: stelle e XP guadagnati (tetto di oggi già pieno)", /\+0 stelle · \+23 XP/.test(dp) && /6 stelle oggi/.test(dp), dp || ult.id); await foto(p, "v-fine");
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
 } catch (e) { ok("eccezione", false, e.message.slice(0, 600)); } finally { await inizio(inizioPrima); await browser.close(); server.kill(); await rest("amministratori?id=eq." + capo.id, { method: "DELETE" }); }
 fine();

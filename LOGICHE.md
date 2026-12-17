@@ -44,10 +44,27 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
 - Barra del Livello: tratto verde = mesi passati, tratto ambra = mese in corso.
 - Codice: `xpDettaglio`, `xpThreshold`, `xpBlockHtml` in `index.html`.
 
-## 4. Punti del mese e Premi
+## 4. Riaccendi il cielo (Stelle) e Premi
 
-- **Punti del mese** = gli stessi punti degli XP, ma solo partite del mese in corso; ripartono da zero ogni mese.
-- Un premio si sblocca quando, in un mese qualsiasi dalla sua uscita, i Punti del mese arrivano al suo traguardo.
+**In prova nel cantiere (17/12, ramo `claude/project-thread-q0b6k5`), non ancora deciso da Daniele.** Struttura di Leila e Daniele:
+due numeri soli. XP e Livello = forza del Custode (sezione 3, invariati). **Stelle** = quanto hai riacceso il cielo: sbloccano i premi.
+Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/annulla_cielo.sql` + sito e funzioni di `cantiere`.
+
+| Cosa | Regola |
+|---|---|
+| Stelle per partita | 1 per aver giocato + 1 se vinci (stesse partite degli XP: online, finite, non a tavolino, dalla data di inizio) |
+| Stessa persona | contano solo le prime **3 partite del giorno** con lo stesso avversario (anti-accordi tra due account) |
+| Tetto | al massimo **6 stelle al giorno** dalle partite |
+| Fiamma 🔥 | giorni di fila con almeno una partita online; la prima partita del giorno dà +1 dal 2° giorno, +2 dal 4°, +3 dal 7° (fuori dal tetto) |
+| Giorno di grazia | un giorno saltato non spegne la Fiamma, al massimo una volta ogni 7 giorni |
+| Computer / stesso telefono | niente Stelle né Fiamma (non arrivano al server) |
+| Capitoli | 1 Ardax 0–40, 2 Petrax 40–80, 3 Eonax 80–120 (`CIELO` in `index.html`), poi capitoli stagionali in arrivo |
+| Premi sulla mappa | `premi.stelle` = stelle totali: Supernova Natale 15, Vortice 35, Titano Galassia 55, Orbita 7-70 75, Eclissi (Nettuno) 120 |
+| Obiettivo comune | `cielo_comune()` = somma delle stelle di tutti (bot esclusi); a **10.000** il Torneo della Prima Luce (lo crea la Regia) |
+
+- Codice: `cieloDettaglio`, `cieloStato`, `premiMeritati` (motore, due copie). Il server (`assegnaPremi` in `gioca`) ricalcola da zero
+  a ogni fine partita e scrive il riepilogo `cielo` (stelle, capitolo, fiamma; leggibile solo dal proprietario). Anche i bot hanno stelle, ma nessun premio.
+- Un premio senza stelle segue la regola vecchia (**Punti del mese**: gli stessi punti degli XP del mese in corso, in un mese qualsiasi dalla sua uscita).
   Quello che si sblocca resta per sempre.
 - Stati di un premio: `bozza` (invisibile), `anteprima` (si prova contro il computer), poi sbloccabile.
 - **Stagione vera dal 5/1/2027** (`stagione.da`): da quel giorno XP e Punti ripartono da zero per tutti e gli sblocchi sono veri.
@@ -101,7 +118,7 @@ Attenzione: finché il repository è pubblico chi legge il codice può scoprirli
 
 ## 9. In arrivo (decise, non ancora fatte)
 
-**Bonus di costanza** (`IDEE.md` punto 10, dopo il lancio):
+**Bonus di costanza** (`IDEE.md` punto 10, dopo il lancio). *Nella prova del Cielo è sostituito dalla Fiamma, che dà Stelle e non XP: da confermare con Daniele.*
 - ogni giorno con almeno una partita online **+1 XP**; al 4° giorno di fila **+2**; al 7° **+5**; poi la serie riparte;
 - **giorno di grazia**: un giorno saltato a settimana non azzera la serie;
 - **contatore in Home** («🔥 3 giorni di fila · domani +2 XP») e **avviso la sera** verso le 19 a chi non ha ancora giocato;
@@ -127,6 +144,7 @@ Le «sfide» si sommano: quando se ne aggiunge una, controllare che resti in equ
 | Una sconfitta | **1** |
 | Una settimana di fila (in arrivo) | 7 + 2 + 5 = **14** |
 | Un giorno pieno di sole partite | al massimo **10** dal «gioca» |
+| Stelle in un giorno (in prova) | al massimo **6** dalle partite + **3** di Fiamma |
 | Partite con i bot | al massimo **3 al giorno** |
 
 Media di oggi (beta): circa **8 punti a partita**.

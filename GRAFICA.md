@@ -264,6 +264,11 @@ implementa nel gioco vero.
 
 ## Livello, Punti del mese e premi
 
+**In prova nel cantiere (17/12, «Riaccendi il cielo», da decidere):** la barra del Livello torna di **un colore solo** (niente ambra) e sotto c'è
+la riga del cielo «⭐ 16 stelle · Cap. 1 Ardax · 🔥 4» con quanto manca al prossimo premio (oro `#FFD60A`). La scheda «Premi» in Home
+diventa **«Il cielo»**: stelle e capitolo, Fiamma, mappa a capitoli con i premi sulla strada, «Tutti insieme» (Torneo della Prima Luce),
+«Come le hai riaccese». La barra in basso resta a 5 voci (una sesta non sta su iPhone piccolo). Se Daniele approva, sostituisce quanto segue.
+
 - **Una sola barra, quella del Livello, in due colori**, in Home e nel Profilo: mesi passati nel colore di sempre, mese in
   corso in **ambra `#FF9F0A`** (colore non usato dalle Leghe). Se nel mese si è saliti di livello è tutta ambra.
 - Sotto la barra una riga con i Punti del mese e quanto manca al prossimo premio: un tocco apre Premi.
