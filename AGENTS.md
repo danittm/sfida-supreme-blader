@@ -78,14 +78,14 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    create dopo e le correzioni XP con `dal` successivo. Le partite vecchie restano. Nel cantiere la data è nel passato, apposta.
    **Sfida con un link** (`sfide_link`, `?sfida=CODICE`): codice creato e consumato solo da `sfida_link_crea/vedi/accetta`; una volta, 7 giorni, 10 al giorno.
 
-17. **Assistenza** (`segnalazioni`): si scrive solo con `segnala()` (5 al giorno), si legge solo dalla funzione `regia`.
-   Niente regole RLS per `authenticated` su questa tabella: i giocatori possono essere bambini e i testi restano privati.
-   Il testo va sempre passato per `E(...)`/`esc(...)` prima di finire in pagina.
-
 16. **Tornei aperti**: `tournaments.aperto` (default spento; mai per i club; lo cambia l'organizzatore finché le iscrizioni
    sono in corso; gli ufficiali per tutti lo hanno sempre). L'elenco viene solo da `tornei_aperti()`: se cambi le regole
    d'iscrizione in `tournament_players_guardia`, cambiale anche lì. Il link condiviso è `?torneo=CODICE`; il testo per WhatsApp
    sta in `condividiHtml` (index.html) e `waT` (regia.js): tienili uguali.
+
+17. **Assistenza** (`segnalazioni`): si scrive solo con `segnala()` (5 al giorno), si legge solo dalla funzione `regia`.
+   Niente regole RLS per `authenticated` su questa tabella: i giocatori possono essere bambini e i testi restano privati.
+   Il testo va sempre passato per `E(...)`/`esc(...)` prima di finire in pagina.
 
 ## Come si modifica il database
 
