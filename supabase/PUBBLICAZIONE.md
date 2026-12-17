@@ -108,10 +108,12 @@ precedente.
 
 ## Lancio del 5/1/2027: pronto nel cantiere, NON online (17/12)
 Da pubblicare insieme, solo col sì di Daniele: migrazione `20261226000000_assistenza` (tabella `segnalazioni`, funzione `segnala`),
-funzione `regia` (Avvisi › Segnalazioni, azione `segnalazione`), sito (Sfide in pila, «Tocca a te», Profilo chiuso, Assistenza, versione «4.0»).
+funzione `regia` (Avvisi › Segnalazioni, azione `segnalazione`), migrazione `20261225000000_cielo` e funzione `gioca` (Cielo), sito (Sfide in pila, «Tocca a te», Profilo chiuso, Assistenza, versione «4.0»).
 Attenzione: `cantiere` contiene già anche la preparazione del trasloco: la **4.0B.6** prima del lancio si pubblica dal ramo
 `claude/project-thread-nfhv8l` (solo trasloco), **non** da `cantiere`. Prove nel container cloud: `sicurezza.sql` 50/0, `assistenza.mjs` 12/0;
 `regia.mjs`, `regia-schermate.mjs`, `gioca.mjs` ed `e2e-locale.mjs` completo vanno fatti girare sul Mac (qui le funzioni non partono).
+17/12 sera: unito anche **«Riaccendi il cielo»** (scelta di Daniele: esce al lancio; migrazione `20261225000000_cielo`, ritorno `supabase/rollback/annulla_cielo.sql`).
+Prove sul Mac, cantiere 4d809ff: sicurezza 55/0, gioca 30/0, regia 89/0, assistenza 12/0, premi-veri 53/0, pionieri 10/0, barra-sezioni 45/0, e2e-locale 48/0, motore allineato.
 
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
