@@ -77,6 +77,9 @@ async function dati() {
     tutte(() => admin.from("profiles_private").select("id, fascia_eta, provincia").order("id")),
     q(admin.rpc("regia_online")), // solo il numero: telefoni con il gioco in uso negli ultimi 3 minuti
   ]);
+  // Segnalazioni dell'Assistenza: dopo un anno si cancellano (lo dice l'informativa)
+  await q(admin.from("segnalazioni").delete().lt("creata_il", new Date(Date.now() - 365 * 864e5).toISOString()));
+  const segnalazioni = await q(admin.from("segnalazioni").select("id, profile_id, tipo, testo, versione, dispositivo, creata_il, risolta_il").order("creata_il", { ascending: false }).limit(100));
   const da = stagione && new Date(stagione.da) <= new Date() ? stagione.da : null, dal = Object.fromEntries(corr.map((c: R) => [c.profile_id, c.dal]));
   const finD = duelli.filter((d: R) => d.status === "finito"), finM = partite.filter((m: R) => m.status === "finito");
   const g = giocatori.map((p: R) => {
@@ -99,7 +102,7 @@ async function dati() {
   // Solo conteggi: chi ha scelto che cosa si vede uno per uno soltanto con «dati protetti», che resta nel registro
   const conta = (k: string) => privati.reduce((n: R, x: R) => { if (x[k]) n[x[k]] = (n[x[k]] ?? 0) + 1; return n; }, {});
   return {
-    fasce: conta("fascia_eta"), province: conta("provincia"), online: online ?? 0, giocatori: g, uso, accessi: accessi.map(({ id: _, ...x }: R) => x), partite: [...elenco.filter((x) => ["pending", "in_corso", "da_giocare"].includes(x.stato)), ...elenco.filter((x) => x.stato === "finito").slice(0, 40)], grafico,
+    segnalazioni, fasce: conta("fascia_eta"), province: conta("provincia"), online: online ?? 0, giocatori: g, uso, accessi: accessi.map(({ id: _, ...x }: R) => x), partite: [...elenco.filter((x) => ["pending", "in_corso", "da_giocare"].includes(x.stato)), ...elenco.filter((x) => x.stato === "finito").slice(0, 40)], grafico,
     tornei: tornei.map((t: R) => ({ ...t, iscritti: iscritti.filter((i: R) => i.tournament_id === t.id).map((i: R) => ({ id: i.profile_id, ritirato: i.ritirato })) })),
     club: club.map((c: R) => ({ ...c, membri: membri.filter((m: R) => m.club_id === c.id).map((m: R) => m.profile_id) })),
     impostazioni: Object.fromEntries(imp.map((i: R) => [i.chiave, i.acceso])),
@@ -375,6 +378,11 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
   async _premio_rimetti(b) {
     await q(admin.from("premi").insert(b.premio));
     return { testo: `Premio «${b.premio.nome}» rimesso` };
+  },
+  async segnalazione(b) {
+    const id = Math.trunc(Number(b.id)) || no("segnalazione non trovata", 404), fatta = b.risolta !== false;
+    await q(admin.from("segnalazioni").update({ risolta_il: fatta ? new Date().toISOString() : null }).eq("id", id).select("id").maybeSingle()) ?? no("segnalazione non trovata", 404);
+    return { testo: `Segnalazione n. ${id} ${fatta ? "risolta" : "riaperta"}`, annulla: { azione: "segnalazione", id, risolta: !fatta } };
   },
   // Solo come annullamento di "vittoria" e "annulla_duello"
   async _riapri(b) {

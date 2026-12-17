@@ -100,6 +100,10 @@ Il Profilo è una pila di schede impilate, stessa logica della Home, con riepilo
 5. **Le mie statistiche**.
 6. **Notifiche**: attivazione e stato.
 
+Sotto la pila, pulsante grigio **«Assistenza»** (anche in fondo a «Come si gioca», come terzo collegamento):
+apre un riquadro come quello degli Avvisi con quattro scelte (Problema nel gioco, Account, Idea, Altro), testo libero e «Invia».
+Per l'ospite il riquadro dice solo di entrare con l'account.
+
 Le statistiche stanno in entrambe le viste: scheda nel Profilo e sezione Statistiche in Home.
 Non toglierle da una delle due.
 

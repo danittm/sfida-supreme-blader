@@ -1322,6 +1322,12 @@
     background:var(--red); color:#fff; border:2px solid var(--bg); font-family:-apple-system, system-ui, sans-serif;
     font-size:12px; line-height:18px; font-weight:800; font-style:normal; text-align:center; box-sizing:border-box;
   }
+  /* Assistenza: riquadro per scrivere a chi fa il gioco (assApri) */
+  .ass-tipi{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; }
+  .ass-tipo{ min-height:48px; border-radius:14px; border:1px solid var(--line); background:var(--input); color:var(--ink); font:inherit; font-size:15px; font-weight:700; cursor:pointer; padding:8px; }
+  .ass-tipo[aria-pressed="true"]{ background:var(--accent-solid, var(--accent)); border-color:var(--accent-solid, var(--accent)); color:#fff; }
+  .ass-testo{ width:100%; box-sizing:border-box; min-height:120px; resize:vertical; border:1px solid var(--line); border-radius:14px; background:var(--input); color:var(--ink); font:inherit; font-size:16px; padding:12px; }
+  .ass-card .hint{ text-align:left; }
   .avvisi-card{ text-align:left; cursor:default; padding:20px 20px 18px; display:flex; flex-direction:column; max-height:min(76vh, 620px); }
   .avvisi-top{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
   .avvisi-top h3{ flex:1; margin:0; font-size:24px; }
@@ -1894,6 +1900,13 @@
           </span>
           <span class="hchev" aria-hidden="true">›</span>
         </a>
+        <button class="help-link ass-apri" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+          <span class="help-link-txt">
+            <span class="hname">Assistenza</span>
+            <span class="hdesc">Un problema, l'account, un'idea: scrivi a chi fa il gioco.</span>
+          </span>
+          <span class="hchev" aria-hidden="true">›</span>
+        </button>
       </div>
           </div>
         </div>
@@ -2047,6 +2060,7 @@
       </div>
     </div>
     </div>
+    <button class="btn ghost ass-apri" id="btn-profile-assistenza" type="button" style="margin-top:14px">Assistenza</button>
     <div class="setup-actions">
       <button class="btn ghost" id="btn-account-logout" type="button">Esci</button>
       <button class="btn ghost" id="btn-profile-back" type="button">Indietro</button>
@@ -3342,6 +3356,30 @@
   </div>
 </div>
 
+<!-- Assistenza: si apre dal Profilo e da «Come si gioca» (assApri). -->
+<div class="tc-overlay" id="ass-ov" aria-hidden="true">
+  <div class="tc-ov-card avvisi-card ass-card" role="dialog" aria-modal="true" aria-labelledby="ass-tit">
+    <div class="avvisi-top"><h3 id="ass-tit">Assistenza</h3><button class="info-btn" id="ass-x" type="button" aria-label="Chiudi">✕</button></div>
+    <div class="avvisi-list">
+      <div id="ass-form">
+        <p class="hint" style="margin:0">Scrivi a chi fa il gioco. Di che cosa si tratta?</p>
+        <div class="ass-tipi" role="group" aria-label="Di che cosa si tratta">
+          <button class="ass-tipo" type="button" data-ass="gioco" aria-pressed="false">Problema nel gioco</button>
+          <button class="ass-tipo" type="button" data-ass="account" aria-pressed="false">Account</button>
+          <button class="ass-tipo" type="button" data-ass="idea" aria-pressed="false">Idea</button>
+          <button class="ass-tipo" type="button" data-ass="altro" aria-pressed="false">Altro</button>
+        </div>
+        <textarea class="ass-testo" id="ass-testo" maxlength="1000" aria-label="Il tuo messaggio" placeholder="Racconta che cosa è successo o che idea hai"></textarea>
+        <p class="hint" id="ass-nota" style="margin-top:8px"></p>
+        <p class="hint" style="margin-top:4px">Non scrivere numero di telefono, indirizzo o altri dati personali. Ti rispondiamo con un avviso nella campanella.</p>
+        <button class="btn" id="ass-manda" type="button" style="margin-top:12px">Invia</button>
+      </div>
+      <p class="hint" id="ass-ospite" style="display:none;margin:0">Per scriverci entra con il tuo account: così sappiamo a chi rispondere. Per i dati personali puoi scrivere a <b>privacy@astrospin.it</b>.</p>
+    </div>
+    <div class="msg" id="ass-msg" role="status"></div>
+  </div>
+</div>
+
 <!-- Lancio: anello che si riempie, con il 3-2-1 al centro (runLaunchRing). -->
 <div class="ring-ov" id="ring-overlay" aria-hidden="true">
   <div class="ring-box">
@@ -3403,7 +3441,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.0B.5";
+  var APP_VERSION = "4.0";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
@@ -8262,6 +8300,62 @@
     }
   });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) regiaCarica(false); });
+
+  /* ---------------- Assistenza ----------------
+     Riquadro per scrivere a chi fa il gioco (scelta di Daniele del 15/12). Il
+     messaggio va su Supabase con segnala(): nome (dall'account), versione e tipo di
+     dispositivo li allega il gioco. Lo legge solo la Regia, in Avvisi › Segnalazioni. */
+  var assTipo = null, assDa = null;
+  function assAperto(){ return $("ass-ov").classList.contains("show"); }
+  function assApri(e){
+    assDa = e && e.currentTarget ? e.currentTarget : null;
+    var dentro = !!(sb && sbUser && sbProfile);
+    $("ass-form").style.display = dentro ? "" : "none";
+    $("ass-ospite").style.display = dentro ? "none" : "";
+    $("ass-nota").textContent = "Alleghiamo il tuo nome, la versione del gioco (" + APP_VERSION + ") e il tipo di dispositivo (" + attSistema() + ").";
+    onlMsg("ass-msg", "", true);
+    var ov = $("ass-ov");
+    ov.classList.add("show"); ov.setAttribute("aria-hidden", "false");
+    $("ass-x").focus({ preventScroll: true });
+  }
+  function assChiudi(){
+    if (!assAperto()) return;
+    var ov = $("ass-ov");
+    ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true");
+    if (assDa) assDa.focus({ preventScroll: true });
+  }
+  document.querySelectorAll(".ass-apri").forEach(function(b){ b.addEventListener("click", assApri); });
+  $("ass-x").addEventListener("click", assChiudi);
+  $("ass-ov").addEventListener("click", function(e){
+    if (e.target === this){ assChiudi(); return; }
+    var t = e.target.closest ? e.target.closest("[data-ass]") : null;
+    if (!t) return;
+    assTipo = t.getAttribute("data-ass");
+    onlMsg("ass-msg", "", true);
+    document.querySelectorAll("#ass-ov [data-ass]").forEach(function(b){ b.setAttribute("aria-pressed", b === t ? "true" : "false"); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (!assAperto()) return;
+    if (e.key === "Escape") assChiudi();
+  });
+  $("ass-manda").addEventListener("click", async function(){
+    var b = this, testo = $("ass-testo").value.trim();
+    if (!assTipo){ onlMsg("ass-msg", "Scegli di che cosa si tratta.", false); return; }
+    if (testo.length < 3){ onlMsg("ass-msg", "Scrivi qualche parola in più.", false); $("ass-testo").focus(); return; }
+    if (!sb || !sbUser){ onlMsg("ass-msg", "Devi prima entrare con il codice via email.", false); return; }
+    b.disabled = true; onlMsg("ass-msg", "", true);
+    var r = null;
+    try { r = await sb.rpc("segnala", { p_tipo: assTipo, p_testo: testo, p_versione: APP_VERSION, p_dispositivo: attSistema() + (pushIsStandalone() ? ", dall'icona" : ", dal browser") }); } catch(e){}
+    b.disabled = false;
+    if (!r || r.error){
+      var m = r && r.error && r.error.message || "";
+      onlMsg("ass-msg", /^(Hai già|Scrivi|Scegli)/.test(m) ? m : "Non sono riuscito a mandarlo. Controlla la connessione e riprova.", false);
+      return;
+    }
+    $("ass-testo").value = ""; assTipo = null;
+    document.querySelectorAll("#ass-ov [data-ass]").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    onlMsg("ass-msg", "Grazie, messaggio arrivato! Ti rispondiamo con un avviso nella campanella.", true);
+  });
 
   /* ---------------- Uso del gioco ----------------
      Secondi passati in ogni sezione, sommati a quelli di tutti e segnati con un

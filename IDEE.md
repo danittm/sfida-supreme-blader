@@ -186,6 +186,8 @@ Altro) e uno spazio per scrivere. Il gioco allega nome, versione e tipo di telef
 (tabella con RLS, scrive solo il giocatore autenticato, legge solo la Regia) e si leggono in Regia, sezione «Segnalazioni».
 Scartati Google Moduli (servizio in più nell'informativa, dati fuori UE, risposte anonime e spam) e il solo link email.
 Contiene anche le «Proposte dei giocatori» del punto 6.
+**Fatta nel cantiere il 17/12** (esce con il lancio): tabella `segnalazioni`, funzione `segnala` (massimo 5 al giorno), pulsante nel Profilo
+e in «Come si gioca», Regia › Avvisi › Segnalazioni con «Risolta»/«Riapri». Si risponde con un avviso al giocatore. Cancellate dopo un anno.
 
 ## 8. Avversari automatici (deciso e fatto il 16/12/2026)
    - 16/12: accettano **subito** (il database li sveglia alla nuova sfida). **Si sfidano anche tra loro** per creare storico: tra le 8 e le 23, in media una sfida ogni ora e mezza, al massimo 2 aperte; una battle ogni 5 minuti, nessuna notifica. A ogni sfida ogni bot sceglie 3 combo nuove a caso.

@@ -112,7 +112,10 @@ Attenzione: finché il repository è pubblico chi legge il codice può scoprirli
 - se non si gioca si scende di una fascia per volta; vantaggi preferibilmente solo di aspetto;
 - va spiegato bene prima di attivarlo.
 
-**Assistenza nel gioco** (`IDEE.md` punto 7, per il lancio): modulo nel gioco, le richieste arrivano in Regia.
+**Assistenza nel gioco** (`IDEE.md` punto 7, fatta nel cantiere il 17/12 per il lancio): il giocatore con account manda tipo + testo
+con `segnala()` (al massimo 5 in 24 ore; versione e dispositivo li allega il gioco). Non può rileggere, cambiare o cancellare: la tabella
+`segnalazioni` la legge solo la funzione `regia`. In Regia: avviso in «Oggi» e lista in Avvisi › Segnalazioni; «Risolta» si annulla.
+Dopo 365 giorni si cancellano (all'apertura della Regia); eliminando l'account spariscono subito.
 
 ## 10. Numeri da tenere d'occhio insieme
 

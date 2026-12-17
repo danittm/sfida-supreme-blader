@@ -170,6 +170,28 @@ select pg_temp.prova('A NON legge i premi presi da B', 'aaaaaaaa-0000-0000-0000-
 insert into esiti (nome, ok) select 'Chi non è entrato NON chiede i pionieri',
   not has_function_privilege('anon', 'public.pionieri()', 'execute');
 
+-- Assistenza: si manda soltanto, con segnala(); la legge solo la Regia (service_role)
+select pg_temp.prova('B manda un messaggio all''Assistenza', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select public.segnala('idea', 'Più arene, per favore', '4.0', 'iPhone')$$, 1);
+insert into public.segnalazioni (profile_id, tipo, testo) values ('bbbbbbbb-0000-0000-0000-000000000002', 'gioco', 'Si blocca il lancio');
+select pg_temp.prova('A NON legge i messaggi di B all''Assistenza', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.segnalazioni$$, 0);
+select pg_temp.prova('B NON rilegge nemmeno i suoi messaggi dalla tabella', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select * from public.segnalazioni$$, 0);
+select pg_temp.prova('A NON scrive direttamente nella tabella', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.segnalazioni (profile_id, tipo, testo) values ('aaaaaaaa-0000-0000-0000-000000000001', 'altro', 'ciao a tutti')$$, 0);
+select pg_temp.prova('A NON segna risolto il messaggio di B', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$update public.segnalazioni set risolta_il = now()$$, 0);
+select pg_temp.prova('A NON cancella il messaggio di B', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$delete from public.segnalazioni$$, 0);
+select pg_temp.prova('Un tipo inventato NON passa', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select public.segnala('spam', 'ciao a tutti', '4.0', 'iPhone')$$, 0);
+insert into public.segnalazioni (profile_id, tipo, testo) select 'cccccccc-0000-0000-0000-000000000003', 'altro', 'prova ' || g from generate_series(1, 5) g;
+select pg_temp.prova('Il sesto messaggio dello stesso giorno NON passa', 'cccccccc-0000-0000-0000-000000000003',
+  $$select public.segnala('altro', 'ancora una prova', '4.0', 'iPhone')$$, 0);
+insert into esiti (nome, ok) select 'Chi non è entrato NON manda messaggi all''Assistenza',
+  not has_function_privilege('anon', 'public.segnala(text, text, text, text)', 'execute');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

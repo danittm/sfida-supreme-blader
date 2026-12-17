@@ -106,6 +106,13 @@ precedente.
 | 17/12/2026 | Versione 4.0B.5, su richiesta di Daniele (primi tester da Instagram): distintivo «Pioniere della beta» per chi ha il regalo della beta. Backup `2026-12-17_pre-pionieri_*`, migrazione `20261224000000_pionieri` (funzione `pionieri()`, solo `authenticated`; tenuta fuori la `20261222000004`), sito `3af068b`. Online alle 15:20 col suo sì | prove locali `sicurezza.sql` 41/0, `pionieri.mjs` 6/0; online `anon` senza permesso, `authenticated` sì, pionieri 0 (sblocchi dal 5/1), `stagione.da` 5/1/2027 |
 | 17/12/2026 | Distintivo Pioniere visibile da subito, su richiesta di Daniele: backup `2026-12-17_pre-pionieri-subito_*`, migrazione `20261224000001_pionieri_subito` (pioniere = regalo della beta oppure partita online finita prima di `stagione.da`, non a tavolino, niente bot). Sito invariato, solo Wiki | prove locali `pionieri.mjs` 10/0, `sicurezza.sql` 41/0 |
 
+## Lancio del 5/1/2027: pronto nel cantiere, NON online (17/12)
+Da pubblicare insieme, solo col sì di Daniele: migrazione `20261226000000_assistenza` (tabella `segnalazioni`, funzione `segnala`),
+funzione `regia` (Avvisi › Segnalazioni, azione `segnalazione`), sito (Sfide in pila, «Tocca a te», Profilo chiuso, Assistenza, versione «4.0»).
+Attenzione: `cantiere` contiene già anche la preparazione del trasloco: la **4.0B.6** prima del lancio si pubblica dal ramo
+`claude/project-thread-nfhv8l` (solo trasloco), **non** da `cantiere`. Prove nel container cloud: `sicurezza.sql` 50/0, `assistenza.mjs` 12/0;
+`regia.mjs`, `regia-schermate.mjs`, `gioca.mjs` ed `e2e-locale.mjs` completo vanno fatti girare sul Mac (qui le funzioni non partono).
+
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
 cartella temporanea, modificare solo la voce voluta, `supabase config diff`, poi `config push`.
