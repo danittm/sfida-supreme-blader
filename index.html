@@ -1924,8 +1924,8 @@
       </div>
     </div>
     <div class="mode-grid" id="profile-sections">
-    <div class="mode-card open">
-      <button class="mode-head" type="button" aria-expanded="true">
+    <div class="mode-card">
+      <button class="mode-head" type="button" aria-expanded="false">
         <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></span>
         <span class="mode-head-txt">
           <span class="mname">Dati del giocatore</span>
@@ -7193,6 +7193,13 @@
     loadMyCareer();
     pushRefreshState();
     updateProfileSummaries();
+    // Il Profilo si apre sempre con tutte le schede chiuse (richiesta di
+    // Daniele del 17/12): si vede la pila con i riepiloghi, si apre ciò che serve.
+    document.querySelectorAll("#profile-sections > .mode-card.open").forEach(function(c){
+      c.classList.remove("open");
+      var h = c.querySelector(".mode-head");
+      if (h) h.setAttribute("aria-expanded", "false");
+    });
     tone(660, 0.08, "square", 0.04);
     show("screen-profile");
   }

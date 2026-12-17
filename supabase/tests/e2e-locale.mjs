@@ -80,6 +80,8 @@ try {
 
   // Fascia d'età e provincia dal pannello del profilo
   await u1.page.evaluate(() => document.getElementById("acct-displayname").click()); await u1.page.waitForFunction(() => document.getElementById("profile-prov").options.length > 100);
+  ok("il Profilo si apre con tutte le schede chiuse", await u1.page.evaluate(() => document.querySelectorAll("#profile-sections > .mode-card.open").length === 0));
+  await u1.page.click("#profile-sections > .mode-card:first-child > .mode-head");
   await u1.page.selectOption("#profile-fascia", "10-13"); await sleep(1200); ok("fascia d'età salvata", /Fascia d'età salvata/.test(await u1.page.textContent("#profile-place-msg")));
   await u1.page.selectOption("#profile-prov", "Ravenna"); await sleep(1200); ok("provincia salvata", /Ravenna/.test(await u1.page.textContent("#profile-place-msg")));
   const priv = await conSb(u1.page, "const r = await sb.from('profiles_private').select('*').eq('id', me).maybeSingle(); return r.data;");
