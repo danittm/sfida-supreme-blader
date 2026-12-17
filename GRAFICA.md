@@ -21,6 +21,20 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - Numero di versione visibile in fondo a Home e Profilo (costante `APP_VERSION` in
   `index.html`): a ogni modifica pubblicata si sale di +0,1.
 
+## Regole comuni (revisione grafica di Daniele del 17/12)
+
+- **Una sola strada per tornare:** dove c'è la barra in basso non ci sono «Indietro» e «Home» in alto (anche in
+  Combo quando la barra si vede). In fondo alla pagina niente secondo «Indietro» uguale a quello in alto. In
+  «In che ordine lanci?» c'è solo «Indietro».
+- **Un solo pulsante nero per schermata**, quello principale. «Manda su WhatsApp», «Copia il link» e «Attiva
+  notifiche» (fuori dal Profilo) sono grigi.
+- **Scritta blu sopra il titolo:** sempre «Sezione · dettaglio» (es. «Sfide · primo a 4 punti», «Tornei · da 4 a 32
+  giocatori», «Combo»). La Home tiene il logo con «Astrospin Universe».
+- Il proprio @nome si mostra in Sfide › Nuova sfida › Sfida un giocatore (e nel Profilo), non in cima a Sfide o Tornei.
+- Niente «Aggiorna» dove la pagina si aggiorna da sola (Sfide, Club).
+- Schede dei tornei aperti corte (`torneoRighe`): posti e chi può entrare in una riga, poi chi organizza, inizio,
+  chiusura iscrizioni.
+
 ## Colori e identità visiva
 
 - **Colori Lega definitivi:** Attacco = rosso, Difesa = verde, Stamina = blu. Non invertirli mai.
