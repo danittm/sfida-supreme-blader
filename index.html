@@ -253,6 +253,9 @@
   @media (prefers-color-scheme: dark){ .avatar-circle{ background:#fff; color:#000; } }
   .acct-name{ font-size:24px; font-weight:800; line-height:1.1; word-break:break-word; }
   .acct-user{ color:var(--accent); font-weight:700; font-size:17px; margin-top:2px; }
+  /* Distintivo Pioniere: chi ha giocato online nella beta (regalo Cometa Pioniere) */
+  .acct-pioniere{ display:block; font-weight:700; font-size:14px; margin-top:4px; color:var(--muted, #888); }
+  .acct-pioniere[hidden]{ display:none; }
   .acct-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 4px; }
   .acct-head.tappable{ cursor:pointer; }
   .acct-head .acct-chev{ margin-left:auto; flex:0 0 auto; color:var(--accent); font-size:30px; font-weight:700; line-height:1; }
@@ -1757,6 +1760,7 @@
           <div style="min-width:0">
             <div class="acct-name" id="acct-displayname">Custode</div>
             <div class="acct-user" id="acct-username">@nome</div>
+            <div class="acct-pioniere" id="acct-pioniere" hidden>☄️ Pioniere della beta</div>
             <div class="acct-edit-hint">Tocca per il profilo e le personalizzazioni</div>
           </div>
           <span class="acct-chev" aria-hidden="true">›</span>
@@ -1924,6 +1928,7 @@
           <span style="min-width:0">
             <span class="acct-name" id="profile-displayname">Custode</span>
             <span class="acct-user" id="profile-username">@nome</span>
+            <span class="acct-pioniere" id="profile-pioniere" hidden>☄️ Pioniere della beta</span>
           </span>
         </div>
         <div class="field-label" style="margin-top:0">Il tuo nome mostrato</div>
@@ -3347,7 +3352,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.0B.4";
+  var APP_VERSION = "4.0B.5";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
@@ -8978,6 +8983,7 @@
       premiMiei = (r[2].data || []).map(function(x){ return x.premio_id; });
       ioGestisco = r[3].data === true;
       if (ioGestisco) segnaBot();
+      segnaPionieri();
       if (stagioneAttiva() && (forza || !premiChiesti)){
         premiChiesti = true;
         var g = await giocaServer("", "", { azione: "premi" });
@@ -9002,7 +9008,29 @@
       document.head.appendChild(st);
     } catch(e){}
   }
-  function premiEsci(){ var sbt = document.getElementById("segna-bot"); if (sbt) sbt.remove(); segnaBot.fatto = false; premiMiei = []; ioGestisco = false; premiCarico = null; premiChiesti = false; }
+  /* Distintivo «Pioniere» per tutti: alone dorato sull'immagine di chi ha il regalo della
+     beta, ovunque compaia, e una riga nel proprio Profilo. pionieri() dice solo chi è. */
+  async function segnaPionieri(){
+    if (!sb || !sbUser) return;
+    try {
+      var r = await sb.rpc("pionieri");
+      if (r.error || !sbUser) return;
+      var ids = (r.data || []).map(function(x){ return typeof x === "string" ? x : x && x.pionieri; })
+        .filter(function(id){ return /^[0-9a-f-]{36}$/i.test(id || ""); });
+      var st = document.getElementById("segna-pionieri");
+      if (st) st.remove();
+      if (ids.length){
+        st = document.createElement("style"); st.id = "segna-pionieri";
+        // alone dorato fuori dal cerchio (l'interno è tagliato: overflow nascosto)
+        st.textContent = ids.map(function(id){ return ".mini-avatar[data-pid=\"" + id + "\"]"; }).join(",") +
+          "{box-shadow:0 0 0 2px #FFD60A, 0 0 6px 2px rgba(255,214,10,.55);}";
+        document.head.appendChild(st);
+      }
+      ["profile-pioniere", "acct-pioniere"].forEach(function(k){ var el = $(k); if (el) el.hidden = ids.indexOf(sbUser.id) < 0; });
+    } catch(e){}
+  }
+  function premiEsci(){ var spi = document.getElementById("segna-pionieri"); if (spi) spi.remove(); ["profile-pioniere", "acct-pioniere"].forEach(function(k){ var el = $(k); if (el) el.hidden = true; });
+    var sbt = document.getElementById("segna-bot"); if (sbt) sbt.remove(); segnaBot.fatto = false; premiMiei = []; ioGestisco = false; premiCarico = null; premiChiesti = false; }
   // Premi sbloccati e non ancora guardati: restano segnati «Nuovo»
   function premiNuovi(){
     var v = []; try { v = JSON.parse(localStorage.getItem("ssb_premi_visti_" + (sbUser && sbUser.id)) || "[]"); } catch(e){}

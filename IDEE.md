@@ -200,6 +200,9 @@ dichiararli; Daniele ha deciso di no. Nota: finché il repository è pubblico, c
 
 ## 9. Titoli del Custode per fasce di Livello (idea del 16/12/2026, da valutare dopo il lancio)
 
+**17/12:** primo titolo già fatto, fuori dalle fasce: **Pioniere della beta** (distintivo per chi ha la skin Cometa Pioniere,
+4.0B.5, vedi `LOGICHE.md` punto 4). I titoli per fasce potranno riusare lo stesso aspetto (riga sotto il nome, alone sull'immagine).
+
 Idea di Daniele: ogni fascia di Livello dà al Custode un **titolo** (tipo Novizio, Iniziato, Veterano,
 Pacificatore…), legato agli XP. Resta da capire quali **vantaggi o peculiarità** dà.
 
