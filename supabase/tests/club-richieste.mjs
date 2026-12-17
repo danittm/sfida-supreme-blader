@@ -69,6 +69,8 @@ try {
 
   // 3. Lista dei Custodi da sfidare
   await o.click("#tab-sfide"); await sleep(1200);
+  // Dalla pila di Sfide: la lista dei Custodi sta in Nuova sfida › Sfida un giocatore
+  await o.evaluate(() => { const c = [...document.querySelectorAll("#duel-folds .mode-card")].find((x) => !x.hidden && x.querySelector("#ns-giocatore")); if (c && !c.classList.contains("open")) c.querySelector(".mode-head").click(); }); await sleep(500);
   await o.click("#duel-players-fold .fold-head"); await sleep(1800);
   const n = await o.locator("#duel-players .prow").count();
   ok("lista dei Custodi da sfidare", n > 1, n);
