@@ -17,7 +17,7 @@ RADICE = Path(__file__).resolve().parents[2]
 SORGENTE = RADICE / "index.html"
 DESTINAZIONE = RADICE / "supabase" / "functions" / "_shared" / "motore.js"
 
-VARIABILI = ["TYPES", "PARTS", "PARTS_EXTRA", "POTERI"]
+VARIABILI = ["TYPES", "PARTS", "PARTS_EXTRA", "POTERI", "CIELO"]
 FUNZIONI = [
     "pezzoBase", "partById", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "partDisplayName", "beyStats", "validLega", "legaModifier",
     "validTattica", "tatticaUrti", "tatticaModifier",
@@ -25,12 +25,13 @@ FUNZIONI = [
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
     "onlineBeyForBattle", "randomLuck", "scoreLaunch",
     "valoreValido", "applicaValori",
-    "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpDettaglio", "xpFromGames", "premiMeritati", "premiDelDeck",
+    "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpDettaglio", "xpFromGames",
+    "cieloGiorno", "fiammaBonus", "cieloDettaglio", "cieloStelle", "cieloStato", "premiMeritati", "premiDelDeck",
 ]
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
            "validTattica", "tatticaUrti", "tatticaModifier",
-           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck"]
+           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato"]
 
 
 def blocco_graffe(testo, inizio):

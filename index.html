@@ -1285,6 +1285,17 @@
   .premi-hero b{ display:block; font-size:22px; line-height:1.2; }
   .premi-hero p{ margin:6px 0 0; color:#ddd5ea; line-height:1.45; }
   .premio-mio{ margin:0 0 12px; padding:10px 14px; border-radius:14px; background:#E5F6EA; color:#145A28; } @media (prefers-color-scheme: dark){ .premio-mio{ background:#123D1F; color:#C9F5D5; } }
+  .cielo-riga i{ background:#FFD60A !important; }
+  .cielo-hero{ background:radial-gradient(120% 90% at 80% 0%, #2a1f55 0%, #0b0714 60%); }
+  .cielo-cap{ padding:12px 0 4px; border-top:1px solid var(--line); } .cielo-cap:first-child{ border-top:0; padding-top:4px; }
+  .cielo-cap-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .cielo-cap-head b{ font-size:17px; } .cielo-cap-head small{ color:var(--muted); font-size:13.5px; font-weight:600; white-space:nowrap; }
+  .cielo-cap .xp-bar{ height:8px; margin:6px 0 2px; } .cielo-cap .xp-fill{ background:#FFD60A; }
+  .cielo-cap .premio-riga{ border-top:0; padding:8px 0; }
+  .cielo-cap.chiuso{ opacity:.55; }
+  .cielo-stelle .xp-fill, .cielo-comune .xp-fill{ background:#FFD60A; }
+  .cielo-fiamma{ display:flex; gap:12px; align-items:center; } .cielo-fiamma .fi{ font-size:34px; line-height:1; flex:none; }
+  .cielo-fiamma.spenta .fi{ filter:grayscale(1); opacity:.5; } .cielo-fiamma b{ display:block; font-size:17px; } .cielo-fiamma small{ color:var(--muted); font-size:14px; line-height:1.4; display:block; }
   .premi-tag{ display:inline-block; background:#D70015; color:#fff; font-weight:800; font-size:12px; border-radius:999px; padding:3px 10px; margin-bottom:8px; }
   .condividi{ display:flex; gap:10px; margin:12px 0; }
   .condividi:empty{ display:none; }
@@ -1794,11 +1805,11 @@
       </div>
       <div class="mode-grid" id="home-sections">
         <div class="mode-card mode-nav">
-          <button class="mode-head" id="card-premi-head" type="button" aria-label="Premi: guardali e provali">
+          <button class="mode-head" id="card-premi-head" type="button" aria-label="Il cielo: stelle, Fiamma e premi">
             <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4.500-.6-4.500-2.400C7.500 3.500 8.300 3 9.200 3 11 3 12 5 12 7zM12 7c2 0 4.500-.6 4.500-2.400C16.500 3.500 15.700 3 14.800 3 13 3 12 5 12 7z"/></svg></span>
             <span class="mode-head-txt">
-              <span class="mname">Premi</span>
-              <span class="mess" id="premi-mess">Anteprima: skin e superpoteri da provare</span>
+              <span class="mname">Il cielo</span>
+              <span class="mess" id="premi-mess">Riaccendi le stelle e sblocca i premi</span>
             </span>
             <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
           </button>
@@ -1867,7 +1878,7 @@
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b> (potenza tra il 78% e il 92%, meglio ancora verso l'85%). Prima del verde il tiro è più debole; oltre, nella zona rossa, la trottola sbanda.</li>
         <li>Tattica: inclinati dallo stesso lato dell'avversario = molti urti (bene l'Attacco); da lati opposti = pochi urti (bene la Stamina); rovescio contro dritto = contrattacco (bene la Difesa). Effetto massimo ±5%; il Big Bang solo con lancio dritto.</li>
         <li>Le parti hanno nomi originali: le <b>Lame</b> sono ispirate allo spazio (Supernova, Cometa, Meteora, Titano, Nebulosa, Luna), le <b>Orbite</b> hanno altezza e numero di denti (Orbita Bassa 3, Orbita Bassa 4, Orbita Media 5, Orbita Alta 9), le <b>Punte</b> hanno i nomi degli elementi (Fiamma, Fulmine, Aria, Acqua, Terra, Luce).</li><li>Nell'arena contano la <b>combinazione</b> delle parti (incroci tra tipi, coerenza e peso), la qualità del lancio e un pizzico di fortuna che nessuno vede.</li>
-        <li>Le partite online finite danno <b>XP</b> per il livello e <b>Punti del mese</b> per sbloccare i <b>Premi</b>. In <b>Classifiche</b> trovi i giocatori e i <b>pezzi e le combo più vincenti</b> degli ultimi 7 giorni.</li>
+        <li>Le partite online finite danno <b>XP</b> per il livello e <b>Stelle</b> per riaccendere il <b>cielo</b> e sbloccare i premi. In <b>Classifiche</b> trovi i giocatori e i <b>pezzi e le combo più vincenti</b> degli ultimi 7 giorni.</li>
         <li>Per giocare con un amico tocca <b>Sfide</b>: cercalo per @nome oppure mandagli la sfida su <b>WhatsApp</b>, anche se non ha ancora il gioco.</li>
       </ol>
       <table class="finish-table" aria-label="Punti dei colpi finali">
@@ -2975,20 +2986,23 @@
     </div>
   </section>
 
-  <!-- PREMI (anteprima) -->
+  <!-- IL CIELO (ex Premi): Stelle, capitoli, Fiamma, obiettivo comune -->
   <section class="screen" id="screen-premi">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-premi-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
     </div>
-    <div class="sec-head"><div class="over">Home</div><div class="sec-title-row"><h2>Premi</h2></div></div>
-    <div class="premi-hero"><span class="premi-tag" id="premi-tag">ANTEPRIMA</span><b id="premi-tit">A gennaio si fa sul serio</b>
-      <p id="premi-spiega">Guarda e prova adesso i premi in arrivo. Con la versione finale XP e punti ripartono da zero per tutti e i premi si sbloccano giocando online. I Punti del mese ripartono ogni mese, ma quello che sblocchi resta tuo.</p></div>
-    <div class="setup-card" id="premi-punti"></div>
-    <div class="field-label">I traguardi</div>
-    <div class="setup-card" id="premi-lista" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Carico i premi…</p></div>
-    <div class="field-label">Come li hai guadagnati</div>
-    <p class="hint" style="text-align:left;margin-top:0">Gli <b>XP</b> sono tutta la tua carriera e fanno salire il Livello. I <b>Punti del mese</b> sono la parte di questo mese e sbloccano i premi. Contano le sfide online e i tornei, non le partite contro il computer o sullo stesso telefono.</p>
+    <div class="sec-head"><div class="over">Home</div><div class="sec-title-row"><h2>Il cielo</h2></div></div>
+    <div class="premi-hero cielo-hero"><span class="premi-tag" id="premi-tag">ANTEPRIMA</span><b id="premi-tit">Riaccendi il cielo</b>
+      <p id="premi-spiega">Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa e sblocchi i premi.</p></div>
+    <div class="setup-card cielo-stelle" id="premi-punti"></div>
+    <div class="setup-card" id="cielo-fiamma"></div>
+    <div class="field-label">La mappa</div>
+    <div class="setup-card" id="premi-lista" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Carico la mappa…</p></div>
+    <div class="field-label">Tutti insieme</div>
+    <div class="setup-card cielo-comune" id="cielo-comune"><p class="stats-empty">Carico…</p></div>
+    <div class="field-label">Come le hai riaccese</div>
+    <p class="hint" style="text-align:left;margin-top:0">Ogni partita online: <b>1 stella</b> per aver giocato e <b>1</b> se vinci. Con la stessa persona contano le prime 3 partite del giorno, in tutto al massimo 6 stelle al giorno. La <b>Fiamma</b> aggiunge stelle nei giorni di fila. Le partite contro il computer o sullo stesso telefono non contano. Gli <b>XP</b> restano a parte: dicono quanto sei forte.</p>
     <div class="setup-card" id="premi-come" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le tue partite.</p></div>
     <button class="btn ghost" id="btn-premi-back" type="button">Torna alla home</button>
   </section>
@@ -2997,12 +3011,12 @@
       <button class="nav-btn" type="button" data-nav-back="btn-premio-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
     </div>
-    <div class="sec-head"><div class="over">Premi · Anteprima</div><div class="sec-title-row"><h2 id="premio-nome" style="overflow-wrap:anywhere">Premio</h2></div></div>
+    <div class="sec-head"><div class="over">Il cielo · Premio</div><div class="sec-title-row"><h2 id="premio-nome" style="overflow-wrap:anywhere">Premio</h2></div></div>
     <div id="premio-corpo"></div>
     <div class="setup-card" id="premio-combo"></div>
     <button class="btn" id="btn-premio-prova" type="button">Provalo contro il computer</button>
     <p class="hint">In anteprima non si usa nelle sfide online e nei tornei. Le tue combo salvate non cambiano.</p>
-    <button class="btn ghost" id="btn-premio-back" type="button">Torna ai premi</button>
+    <button class="btn ghost" id="btn-premio-back" type="button">Torna al cielo</button>
   </section>
 
   <!-- ONLINE: ARENA DEL DUELLO -->
@@ -4074,12 +4088,12 @@
       b.innerHTML = "<span class=\"cc-fig\"><span class=\"cc-art\">" + partLeadHtml(kind, p) + "</span>" + (sel ? "<span class=\"cc-ok\" aria-hidden=\"true\">✓</span>" : "") +
           (chiuso && !sel ? "<span class=\"cc-luc\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>" : "") + "</span>" +
         "<span class=\"cc-n\">" + esc2(nomeBreve(p)) + "</span>" +
-        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.punti ? x.r.punti + " punti" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
+        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
       b.addEventListener("click", function(){
         if (sel) return;
         if (!chiuso){ scegli(p, uso); return; }
         tone(700, 0.07, "square", 0.04);
-        nota.innerHTML = "<b>" + esc2(p.name) + "</b> è un premio ancora chiuso: " + (x.r.punti ? "si sblocca con " + x.r.punti + " punti in un mese." : "lo riceve chi ha giocato online nella beta.") +
+        nota.innerHTML = "<b>" + esc2(p.name) + "</b> è un premio ancora chiuso: " + premioRegola(x.r) + "." +
           (ioGestisco ? " <button type=\"button\" class=\"cc-prova\">Gestisci il gioco: usalo lo stesso</button>" : "");
         var z = nota.querySelector(".cc-prova"); if (z) z.addEventListener("click", function(){ scegli(p, uso); });
       });
@@ -6206,15 +6220,80 @@
     xpDettaglio(games).forEach(function(r){ xp += r.tot; if (r.g.won) won++; });
     return { xp: xp, played: games.length, won: won };
   }
-  /* Premi meritati. Con i punti: basta un mese, da quello in cui il premio è
-     nato, in cui si arriva al traguardo. Il regalo (senza punti) va a chi ha
-     giocato online prima dell'inizio. */
+  /* ---------------- Riaccendi il cielo: Stelle, capitoli e Fiamma ----------------
+     Le Stelle si contano dalle stesse partite degli XP (online, finite, non a tavolino,
+     dalla data di inizio): le decide il server, il telefono le ricalcola solo per mostrarle.
+     Per partita: 1 stella per aver giocato + 1 se vinci. Con la stessa persona contano solo
+     le prime 3 partite del giorno; in tutto al massimo 6 stelle al giorno dalle partite.
+     La prima partita del giorno aggiunge la Fiamma (giorni di fila): +1 dal 2° giorno,
+     +2 dal 4°, +3 dal 7°. Un giorno saltato a settimana non la spegne (giorno di grazia).
+     I premi stanno sulla mappa: premi.stelle = stelle totali che servono. */
+  var CIELO = {
+    capitoli: [
+      { nome: "Ardax", tipo: "attacco", stelle: 40 },
+      { nome: "Petrax", tipo: "difesa", stelle: 40 },
+      { nome: "Eonax", tipo: "resistenza", stelle: 40 }
+    ],
+    tettoGiorno: 6, stessoAvversario: 3, comune: 10000
+  };
+  function cieloGiorno(day){ return Math.round(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)) / 864e5); }
+  function fiammaBonus(n){ return n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0; }
+  function cieloDettaglio(games){
+    var perGiorno = {}, perCoppia = {}, serie = 0, ultimo = null, grazia = -99;
+    return games.filter(function(g){ return /^\d{4}-\d\d-\d\d$/.test(g.day); })
+      .sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
+        var r = { g: g, gioca: 0, vince: 0, fiamma: 0 }, n = cieloGiorno(g.day), k = g.day + "|" + g.altro, resto;
+        if (n !== ultimo){
+          if (ultimo !== null && n - ultimo === 1) serie++;
+          else if (ultimo !== null && n - ultimo === 2 && n - 1 - grazia >= 7){ serie++; grazia = n - 1; r.grazia = true; }
+          else serie = 1;
+          ultimo = n;
+          r.fiamma = fiammaBonus(serie);
+        }
+        r.serie = serie; r.ultimaGrazia = grazia;
+        perCoppia[k] = (perCoppia[k] || 0) + 1;
+        if (perCoppia[k] > CIELO.stessoAvversario) r.stessa = true;
+        else {
+          resto = CIELO.tettoGiorno - (perGiorno[g.day] || 0);
+          r.gioca = Math.min(1, resto); resto -= r.gioca;
+          r.vince = g.won ? Math.min(1, resto) : 0;
+          perGiorno[g.day] = (perGiorno[g.day] || 0) + r.gioca + r.vince;
+          if (!r.gioca) r.tetto = true;
+        }
+        r.tot = r.gioca + r.vince + r.fiamma;
+        return r;
+      });
+  }
+  function cieloStelle(games){
+    var s = 0;
+    cieloDettaglio(games).forEach(function(r){ s += r.tot; });
+    return s;
+  }
+  // Riepilogo: stelle, capitolo (0 = il primo; uguale al numero dei capitoli = mappa finita) e Fiamma di oggi
+  function cieloStato(games, oraIso){
+    var d = cieloDettaglio(games), stelle = 0, cap = 0, base = 0, ult = d[d.length - 1], oggi = cieloGiorno(xpDayKey(oraIso || new Date().toISOString()));
+    d.forEach(function(r){ stelle += r.tot; });
+    while (cap < CIELO.capitoli.length && stelle >= base + CIELO.capitoli[cap].stelle){ base += CIELO.capitoli[cap].stelle; cap++; }
+    var st = { stelle: stelle, capitolo: cap, nelCapitolo: stelle - base, serve: cap < CIELO.capitoli.length ? CIELO.capitoli[cap].stelle : 0,
+      fiamma: 0, oggi: false, grazia: false, dettaglio: d };
+    if (ult){
+      var diff = oggi - cieloGiorno(ult.g.day);
+      if (diff <= 1){ st.fiamma = ult.serie; st.oggi = diff === 0; }
+      else if (diff === 2 && oggi - 1 - ult.ultimaGrazia >= 7){ st.fiamma = ult.serie; st.grazia = true; }
+    }
+    st.prossimo = fiammaBonus(st.fiamma + 1); // fiamma in più al prossimo giorno di gioco
+    return st;
+  }
+  /* Premi meritati. Sulla mappa (premi.stelle): bastano le stelle totali. Senza stelle
+     vale la regola vecchia dei Punti del mese (un mese, da quello in cui il premio è nato).
+     Il regalo (né stelle né punti) va a chi ha giocato online prima dell'inizio. */
   function premiMeritati(premi, games, beta){
-    var mesi = {};
+    var mesi = {}, stelle = null;
     games.forEach(function(g){ var m = g.day.slice(0, 7); (mesi[m] = mesi[m] || []).push(g); });
     var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
     return premi.filter(function(p){
       if (p.stato !== "anteprima") return false;
+      if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);
       return punti.some(function(x){ return x[0] >= nato && x[1] >= p.punti; });
@@ -6262,21 +6341,24 @@
     } catch(e){}
     return out;
   }
-  /* Barra del Livello in due colori: prima i punti dei mesi passati, poi quelli
-     di questo mese. Sotto, Punti del mese e prossimo premio (un tocco apre Premi). */
+  /* Barra del Livello (un colore: gli XP sono la forza del Custode). Sotto, la riga del
+     cielo: stelle, capitolo, Fiamma e prossimo premio (un tocco apre il Cielo). */
   function xpBlockHtml(info, played){
-    var pt = puntiDelMese() || 0, cur = xpThreshold(info.level), tot = Math.max(1, info.next - cur);
-    var prima = Math.max(0, Math.min(info.pct, 100 * (info.xp - pt - cur) / tot)), mese = MESI[meseOra()], pross = premioProssimo(pt);
+    var c = cieloOra();
     var sub = played > 0
       ? "Mancano " + info.missing + " XP al Livello " + (info.level + 1) + " · " + played + (played === 1 ? " partita registrata" : " partite registrate")
       : "Gioca la tua prima sfida online per iniziare a guadagnare XP!";
     return "<div class=\"xp-block\"><div class=\"xp-top\"><span class=\"xp-level\">Livello " + info.level + "</span>" +
       "<span class=\"xp-total\">" + info.xp + " XP</span></div>" +
-      "<div class=\"xp-bar due\" role=\"img\" aria-label=\"" + info.xp + " XP, di cui " + pt + " di " + mese + "\"><div class=\"xp-fill\" style=\"width:" + prima + "%\"></div><div class=\"xp-fill mese\" style=\"width:" + (info.pct - prima) + "%\"></div></div>" +
-      "<div class=\"xp-sub\">" + sub + "</div>" +
-      "<button type=\"button\" class=\"xp-mese\" data-premi><i aria-hidden=\"true\"></i><span><b>" + pt + (pt === 1 ? " punto" : " punti") + " di " + mese + "</b>" +
-        (pross ? "<small>" + (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ") + (pross.punti - pt) + " per «" + esc(pross.nome) + "»</small>" : premi.length ? "<small>Guarda i tuoi premi</small>" : "") +
-      "</span><span aria-hidden=\"true\">›</span></button></div>";
+      "<div class=\"xp-bar\" role=\"img\" aria-label=\"" + info.xp + " XP\"><div class=\"xp-fill\" style=\"width:" + info.pct + "%\"></div></div>" +
+      "<div class=\"xp-sub\">" + sub + "</div>" + (c ? cieloRigaHtml(c) : "") + "</div>";
+  }
+  function cieloRigaHtml(c){
+    var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
+    return "<button type=\"button\" class=\"xp-mese cielo-riga\" data-premi><i aria-hidden=\"true\"></i><span><b>⭐ " + c.stelle + (c.stelle === 1 ? " stella" : " stelle") +
+      " · " + (cap ? "Cap. " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · 🔥 " + c.fiamma : "") + "</b>" +
+      (pross ? "<small>" + (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ") + (pross.stelle - c.stelle) + " per «" + esc(pross.nome) + "»</small>" : "<small>Guarda il tuo cielo</small>") +
+      "</span><span aria-hidden=\"true\">›</span></button>";
   }
 
   /* Distintivo XP nelle schede giocatore delle partite online:
@@ -9031,13 +9113,26 @@
   function stagioneAttiva(){ return !!stagioneDa && new Date(stagioneDa) <= new Date(); }
   function xpDa(){ return stagioneAttiva() ? stagioneDa : null; }
   function premioMio(id){ return premiMiei.indexOf(id) >= 0; }
-  function meseOra(){ return +xpDayKey(new Date().toISOString()).slice(5, 7) - 1; }
-  function partiteDelMese(){
-    var pre = xpDayKey(new Date().toISOString()).slice(0, 7);
-    return gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa()).filter(function(g){ return g.day.slice(0, 7) === pre; });
+  // Il mio cielo, ricalcolato dalle mie partite con le regole del server (solo per mostrarlo)
+  function mieiGiochi(){ return gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa()); }
+  function cieloOra(){ return myCareer && sbUser ? cieloStato(mieiGiochi()) : null; }
+  function premioProssimo(s){
+    return premi.filter(function(r){ return r.stato !== "bozza" && r.stelle && r.stelle > s && !premioMio(r.id); })
+      .sort(function(a, b){ return a.stelle - b.stelle; })[0];
   }
-  function puntiDelMese(){ return myCareer && sbUser ? xpFromGames(partiteDelMese()).xp : null; }
-  function premioProssimo(pt){ return premi.filter(function(r){ return r.stato !== "bozza" && r.punti && r.punti > pt && !premioMio(r.id); })[0]; }
+  function premioRegola(r){
+    if (r.stelle){ var c = cieloCapDi(r.stelle); return "si sblocca a " + r.stelle + " stelle" + (c ? ", capitolo " + (c.i + 1) + " " + c.nome : ""); }
+    return r.punti ? "si sblocca con " + r.punti + " punti in un mese" : "lo riceve chi ha giocato online nella beta";
+  }
+  // Capitolo in cui cade un numero di stelle (il premio a fine capitolo resta in quel capitolo)
+  function cieloCapDi(s){
+    var base = 0;
+    for (var i = 0; i < CIELO.capitoli.length; i++){
+      if (s <= base + CIELO.capitoli[i].stelle) return { i: i, nome: CIELO.capitoli[i].nome, da: base, a: base + CIELO.capitoli[i].stelle };
+      base += CIELO.capitoli[i].stelle;
+    }
+    return null;
+  }
   // Catalogo, inizio e premi sbloccati. forza = ricontrolla anche se ho già letto
   function caricaPremi(forza){
     if (!sb || !sbUser) return Promise.resolve();
@@ -9045,7 +9140,7 @@
     var me = sbUser.id;
     premiCarico = (async function(){
       var r = await Promise.all([
-        sb.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il"),
+        sb.from("premi").select("*").order("stelle", { ascending: true, nullsFirst: true }).order("punti", { ascending: true, nullsFirst: true }).order("creato_il"),
         sb.from("stagione").select("da").eq("id", 1).maybeSingle(),
         sb.from("premi_presi").select("premio_id"),
         sb.rpc("sono_amministratore")
@@ -9113,13 +9208,15 @@
   }
   function premioNome(id){ var r = premi.filter(function(x){ return x.id === id; })[0]; return r ? r.nome : ""; }
   function premiTesti(){
-    var n = premiNuovi(), vero = stagioneAttiva();
-    $("premi-mess").textContent = n.length ? (n.length === 1 ? "Hai sbloccato «" + premioNome(n[0]) + "»!" : "Hai sbloccato " + n.length + " premi!") : vero ? "Gioca online e sblocca skin e pezzi nuovi" : "Anteprima: skin e superpoteri da provare";
-    $("premi-tag").textContent = vero ? "PREMI VERI" : "ANTEPRIMA";
-    $("premi-tit").textContent = vero ? "Gioca online e sblocca i premi" : "A gennaio si fa sul serio";
+    var n = premiNuovi(), vero = stagioneAttiva(), c = cieloOra(), cap = c && CIELO.capitoli[c.capitolo];
+    $("premi-mess").textContent = n.length ? (n.length === 1 ? "Hai sbloccato «" + premioNome(n[0]) + "»!" : "Hai sbloccato " + n.length + " premi!")
+      : c ? "⭐ " + c.stelle + " · " + (cap ? "Capitolo " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · 🔥 " + c.fiamma : "")
+      : "Riaccendi le stelle e sblocca i premi";
+    $("premi-tag").textContent = vero ? "STAGIONE 1" : "ANTEPRIMA";
+    $("premi-tit").textContent = "Riaccendi il cielo";
     $("premi-spiega").textContent = vero
-      ? "Ogni partita online ti dà punti. Arriva al traguardo in un mese e il premio è tuo per sempre: lo trovi in Combo. A inizio mese i punti ripartono da zero."
-      : "Guarda e prova adesso i premi in arrivo. Con la versione finale XP e punti ripartono da zero per tutti e i premi si sbloccano giocando online. I Punti del mese ripartono ogni mese, ma quello che sblocchi resta tuo.";
+      ? "Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa, capitolo dopo capitolo, e i premi che incontri sono tuoi per sempre."
+      : "Il Grande Silenzio ha spento le stelle. Dal 5 gennaio ogni partita online ne riaccende qualcuna e i premi sulla mappa si sbloccano davvero. Ora vedi quante ne avresti.";
   }
   document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-premi]")) openPremi(); });
   /* A fine partita online: punti guadagnati e quanto manca. Il server ha già
@@ -9128,12 +9225,20 @@
     if (!box || !sbUser) return;
     if (!myCareer || !myCareer.duels.concat(myCareer.matches).some(function(x){ return x.id === id; })){ await caricaPremi(true); await loadMyCareer(); }
     if (!myCareer) return;
-    var x = xpDettaglio(gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa())).filter(function(r){ return r.g.id === id; })[0];
-    if (!x) return;
-    var pt = puntiDelMese(), pross = premioProssimo(pt), nuovi = premiNuovi();
-    box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + x.tot + (x.tot === 1 ? " punto" : " punti") + "</b><p class=\"hint\" style=\"text-align:left\">" + esc(puntiPerche(x)) + "</p>" +
+    var g = mieiGiochi(), x = xpDettaglio(g).filter(function(r){ return r.g.id === id; })[0], s = cieloDettaglio(g).filter(function(r){ return r.g.id === id; })[0];
+    if (!x || !s) return;
+    var c = cieloStato(g), nuovi = premiNuovi();
+    box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + s.tot + (s.tot === 1 ? " stella" : " stelle") + " · +" + x.tot + " XP</b><p class=\"hint\" style=\"text-align:left\">" + esc(cieloPerche(s)) + "</p>" +
       (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") +
-      "<button type=\"button\" class=\"xp-mese\" data-premi><i aria-hidden=\"true\"></i><span><b>" + pt + " punti di " + MESI[meseOra()] + "</b>" + (pross ? "<small>" + (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ") + (pross.punti - pt) + " per «" + esc(pross.nome) + "»</small>" : "") + "</span><span aria-hidden=\"true\">›</span></button></div>";
+      cieloRigaHtml(c) + "</div>";
+  }
+  function cieloPerche(r){
+    var v = [];
+    if (r.stessa) v.push("già 3 partite oggi con questa persona: niente stelle");
+    else if (r.tetto) v.push("già 6 stelle oggi dalle partite");
+    else { v.push("1 per aver giocato"); if (r.vince) v.push("1 per la vittoria"); else if (r.g.won) v.push("vittoria oltre il tetto di oggi"); }
+    if (r.fiamma) v.push("🔥 " + r.fiamma + " per la Fiamma (" + r.serie + " giorni di fila" + (r.grazia ? ", con il giorno di grazia" : "") + ")");
+    return v.join(" + ");
   }
   function puntiPerche(x){
     var v = [];
@@ -9144,13 +9249,13 @@
   }
   var nomiAvversari = {};
   async function premiPartite(){
-    var box = $("premi-come"), l = xpDettaglio(partiteDelMese()).reverse();
-    if (!l.length){ box.innerHTML = "<p class=\"stats-empty\">Nessuna partita online questo mese: gioca una sfida o un torneo per iniziare.</p>"; return; }
+    var box = $("premi-come"), l = cieloDettaglio(mieiGiochi()).reverse().slice(0, 30);
+    if (!l.length){ box.innerHTML = "<p class=\"stats-empty\">Ancora nessuna partita online: gioca una sfida o un torneo per riaccendere le prime stelle.</p>"; return; }
     myCareer.duels.forEach(function(d){ nomiAvversari[d.challenger_id] = d.challenger_name; nomiAvversari[d.opponent_id] = d.opponent_name; });
     var chi = l.map(function(x){ return x.g.altro; }).filter(function(id, i, a){ return !nomiAvversari[id] && a.indexOf(id) === i; });
     if (chi.length){ try { ((await sb.from("profiles").select("id, display_name").in("id", chi)).data || []).forEach(function(p){ nomiAvversari[p.id] = p.display_name; }); } catch(e){} }
     box.innerHTML = l.map(function(x){
-      return "<div class=\"pg-riga\"><span><b>" + (x.g.won ? "Vinta" : "Persa") + " " + x.g.mine + "–" + x.g.opp + " contro " + esc(nomiAvversari[x.g.altro] || "un giocatore") + "</b><small>" + +x.g.day.slice(8) + " " + MESI[+x.g.day.slice(5, 7) - 1] + " · " + esc(puntiPerche(x)) + "</small></span><b>+" + x.tot + "</b></div>";
+      return "<div class=\"pg-riga\"><span><b>" + (x.g.won ? "Vinta" : "Persa") + " " + x.g.mine + "–" + x.g.opp + " contro " + esc(nomiAvversari[x.g.altro] || "un giocatore") + "</b><small>" + +x.g.day.slice(8) + " " + MESI[+x.g.day.slice(5, 7) - 1] + " · " + esc(cieloPerche(x)) + "</small></span><b>+" + x.tot + " ⭐</b></div>";
     }).join("");
   }
   function premioChe(r){
@@ -9166,28 +9271,66 @@
     show("screen-premi");
     renderPremi();
     if (!sb || !sbUser) return;
+    cieloComune();
     await caricaPremi(true);
-    if (!premiCarico && !premi.length){ $("premi-lista").innerHTML = "<p class=\"stats-empty\">Non riesco a caricare i premi. Controlla la connessione e riprova.</p>"; return; }
+    if (!premiCarico && !premi.length){ $("premi-lista").innerHTML = "<p class=\"stats-empty\">Non riesco a caricare la mappa. Controlla la connessione e riprova.</p>"; return; }
     if (!myCareer) await loadMyCareer();
     renderPremi();
     if (myCareer && sbUser) premiPartite();
     try { localStorage.setItem("ssb_premi_visti_" + sbUser.id, JSON.stringify(premiMiei)); } catch(e){}
   }
+  // Obiettivo comune: il server dà solo il totale di tutti
+  async function cieloComune(){
+    var box = $("cielo-comune");
+    try {
+      var r = await sb.rpc("cielo_comune");
+      if (r.error || !r.data) throw r.error;
+      var s = +r.data.stelle || 0, soglia = +r.data.soglia || CIELO.comune, pct = Math.min(100, Math.round(100 * s / soglia));
+      box.innerHTML = "<div class=\"xp-top\"><span class=\"xp-level\">Stelle di tutti i Custodi</span><span class=\"xp-total\">" + s.toLocaleString("it-IT") + "</span></div>" +
+        "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + pct + "%\"></div></div>" +
+        "<div class=\"xp-sub\">" + (s >= soglia ? "Ce l'abbiamo fatta! Arriva il <b>Torneo della Prima Luce</b>, aperto a tutti."
+          : "A " + soglia.toLocaleString("it-IT") + " stelle si accende il <b>Torneo della Prima Luce</b>, aperto a tutti. Ne mancano " + (soglia - s).toLocaleString("it-IT") + ".") + "</div>";
+    } catch(e){ box.innerHTML = "<p class=\"stats-empty\">Il contatore di tutti non è disponibile, riprova più tardi.</p>"; }
+  }
+  function premioRigaHtml(r, c, vero, nuovi){
+    var mio = premioMio(r.id), arrivo = r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
+    var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
+      : arrivo ? "<small class=\"ok\">" + (r.stelle ? (vero ? "Raggiunto" : "Ci arrivi già") : vero ? "In arrivo" : "È per te") + "</small>"
+      : "<small>" + (r.stelle && c ? "ne mancano " + (r.stelle - c.stelle) : r.punti ? "in un mese" : "per la beta") + "</small>";
+    return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
+      "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
+      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : "Regalo") + "</b>" + stato + "</span></button>";
+  }
   function renderPremi(){
-    var pt = puntiDelMese(), mese = MESI[meseOra()], prossimo = premioProssimo(pt || 0), vero = stagioneAttiva(), nuovi = premiNuovi();
+    var c = cieloOra(), vero = stagioneAttiva(), nuovi = premiNuovi();
     premiTesti();
-    $("premi-punti").innerHTML = pt === null ? "<p class=\"stats-empty\">Carico i tuoi punti…</p>" :
-      "<div class=\"xp-top\"><span class=\"xp-level\">Punti di " + mese + "</span><span class=\"xp-total\">" + pt + "</span></div>" +
-      (prossimo ? "<div class=\"xp-bar\"><div class=\"xp-fill mese\" style=\"width:" + Math.round(100 * pt / prossimo.punti) + "%\"></div></div><div class=\"xp-sub\">" + (vero ? "Ti mancano " : "Ti mancherebbero ") + (prossimo.punti - pt) + " punti a «" + esc(prossimo.nome) + "»</div>"
-        : premi.length ? "<div class=\"xp-sub\">" + (vero ? "Hai raggiunto tutti i traguardi!" : "Avresti già raggiunto tutti i traguardi!") + "</div>" : "");
-    $("premi-lista").innerHTML = premi.map(function(r){
-      var mio = premioMio(r.id), arrivo = r.punti ? pt !== null && pt >= r.punti : !!(myCareer && myCareer.agg.played);
-      var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
-        : !vero && arrivo ? "<small class=\"ok\">" + (r.punti ? "Ci arrivi già" : "È per te") + "</small>" : "<small>" + (r.punti ? "in un mese" : "per la beta") + "</small>";
-      return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
-        "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
-        "<span class=\"premio-pt\"><b>" + (r.punti ? r.punti + " punti" : "Regalo") + "</b>" + stato + "</span></button>";
-    }).join("") || "<p class=\"stats-empty\">" + (sb && sbUser ? "Nessun premio, per ora." : "Accedi per vedere i premi.") + "</p>";
+    if (!c){ $("premi-punti").innerHTML = "<p class=\"stats-empty\">" + (sb && sbUser ? "Carico le tue stelle…" : "Accedi per riaccendere il tuo cielo.") + "</p>"; $("cielo-fiamma").innerHTML = ""; }
+    else {
+      var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
+      $("premi-punti").innerHTML = "<div class=\"xp-top\"><span class=\"xp-level\">" + (cap ? "Capitolo " + (c.capitolo + 1) + " · " + cap.nome : "Mappa completa") + "</span><span class=\"xp-total\">⭐ " + c.stelle + "</span></div>" +
+        (cap ? "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * c.nelCapitolo / c.serve) + "%\"></div></div><div class=\"xp-sub\">" + c.nelCapitolo + " di " + c.serve + " stelle del capitolo" +
+          (pross ? " · " + (vero ? "ne mancano " : "ne mancherebbero ") + (pross.stelle - c.stelle) + " a «" + esc(pross.nome) + "»" : "") + "</div>"
+          : "<div class=\"xp-sub\">Hai riacceso tutte le stelle dei primi capitoli. I prossimi arrivano presto.</div>");
+      var fi = c.fiamma ? (c.oggi ? "Accesa oggi: torna domani per +" + c.prossimo + (c.prossimo === 1 ? " stella" : " stelle")
+          : c.grazia ? "Ieri hai saltato: oggi vale il giorno di grazia. Gioca per tenerla accesa (+" + c.prossimo + ")"
+          : "Gioca oggi per tenerla accesa: +" + c.prossimo + (c.prossimo === 1 ? " stella" : " stelle"))
+        : "Gioca una partita online oggi per accenderla. Ogni giorno di fila dà stelle in più; un giorno saltato a settimana non la spegne.";
+      $("cielo-fiamma").innerHTML = "<div class=\"cielo-fiamma" + (c.fiamma ? "" : " spenta") + "\"><span class=\"fi\" aria-hidden=\"true\">🔥</span><span><b>" +
+        (c.fiamma ? "Fiamma: " + c.fiamma + (c.fiamma === 1 ? " giorno" : " giorni di fila") : "Fiamma spenta") + "</b><small>" + fi + "</small></span></div>";
+    }
+    var html = "", regali = premi.filter(function(r){ return !r.stelle && !r.punti; }), vecchi = premi.filter(function(r){ return !r.stelle && r.punti; }), base = 0;
+    CIELO.capitoli.forEach(function(cap, i){
+      var da = base, a = base + cap.stelle, qui = premi.filter(function(r){ return r.stelle && r.stelle > da && r.stelle <= a; }).sort(function(x, y){ return x.stelle - y.stelle; });
+      var dentro = c ? Math.max(0, Math.min(cap.stelle, c.stelle - da)) : 0, chiuso = c ? c.stelle < da : i > 0;
+      html += "<div class=\"cielo-cap" + (chiuso ? " chiuso" : "") + "\"><div class=\"cielo-cap-head\"><b>" + (c && c.stelle >= a ? "✨ " : "") + "Capitolo " + (i + 1) + " · " + cap.nome + "</b><small>" + da + "–" + a + " ⭐ · " + PART_TYPE_NAME[cap.tipo] + "</small></div>" +
+        "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * dentro / cap.stelle) + "%\"></div></div>" +
+        qui.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
+      base = a;
+    });
+    html += "<div class=\"cielo-cap chiuso\"><div class=\"cielo-cap-head\"><b>Capitoli stagionali</b><small>in arrivo</small></div><p class=\"hint\" style=\"text-align:left;margin:6px 0\">A fine capitolo arriverà il Custode Ombra; poi un capitolo nuovo con 1 skin e 1 pezzo nuovi.</p></div>";
+    if (regali.length) html += "<div class=\"cielo-cap\"><div class=\"cielo-cap-head\"><b>Regali</b><small>per la beta</small></div>" + regali.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
+    if (vecchi.length) html += "<div class=\"cielo-cap\"><div class=\"cielo-cap-head\"><b>Altri premi</b><small>Punti del mese</small></div>" + vecchi.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
+    $("premi-lista").innerHTML = premi.length ? html : "<p class=\"stats-empty\">" + (sb && sbUser ? "Nessun premio, per ora." : "Accedi per vedere la mappa.") + "</p>";
   }
   function premioApri(id){
     var r = premi.filter(function(x){ return x.id === id; })[0];
@@ -9195,7 +9338,7 @@
     var p = pezzoDaPremio(r), pot = POTERI[r.potere];
     $("premio-nome").textContent = r.nome;
     $("premio-corpo").innerHTML = (r.stato === "bozza" ? "<p class=\"hint premio-bozza\" style=\"text-align:left;margin:0 0 6px\"><b>Bozza:</b> la vedi solo tu, gli altri giocatori no.</p>" : "") + "<p class=\"hint\" style=\"text-align:left;margin-top:0\">" + esc(premioChe(r)) + " · tipo " + PART_TYPE_NAME[p.type] + " · " +
-      (r.punti ? r.punti + " punti in un mese" : "regalo a chi gioca almeno una partita online durante la beta") + "</p>" + (premioMio(id) ? "<p class=\"premio-mio\"><b>È tuo:</b> lo trovi in Combo, anche nelle partite online.</p>" : "") + premioFigura(r, true) +
+      premioRegola(r) + "</p>" + (premioMio(id) ? "<p class=\"premio-mio\"><b>È tuo:</b> lo trovi in Combo, anche nelle partite online.</p>" : "") + premioFigura(r, true) +
       "<div class=\"setup-card\">" + [["Attacco", p.a], ["Difesa", p.d], ["Stamina", p.s]].map(function(k){
         return "<div class=\"premio-val\"><span>" + k[0] + "</span><div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(k[1] / 12 * 100) + "%\"></div></div><b>" + k[1] + "</b></div>";
       }).join("") + (r.tipo === "skin" ? "<p class=\"hint\" style=\"text-align:left;margin-bottom:0\">Gli stessi valori di " + esc(partById("lame", r.base).name) + ": nessun vantaggio in partita.</p>" : "") + "</div>" +

@@ -41,6 +41,15 @@ var POTERI = {
     altalena: { nome: "Altalena", icona: "🎢", fa: "È più forte nelle battle dispari: prima, terza, quinta…", debole: "È più debole nelle battle pari." }
   };
 
+var CIELO = {
+    capitoli: [
+      { nome: "Ardax", tipo: "attacco", stelle: 40 },
+      { nome: "Petrax", tipo: "difesa", stelle: 40 },
+      { nome: "Eonax", tipo: "resistenza", stelle: 40 }
+    ],
+    tettoGiorno: 6, stessoAvversario: 3, comune: 10000
+  };
+
 function pezzoBase(kind, id){ return partById(kind, id).base || id; }
 
 function partById(kind, id){
@@ -356,12 +365,65 @@ function xpFromGames(games){
     return { xp: xp, played: games.length, won: won };
   }
 
+function cieloGiorno(day){ return Math.round(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)) / 864e5); }
+
+function fiammaBonus(n){ return n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0; }
+
+function cieloDettaglio(games){
+    var perGiorno = {}, perCoppia = {}, serie = 0, ultimo = null, grazia = -99;
+    return games.filter(function(g){ return /^\d{4}-\d\d-\d\d$/.test(g.day); })
+      .sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
+        var r = { g: g, gioca: 0, vince: 0, fiamma: 0 }, n = cieloGiorno(g.day), k = g.day + "|" + g.altro, resto;
+        if (n !== ultimo){
+          if (ultimo !== null && n - ultimo === 1) serie++;
+          else if (ultimo !== null && n - ultimo === 2 && n - 1 - grazia >= 7){ serie++; grazia = n - 1; r.grazia = true; }
+          else serie = 1;
+          ultimo = n;
+          r.fiamma = fiammaBonus(serie);
+        }
+        r.serie = serie; r.ultimaGrazia = grazia;
+        perCoppia[k] = (perCoppia[k] || 0) + 1;
+        if (perCoppia[k] > CIELO.stessoAvversario) r.stessa = true;
+        else {
+          resto = CIELO.tettoGiorno - (perGiorno[g.day] || 0);
+          r.gioca = Math.min(1, resto); resto -= r.gioca;
+          r.vince = g.won ? Math.min(1, resto) : 0;
+          perGiorno[g.day] = (perGiorno[g.day] || 0) + r.gioca + r.vince;
+          if (!r.gioca) r.tetto = true;
+        }
+        r.tot = r.gioca + r.vince + r.fiamma;
+        return r;
+      });
+  }
+
+function cieloStelle(games){
+    var s = 0;
+    cieloDettaglio(games).forEach(function(r){ s += r.tot; });
+    return s;
+  }
+
+function cieloStato(games, oraIso){
+    var d = cieloDettaglio(games), stelle = 0, cap = 0, base = 0, ult = d[d.length - 1], oggi = cieloGiorno(xpDayKey(oraIso || new Date().toISOString()));
+    d.forEach(function(r){ stelle += r.tot; });
+    while (cap < CIELO.capitoli.length && stelle >= base + CIELO.capitoli[cap].stelle){ base += CIELO.capitoli[cap].stelle; cap++; }
+    var st = { stelle: stelle, capitolo: cap, nelCapitolo: stelle - base, serve: cap < CIELO.capitoli.length ? CIELO.capitoli[cap].stelle : 0,
+      fiamma: 0, oggi: false, grazia: false, dettaglio: d };
+    if (ult){
+      var diff = oggi - cieloGiorno(ult.g.day);
+      if (diff <= 1){ st.fiamma = ult.serie; st.oggi = diff === 0; }
+      else if (diff === 2 && oggi - 1 - ult.ultimaGrazia >= 7){ st.fiamma = ult.serie; st.grazia = true; }
+    }
+    st.prossimo = fiammaBonus(st.fiamma + 1); // fiamma in più al prossimo giorno di gioco
+    return st;
+  }
+
 function premiMeritati(premi, games, beta){
-    var mesi = {};
+    var mesi = {}, stelle = null;
     games.forEach(function(g){ var m = g.day.slice(0, 7); (mesi[m] = mesi[m] || []).push(g); });
     var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
     return premi.filter(function(p){
       if (p.stato !== "anteprima") return false;
+      if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);
       return punti.some(function(x){ return x[0] >= nato && x[1] >= p.punti; });
@@ -396,4 +458,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato };

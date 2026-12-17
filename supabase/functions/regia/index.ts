@@ -70,7 +70,7 @@ async function dati() {
     q(admin.from("bacheca").select("id, titolo, testo, a_chi, creato_il, scade_il, bloccato_fino, per").order("creato_il", { ascending: false }).limit(20)),
     q(admin.from("valori_gioco").select("*").order("versione", { ascending: false }).limit(1).maybeSingle()),
     q(admin.from("sveglia").select("ultimo_giro, esito, url").eq("id", 1).maybeSingle()),
-    q(admin.from("premi").select("*").order("punti", { ascending: true, nullsFirst: true }).order("creato_il")),
+    q(admin.from("premi").select("*").order("stelle", { ascending: true, nullsFirst: true }).order("punti", { ascending: true, nullsFirst: true }).order("creato_il")),
     q(admin.from("stagione").select("da").eq("id", 1).maybeSingle()), q(admin.from("xp_correzioni").select("profile_id, dal")),
     q(admin.from("uso_gioco").select("giorno, tipo, voce, secondi, accessi").gt("giorno", new Date(Date.now() - 7 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }))),
     tutte(() => admin.from("uso_accessi").select("id, codice, giorno, fascia, secondi, sezioni, sistema, icona").gt("giorno", new Date(Date.now() - 7 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" })).order("id")),
@@ -152,6 +152,7 @@ function pulisciPremio(b: R): R {
   const immagine = b.immagine ? (/^(assets\/premio-[a-z0-9-]+|[a-z0-9-]+)\.jpg$/.test(String(b.immagine)) ? b.immagine : no("immagine non valida")) : null;
   const r: R = { tipo: b.tipo, kind, nome, immagine, stato: b.stato === "anteprima" ? "anteprima" : "bozza",
     punti: b.punti == null ? null : num(b.punti, 1, 100000, "I punti devono essere un numero intero da 1 in su."),
+    stelle: b.stelle == null ? null : num(b.stelle, 1, 100000, "Le stelle devono essere un numero intero da 1 in su."),
     base: null, type: null, a: null, d: null, s: null, icona: null, potere: null, peso: null, denti: null, altezza: null };
   if (skin) return { ...r, base: (PARTS_BASE as R).lame.some((p: R) => p.id === b.base) ? b.base : no("Scegli la Lama da cambiare.") };
   const v = "I valori vanno da 0 a 12.";

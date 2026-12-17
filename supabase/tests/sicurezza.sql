@@ -170,6 +170,19 @@ select pg_temp.prova('A NON legge i premi presi da B', 'aaaaaaaa-0000-0000-0000-
 insert into esiti (nome, ok) select 'Chi non è entrato NON chiede i pionieri',
   not has_function_privilege('anon', 'public.pionieri()', 'execute');
 
+-- Riaccendi il cielo: il riepilogo si legge solo il proprio, non si scrive dal gioco; il totale comune sì
+insert into public.cielo (profile_id, stelle, capitolo, fiamma) values ('bbbbbbbb-0000-0000-0000-000000000002', 12, 0, 3);
+select pg_temp.prova('B legge il proprio cielo', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select * from public.cielo where profile_id = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 1);
+select pg_temp.prova('A NON legge il cielo di B', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.cielo where profile_id = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 0);
+insert into esiti (nome, ok) select 'Nessun giocatore scrive il cielo',
+  not has_table_privilege('authenticated', 'public.cielo', 'insert') and not has_table_privilege('authenticated', 'public.cielo', 'update') and not has_table_privilege('authenticated', 'public.cielo', 'delete');
+select pg_temp.prova('A vede il totale comune', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.cielo_comune() where (cielo_comune->>'stelle')::int >= 12$$, 1);
+insert into esiti (nome, ok) select 'Chi non è entrato NON vede il cielo',
+  not has_function_privilege('anon', 'public.cielo_comune()', 'execute') and not has_table_privilege('anon', 'public.cielo', 'select');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

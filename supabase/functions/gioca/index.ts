@@ -17,7 +17,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import {
-  PARTS, beyStats, applicaValori, caricaPezziExtra, computeDeckBattle, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  PARTS, beyStats, applicaValori, caricaPezziExtra, cieloStato, computeDeckBattle, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -183,17 +183,23 @@ async function tutteLePartite(tabella: string, a: string, b: string, chi: string
   }
 }
 async function assegnaPremi(chi: string) {
-  if ((await botAttivi()).has(chi)) return { presi: [], nuovi: [] };
+  const bot = (await botAttivi()).has(chi);
   const [{ data: st }, { data: gia, error }] = await Promise.all([
     admin.from("stagione").select("da").eq("id", 1).maybeSingle(),
     admin.from("premi_presi").select("premio_id").eq("profile_id", chi),
   ]);
   if (error) throw new Error(error.message);
-  const presi = (gia ?? []).map((x: any) => x.premio_id);
+  const presi = bot ? [] : (gia ?? []).map((x: any) => x.premio_id);
   if (!st || new Date(st.da) > new Date()) return { presi, nuovi: [] };
   const [premi, duelli, partite] = await Promise.all([leggiPremi(),
     tutteLePartite("duels", "challenger_id", "opponent_id", chi), tutteLePartite("matches", "player_a", "player_b", chi)]);
   const valide = gamesOfPlayer(duelli, partite, chi, st.da), tutte = gamesOfPlayer(duelli, partite, chi, null);
+  // Riaccendi il cielo: riepilogo ricalcolato da zero (si può ripetere senza danni). Anche i bot,
+  // così sembrano giocatori normali; ma i bot non prendono premi.
+  const cielo = cieloStato(valide, new Date().toISOString());
+  const rc = await admin.from("cielo").upsert({ profile_id: chi, stelle: cielo.stelle, capitolo: cielo.capitolo, fiamma: cielo.fiamma, aggiornato_il: new Date().toISOString() });
+  if (rc.error) console.error("cielo", rc.error.message);
+  if (bot) return { presi: [], nuovi: [] };
   const nuovi = premiMeritati(premi, valide, tutte.length > valide.length).filter((id: string) => !presi.includes(id));
   if (nuovi.length) {
     const r = await admin.from("premi_presi").upsert(nuovi.map((premio_id: string) => ({ profile_id: chi, premio_id })), { onConflict: "profile_id,premio_id", ignoreDuplicates: true });

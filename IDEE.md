@@ -200,6 +200,9 @@ dichiararli; Daniele ha deciso di no. Nota: finché il repository è pubblico, c
 
 ## 9. Titoli del Custode per fasce di Livello (idea del 16/12/2026, da valutare dopo il lancio)
 
+**17/12, struttura «Riaccendi il cielo»:** propone titoli legati **solo al Livello** (non scendono). Qui sotto c'era anche la tenuta con
+le vittorie degli ultimi 30 giorni: Daniele deve scegliere quale delle due tenere. Non ancora fatti.
+
 **17/12:** primo titolo già fatto, fuori dalle fasce: **Pioniere della beta** (distintivo per chi ha la skin Cometa Pioniere,
 4.0B.5, vedi `LOGICHE.md` punto 4). I titoli per fasce potranno riusare lo stesso aspetto (riga sotto il nome, alone sull'immagine).
 
@@ -242,6 +245,9 @@ Domande aperte: Il passaggio di titolo ha una scena e una notifica?
 Dal 5/1 gli XP ripartono da zero: i titoli partono con la stagione vera.
 
 ## 10. Bonus di costanza: giorni di fila (idea del 16/12/2026, da valutare)
+
+**17/12, prova del Cielo:** nella struttura «Riaccendi il cielo» (Leila) i giorni di fila diventano la **Fiamma**, che dà **Stelle e non XP**
+(+1 dal 2° giorno, +2 dal 4°, +3 dal 7°, un giorno di grazia a settimana). In prova nel cantiere, vedi `LOGICHE.md` punto 4: da confermare.
 
 Idea di Daniele: premiare chi gioca **tutti i giorni**.
 - **Ogni giorno** con almeno una partita online: **+1 XP**.
