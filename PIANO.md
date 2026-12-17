@@ -59,6 +59,8 @@ Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in c
 - XP da zero (`stagione.da`), 4.0 stabile.
 - Passaggio a **astrospin.it** (comprato da Daniele il 15/12, casella privacy@astrospin.it): gioco e vetrina; cambiare gli
   indirizzi github.io e tinyurl elencati in `IDEE.md`; il link vecchio deve portare al nuovo.
+  **Piano rinforzato in `DOMINIO.md`** (17/12): trasloco la sera del 30/12, annuncio la mattina del 31/12; preparazione 4.0B.5
+  (link e notifiche che seguono l'indirizzo) nel ramo `claude/project-thread-nfhv8l`, da provare sul Mac. Repository privato NON insieme al dominio.
 - **Repository GitHub privato** insieme al dominio. Con l'account gratuito GitHub Pages non pubblica da un repository privato:
   GitHub Pro (a pagamento) oppure un servizio gratuito che pubblica da repository privati, per esempio Cloudflare Pages
   (proposta di Claude). Da scegliere prima del lancio.

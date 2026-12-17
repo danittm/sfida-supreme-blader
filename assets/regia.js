@@ -128,7 +128,7 @@ function moduloP(){const prop=nomeP(),skin=pr.tipo==="skin",lama=skin||pr.kind==
   <div class="g" style="margin-top:14px"><button class="b" ${bg} data-a="prs" data-i="bozza">${pr.id&&pr.stato==="anteprima"?"Nascondi":"Salva in bozza"}</button><button class="p" data-a="prs" data-i="anteprima">${pr.id&&pr.stato==="anteprima"?"Salva":"Pubblica"}</button>${pr.id?`<button class="r" ${bg} data-a="prx">Elimina</button>`:""}</div>`)}
 
 // Messaggio pronto per WhatsApp, come nel gioco (condividiHtml in index.html)
-const waT=t=>"https://wa.me/?text="+encodeURIComponent([`🏆 Torneo «${t.name}» su Astrospin Universe!`,...(t.riservato?["È riservato ai membri del club."]:[]),...(t.inizio_il?[`📅 Si comincia ${dt(t.inizio_il)}.`,`⏳ Iscrizioni fino a ${dt(t.iscrizioni_fino)}.`]:[]),"","Iscriviti qui: https://danittm.github.io/sfida-supreme-blader/?torneo="+t.code,"","Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: "+t.code].join("\n"));
+const waT=t=>"https://wa.me/?text="+encodeURIComponent([`🏆 Torneo «${t.name}» su Astrospin Universe!`,...(t.riservato?["È riservato ai membri del club."]:[]),...(t.inizio_il?[`📅 Si comincia ${dt(t.inizio_il)}.`,`⏳ Iscrizioni fino a ${dt(t.iscrizioni_fino)}.`]:[]),"","Iscriviti qui: "+(/astrospin\.it$/.test(location.hostname)?"https://astrospin.it/":"https://danittm.github.io/sfida-supreme-blader/")+"?torneo="+t.code,"","Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: "+t.code].join("\n"));
 const V={
 oggi(){const al=[],M=S.partite;
   if(S.impostazioni.manutenzione)al.push(row("go",0,`<span class="ic no">${svg("al")}</span>`,"Il gioco è in manutenzione","Tocca per riaprirlo"));

@@ -9269,7 +9269,14 @@
     card.appendChild(s);
     return card;
   }
-  function torneoUrl(t){ return "https://danittm.github.io/sfida-supreme-blader/?torneo=" + encodeURIComponent(t.code); }
+  // Indirizzo pubblico del gioco per i link da condividere (dopo il 30/12 astrospin.it).
+  function sitoBase(){
+    var h = location.hostname;
+    if (h === "astrospin.it" || h === "www.astrospin.it") return "https://astrospin.it/";
+    if (/(^|\.)github\.io$/.test(h)) return "https://danittm.github.io/sfida-supreme-blader/";
+    return location.origin + location.pathname;
+  }
+  function torneoUrl(t){ return sitoBase() + "?torneo=" + encodeURIComponent(t.code); }
   // Pulsanti per mandare il torneo su WhatsApp: solo finché ci si può iscrivere
   function condividiHtml(t){
     if (t.status !== "iscrizione" || iscrizioniChiuse(t)) return "";
@@ -9375,12 +9382,12 @@
     openDuel(r.data);
   }
   function sfidaLinkUrl(c){
-    var base = /(^|\.)github\.io$/.test(location.hostname) ? "https://danittm.github.io/sfida-supreme-blader/" : location.origin + location.pathname;
+    var base = sitoBase();
     return base + "?sfida=" + c;
   }
   // Sfida già mandata a un giocatore: lo si avvisa anche su WhatsApp (il link apre le sue Sfide)
   function sfidaAvvisoWa(){
-    var base = /(^|\.)github\.io$/.test(location.hostname) ? "https://danittm.github.io/sfida-supreme-blader/" : location.origin + location.pathname;
+    var base = sitoBase();
     var t = "⚔️ " + ((sbProfile && sbProfile.display_name) || "Un amico") + " ti ha sfidato su Astrospin Universe! Vince chi arriva prima a 4 punti.\n\nAccetta qui: " + base + "?apri=sfide\n\nHai il gioco nella schermata Home? Aprilo da lì e tocca Sfide.";
     return "https://wa.me/?text=" + encodeURIComponent(t);
   }
