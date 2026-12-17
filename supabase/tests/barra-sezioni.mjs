@@ -67,9 +67,13 @@ try {
   await p.goto(URL_); await sleep(2500); await tab(p, "sfide"); await foto(p, "b-sfide-chiuse");
   ok("duelli: tutte le schede chiuse", !(await p.locator("#duel-folds .mode-card.open").count()) && !(await p.locator("#duel-opp-username").isVisible()) && !(await p.locator("#duel-mine .duel-open").first().isVisible().catch(() => false)));
   const ordine = await p.evaluate(() => [...document.querySelectorAll("#duel-folds > .mode-card")].map((c) => c.id).join(" "));
-  ok("duelli: ordine della pila", ordine === "duel-fold-received sfida-link-card duel-fold-new duel-fold-sent duel-fold-live duel-fold-done", ordine);
-  await p.click("#sfida-link-card .mode-head"); await p.click("#duel-fold-new .mode-head"); await sleep(200);
-  ok("duelli: se ne apre una alla volta", (await p.locator("#duel-folds .mode-card.open").count()) === 1 && await p.locator("#duel-opp-username").isVisible());
+  ok("duelli: ordine della pila", ordine === "duel-fold-received duel-fold-new duel-fold-sent duel-fold-live duel-fold-done", ordine);
+  await p.click("#duel-fold-new .mode-head"); await sleep(200);
+  ok("nuova sfida: parte da «Sfida un giocatore»", (await p.locator("#duel-folds .mode-card.open").count()) === 1 && await p.locator("#duel-opp-username").isVisible() && !(await p.locator("#btn-sfida-aperta").isVisible()));
+  await p.click('[data-ns="ns-aperta"]'); await sleep(200);
+  ok("nuova sfida: link aperto al posto della ricerca", await p.locator("#btn-sfida-aperta").isVisible() && !(await p.locator("#duel-opp-username").isVisible()));
+  await p.click('[data-ns="ns-giocatore"]');
+  if (await p.locator("#duel-fold-live").isVisible()){ await p.click("#duel-fold-live .mode-head"); await sleep(200); ok("duelli: se ne apre una alla volta", (await p.locator("#duel-folds .mode-card.open").count()) === 1); }
   await p.click("#duel-fold-new .mode-head");
   ok("duelli in corso: numero accanto", (await p.textContent("#duel-count-live")) === String(await p.locator("#duel-mine .duel-open").count()));
   await p.locator("#duel-folds .mode-card:has(.duel-open) .mode-head").first().click(); await p.locator("#duel-folds .duel-open:visible").first().click(); await sleep(900);

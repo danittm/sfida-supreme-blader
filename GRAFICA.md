@@ -64,11 +64,12 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la
   possibilità di creare cose nuove. **Sfide** (scelta di Daniele del 17/12, vale più della regola sopra): una sola pila
   di schede chiuse (`#duel-folds`), se ne apre una alla volta, e si entra sempre con tutto chiuso. Ordine:
-  Sfide ricevute (solo se ci sono; numero rosso; unica che si apre da sola) → **Sfida con WhatsApp** («Anche a chi non
-  è ancora iscritto al gioco», dentro il pulsante «Sfida un giocatore su WhatsApp») → **Sfida un giocatore** (ricerca
-  per nome e lista richiudibile dei Custodi) → **Richieste aperte** (sfide mandate a giocatori e link ancora validi,
+  Sfide ricevute (solo se ci sono; numero rosso; unica che si apre da sola) → **Nuova sfida**: dentro, tre scelte una
+  sotto l'altra (Sfida un giocatore: ricerca per nome e lista richiudibile dei Custodi; Sfida un amico su WhatsApp;
+  Link aperto a chiunque, con link visibile, «Copia», scadenza e «una persona sola»), sotto si vede solo il pannello
+  scelto; si parte sempre da «Sfida un giocatore» (le ultime due usano la stessa sfida con link) → **Richieste aperte** (sfide mandate a giocatori e link ancora validi,
   con il numero; ogni sfida a un giocatore ha «Avvisalo su WhatsApp» e «Annulla la sfida») → Duelli in corso (numero)
-  → Duelli finiti. Le schede vuote non compaiono. Nella guida si apre «Sfida un giocatore». Il riquadro delle
+  → Duelli finiti. Le schede vuote non compaiono. Nella guida si apre «Nuova sfida». Il riquadro delle
   notifiche sotto la pila c'è solo finché non sono attive. Tornei e Club: «Inviti» porta il numero accanto e si
   apre da sola quando si arriva da una notifica.
 - **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;

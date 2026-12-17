@@ -70,9 +70,9 @@ try {
     challenger_username: "notb" + run, opponent_username: "nota" + run, deck_a: DECK, target: 4 }) }))[0];
   ok("sfida finta creata", !!(duel && duel.id));
 
-  // Ordine della pagina duelli (17/12): ricevute, WhatsApp, Sfida un giocatore, Richieste aperte, in corso, finiti
-  ok("duelli: sfide ricevute prima di «Sfida con WhatsApp»", await prima(A.page, "#duel-fold-received", "#sfida-link-card"));
-  ok("duelli: «Sfida un giocatore» prima dei miei duelli", await prima(A.page, "#duel-fold-new", "#duel-fold-live"));
+  // Ordine della pagina duelli (17/12): ricevute, Nuova sfida, Richieste aperte, in corso, finiti
+  ok("duelli: sfide ricevute prima di «Nuova sfida»", await prima(A.page, "#duel-fold-received", "#duel-fold-new"));
+  ok("duelli: «Nuova sfida» prima dei miei duelli", await prima(A.page, "#duel-fold-new", "#duel-fold-live"));
   ok("tornei: scheda inviti prima di «I miei tornei»", await prima(A.page, "#tcard-invites", "#tcard-mine"));
   ok("club: scheda inviti prima di «I miei club»", await prima(A.page, "#ccard-invites", "#ccard-mine"));
 
@@ -81,7 +81,7 @@ try {
   ok("?apri=sfide: pagina duelli", await aspettaSchermata(A.page, "screen-online-duels"));
   await A.page.waitForFunction(() => document.querySelectorAll("#duel-received .prow, #duel-received button").length > 0, null, { timeout: 10000 }).catch(() => {});
   const ric = await A.page.evaluate(() => { const r = document.getElementById("duel-received").getBoundingClientRect(), f = document.querySelector("#duel-fold-new .mode-head").getBoundingClientRect(); return { n: document.getElementById("duel-received").textContent.length, sopra: r.top < f.top, aperta: document.getElementById("duel-fold-received").classList.contains("open") }; });
-  ok("la sfida ricevuta si vede, già aperta, sopra «Sfida un giocatore»", ric.n > 0 && ric.sopra && ric.aperta, JSON.stringify(ric));
+  ok("la sfida ricevuta si vede, già aperta, sopra «Nuova sfida»", ric.n > 0 && ric.sopra && ric.aperta, JSON.stringify(ric));
   ok("indirizzo ripulito dopo l'apertura", !(await A.page.evaluate(() => location.search)));
 
   // A accetta: poi notifica «È il tuo turno» del duello: ?apri=duello&id=

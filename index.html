@@ -694,6 +694,13 @@
   .duel-folds .mode-card + .mode-card{ margin-top:0; }
   .duel-folds .mode-card:not([hidden]) ~ .mode-card:not([hidden]){ margin-top:-16px; }
   #duel-fold-received .badge-count{ background:var(--red, #e0245e); }
+  .ns-scelte{ display:flex; flex-direction:column; gap:8px; margin:0 0 14px; }
+  .ns-scelta{ display:block; width:100%; text-align:left; background:var(--input); border:2px solid transparent; border-radius:14px;
+    padding:11px 14px; font-family:inherit; color:var(--ink); cursor:pointer; }
+  .ns-scelta.sel{ border-color:var(--accent); background:var(--panel); }
+  .ns-t{ display:block; font-weight:800; font-size:16.5px; line-height:1.2; }
+  .ns-s{ display:block; color:var(--muted); font-size:13px; font-weight:600; margin-top:2px; }
+  .ns-link{ display:block; background:var(--input); border-radius:12px; padding:10px 12px; font-weight:700; font-size:14px; overflow-wrap:anywhere; margin:8px 0 0; user-select:all; -webkit-user-select:all; }
   #club-scopri .pname2{ white-space:normal; overflow:visible; text-overflow:clip; }
   #club-scopri .btn{ font-size:15px; padding:9px 14px; min-height:40px; }
   .duel-players{ max-height:360px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
@@ -2833,8 +2840,8 @@
     <div class="format-info username-banner" id="duel-my-username" style="display:none"></div>
     <!-- Sfide: una sola pila di schede chiuse, se ne apre una alla volta
          (richiesta di Daniele del 17/12, GRAFICA.md «Sfide»). In cima le
-         sfide ricevute, solo se ci sono e già aperte; poi Sfida con WhatsApp,
-         Sfida un giocatore, Richieste aperte, Duelli in corso, Duelli finiti. -->
+         sfide ricevute, solo se ci sono e già aperte; poi Nuova sfida (giocatore, amico su WhatsApp, link aperto),
+         Richieste aperte, Duelli in corso, Duelli finiti. -->
     <div class="mode-grid duel-folds" id="duel-folds">
       <div class="mode-card" id="duel-fold-received" hidden>
         <button class="mode-head" type="button" aria-expanded="false">
@@ -2847,46 +2854,55 @@
         </button>
         <div class="mode-body"><div id="duel-received"></div></div>
       </div>
-      <div class="mode-card" id="sfida-link-card">
-        <button class="mode-head" type="button" aria-expanded="false">
-          <span class="mode-head-txt">
-            <span class="mname">Sfida con WhatsApp</span>
-            <span class="mess">Anche a chi non è ancora iscritto al gioco</span>
-          </span>
-          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="mode-body">
-          <p class="hint" style="text-align:left;margin:0 0 10px">Prepari un link e lo mandi su WhatsApp. Vale per <b>una persona sola</b> e dura <b>7 giorni</b>: il primo che accetta gioca contro di te, con le combo che hai adesso.</p>
-          <div id="sfida-link-nuova"></div>
-          <button class="btn small" id="btn-sfida-link" type="button">Sfida un giocatore su WhatsApp</button>
-          <div class="msg" id="sfida-link-msg" role="status"></div>
-        </div>
-      </div>
       <div class="mode-card" id="duel-fold-new">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="mode-head-txt">
-            <span class="mname">Sfida un giocatore</span>
-            <span class="mess">Per nome o dalla lista dei Custodi</span>
+            <span class="mname">Nuova sfida</span>
+            <span class="mess">A un giocatore, a un amico su WhatsApp o con un link aperto</span>
           </span>
           <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="mode-body">
-          <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
-          <input class="name-input" id="duel-opp-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca l'avversario" autocomplete="off" autocapitalize="none" />
-          <div class="fold" id="duel-players-fold">
-            <button class="fold-head" type="button" aria-expanded="false">
-              <span class="field-label">Oppure scegli dalla lista dei Custodi</span>
-              <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-            </button>
-            <div class="fold-body"><div class="duel-players" id="duel-players"></div></div>
+          <!-- Tre modi di sfidare: se ne sceglie uno e sotto compare solo il suo
+               pannello (richiesta di Daniele del 17/12) -->
+          <div class="ns-scelte" role="radiogroup" aria-label="Come vuoi sfidare">
+            <button class="ns-scelta sel" type="button" role="radio" aria-checked="true" data-ns="ns-giocatore">
+              <span class="ns-t">Sfida un giocatore</span><span class="ns-s">Chi è già nel gioco: cerca il nome</span></button>
+            <button class="ns-scelta" type="button" role="radio" aria-checked="false" data-ns="ns-amico">
+              <span class="ns-t">Sfida un amico su WhatsApp</span><span class="ns-s">Anche se non ha ancora il gioco</span></button>
+            <button class="ns-scelta" type="button" role="radio" aria-checked="false" data-ns="ns-aperta">
+              <span class="ns-t">Link aperto a chiunque</span><span class="ns-s">Da mettere in un gruppo o dove vuoi</span></button>
           </div>
-          <div class="field-label">Le tue combo</div>
-          <p class="hint" style="text-align:left" id="duel-deck-state">Per sfidare servono 3 combo salvate, nessuna parte ripetuta.</p>
-          <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Costruisci o modifica le combo</button>
-          <div class="duel-actions">
-            <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
+          <div class="ns-pannello" id="ns-giocatore">
+              <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
+              <input class="name-input" id="duel-opp-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca l'avversario" autocomplete="off" autocapitalize="none" />
+              <div class="fold" id="duel-players-fold">
+                <button class="fold-head" type="button" aria-expanded="false">
+                  <span class="field-label">Oppure scegli dalla lista dei Custodi</span>
+                  <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </button>
+                <div class="fold-body"><div class="duel-players" id="duel-players"></div></div>
+              </div>
+              <div class="field-label">Le tue combo</div>
+              <p class="hint" style="text-align:left" id="duel-deck-state">Per sfidare servono 3 combo salvate, nessuna parte ripetuta.</p>
+              <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Costruisci o modifica le combo</button>
+              <div class="duel-actions">
+                <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
+              </div>
+              <div class="msg" id="duel-msg" role="status"></div>
           </div>
-          <div class="msg" id="duel-msg" role="status"></div>
+          <div class="ns-pannello" id="ns-amico" hidden>
+            <p class="hint" style="text-align:left;margin:0 0 10px">Prepari la sfida e la mandi su WhatsApp all'amico che scegli. Se non ha il gioco, il link gli fa creare l'account e poi parte il duello, con le combo che hai adesso.</p>
+            <div id="sfida-amico-nuova"></div>
+            <button class="btn small" id="btn-sfida-amico" type="button">Prepara la sfida per WhatsApp</button>
+            <div class="msg" id="sfida-amico-msg" role="status"></div>
+          </div>
+          <div class="ns-pannello" id="ns-aperta" hidden>
+            <p class="hint" style="text-align:left;margin:0 0 10px">Un link da copiare dove vuoi: un gruppo, un social, un messaggio. Vale per <b>una persona sola</b>: il primo che accetta gioca contro di te, poi il link non funziona più. Scade dopo <b>7 giorni</b>.</p>
+            <div id="sfida-aperta-nuova"></div>
+            <button class="btn small" id="btn-sfida-aperta" type="button">Crea il link aperto</button>
+            <div class="msg" id="sfida-aperta-msg" role="status"></div>
+          </div>
         </div>
       </div>
       <div class="mode-card" id="duel-fold-sent" hidden>
@@ -9476,21 +9492,40 @@
     return "<div class=\"condividi\"><a class=\"btn small\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text=" + encodeURIComponent(t) + "\">Manda su WhatsApp</a>" +
       "<button class=\"btn ghost small\" type=\"button\" data-copia=\"" + esc(u) + "\">Copia il link</button></div>";
   }
-  $("btn-sfida-link").addEventListener("click", function(){
-    var b = this;
+  // Nuova sfida: tre modi, se ne vede un pannello alla volta
+  function nsScegli(id){
+    document.querySelectorAll("#duel-fold-new .ns-scelta").forEach(function(x){
+      var on = x.getAttribute("data-ns") === id;
+      x.classList.toggle("sel", on); x.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    document.querySelectorAll("#duel-fold-new .ns-pannello").forEach(function(x){ x.hidden = x.id !== id; });
+  }
+  document.querySelectorAll("#duel-fold-new .ns-scelta").forEach(function(x){
+    x.addEventListener("click", function(){ tone(660, 0.06, "square", 0.04); nsScegli(x.getAttribute("data-ns")); });
+  });
+  // Amico su WhatsApp e link aperto usano la stessa sfida con link
+  // (sfida_link_crea: una persona sola, 7 giorni); cambia solo come la si manda
+  function sfidaLinkNuova(tipo){
+    var b = $("btn-sfida-" + tipo), box = $("sfida-" + tipo + "-nuova"), msg = "sfida-" + tipo + "-msg";
     async function crea(){
-      b.disabled = true; onlMsg("sfida-link-msg", "", true);
+      b.disabled = true; onlMsg(msg, "", true);
       var r = null;
       try { r = await sb.rpc("sfida_link_crea"); } catch(e){}
       b.disabled = false;
-      if (!r || r.error){ onlMsg("sfida-link-msg", (r && r.error.code === "P0001" && r.error.message) || "Non sono riuscito a preparare la sfida. Controlla la connessione e riprova.", false); return; }
+      if (!r || r.error){ onlMsg(msg, (r && r.error.code === "P0001" && r.error.message) || "Non sono riuscito a preparare la sfida. Controlla la connessione e riprova.", false); return; }
       tone(660, 0.12, "square", 0.05);
-      $("sfida-link-nuova").innerHTML = "<b>La sfida è pronta: mandala a chi vuoi tu.</b>" + sfidaLinkPulsanti(r.data);
-      b.textContent = "Prepara un'altra sfida";
+      var scade = dataLunga(new Date(Date.now() + 7 * 864e5).toISOString());
+      box.innerHTML = tipo === "amico"
+        ? "<b>La sfida è pronta: mandala al tuo amico.</b>" + sfidaLinkPulsanti(r.data)
+        : "<b>Il link è pronto.</b> Scade " + esc(scade) + "." +
+          "<span class=\"ns-link\">" + esc(sfidaLinkUrl(r.data)) + "</span>" + sfidaLinkPulsanti(r.data);
+      b.textContent = tipo === "amico" ? "Prepara un'altra sfida" : "Crea un altro link";
       sfideLinkCarica();
     }
     if (deckGate({ over: "Duello 1 contro 1", title: "Prima costruisci le tue combo", back: function(){ show("screen-online-duels"); }, ready: function(){ show("screen-online-duels"); crea(); } })) crea();
-  });
+  }
+  $("btn-sfida-amico").addEventListener("click", function(){ sfidaLinkNuova("amico"); });
+  $("btn-sfida-aperta").addEventListener("click", function(){ sfidaLinkNuova("aperta"); });
   // Link ancora validi, tra le sfide inviate: si rimandano o si annullano
   async function sfideLinkCarica(){
     var box = $("duel-link");
@@ -9502,11 +9537,12 @@
     duelSentN.link = r.data.length; duelSentConta();
     r.data.forEach(function(x){
       var card = document.createElement("div"); card.className = "setup-card";
-      card.innerHTML = "<b>Sfida con WhatsApp</b><p class=\"hint\" style=\"text-align:left;margin:4px 0 0\">Nessuno l'ha ancora accettata. Scade " + esc(dataLunga(x.scade_il)) + ".</p>" + sfidaLinkPulsanti(x.codice) + "<button class=\"btn ghost small\" type=\"button\">Annulla la sfida</button>";
+      card.innerHTML = "<b>Sfida con un link</b><p class=\"hint\" style=\"text-align:left;margin:4px 0 0\">Nessuno l'ha ancora accettata. Scade " + esc(dataLunga(x.scade_il)) + ".</p>" + sfidaLinkPulsanti(x.codice) + "<button class=\"btn ghost small\" type=\"button\">Annulla la sfida</button>";
       card.lastChild.addEventListener("click", async function(){
         this.disabled = true;
         try { await sb.from("sfide_link").delete().eq("codice", x.codice); } catch(e){}
-        $("sfida-link-nuova").innerHTML = ""; $("btn-sfida-link").textContent = "Sfida un giocatore su WhatsApp";
+        $("sfida-amico-nuova").innerHTML = ""; $("btn-sfida-amico").textContent = "Prepara la sfida per WhatsApp";
+        $("sfida-aperta-nuova").innerHTML = ""; $("btn-sfida-aperta").textContent = "Crea il link aperto";
         sfideLinkCarica();
       });
       box.appendChild(card);
@@ -11573,6 +11609,7 @@
       c.classList.remove("open"); c.classList.remove("sel");
       var h = c.querySelector(".mode-head"); if (h) h.setAttribute("aria-expanded", "false");
     });
+    nsScegli("ns-giocatore");
     if (tut.on) duelFoldApri("duel-fold-new");
     await duelLoadData();
     renderDuels();
