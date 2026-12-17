@@ -35,7 +35,7 @@ try {
   ok("Home: barra visibile, voce Home scelta", await barra(p) && (await scelta(p)) === "home");
   ok("numeri: 1 sfida, tornei a cui iscriversi", (await p.textContent("#bar-count-sfide")) === "1" && +(await p.textContent("#bar-count-inviti")) >= 2);
   ok("nessun numero dove non c'è nulla", !(await p.locator("#tab-club .tab-n").isVisible()));
-  ok("Home: «Tocca a te» con 1 partita", await p.locator("#card-waiting-head").isVisible() && /1 partita da riprendere/.test(await p.textContent("#card-waiting-head")));
+  ok("Home: «Tocca a te» con 1 partita", await p.locator("#card-waiting-head").isVisible() && /Da giocare: 1 duello/.test(await p.textContent("#card-waiting-head")));
   ok("Home dentro lo schermo in larghezza", await largo(p)); await foto(p, "b-home");
   await p.click("#card-waiting-head"); await sleep(500); ok("«Tocca a te» apre le partite da riprendere", (await schermo(p)) === "screen-waiting");
 
@@ -65,10 +65,12 @@ try {
   ok("partita: combo senza barra", (await schermo(p)) === "screen-deck" && !(await barra(p)));
   await p.locator("#screen-deck button", { hasText: "Scegli l'ordine" }).first().click(); await sleep(400); ok("partita: ordine senza barra", (await schermo(p)) === "screen-order" && !(await barra(p)));
   await p.goto(URL_); await sleep(2500); await tab(p, "sfide"); await foto(p, "b-sfide-chiuse");
-  ok("duelli: tutte le schede chiuse", !(await p.locator("#duel-folds .mode-card.open").count()) && !(await p.locator("#duel-opp-username").isVisible()) && !(await p.locator("#duel-mine .duel-open").first().isVisible().catch(() => false)));
+  // C'è una sfida ricevuta: si apre da sola solo quella, il resto è chiuso
+  ok("duelli: aperta solo «Sfide ricevute»", (await p.locator("#duel-folds .mode-card.open").count()) === 1 && await p.locator("#duel-fold-received.open").count() === 1 && !(await p.locator("#duel-opp-username").isVisible()) && !(await p.locator("#duel-mine .duel-open").first().isVisible().catch(() => false)));
   const ordine = await p.evaluate(() => [...document.querySelectorAll("#duel-folds > .mode-card")].map((c) => c.id).join(" "));
   ok("duelli: ordine della pila", ordine === "duel-fold-received duel-fold-new duel-fold-sent duel-fold-live duel-fold-done", ordine);
   await p.click("#duel-fold-new .mode-head"); await sleep(200);
+  ok("nuova sfida: chiude le ricevute", !(await p.locator("#duel-fold-received.open").count()));
   ok("nuova sfida: parte da «Sfida un giocatore»", (await p.locator("#duel-folds .mode-card.open").count()) === 1 && await p.locator("#duel-opp-username").isVisible() && !(await p.locator("#btn-sfida-aperta").isVisible()));
   await p.click('[data-ns="ns-aperta"]'); await sleep(200);
   ok("nuova sfida: link aperto al posto della ricerca", await p.locator("#btn-sfida-aperta").isVisible() && !(await p.locator("#duel-opp-username").isVisible()));
