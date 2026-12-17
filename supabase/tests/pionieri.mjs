@@ -2,13 +2,29 @@
 // Solo copia locale. Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/pionieri.mjs [cartella foto]
 import { createRequire } from "module";
 import { spawn } from "child_process";
-import { ok, fine, rest, post, utente, sleep, apriSito } from "./aiuto.mjs";
+import { ok, fine, rest, post, patch, utente, sleep, apriSito } from "./aiuto.mjs";
 const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url)("playwright");
 const FOTO = process.argv[2], BASE = "http://127.0.0.1:8770/";
 const [pio, altro] = [await utente("Pio"), await utente("Nuovo")];
 await post("premi_presi", { profile_id: pio.id, premio_id: "x-cometa-pioniere" });
 const lista = (u) => rest("rpc/pionieri", { method: "POST", body: "{}" }, u.tok);
 let r = await lista(altro); ok("un altro giocatore sa chi è pioniere", r.status === 200 && r.data.includes(pio.id) && !r.data.includes(altro.id), r);
+// Pioniere da subito: partita online finita prima della data di inizio (non a tavolino, non bot)
+const [gio, ava, tav, robo] = [await utente("Gio"), await utente("Ava"), await utente("Tav"), await utente("Robo")];
+const inizioPrima = (await rest("stagione?id=eq.1")).data[0].da;
+await patch("stagione?id=eq.1", { da: "2099-01-01T00:00:00Z" });
+const finita = (x, y, extra = {}) => post("duels", { challenger_id: x.id, opponent_id: y.id, challenger_name: x.nome, opponent_name: y.nome, challenger_username: "x", opponent_username: "y", status: "finito", winner: x.id, score_a: 4, score_b: 0, target: 4, ...extra });
+await post("bot", { profile_id: robo.id, lega: "attacco" });
+await finita(gio, robo); await finita(tav, ava, { a_tavolino: true });
+await post("duels", { challenger_id: ava.id, opponent_id: tav.id, challenger_name: "a", opponent_name: "t", challenger_username: "x", opponent_username: "y", target: 4 }); // non finita
+r = await lista(altro);
+ok("chi ha finito una partita online prima dell'inizio è pioniere (anche contro un bot)", r.data.includes(gio.id), r);
+ok("il bot non è pioniere", !r.data.includes(robo.id));
+ok("a tavolino o non finita non conta", !r.data.includes(tav.id) && !r.data.includes(ava.id));
+await patch("stagione?id=eq.1", { da: new Date(Date.now() - 864e5 * 400).toISOString() });
+ok("una partita giocata dopo l'inizio non fa pioniere", !(await lista(altro)).data.includes(gio.id));
+await patch("stagione?id=eq.1", { da: inizioPrima });
+await rest("bot?profile_id=eq." + robo.id, { method: "DELETE" });
 ok("i premi presi restano privati", (await rest("premi_presi?profile_id=eq." + pio.id, {}, altro.tok)).data.length === 0);
 const server = spawn("python3", ["-m", "http.server", "8770", "--bind", "127.0.0.1"], { stdio: "ignore" }), browser = await chromium.launch(), errori = [];
 const segno = (p, id) => p.evaluate((id) => (document.getElementById("segna-pionieri")?.textContent || "").includes(id), id);

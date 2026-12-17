@@ -54,8 +54,8 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
   Fino ad allora i testi dicono «Ne mancherebbero…».
 - Regalo: chi ha giocato online prima del lancio riceve la skin **Cometa Pioniere** (le partite contro il computer non contano).
 - **Distintivo Pioniere** (4.0B.5, chiesto da Daniele il 17/12 per i primi tester): chi ha un premio senza Punti del mese (il regalo
-  della beta) ha «☄️ Pioniere della beta» sotto il nome in Home e Profilo e un alone dorato sull'immagine ovunque.
-  Chi è pioniere lo dice la funzione `pionieri()` (solo gli id; `premi_presi` resta privato). Si vede dal 5/1, quando partono gli sblocchi.
+  della beta) **oppure** ha finito almeno una partita online prima di `stagione.da` (non a tavolino; bot esclusi) ha «☄️ Pioniere della beta» sotto il nome in Home e Profilo e un alone dorato sull'immagine ovunque.
+  Chi è pioniere lo dice la funzione `pionieri()` (solo gli id; `premi_presi` resta privato). Si vede da subito (migrazione `…24000001_pionieri_subito`).
 - Il server decide gli sblocchi (`assegnaPremi` in `gioca`); i bot non ricevono premi.
 
 ## 5. Duelli online
