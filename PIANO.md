@@ -24,7 +24,7 @@ in quale versione finisce. Non si realizza subito.
 | 17 dicembre | 4.0B.4, correzione segnalata da Daniele: «login richiesto» salvando l'ordine contro un bot. Accesso rinnovato e mossa ripetuta in automatico; «Esci» chiude solo il dispositivo in uso. Solo sito, online alle 7:20 col suo sì |
 | 17 dicembre | Eccezione chiesta da Daniele per i primi tester (GearDrop da Instagram): **distintivo «Pioniere della beta»** per chi ha la skin Cometa Pioniere (migrazione `20261224000000_pionieri`, sito). 4.0B.5, online alle 15:20 col suo sì. Poi, sempre su sua richiesta, visibile da subito a chi ha già finito una partita online (migrazione `20261224000001_pionieri_subito`). La preparazione del trasloco uscirà come 4.0B.6 |
 | 17 dicembre | Richiesta di Daniele per la **versione del lancio** (solo cantiere, NON online): «Tocca a te» conta a parte duelli e partite di torneo e si aggiorna da sola in Home; pagina Sfide in una sola pila di schede chiuse (Sfide ricevute, Nuova sfida con tre scelte: giocatore, amico su WhatsApp, link aperto a chiunque; Richieste aperte, Duelli in corso, Duelli finiti). Tornei dentro Sfide: solo anteprima in immagine, da decidere. Da provare da Daniele; esce con il lancio del 5/1 |
-| 17 dicembre | Richiesta di Daniele: **versione definitiva del lancio** nel cantiere, «come se fosse il 5 gennaio» (solo cantiere, NON online): Profilo che si apre tutto chiuso, preparazione del trasloco unita (senza indirizzo attivo), **Assistenza** nel gioco e in Regia, numero di versione «4.0», informativa aggiornata. La foto profilo caricata non è mai esistita: proposta a Daniele per il 2 febbraio |
+| 17 dicembre | Richiesta di Daniele: **versione definitiva del lancio** nel cantiere, «come se fosse il 5 gennaio» (solo cantiere, NON online): Profilo che si apre tutto chiuso, preparazione del trasloco unita (senza indirizzo attivo), **Assistenza** nel gioco e in Regia, numero di versione «4.0», informativa aggiornata. La foto profilo caricata non è mai esistita: Daniele decide di non farla (17/12) |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
@@ -81,8 +81,7 @@ Ordine di massima. Le date dopo il lancio sono i primi martedì; cosa entra in c
 - **iPhone** resta come ora (gioco aggiunto alla Home dal browser) finché non si superano alcune centinaia di giocatori attivi
   e non è chiaro il modello di business.
 - 2 febbraio: «Atlante dei mondi», simboli delle Orbite e **«Incolla una sfida ricevuta»** (sì di Daniele del 15/12, da spiegare bene).
-- Da mettere nei mesi successivi (`IDEE.md`): **skin a pacchetto** su tutti i pezzi; **immagine del profilo caricata** (si vede
-  subito, la Regia la toglie dopo); simboli e personaggi dei popoli Ardax, Petrax, Eonax; club e tornei per provincia;
+- Da mettere nei mesi successivi (`IDEE.md`): **skin a pacchetto** su tutti i pezzi; simboli e personaggi dei popoli Ardax, Petrax, Eonax; club e tornei per provincia;
   classifiche per zona, albo d'oro, torneo della settimana, sfide tra club; risponditore; sigle interne dei pezzi; contenuti a pagamento e modello di business.
 
 ## Due versioni, un solo progetto (niente fork)

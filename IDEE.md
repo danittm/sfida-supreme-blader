@@ -62,6 +62,7 @@ vanno nelle versioni mensili successive (`PIANO.md`). Formato: data · idea · n
 - 15/12/2026 · **Immagine del profilo caricata dal giocatore** · idea di Daniele: oltre alle 9 immagini pronte, caricarne una propria;
   ogni caricamento viene segnalato alla Regia. **Scelta di Daniele del 15/12:** l'immagine si vede **subito** e la Regia la toglie dopo, se serve (tornando a un'immagine pronta).
   Al caricamento l'avviso «niente foto di persone». Va aggiunta all'informativa (dove si salva, per quanto).
+  **17/12: Daniele decide di NON farla.** Restano solo le immagini pronte.
 
 - 15/12/2026 · **Lancio spiegato nel tour** · richiesta arrivata a Daniele dai giocatori. **Fatto nel cantiere, esce con la 4.0B**: il tour,
   la guida e la Wiki dicono che il verde è la potenza tra il 78% e il 92% (lancio perfetto, migliore verso l'85%), prima è più debole, dopo sbanda.
