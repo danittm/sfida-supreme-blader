@@ -58,12 +58,18 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   combo modificate e non salvate (`TAB_DI` e `tabAggiorna`: una schermata nuova va aggiunta lì).
 - **Scelte in alto di una sezione** (`.subtabs.seg` + `.seg-grid`): pillole che mostrano una sola scheda, già aperta.
   Sfide: Online · Computer · Stesso telefono. Tornei: Aperti · I miei · Inviti. Club: I miei club · Inviti · Scopri (tutti i club, «Chiedi di entrare»).
-- **«Tocca a te»** è la prima scheda in Home e c'è solo se ci sono partite da riprendere.
+- **«Tocca a te»** è la prima scheda in Home e c'è solo se un duello o una partita di torneo aspetta la tua mossa.
+  Il sottotitolo li conta a parte («Da giocare: 1 duello e 2 partite di torneo», richiesta di Daniele del 17/12);
+  in Home il conto si rinnova ogni minuto e quando si torna nell'app, perché i turni dei tornei li apre il server.
 - **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la
-  possibilità di creare cose nuove. Duelli: Sfide ricevute (solo se ci sono) → due schede
-  chiuse «Duelli in corso» (con il numero) e «Duelli finiti» → «Sfida un giocatore», bordata per darle risalto (ricerca per nome e, sotto, la lista richiudibile di tutti i
-  Custodi con «Sfida») →
-  Sfide inviate (dal 16/12, richiesta di Daniele; ogni sfida a un giocatore ha «Avvisalo su WhatsApp» accanto ad «Annulla la sfida»). Tornei e Club: «Inviti» porta il numero accanto e si
+  possibilità di creare cose nuove. **Sfide** (scelta di Daniele del 17/12, vale più della regola sopra): una sola pila
+  di schede chiuse (`#duel-folds`), se ne apre una alla volta, e si entra sempre con tutto chiuso. Ordine:
+  Sfide ricevute (solo se ci sono; numero rosso; unica che si apre da sola) → **Sfida con WhatsApp** («Anche a chi non
+  è ancora iscritto al gioco», dentro il pulsante «Sfida un giocatore su WhatsApp») → **Sfida un giocatore** (ricerca
+  per nome e lista richiudibile dei Custodi) → **Richieste aperte** (sfide mandate a giocatori e link ancora validi,
+  con il numero; ogni sfida a un giocatore ha «Avvisalo su WhatsApp» e «Annulla la sfida») → Duelli in corso (numero)
+  → Duelli finiti. Le schede vuote non compaiono. Nella guida si apre «Sfida un giocatore». Il riquadro delle
+  notifiche sotto la pila c'è solo finché non sono attive. Tornei e Club: «Inviti» porta il numero accanto e si
   apre da sola quando si arriva da una notifica.
 - **Notifiche:** toccandole si arriva alla schermata giusta: sfida ricevuta → Duelli;
   turno in un duello → quel duello; turno in un torneo → quella partita; invito a un

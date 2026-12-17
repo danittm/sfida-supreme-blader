@@ -688,8 +688,12 @@
   .duel-folds .mname{ font-size:19px; }
   .duel-folds .mode-body{ padding:0 14px 18px; }
   .duel-folds .badge-count{ flex:0 0 auto; }
-  .duel-folds .mode-card[style*="none"] + .mode-card{ margin-top:0; }
-  .setup-card.duel-new{ box-shadow:0 0 0 2px var(--accent), var(--shadow); }
+  /* Pila delle Sfide: alcune schede ci sono solo se servono (hidden); la
+     sovrapposizione vale solo tra schede visibili */
+  .duel-folds .mode-card[hidden]{ display:none; }
+  .duel-folds .mode-card + .mode-card{ margin-top:0; }
+  .duel-folds .mode-card:not([hidden]) ~ .mode-card:not([hidden]){ margin-top:-16px; }
+  #duel-fold-received .badge-count{ background:var(--red, #e0245e); }
   #club-scopri .pname2{ white-space:normal; overflow:visible; text-overflow:clip; }
   #club-scopri .btn{ font-size:15px; padding:9px 14px; min-height:40px; }
   .duel-players{ max-height:360px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
@@ -2827,16 +2831,76 @@
       <button class="subtab" type="button" data-seg="qm-card-local">Stesso telefono</button>
     </div>
     <div class="format-info username-banner" id="duel-my-username" style="display:none"></div>
-    <!-- Prima ciò che aspetta te, ma compatto: le sfide ricevute compaiono
-         solo se ci sono; duelli in corso e finiti stanno in due schede chiuse
-         con il numero accanto. Subito sotto, in evidenza, la sfida nuova
-         (GRAFICA.md, «Sfide»). -->
-    <div id="duel-received-box" style="display:none">
-      <div class="field-label">Sfide ricevute</div>
-      <div id="duel-received"></div>
-    </div>
-    <div class="mode-grid duel-folds" id="duel-folds" style="display:none">
-      <div class="mode-card" id="duel-fold-live">
+    <!-- Sfide: una sola pila di schede chiuse, se ne apre una alla volta
+         (richiesta di Daniele del 17/12, GRAFICA.md «Sfide»). In cima le
+         sfide ricevute, solo se ci sono e già aperte; poi Sfida con WhatsApp,
+         Sfida un giocatore, Richieste aperte, Duelli in corso, Duelli finiti. -->
+    <div class="mode-grid duel-folds" id="duel-folds">
+      <div class="mode-card" id="duel-fold-received" hidden>
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Sfide ricevute</span>
+            <span class="mess">Accetta o rifiuta</span>
+          </span>
+          <span class="badge-count" id="duel-count-received">0</span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body"><div id="duel-received"></div></div>
+      </div>
+      <div class="mode-card" id="sfida-link-card">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Sfida con WhatsApp</span>
+            <span class="mess">Anche a chi non è ancora iscritto al gioco</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <p class="hint" style="text-align:left;margin:0 0 10px">Prepari un link e lo mandi su WhatsApp. Vale per <b>una persona sola</b> e dura <b>7 giorni</b>: il primo che accetta gioca contro di te, con le combo che hai adesso.</p>
+          <div id="sfida-link-nuova"></div>
+          <button class="btn small" id="btn-sfida-link" type="button">Sfida un giocatore su WhatsApp</button>
+          <div class="msg" id="sfida-link-msg" role="status"></div>
+        </div>
+      </div>
+      <div class="mode-card" id="duel-fold-new">
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Sfida un giocatore</span>
+            <span class="mess">Per nome o dalla lista dei Custodi</span>
+          </span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body">
+          <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
+          <input class="name-input" id="duel-opp-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca l'avversario" autocomplete="off" autocapitalize="none" />
+          <div class="fold" id="duel-players-fold">
+            <button class="fold-head" type="button" aria-expanded="false">
+              <span class="field-label">Oppure scegli dalla lista dei Custodi</span>
+              <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="fold-body"><div class="duel-players" id="duel-players"></div></div>
+          </div>
+          <div class="field-label">Le tue combo</div>
+          <p class="hint" style="text-align:left" id="duel-deck-state">Per sfidare servono 3 combo salvate, nessuna parte ripetuta.</p>
+          <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Costruisci o modifica le combo</button>
+          <div class="duel-actions">
+            <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
+          </div>
+          <div class="msg" id="duel-msg" role="status"></div>
+        </div>
+      </div>
+      <div class="mode-card" id="duel-fold-sent" hidden>
+        <button class="mode-head" type="button" aria-expanded="false">
+          <span class="mode-head-txt">
+            <span class="mname">Richieste aperte</span>
+            <span class="mess">Sfide mandate, in attesa di risposta</span>
+          </span>
+          <span class="badge-count" id="duel-count-sent">0</span>
+          <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mode-body"><div id="duel-link"></div><div id="duel-sent"></div></div>
+      </div>
+      <div class="mode-card" id="duel-fold-live" hidden>
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="mode-head-txt">
             <span class="mname">Duelli in corso</span>
@@ -2847,7 +2911,7 @@
         </button>
         <div class="mode-body"><div id="duel-mine"></div></div>
       </div>
-      <div class="mode-card" id="duel-fold-done">
+      <div class="mode-card" id="duel-fold-done" hidden>
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="mode-head-txt">
             <span class="mname">Duelli finiti</span>
@@ -2858,36 +2922,7 @@
         <div class="mode-body"><div id="duel-done"></div></div>
       </div>
     </div>
-    <div class="msg" id="duel-msg" role="status"></div>
-    <div class="setup-card duel-new">
-      <div class="p-tag" style="color:var(--gold)">Sfida un giocatore</div>
-      <div class="field-label" style="margin-top:0">Cerca l'avversario</div>
-      <input class="name-input" id="duel-opp-username" type="text" maxlength="24" placeholder="Scrivi nome o @nome…" aria-label="Cerca l'avversario" autocomplete="off" autocapitalize="none" />
-      <div class="fold" id="duel-players-fold">
-        <button class="fold-head" type="button" aria-expanded="false">
-          <span class="field-label">Oppure scegli dalla lista dei Custodi</span>
-          <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="fold-body"><div class="duel-players" id="duel-players"></div></div>
-      </div>
-      <div class="field-label">Le tue combo</div>
-      <p class="hint" style="text-align:left" id="duel-deck-state">Per sfidare servono 3 combo salvate, nessuna parte ripetuta.</p>
-      <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Costruisci o modifica le combo</button>
-      <div class="duel-actions">
-        <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
-      </div>
-    </div>
-    <div class="setup-card" id="sfida-link-card">
-      <div class="p-tag" style="color:var(--gold)">Sfida un amico su WhatsApp</div>
-      <p class="hint" style="text-align:left;margin:0 0 10px">Anche se non ha ancora il gioco. Il link vale per <b>una persona sola</b> e dura <b>7 giorni</b>: il primo che accetta gioca contro di te, con le combo che hai adesso.</p>
-      <div id="sfida-link-nuova"></div>
-      <button class="btn small" id="btn-sfida-link" type="button">Prepara la sfida</button>
-      <div class="msg" id="sfida-link-msg" role="status"></div>
-    </div>
-    <div class="field-label">Sfide inviate</div>
-    <div id="duel-link"></div>
-    <div id="duel-sent"></div>
-    <div class="push-box">
+    <div class="push-box" id="duel-push-box">
       <div class="field-label" style="margin-top:0">Notifiche «è il tuo turno»</div>
       <button class="btn small push-btn" type="button">Attiva notifiche</button>
       <p class="push-state">Notifiche non attive su questo dispositivo.</p>
@@ -7840,6 +7875,9 @@
     }
     var btns = document.querySelectorAll(".push-btn");
     for (var j=0;j<btns.length;j++) btns[j].textContent = active ? "Notifiche attive ✓" : "Attiva notifiche";
+    // In Sfide il riquadro serve solo finché le notifiche non sono attive
+    var dpb = document.getElementById("duel-push-box");
+    if (dpb) dpb.hidden = !!active;
   }
   async function pushRefreshState(){
     var active = false;
@@ -8597,7 +8635,7 @@
 
   /* ---------------- Il mio account: numeri utili e inviti ---------------- */
   var myInvites = [];
-  var acctTurnDuel = false, acctTurnTid = null, acctCountsBusy = false;
+  var acctTurnDuel = false, acctTurnTid = null, acctCountsBusy = false, acctCountsAgain = false, acctTurnN = { duelli: 0, torneo: 0 };
 
   function updateAccountView(){
     applyLegaTheme();
@@ -8639,12 +8677,22 @@
     });
     var turno = parseInt($("count-turno").textContent, 10) || 0;
     $("home-waiting").style.display = turno ? "" : "none";
-    $("waiting-sum").textContent = turno === 1 ? "1 partita da riprendere" : turno + " partite da riprendere";
+    $("waiting-sum").textContent = turnoRiepilogo(acctTurnN.duelli, acctTurnN.torneo);
+  }
+  // «1 duello e 2 partite di torneo»: così si vede subito anche il torneo
+  function turnoRiepilogo(d, t){
+    var p = [];
+    if (d) p.push(d === 1 ? "1 duello" : d + " duelli");
+    if (t) p.push(t === 1 ? "1 partita di torneo" : t + " partite di torneo");
+    return p.length ? "Da giocare: " + p.join(" e ") : "";
   }
 
   async function refreshAccountCounts(){
-    if (!sb || !sbUser || acctCountsBusy) return;
-    acctCountsBusy = true;
+    if (!sb || !sbUser) return;
+    // Se arriva una richiesta mentre conto, rifaccio il conto alla fine:
+    // così una partita di torneo appena nata non resta fuori
+    if (acctCountsBusy){ acctCountsAgain = true; return; }
+    acctCountsBusy = true; acctCountsAgain = false;
     try {
       var me = sbUser.id;
       var dw = await sb.from("duels").select("id", { count: "exact", head: true }).eq("winner", me).eq("status", "finito");
@@ -8653,28 +8701,39 @@
       if (mw.count != null) $("acct-matches-won").textContent = mw.count;
       var sr = await sb.from("duels").select("id", { count: "exact", head: true }).eq("opponent_id", me).eq("status", "pending");
       if (sr.count != null){ var csf = $("bar-count-sfide"); if (csf) csf.textContent = sr.count; }
-      await loadMyInvites();
-      await loadTorneiAperti();
-      await loadClubInvitesReceived();
-      var turn = 0; acctTurnDuel = false; acctTurnTid = null;
+      // Un errore negli inviti non deve fermare il conto di «Tocca a te»
+      try { await loadMyInvites(); } catch(e){}
+      try { await loadTorneiAperti(); } catch(e){}
+      try { await loadClubInvitesReceived(); } catch(e){}
+      var turn = 0, nD = 0, nT = 0; acctTurnDuel = false; acctTurnTid = null;
       var dl = await sb.from("duels").select("*").eq("status", "in_corso")
         .or("challenger_id.eq." + me + ",opponent_id.eq." + me);
       (dl.data || []).forEach(function(d){
         var mine = d.challenger_id === me ? d.move_a : d.move_b;
-        if (!mine){ turn++; acctTurnDuel = true; }
+        if (!mine){ turn++; nD++; acctTurnDuel = true; }
       });
       var ml = await sb.from("matches").select("*").in("status", ["da_giocare", "in_corso"])
         .or("player_a.eq." + me + ",player_b.eq." + me);
       (ml.data || []).forEach(function(m){
         if (!m.player_b) return;
         var mine = m.player_a === me ? m.move_a : m.move_b;
-        if (!mine){ turn++; if (!acctTurnTid) acctTurnTid = m.tournament_id; }
+        if (!mine){ turn++; nT++; if (!acctTurnTid) acctTurnTid = m.tournament_id; }
       });
+      acctTurnN = { duelli: nD, torneo: nT };
       $("count-turno").textContent = turn;
     } catch(e){}
     syncHomeBar();
     acctCountsBusy = false;
+    if (acctCountsAgain) refreshAccountCounts();
   }
+  // In Home il conto si rinnova da solo: i turni dei tornei li apre il
+  // server (ogni 5 minuti), non un altro giocatore, quindi nessuno ci avvisa
+  setInterval(function(){
+    if (!document.hidden && sbUser && $("screen-home").classList.contains("active")) refreshAccountCounts();
+  }, 60000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && sbUser && $("screen-home").classList.contains("active")) refreshAccountCounts();
+  });
 
   /* ---------------- Partite in attesa: elenco di scelta ----------------
      La scheda «Partite in attesa» della home (e la voce «Da finire»
@@ -9427,7 +9486,7 @@
       if (!r || r.error){ onlMsg("sfida-link-msg", (r && r.error.code === "P0001" && r.error.message) || "Non sono riuscito a preparare la sfida. Controlla la connessione e riprova.", false); return; }
       tone(660, 0.12, "square", 0.05);
       $("sfida-link-nuova").innerHTML = "<b>La sfida è pronta: mandala a chi vuoi tu.</b>" + sfidaLinkPulsanti(r.data);
-      b.textContent = "Preparane un'altra";
+      b.textContent = "Prepara un'altra sfida";
       sfideLinkCarica();
     }
     if (deckGate({ over: "Duello 1 contro 1", title: "Prima costruisci le tue combo", back: function(){ show("screen-online-duels"); }, ready: function(){ show("screen-online-duels"); crea(); } })) crea();
@@ -9440,18 +9499,18 @@
     try { r = await sb.from("sfide_link").select("codice, scade_il").is("usato_il", null).gt("scade_il", new Date().toISOString()).order("creato_il", { ascending: false }); } catch(e){}
     if (!r || r.error || !r.data) return;
     box.innerHTML = "";
+    duelSentN.link = r.data.length; duelSentConta();
     r.data.forEach(function(x){
       var card = document.createElement("div"); card.className = "setup-card";
-      card.innerHTML = "<b>Sfida con un link</b><p class=\"hint\" style=\"text-align:left;margin:4px 0 0\">Nessuno l'ha ancora accettata. Scade " + esc(dataLunga(x.scade_il)) + ".</p>" + sfidaLinkPulsanti(x.codice) + "<button class=\"btn ghost small\" type=\"button\">Annulla la sfida</button>";
+      card.innerHTML = "<b>Sfida con WhatsApp</b><p class=\"hint\" style=\"text-align:left;margin:4px 0 0\">Nessuno l'ha ancora accettata. Scade " + esc(dataLunga(x.scade_il)) + ".</p>" + sfidaLinkPulsanti(x.codice) + "<button class=\"btn ghost small\" type=\"button\">Annulla la sfida</button>";
       card.lastChild.addEventListener("click", async function(){
         this.disabled = true;
         try { await sb.from("sfide_link").delete().eq("codice", x.codice); } catch(e){}
-        $("sfida-link-nuova").innerHTML = ""; $("btn-sfida-link").textContent = "Prepara la sfida";
+        $("sfida-link-nuova").innerHTML = ""; $("btn-sfida-link").textContent = "Sfida un giocatore su WhatsApp";
         sfideLinkCarica();
       });
       box.appendChild(card);
     });
-    if (r.data.length && !duelList.some(function(d){ return d.status === "pending" && d.challenger_id === sbUser.id; })) $("duel-sent").innerHTML = "";
   }
   (function(){
     var c = null;
@@ -11508,8 +11567,17 @@
     var ds = $("duel-deck-state");
     if (ds) ds.textContent = myDeck ? ("Le tue combo: " + deckLabelShort(myDeck)) : "Per sfidare servono 3 combo salvate, nessuna parte ripetuta.";
     show("screen-online-duels");
+    // Si entra sempre con le schede chiuse; si apre da sola solo quella delle
+    // sfide ricevute (se ce ne sono) o, nella guida, «Sfida un giocatore»
+    document.querySelectorAll("#duel-folds .mode-card.open").forEach(function(c){
+      c.classList.remove("open"); c.classList.remove("sel");
+      var h = c.querySelector(".mode-head"); if (h) h.setAttribute("aria-expanded", "false");
+    });
+    if (tut.on) duelFoldApri("duel-fold-new");
     await duelLoadData();
     renderDuels();
+    if (tut.on) duelFoldApri("duel-fold-new");
+    else duelFoldApri("duel-fold-received");
     duelSubscribe();
     if (duelPoll) clearInterval(duelPoll);
     duelPoll = setInterval(function(){
@@ -11546,6 +11614,30 @@
   }
   function duelBeyName(key){ return key && TYPES[key] ? TYPES[key].name : "—"; }
 
+  /* Pila delle Sfide: una scheda che non serve più sparisce (e se era
+     aperta si chiude); «Richieste aperte» somma sfide a giocatori e link. */
+  function duelFoldVedi(id, vedi){
+    var c = $(id);
+    if (!c) return;
+    c.hidden = !vedi;
+    if (!vedi && c.classList.contains("open")){
+      c.classList.remove("open");
+      var h = c.querySelector(".mode-head"); if (h) h.setAttribute("aria-expanded", "false");
+    }
+  }
+  var duelSentN = { duelli: 0, link: 0 };
+  function duelSentConta(){
+    var n = duelSentN.duelli + duelSentN.link;
+    $("duel-count-sent").textContent = n;
+    duelFoldVedi("duel-fold-sent", n > 0);
+  }
+  // Apre una scheda della pila (e chiude le altre), senza suoni né scorrimenti
+  function duelFoldApri(id){
+    var c = $(id);
+    if (!c || c.hidden || c.classList.contains("open")) return;
+    var h = c.querySelector(".mode-head"); if (h) h.click();
+  }
+
   function renderDuels(){
     pushRefreshState();
     var banner = $("duel-my-username");
@@ -11561,7 +11653,8 @@
     rec.innerHTML = "";
     var received = duelList.filter(function(d){ return d.status === "pending" && d.opponent_id === me; });
     $("bar-count-sfide").textContent = received.length; syncHomeBar();
-    $("duel-received-box").style.display = received.length ? "block" : "none";
+    $("duel-count-received").textContent = received.length;
+    duelFoldVedi("duel-fold-received", received.length > 0);
     received.forEach(function(d){
       var card = document.createElement("div");
       card.className = "setup-card";
@@ -11615,7 +11708,7 @@
     var sent = $("duel-sent");
     sent.innerHTML = "";
     var sentList = duelList.filter(function(d){ return d.status === "pending" && d.challenger_id === me; });
-    if (!sentList.length) sent.innerHTML = "<p class=\"hint\" style=\"text-align:left\">Nessuna sfida in attesa: cerca un amico qui sopra e sfidalo!</p>";
+    duelSentN.duelli = sentList.length; duelSentConta();
     sfideLinkCarica();
     sentList.forEach(function(d){
       var card = document.createElement("div");
@@ -11652,10 +11745,9 @@
     });
     var nLive = mineList.filter(function(d){ return d.status === "in_corso"; }).length, nDone = mineList.length - nLive;
     $("duel-count-live").textContent = nLive;
-    $("duel-fold-live").style.display = nLive ? "" : "none";
-    $("duel-fold-done").style.display = nDone ? "" : "none";
+    duelFoldVedi("duel-fold-live", nLive > 0);
+    duelFoldVedi("duel-fold-done", nDone > 0);
     $("duel-done-sum").textContent = nDone === 1 ? "1 partita giocata" : nDone + " partite giocate";
-    $("duel-folds").style.display = mineList.length ? "" : "none";
     mineList.forEach(function(d){
       var opp = duelOppOf(d);
       var iAmA = d.challenger_id === me;

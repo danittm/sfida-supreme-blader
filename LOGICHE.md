@@ -63,7 +63,7 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
 - Sfida per @nome, nome o dalla lista dei Custodi; l'altro accetta o rifiuta.
 - A turni, con notifica «È il tuo turno!»; rivincita con un tocco.
 - Link WhatsApp: vale per **una persona** e dura **7 giorni**.
-- Sfida a un giocatore già iscritto: tra le «Sfide inviate» c'è «Avvisalo su WhatsApp» (messaggio con `?apri=sfide`, `sfidaAvvisoWa`); è solo un avviso, la sfida esiste già.
+- Sfida a un giocatore già iscritto: in «Richieste aperte» (ex «Sfide inviate») c'è «Avvisalo su WhatsApp» (messaggio con `?apri=sfide`, `sfidaAvvisoWa`); è solo un avviso, la sfida esiste già.
 
 ## 6. Tornei online
 

@@ -72,7 +72,7 @@ try {
   await p.locator('[data-pezzo="lame:x-supernova-natale"]').click(); ok("skin scelta", /sel/.test(await p.getAttribute('[data-pezzo="lame:x-supernova-natale"]', "class"))); await p.locator(".cc-min:has(.cc-uso)").first().click(); ok("pezzo di un'altra combo: scambio", /Scambio fatto/.test(await testo(".cc-nota")) && !await p.locator(".ov-combo.fix").count()); await foto(p, "v-combo2"); ok("Combo dentro lo schermo", await largo(p));
   await p.click("#btn-deck-save"); await sleep(1200); ok("combo con il premio salvata", JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck).includes("x-supernova-natale"));
   // Fine partita: punti guadagnati
-  await p.locator('[data-tab="sfide"]').click(); await sleep(1200); await p.evaluate(() => document.getElementById("sfida-link-card").scrollIntoView()); await foto(p, "v-link"); ok("link ancora validi tra le sfide inviate", await p.locator("#duel-link .setup-card").count() >= 5);
+  await p.locator('[data-tab="sfide"]').click(); await sleep(1200); await p.click("#duel-fold-sent .mode-head"); await p.evaluate(() => document.getElementById("duel-fold-sent").scrollIntoView()); await foto(p, "v-link"); ok("link ancora validi tra le richieste aperte", await p.locator("#duel-link .setup-card").count() >= 5 && Number(await p.textContent("#duel-count-sent")) >= 5);
   // Amico senza account: apre il link, entra, sceglie le combo e gioca
   await rest("sfide_link?da=eq." + a.id, { method: "DELETE" }); k = await link(a);
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true }), o = await ctx.newPage(); o.on("pageerror", (e) => errori.push(e.message)); await o.addInitScript(() => localStorage.setItem("ssb_tutorial", '{"never":true}'));
