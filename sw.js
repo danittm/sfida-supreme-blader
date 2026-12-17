@@ -1,3 +1,14 @@
+// Indirizzo del gioco = cartella di questo file (github.io oggi, astrospin.it dopo il
+// trasloco del 30/12). Dalle notifiche si prende solo la parte «?apri=…» e la si
+// attacca qui: così il tocco apre sempre il gioco installato, qualunque sia l'indirizzo
+// scritto dal server.
+function suQuestoSito(url) {
+  var base = self.registration.scope;
+  var q = '';
+  try { q = new URL(url || base, base).search; } catch (e) {}
+  return base + q;
+}
+
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {}
@@ -6,7 +17,7 @@ self.addEventListener('push', function (event) {
     body: data.body || 'È il tuo turno!',
     tag: data.tag || 'turno',
     icon: 'assets/icona-192.png',
-    data: { url: data.url || 'https://danittm.github.io/sfida-supreme-blader/' }
+    data: { url: suQuestoSito(data.url) }
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
@@ -16,11 +27,11 @@ self.addEventListener('push', function (event) {
 // in index.html) e lo si porta in primo piano; altrimenti si apre l'indirizzo.
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  var url = (event.notification.data && event.notification.data.url) || 'https://danittm.github.io/sfida-supreme-blader/';
+  var url = suQuestoSito(event.notification.data && event.notification.data.url);
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
       for (var i = 0; i < list.length; i++) {
-        if (list[i].url.indexOf('sfida-supreme-blader') !== -1 && 'focus' in list[i]) {
+        if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) {
           try { list[i].postMessage({ tipo: 'apri', url: url }); } catch (e) {}
           return list[i].focus();
         }
