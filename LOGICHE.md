@@ -5,7 +5,7 @@ Per i giocatori le stesse regole sono spiegate in `wiki.html` e `inizia.html`; l
 
 **Regola di lavoro:** chi cambia una logica aggiorna nello stesso lavoro questo file, la Wiki, la guida veloce
 e le prove. Se due posti dicono cose diverse, vale il codice e si corregge il resto.
-Ultimo aggiornamento: 17/12/2026 (versione 4.0B.4).
+Ultimo aggiornamento: 17/12/2026 (versione 4.0B.5 nel cantiere).
 
 ## 1. Principi
 
@@ -52,7 +52,10 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
 - Stati di un premio: `bozza` (invisibile), `anteprima` (si prova contro il computer), poi sbloccabile.
 - **Stagione vera dal 5/1/2027** (`stagione.da`): da quel giorno XP e Punti ripartono da zero per tutti e gli sblocchi sono veri.
   Fino ad allora i testi dicono «Ne mancherebbero…».
-- Regalo: chi ha giocato online prima del lancio riceve la skin **Cometa Pioniere**.
+- Regalo: chi ha giocato online prima del lancio riceve la skin **Cometa Pioniere** (le partite contro il computer non contano).
+- **Distintivo Pioniere** (4.0B.5, chiesto da Daniele il 17/12 per i primi tester): chi ha un premio senza Punti del mese (il regalo
+  della beta) ha «☄️ Pioniere della beta» sotto il nome in Home e Profilo e un alone dorato sull'immagine ovunque.
+  Chi è pioniere lo dice la funzione `pionieri()` (solo gli id; `premi_presi` resta privato). Si vede dal 5/1, quando partono gli sblocchi.
 - Il server decide gli sblocchi (`assegnaPremi` in `gioca`); i bot non ricevono premi.
 
 ## 5. Duelli online

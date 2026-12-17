@@ -28,6 +28,8 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - Il colore della Lega del giocatore tinge sfondo e parti salienti di tutta l'app (chiaro e
   dark mode). L'appartenenza a una Lega è sempre visibile con un **anello nel colore della
   Lega** attorno all'immagine profilo, anche in Home, Profilo, partite, club, ricerche e inviti.
+- **Pioniere della beta** (4.0B.5): alone dorato `#FFD60A` *fuori* dall'anello della Lega (box-shadow, l'immagine taglia
+  tutto ciò che sta dentro) e riga «☄️ Pioniere della beta» sotto il @nome in Home e Profilo, grigia, 14px.
 - Anche i fondi e gli aloni delle selezioni (parti, opzioni, avatar, riquadri informativi)
   sono tinte di `--accent` (`color-mix`), mai un azzurro fisso. Le tinte blu fisse restano
   solo dove indicano proprio la Lega Stamina.

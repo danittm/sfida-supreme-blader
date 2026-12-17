@@ -161,6 +161,15 @@ do $$ begin
 end $$;
 insert into esiti (nome, ok) select 'Un segnale cancella quelli di oltre 10 minuti', not exists (select 1 from public.uso_ora where codice = 'abababab-0000-0000-0000-000000000003');
 
+-- Distintivo Pioniere: tutti sanno CHI è pioniere, ma premi_presi resta privato
+insert into public.premi_presi (profile_id, premio_id) values ('bbbbbbbb-0000-0000-0000-000000000002', 'x-cometa-pioniere');
+select pg_temp.prova('A vede che B è pioniere', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.pionieri() where pionieri = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 1);
+select pg_temp.prova('A NON legge i premi presi da B', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.premi_presi where profile_id = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 0);
+insert into esiti (nome, ok) select 'Chi non è entrato NON chiede i pionieri',
+  not has_function_privilege('anon', 'public.pionieri()', 'execute');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;
