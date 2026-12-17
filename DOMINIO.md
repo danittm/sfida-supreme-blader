@@ -34,7 +34,7 @@ TTL 900 secondi: le modifiche si vedono in 15-60 minuti.
    qualcun altro usi il dominio su GitHub e permette di cambiare il DNS prima del repository senza rischi.
 2. **Supabase, solo aggiunte** (Daniele, 2 min): Authentication → URL Configuration → Redirect URLs: aggiungere
    `https://astrospin.it/**` e `https://www.astrospin.it/**`. **Lasciare** gli indirizzi github.io. Site URL si cambia il 30/12.
-3. **4.0B.5 «preparazione trasloco»** (solo sito, nessuna differenza visibile): link di tornei/sfide e testo WhatsApp
+3. **4.0B.6 «preparazione trasloco»** (solo sito, nessuna differenza visibile): link di tornei/sfide e testo WhatsApp
    della Regia seguono l'indirizzo su cui gira il gioco (`sitoBase()`); `sw.js` apre le notifiche sempre sul proprio
    indirizzo e riconosce la finestra del gioco anche su astrospin.it. Prove sul Mac (notifiche-locale, e2e,
    salva-combo), poi online verso il 22/12 col sì di Daniele: una settimana di uso vero prima del trasloco.
