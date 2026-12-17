@@ -1875,13 +1875,35 @@
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
           <span class="mode-head-txt">
             <span class="mname">Come si gioca</span>
-            <span class="mess">Regole, punti dei colpi finali e chi batte chi</span>
+            <span class="mess">Guide passo passo, regole e aiuto</span>
           </span>
           <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="mode-body">
-          <button class="btn mode-enter" id="btn-tutorial-open" type="button" style="margin:0 0 14px">Guida passo passo</button>
-          <div class="rules-content">
+          <div class="fold mini-fold" id="guide-fold" style="margin-top:0">
+            <button class="fold-head" type="button" aria-expanded="false">
+              <span class="fold-title">Guide passo passo</span>
+              <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="fold-body">
+              <p class="hint" style="text-align:left;margin:0 0 10px">Ti accompagnano sulle schermate vere: ti dicono cosa toccare, un passo alla volta.</p>
+              <div class="help-links" style="margin-top:0">
+                <button class="help-link" id="btn-tutorial-open" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                  <span class="help-link-txt">
+                    <span class="hname">La prima partita</span>
+                    <span class="hdesc">Account, Lega, le tue 3 combo e la prima sfida.</span>
+                  </span>
+                  <span class="hchev" aria-hidden="true">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="fold mini-fold" id="regole-fold">
+            <button class="fold-head" type="button" aria-expanded="false">
+              <span class="fold-title">Le regole complete</span>
+              <span class="fold-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+          <div class="fold-body rules-content">
       <ol>
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
@@ -1903,6 +1925,8 @@
       <div class="triangle" aria-label="Chi batte chi">
         <span>Attacco</span><span class="arr">batte →</span><span>Stamina</span><span class="arr">batte →</span><span>Difesa</span><span class="arr">batte →</span><span>Attacco</span>
       </div>
+          </div>
+          </div>
       <div class="help-links">
         <a class="help-link" href="inizia.html" target="_blank" rel="noopener">
           <span class="help-link-txt">
@@ -1926,7 +1950,6 @@
           <span class="hchev" aria-hidden="true">›</span>
         </button>
       </div>
-          </div>
         </div>
       </div>
     </div>
@@ -13651,7 +13674,8 @@
      solo quando l'azione è fatta; i passi già fatti si saltano.
      Si propone da sola ai primi 3 accessi (sul dispositivo, chiave
      localStorage «ssb_tutorial»: opens, done, never), si chiude con ×
-     o «Più tardi», si riapre da «Come si gioca» → «Guida passo passo».
+     o «Più tardi», si riapre da «Come si gioca» → «Guide passo passo» →
+     «La prima partita».
      ================================================================ */
   var TUT_KEY = "ssb_tutorial", TUT_AUTO_MAX = 3;
   function tutGet(){ try { return JSON.parse(localStorage.getItem(TUT_KEY)) || {}; } catch(e){ return {}; } }
@@ -13685,7 +13709,7 @@
 
   var TUT_STEPS = [
     { id: "benvenuto", center: true, kind: "welcome", title: "Benvenuto, Custode!",
-      text: "In pochi passi ti porto dentro il gioco: <b>account</b>, <b>Lega</b>, le tue <b>3 combo</b> e la <b>prima partita</b>. Puoi chiudere la guida quando vuoi e riaprirla da <b>«Come si gioca»</b> in Home." },
+      text: "In pochi passi ti porto dentro il gioco: <b>account</b>, <b>Lega</b>, le tue <b>3 combo</b> e la <b>prima partita</b>. Puoi chiudere la guida quando vuoi e riaprirla in Home da <b>«Come si gioca»</b> › <b>«Guide passo passo»</b>." },
     { id: "regole", center: true, title: "Come si vince",
       text: "Hai <b>3 combo</b>, ognuna è una trottola: <b>Lama + Orbita + Punta</b>. A ogni battle scegli in segreto l'<b>ordine</b> delle combo, poi la <b>tattica</b> e il <b>lancio</b>: tocca quando l'anello è nel verde.<br>Vince chi arriva per primo a <b>4 punti</b>: Ultimo giro 1, Fuori orbita ed Esplosione 2, Big Bang 3." },
     { id: "account", skip: function(){ return tutLogged() || tut.guest; }, done: tutLogged, kind: "account",
@@ -13749,13 +13773,13 @@
       text: function(){
         return tutLogged()
           ? "Scrivi l'@nome del tuo amico, <b>toccalo nella lista</b> e poi <b>«Sfida!»</b>. Il tuo @nome è scritto qui sopra: dallo agli amici per farti sfidare."
-          : "Per giocare online serve l'<b>account</b>: torna alla Home e crealo, poi riapri questa guida da «Come si gioca».";
+          : "Per giocare online serve l'<b>account</b>: torna alla Home e crealo, poi riapri questa guida da «Come si gioca» › «Guide passo passo».";
       } },
     { id: "fine", center: true, kind: "end", title: "Sei dentro!",
       text: function(){
         return tut.branch === "online"
           ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella scheda <b>«Tocca a te»</b>: giocate a turni e ti arriva la notifica quando è il tuo turno."
-          : "Hai giocato la tua prima partita. Ora puoi sfidare gli amici online, entrare in un <b>torneo</b> o in un <b>club</b> dalla barra in basso. La guida resta in Home, in <b>«Come si gioca»</b>.";
+          : "Hai giocato la tua prima partita. Ora puoi sfidare gli amici online, entrare in un <b>torneo</b> o in un <b>club</b> dalla barra in basso. Le guide restano in Home, in <b>«Come si gioca»</b> › <b>«Guide passo passo»</b>.";
       } }
   ];
 

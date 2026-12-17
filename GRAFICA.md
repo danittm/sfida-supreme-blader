@@ -98,8 +98,10 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - «Premi» è una scheda di navigazione: riquadro scuro «Anteprima», Punti del mese con la stessa barra degli XP,
   elenco dei traguardi e scheda del singolo premio (immagine grande, valori, superpotere, punto debole e «La combo di prova» con i menu a tendina).
   Le skin sono immagini quadrate come quelle delle Lame; Orbite e Punte nuove hanno un'emoji.
-- In fondo alla scheda «Come si gioca» ci sono i link «Guida veloce» (`inizia.html`) e
-  «Wiki completa» (`wiki.html`), che si aprono in una nuova scheda.
+- La scheda «Come si gioca» (17/12, scelta di Daniele: tutto più compatto) ha due riquadri
+  **chiusi**: «Guide passo passo» (elenco delle guide, per ora «La prima partita») e «Le regole
+  complete» (regole, punti dei colpi finali, chi batte chi). Sotto, sempre visibili, i link
+  «Guida veloce» (`inizia.html`), «Wiki completa» (`wiki.html`) e «Assistenza».
 
 ## Profilo
 
@@ -242,7 +244,7 @@ Non toglierle da una delle due.
   Durante il lancio sta in alto e non blocca i tocchi.
 - Benvenuto e fine al centro, con fondo scuro: «Iniziamo», «Più tardi», «Non mostrarla più».
 - Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o
-  rifiutata; si riapre sempre da Home → «Come si gioca» → «Guida passo passo».
+  rifiutata; si riapre sempre da Home → «Come si gioca» → «Guide passo passo» → «La prima partita».
 
 ## Scelte superate: da NON reintrodurre
 

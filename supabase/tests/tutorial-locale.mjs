@@ -117,6 +117,9 @@ try {
     ok("completata: non si ripropone", (await titolo(page)) === "");
     await page.evaluate(() => { const b = document.getElementById("btn-tutorial-open"); b.closest(".mode-card").querySelector(".mode-head").click(); });
     await sleep(300);
+    ok("in «Come si gioca» guide e regole sono chiuse", await page.evaluate(() => !document.getElementById("guide-fold").classList.contains("open") && !document.getElementById("regole-fold").classList.contains("open") && !document.getElementById("btn-tutorial-open").getClientRects().length));
+    await page.click("#guide-fold .fold-head");
+    await sleep(300);
     await page.click("#btn-tutorial-open");
     ok("si riapre da «Come si gioca» (senza «Non mostrarla più»)", await aspettaTitolo(page, "Benvenuto, Custode!") &&
       (await page.locator("#tut-actions button").allTextContents()).join("|") === "Iniziamo|Più tardi");
