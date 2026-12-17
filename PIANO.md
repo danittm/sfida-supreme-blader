@@ -21,7 +21,7 @@ in quale versione finisce. Non si realizza subito.
 | 16 dicembre | 4.0B.2, chiesta da Daniele: Scopri i club con richiesta di accesso, lista dei Custodi da sfidare, correzione del pulsante degli inviti |
 | 16 dicembre | 4.0B.3, correzione segnalata da Daniele: «Avvisalo su WhatsApp» tra le Sfide inviate (prima mancava). Solo sito, online alle 17:47 col suo sì |
 | 16 dicembre | Richiesta di Daniele: **giocatori online ora** nella pagina «Oggi» della Regia (migrazione `20261223000004_online_ora`, funzione `regia`, pagina Regia; il gioco non cambia). Online alle 22:23 col suo sì |
-| 17 dicembre | 4.0B.4, correzione segnalata da Daniele: «login richiesto» salvando l'ordine contro un bot. Accesso rinnovato e mossa ripetuta in automatico; «Esci» chiude solo il dispositivo in uso. Solo sito, su `cantiere`: **non ancora online** |
+| 17 dicembre | 4.0B.4, correzione segnalata da Daniele: «login richiesto» salvando l'ordine contro un bot. Accesso rinnovato e mossa ripetuta in automatico; «Esci» chiude solo il dispositivo in uso. Solo sito, online alle 7:20 col suo sì |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
