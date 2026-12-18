@@ -110,7 +110,9 @@ try {
     ok("durante lo scontro la guida spiega la battle", visto.v);
     ok("fine partita: «Sei dentro!»", await aspettaTitolo(page, "Sei dentro!"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-6-fine.png" });
-    await bottone(page, "Fine");
+    await bottone(page, "Torna alle guide");
+    await sleep(500);
+    ok("a fine guida torna alle guide in «Come si gioca»", await page.evaluate(() => document.querySelector(".screen.active").id === "screen-home" && document.getElementById("guide-fold").classList.contains("open")));
     const stato = await page.evaluate(() => JSON.parse(localStorage.getItem("ssb_tutorial")));
     ok("guida completata e salvata", stato && stato.done === true && !(await page.evaluate(() => document.getElementById("tut-layer").classList.contains("show"))));
     await page.reload(); await sleep(2500);

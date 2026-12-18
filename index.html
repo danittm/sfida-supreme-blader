@@ -1220,6 +1220,8 @@
   .cc-et{ display:block; font-size:13px; font-weight:700; color:var(--muted); }
   .cc-pn{ display:block; margin-top:2px; font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .cc-pn.miss{ color:var(--red); }
   .cc-riga{ margin-top:12px; align-items:flex-start; }
+  .g-segno{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:800; vertical-align:2px; }
+  .g-segno.fatta{ background:var(--line); color:var(--muted); } .g-segno.prossima{ background:var(--accent); color:#fff; }
   .cc-forti{ margin:10px 0 0; padding:9px 12px; border-radius:12px; background:var(--input); border:1px solid var(--line); font-size:14px; line-height:1.4; }
   .cc-forti .cf-v{ display:block; font-weight:700; } .cc-forti .cf-f{ display:block; color:var(--muted); font-weight:600; margin-top:2px; }
   .cc-nota{ margin:8px 0 0; font-size:13.5px; line-height:1.4; color:var(--muted); font-weight:600; } .cc-nota:empty{ display:none; } .cc-nota b{ color:var(--ink); }
@@ -1872,7 +1874,7 @@
     </div>
 
     <div class="mode-grid" id="home-modes">
-      <div class="mode-card">
+      <div class="mode-card" id="home-card-regole">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
           <span class="mode-head-txt">
@@ -1890,21 +1892,21 @@
             <div class="fold-body">
               <p class="hint" style="text-align:left;margin:0 0 10px">Ti accompagnano sulle schermate vere: ti dicono cosa toccare, un passo alla volta.</p>
               <div class="help-links" style="margin-top:0">
-                <button class="help-link" id="btn-tutorial-open" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                <button class="help-link" id="btn-tutorial-open" data-guida-segno="prima" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
                   <span class="help-link-txt">
                     <span class="hname">La prima partita</span>
                     <span class="hdesc">Account, Lega, le tue 3 combo e la prima sfida.</span>
                   </span>
                   <span class="hchev" aria-hidden="true">›</span>
                 </button>
-                <button class="help-link" data-guida="combo" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                <button class="help-link" data-guida="combo" data-guida-segno="combo" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
                   <span class="help-link-txt">
                     <span class="hname">Le tue combo</span>
                     <span class="hdesc">Cambiare i pezzi, scambiarli tra le combo e leggere la scheda.</span>
                   </span>
                   <span class="hchev" aria-hidden="true">›</span>
                 </button>
-                <button class="help-link" data-guida="pezzi" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                <button class="help-link" data-guida="pezzi" data-guida-segno="pezzi" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
                   <span class="help-link-txt">
                     <span class="hname">Scegliere i pezzi</span>
                     <span class="hdesc">Punti forti, chi batte chi, peso e combo coerenti.</span>
@@ -13814,8 +13816,8 @@
     { id: "fine", center: true, kind: "end", title: "Sei dentro!",
       text: function(){
         return tut.branch === "online"
-          ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella scheda <b>«Tocca a te»</b>: giocate a turni e ti arriva la notifica quando è il tuo turno."
-          : "Hai giocato la tua prima partita. Ora puoi sfidare gli amici online, entrare in un <b>torneo</b> o in un <b>club</b> dalla barra in basso. Le guide restano in Home, in <b>«Come si gioca»</b> › <b>«Guide passo passo»</b>.";
+          ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella scheda <b>«Tocca a te»</b>: giocate a turni e ti arriva la notifica quando è il tuo turno. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>, oppure inizia a giocare."
+          : "Hai giocato la tua prima partita. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>. Oppure sfida gli amici, entra in un <b>torneo</b> o in un <b>club</b> dalla barra in basso.";
       } }
   ];
 
@@ -13833,6 +13835,9 @@
       target: function(){ return tutDeckOpen() ? tutFirst([".cc-testa"]) : null; },
       title: "Apri una combo", text: "Tocca una combo per aprirla: dentro ci sono i suoi tre pezzi." }
   ];
+  var TUT_PASSO_SALVA = { id: "salva", skip: function(){ return tutScreen() !== "screen-deck"; }, done: function(){ return tutScreen() !== "screen-deck"; },
+    target: function(){ return tutFirst(["#btn-deck-save"]); },
+    title: "Salva", text: "Quando ti piacciono tocca <b>«Salva le combo»</b>. Con <b>«Combo casuali»</b> le rifai tutte a caso, con <b>«Annulla»</b> lasci tutto com'era." };
   var TUT_GUIDE = {
     prima: { nome: "La prima partita", steps: TUT_STEPS },
     combo: { nome: "Le tue combo", steps: [
@@ -13854,11 +13859,9 @@
         target: function(){ return tutFirst([".cc-corpo .td"]); },
         title: "La scheda della combo",
         text: "La barra somma i valori dei tre pezzi: il più alto dà il <b>tipo</b> della combo. Sotto c'è il <b>peso</b>, e <b>«Coerente +8%»</b> quando i tre pezzi sono dello stesso tipo." },
-      { id: "salva", done: function(){ return tutScreen() !== "screen-deck"; },
-        target: function(){ return tutFirst(["#btn-deck-save"]); },
-        title: "Salva", text: "Quando ti piacciono tocca <b>«Salva le combo»</b>. Con <b>«Combo casuali»</b> le rifai tutte a caso, con <b>«Annulla»</b> lasci tutto com'era." },
+      TUT_PASSO_SALVA,
       { id: "fine", center: true, kind: "end", title: "Fatto!",
-        text: "Puoi cambiare le combo quando vuoi, anche prima di ogni sfida. Per capire quali pezzi mettere insieme c'è la guida <b>«Scegliere i pezzi»</b>." }
+        text: "Puoi cambiare le combo quando vuoi, anche prima di ogni sfida. Ti riporto alle guide: la prossima è <b>«Scegliere i pezzi»</b>, oppure inizia a giocare." }
     ]) },
     pezzi: { nome: "Scegliere i pezzi", steps: [
       { id: "intro", center: true, kind: "welcome", title: "Scegliere i pezzi",
@@ -13883,8 +13886,11 @@
         text: "Il peso si somma alla <b>Difesa</b> quando l'avversario colpisce forte: più pesi, meno rischi l'<b>Esplosione</b>. Il <b>Big Bang</b> (3 punti) lo fa solo una combo d'<b>Attacco</b>, con un lancio forte e dritto." },
       { id: "tre-combo", center: true, kind: "ok", title: "Le 3 combo insieme",
         text: "Non sai che combo userà l'avversario: con <b>tre tipi diversi</b> almeno una avrà il vantaggio. La tua <b>Lega</b> dà +4% alle combo del suo tipo." },
-      { id: "fine", center: true, kind: "end", title: "Ora tocca a te",
-        text: "Prova a cambiare un pezzo e guarda come si muove la barra della combo. Poi tocca <b>«Salva le combo»</b>." }
+      { id: "prova", kind: "ok", skip: function(){ return !tutDeckOpen(); }, title: "Ora tocca a te",
+        text: "Prova a cambiare qualche pezzo e guarda come si muove la barra della combo." },
+      TUT_PASSO_SALVA,
+      { id: "fine", center: true, kind: "end", title: "Ben fatto!",
+        text: "Ora sai leggere i pezzi e metterli insieme. Ti riporto alle guide: puoi rifarne una o iniziare a giocare." }
     ]) }
   };
 
@@ -13898,16 +13904,43 @@
     if (!tut.timer) tut.timer = setInterval(tutTick, 250);
   }
   function tutStop(mode){
-    // Solo la prima guida si ricorda (proposta ai primi accessi)
+    var s = tutGet();
+    // «never» e «done» della prima guida decidono la proposta ai primi accessi
     if (tut.guida === "prima"){
-      var s = tutGet();
       if (mode === "never") s.never = true;
       if (mode === "done") s.done = true;
-      tutSet(s);
     }
+    if (mode === "done"){ s.fatte = s.fatte || {}; s.fatte[tut.guida] = 1; }
+    tutSet(s);
+    tutSegni();
+    var finita = mode === "done" && tut.on;
     tut.on = false;
     if (tut.timer){ clearInterval(tut.timer); tut.timer = null; }
     $("tut-layer").classList.remove("show", "modal");
+    if (finita) tutAlleGuide();
+  }
+  /* Fine di una guida: si torna in Home › «Come si gioca» con le guide aperte,
+     così viene naturale fare la prossima (o uscire e giocare). */
+  function tutAlleGuide(){
+    if (deckEdit) deckEdit = null;
+    show("screen-home");
+    var f = $("guide-fold");
+    if (f && !f.classList.contains("open")){ f.classList.add("open"); var h = f.querySelector(".fold-head"); if (h) h.setAttribute("aria-expanded", "true"); }
+    openModeCard("home-card-regole");
+    setTimeout(function(){ try { f.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }, 160);
+  }
+  // ✓ sulle guide fatte, «Prossima» sulla prima ancora da fare
+  function tutSegni(){
+    var s = tutGet(), fatte = s.fatte || {}, prossima = false;
+    if (s.done) fatte.prima = 1;
+    document.querySelectorAll("[data-guida-segno]").forEach(function(b){
+      var g = b.getAttribute("data-guida-segno"), n = b.querySelector(".hname"), x = n && n.querySelector(".g-segno");
+      if (x) x.remove();
+      if (!n) return;
+      var t = fatte[g] ? "fatta" : !prossima && Object.keys(fatte).length ? "prossima" : "";
+      if (!fatte[g]) prossima = true;
+      if (t){ var e = document.createElement("span"); e.className = "g-segno " + t; e.textContent = t === "fatta" ? "✓ Fatta" : "Prossima"; n.appendChild(e); }
+    });
   }
   function tutNext(){ tut.i++; tut.key = ""; tutTick(); }
 
@@ -13918,7 +13951,7 @@
       b.push(["Più tardi", "later"]);
       if (!tut.manual) b.push(["Non mostrarla più", "never"]);
     } else if (st.kind === "end"){
-      b.push(["Fine", "done", true]);
+      b.push(["Torna alle guide", "done", true]);
     } else if (st.kind === "account"){
       b.push(["Gioca senza account", "guest"]);
     } else if (st.kind === "ok"){
@@ -14007,6 +14040,7 @@
   });
   $("tut-close").addEventListener("click", function(){ tutStop("later"); });
   $("btn-tutorial-open").addEventListener("click", function(){ tutStart(true); });
+  tutSegni();
   document.querySelectorAll("[data-guida]").forEach(function(b){
     b.addEventListener("click", function(){ tutStart(true, b.getAttribute("data-guida")); });
   });

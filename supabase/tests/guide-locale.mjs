@@ -72,7 +72,13 @@ try {
   ok("salva: evidenziato «Salva le combo»", await aspetta(page, "Salva") && await evidenzia(page, "#btn-deck-save"));
   await page.click("#btn-deck-save");
   ok("fine guida «Fatto!»", await aspetta(page, "Fatto!"));
-  await bottone(page, "Fine");
+  await bottone(page, "Torna alle guide");
+  await sleep(500);
+  ok("torna in Home › Come si gioca con le guide aperte", await page.evaluate(() => document.querySelector(".screen.active").id === "screen-home" &&
+    document.getElementById("home-card-regole").classList.contains("open") && document.getElementById("guide-fold").classList.contains("open")));
+  ok("«Le tue combo» segnata ✓ Fatta", /✓ Fatta/.test(await page.textContent('[data-guida-segno="combo"]')));
+  ok("«La prima partita» indicata come prossima", /Prossima/.test(await page.textContent('[data-guida-segno="prima"]')));
+  await page.screenshot({ path: SHOT + "/guide-ritorno.png" });
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem("ssb_tutorial")));
   ok("la prima guida resta da proporre (non segnata come fatta)", st && !st.done && !st.never, JSON.stringify(st));
 
@@ -97,10 +103,18 @@ try {
   await bottone(page, "Ok, ho capito");
   ok("le 3 combo insieme", await aspetta(page, "Le 3 combo insieme"));
   await bottone(page, "Ok, ho capito");
-  ok("fine «Ora tocca a te», si resta nell'editor", await aspetta(page, "Ora tocca a te"));
-  await bottone(page, "Fine");
-  ok("guida chiusa, editor aperto", !(await page.evaluate(() => document.getElementById("tut-layer").classList.contains("show"))) &&
-    (await page.evaluate(() => document.querySelector(".screen.active").id)) === "screen-deck");
+  ok("«Ora tocca a te» nell'editor", await aspetta(page, "Ora tocca a te"));
+  await bottone(page, "Ok, ho capito");
+  ok("poi «Salva»", await aspetta(page, "Salva") && await evidenzia(page, "#btn-deck-save"));
+  await page.click("#btn-deck-save");
+  ok("fine «Ben fatto!»", await aspetta(page, "Ben fatto!"));
+  await bottone(page, "Torna alle guide");
+  await sleep(500);
+  ok("di nuovo alle guide, due ✓", !(await page.evaluate(() => document.getElementById("tut-layer").classList.contains("show"))) &&
+    (await page.evaluate(() => document.querySelector(".screen.active").id)) === "screen-home" &&
+    (await page.locator("#guide-fold .g-segno.fatta").count()) === 2);
+  await page.click("#tab-combo"); await sleep(400);
+  await page.locator(".cc-testa").first().click(); await sleep(300);
 
   // ---------- punti forti di altri pezzi ----------
   await page.click(".cc-pz[data-k=punte]"); await sleep(200);

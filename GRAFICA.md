@@ -251,6 +251,10 @@ Non toglierle da una delle due.
   «Le tue combo» (Combo → apri una combo → tocca un pezzo → scegline un altro → punti forti → scheda → Salva) e
   «Scegliere i pezzi» (Combo → apri una combo → Lama → punti forti → chi batte chi → coerenza → peso → 3 combo diverse).
   In alto nel fumetto «Guida · nome della guida».
+- **Fine di ogni guida** (18/12, Daniele): pulsante «Torna alle guide» → Home, «Come si gioca» aperta con
+  «Guide passo passo» aperte, così si passa alla prossima (o si esce a giocare). Le guide fatte hanno «✓ Fatta»,
+  la prima ancora da fare «Prossima» (ricordo nel dispositivo, `ssb_tutorial.fatte`). «Scegliere i pezzi» chiede di
+  salvare prima di uscire dall'editor.
 
 ## Scelte superate: da NON reintrodurre
 
