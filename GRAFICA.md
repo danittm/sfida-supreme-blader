@@ -99,7 +99,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   elenco dei traguardi e scheda del singolo premio (immagine grande, valori, superpotere, punto debole e «La combo di prova» con i menu a tendina).
   Le skin sono immagini quadrate come quelle delle Lame; Orbite e Punte nuove hanno un'emoji.
 - La scheda «Come si gioca» (17/12, scelta di Daniele: tutto più compatto) ha due riquadri
-  **chiusi**: «Guide passo passo» (elenco delle guide, per ora «La prima partita») e «Le regole
+  **chiusi**: «Guide passo passo» (elenco: «La prima partita», «Le tue combo», «Scegliere i pezzi») e «Le regole
   complete» (regole, punti dei colpi finali, chi batte chi). Sotto, sempre visibili, i link
   «Guida veloce» (`inizia.html`), «Wiki completa» (`wiki.html`) e «Assistenza».
 
@@ -130,6 +130,8 @@ Non toglierle da una delle due.
 - **Scheda aperta:** Lama, Orbita e Punta in una riga sola. Toccando un pezzo compaiono le sue miniature, da
   scorrere di lato; sotto il nome, la natura o «È nella 2ª». Un pezzo di un'altra combo si scambia.
 - **Premi chiusi** in fondo alla fila: grigi, con lucchetto e punti che servono. Quelli sbloccati stanno con gli altri.
+- **Punti forti** (18/12, richiesta di Daniele): sotto le miniature, riquadro grigio col pezzo scelto: «Nome · Attacco · Difesa ·
+  Stamina · peso» e una frase corta («Molto forte in Attacco, debole in Difesa, pesante»; «Equilibrata»; superpotere dei premi).
 - **Tendenza:** barra divisa in tre colori (rosso, verde, blu) con i tre valori e una frase; peso con il pesetto.
 - Il deck si può salvare anche incompleto o «Da sistemare»; il controllo «deck completo e
   senza doppioni» avviene a inizio partita, per tutte le modalità.
@@ -245,6 +247,10 @@ Non toglierle da una delle due.
 - Benvenuto e fine al centro, con fondo scuro: «Iniziamo», «Più tardi», «Non mostrarla più».
 - Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o
   rifiutata; si riapre sempre da Home → «Come si gioca» → «Guide passo passo» → «La prima partita».
+- Altre guide, solo da quell'elenco (mai proposte da sole, non toccano il ricordo della prima):
+  «Le tue combo» (Combo → apri una combo → tocca un pezzo → scegline un altro → punti forti → scheda → Salva) e
+  «Scegliere i pezzi» (Combo → apri una combo → Lama → punti forti → chi batte chi → coerenza → peso → 3 combo diverse).
+  In alto nel fumetto «Guida · nome della guida».
 
 ## Scelte superate: da NON reintrodurre
 

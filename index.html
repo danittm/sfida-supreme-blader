@@ -1220,6 +1220,8 @@
   .cc-et{ display:block; font-size:13px; font-weight:700; color:var(--muted); }
   .cc-pn{ display:block; margin-top:2px; font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .cc-pn.miss{ color:var(--red); }
   .cc-riga{ margin-top:12px; align-items:flex-start; }
+  .cc-forti{ margin:10px 0 0; padding:9px 12px; border-radius:12px; background:var(--input); border:1px solid var(--line); font-size:14px; line-height:1.4; }
+  .cc-forti .cf-v{ display:block; font-weight:700; } .cc-forti .cf-f{ display:block; color:var(--muted); font-weight:600; margin-top:2px; }
   .cc-nota{ margin:8px 0 0; font-size:13.5px; line-height:1.4; color:var(--muted); font-weight:600; } .cc-nota:empty{ display:none; } .cc-nota b{ color:var(--ink); }
   .cc-val{ border-top:0; padding-top:14px; }
   .chiuso .cc-art{ opacity:.42; filter:grayscale(.85); } .chiuso .cc-n{ color:var(--muted); }
@@ -1892,6 +1894,20 @@
                   <span class="help-link-txt">
                     <span class="hname">La prima partita</span>
                     <span class="hdesc">Account, Lega, le tue 3 combo e la prima sfida.</span>
+                  </span>
+                  <span class="hchev" aria-hidden="true">›</span>
+                </button>
+                <button class="help-link" data-guida="combo" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                  <span class="help-link-txt">
+                    <span class="hname">Le tue combo</span>
+                    <span class="hdesc">Cambiare i pezzi, scambiarli tra le combo e leggere la scheda.</span>
+                  </span>
+                  <span class="hchev" aria-hidden="true">›</span>
+                </button>
+                <button class="help-link" data-guida="pezzi" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                  <span class="help-link-txt">
+                    <span class="hname">Scegliere i pezzi</span>
+                    <span class="hdesc">Punti forti, chi batte chi, peso e combo coerenti.</span>
                   </span>
                   <span class="hchev" aria-hidden="true">›</span>
                 </button>
@@ -4093,6 +4109,26 @@
       K.map(function(k){ return "<span><i class=\"td-p b-" + k[0] + "\"></i>" + k[1] + " <b>" + k[2] + "</b></span>"; }).join("") + "</div>" +
       "<p class=\"cc-peso\">" + weightIco() + " " + st.weight + " g" + (st.coherent ? " · Coerente +8%" : "") + "</p></div>";
   }
+  /* Punti forti di un pezzo (sotto le miniature, per il pezzo scelto): i tre
+     valori, il peso e una frase corta. Lama, Orbita e Punta sono femminili. */
+  function puntiForti(kind, p){
+    var K = [["Attacco", p.a], ["Difesa", p.d], ["Stamina", p.s]];
+    var o = K.slice().sort(function(x, y){ return y[1] - x[1]; }), f = [];
+    if (o[0][1] - o[2][1] <= 2) f.push("equilibrata");
+    else {
+      if (o[0][1] === o[1][1]) f.push("forte in " + o[0][0] + " e " + o[1][0]);
+      else f.push((o[0][1] - o[1][1] >= 3 ? "molto forte in " : "forte in ") + o[0][0]);
+      f.push("debole in " + o[2][0]);
+    }
+    if (kind === "lame"){ if (p.w >= 35) f.push("pesante"); else if (p.w <= 33) f.push("leggera"); }
+    if (p.potere && POTERI[p.potere]) f.push("superpotere " + POTERI[p.potere].nome);
+    var t = f.join(", ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function puntiFortiHtml(kind, p){
+    return "<p class=\"cc-forti\"><span class=\"cf-v\"><b>" + esc2(p.name) + "</b> · Attacco " + p.a + " · Difesa " + p.d + " · Stamina " + p.s + " · " + p.w + "&nbsp;g</span>" +
+      "<span class=\"cf-f\">" + esc2(puntiForti(kind, p)) + "</span></p>";
+  }
   /* Scheda di una combo: chiusa mostra immagine, nome e natura; un tocco la
      apre. Dentro, i tre pezzi in una riga: toccandone uno compaiono le sue
      miniature da scorrere, con i premi ancora chiusi in fondo. */
@@ -4121,7 +4157,7 @@
       var id = bey[beyKeyOf(k)], p = id ? partById(k, id) : null;
       return "<button type=\"button\" class=\"cc-pz" + (k === kind ? " sel" : "") + "\" data-k=\"" + k + "\" aria-expanded=\"" + (k === kind) + "\"><span class=\"cc-et\">" + PART_KIND_NAME[k] +
         "</span><span class=\"cc-pn" + (p ? "" : " miss") + "\">" + (p ? esc2(nomeBreve(p)) : "Scegli") + "</span></button>";
-    }).join("") + "</div>" + (kind ? "<div class=\"cc-riga\" role=\"group\" aria-label=\"" + PART_KIND_NAME[kind] + "\"></div><p class=\"cc-nota\" role=\"status\"></p>" : "") + tendenzaHtml(bey, st);
+    }).join("") + "</div>" + (kind ? "<div class=\"cc-riga\" role=\"group\" aria-label=\"" + PART_KIND_NAME[kind] + "\"></div>" + (bey[beyKeyOf(kind)] ? puntiFortiHtml(kind, partById(kind, bey[beyKeyOf(kind)])) : "") + "<p class=\"cc-nota\" role=\"status\"></p>" : "") + tendenzaHtml(bey, st);
     corpo.querySelectorAll(".cc-pz").forEach(function(b){ b.addEventListener("click", function(){
       var k = b.getAttribute("data-k"); deckEdit.pezzo = k === kind ? null : k;
       renderDeckBuilder(); tone(700, 0.07, "square", 0.04);
@@ -13702,7 +13738,7 @@
   function tutRing(){ var o = $("ring-overlay"); return !!(o && o.classList.contains("show")); }
   function tutIn(list){ return list.indexOf(tutScreen()) >= 0; }
 
-  var tut = { on: false, i: 0, timer: null, key: "", branch: null, guest: false, manual: false };
+  var tut = { on: false, i: 0, timer: null, key: "", branch: null, guest: false, manual: false, guida: "prima", steps: null, entered: -1, snap: null };
   function tutCpu(){ return tut.branch !== "cpu"; }      // skip: non è il ramo computer
   function tutOnline(){ return tut.branch !== "online"; } // skip: non è il ramo online
   function tutNoAccount(){ return !tutLogged(); }
@@ -13783,18 +13819,92 @@
       } }
   ];
 
-  function tutStart(manual){
+  /* Altre guide (si aprono solo da «Come si gioca» › «Guide passo passo»):
+     stesse regole della prima, sull'editor delle combo vero. */
+  function tutDeckOpen(){ return tutScreen() === "screen-deck" && !!deckEdit; }
+  function tutDeckAperta(){ return tutDeckOpen() && deckEdit.aperta >= 0; }
+  function tutDeckPezzo(){ return tutDeckAperta() && !!deckEdit.pezzo; }
+  function tutDeckSnap(){ tut.snap = deckEdit ? JSON.stringify(deckEdit.deck) : null; }
+  var TUT_PASSI_EDITOR = [
+    { id: "apri-combo", done: tutDeckOpen,
+      target: function(){ return tutFirst(["#tab-combo"]); },
+      title: "Apri le combo", text: "Tocca <b>Combo</b> nella barra in basso." },
+    { id: "apri-una", done: tutDeckAperta,
+      target: function(){ return tutDeckOpen() ? tutFirst([".cc-testa"]) : null; },
+      title: "Apri una combo", text: "Tocca una combo per aprirla: dentro ci sono i suoi tre pezzi." }
+  ];
+  var TUT_GUIDE = {
+    prima: { nome: "La prima partita", steps: TUT_STEPS },
+    combo: { nome: "Le tue combo", steps: [
+      { id: "intro", center: true, kind: "welcome", title: "Le tue combo",
+        text: "Ti mostro come <b>cambiare i pezzi</b> di una combo, come <b>scambiarli</b> tra le combo e come leggere la sua <b>scheda</b>." }
+    ].concat(TUT_PASSI_EDITOR, [
+      { id: "tocca-pezzo", done: tutDeckPezzo,
+        target: function(){ return tutDeckAperta() ? tutFirst([".cc-pezzi"]) : null; },
+        title: "Tocca un pezzo", text: "Ogni combo è <b>Lama + Orbita + Punta</b>. Tocca il pezzo che vuoi cambiare." },
+      { id: "scegli", enter: tutDeckSnap,
+        done: function(){ return tutDeckPezzo() && tut.snap !== null && JSON.stringify(deckEdit.deck) !== tut.snap; },
+        target: function(){ return tutDeckPezzo() ? tutFirst([".cc-riga"]) : null; },
+        title: "Scegli il pezzo nuovo",
+        text: "Scorri di lato e tocca un pezzo. Sotto ognuno c'è il suo tipo; se c'è scritto <b>«È nella 2ª»</b> lo usa un'altra combo: se lo prendi, le due combo <b>se lo scambiano</b>. I premi chiusi hanno il lucchetto." },
+      { id: "forti", kind: "ok", skip: function(){ return !tutDeckPezzo(); },
+        target: function(){ return tutFirst([".cc-forti"]); },
+        title: "I punti forti", text: "Qui vedi i <b>valori</b> del pezzo scelto (Attacco, Difesa, Stamina e peso) e i suoi <b>punti forti</b>. Tocca altri pezzi per confrontarli." },
+      { id: "scheda", kind: "ok", skip: function(){ return !tutDeckAperta(); },
+        target: function(){ return tutFirst([".cc-corpo .td"]); },
+        title: "La scheda della combo",
+        text: "La barra somma i valori dei tre pezzi: il più alto dà il <b>tipo</b> della combo. Sotto c'è il <b>peso</b>, e <b>«Coerente +8%»</b> quando i tre pezzi sono dello stesso tipo." },
+      { id: "salva", done: function(){ return tutScreen() !== "screen-deck"; },
+        target: function(){ return tutFirst(["#btn-deck-save"]); },
+        title: "Salva", text: "Quando ti piacciono tocca <b>«Salva le combo»</b>. Con <b>«Combo casuali»</b> le rifai tutte a caso, con <b>«Annulla»</b> lasci tutto com'era." },
+      { id: "fine", center: true, kind: "end", title: "Fatto!",
+        text: "Puoi cambiare le combo quando vuoi, anche prima di ogni sfida. Per capire quali pezzi mettere insieme c'è la guida <b>«Scegliere i pezzi»</b>." }
+    ]) },
+    pezzi: { nome: "Scegliere i pezzi", steps: [
+      { id: "intro", center: true, kind: "welcome", title: "Scegliere i pezzi",
+        text: "Ogni pezzo ha tre valori, <b>Attacco</b>, <b>Difesa</b> e <b>Stamina</b>, più il <b>peso</b>. Ti mostro come leggerli e come metterli insieme." }
+    ].concat(TUT_PASSI_EDITOR, [
+      { id: "tocca-lama", done: tutDeckPezzo,
+        target: function(){ return tutDeckAperta() ? tutFirst([".cc-pz[data-k=lame]"]) : null; },
+        title: "Guarda la Lama", text: "Tocca la <b>Lama</b>: è il pezzo che conta di più, con i valori più alti e quasi tutto il peso." },
+      { id: "forti", kind: "ok", skip: function(){ return !tutDeckPezzo(); },
+        target: function(){ return tutFirst([".cc-forti"]); },
+        title: "Valori e punti forti",
+        text: "Qui vedi i valori del pezzo scelto e i suoi <b>punti forti</b>. Tocca gli altri pezzi della fila per confrontarli: non si cambia niente finché non salvi." },
+      { id: "chi-batte", center: true, kind: "ok", title: "Chi batte chi",
+        text: "<b class=\"t-attacco\">Attacco</b> batte <b class=\"t-resistenza\">Stamina</b>, <b class=\"t-resistenza\">Stamina</b> batte <b class=\"t-difesa\">Difesa</b>, <b class=\"t-difesa\">Difesa</b> batte <b class=\"t-attacco\">Attacco</b>.<br>Il tipo della combo è il suo valore più alto: contro il tipo che batte vale il <b>15% in più</b>, contro quello che la batte il <b>10% in meno</b>." },
+      { id: "coerenza", kind: "ok", skip: function(){ return !tutDeckAperta(); },
+        target: function(){ return tutFirst([".cc-corpo .td"]); },
+        title: "Tre pezzi insieme",
+        text: "Conta soprattutto il <b>valore più alto</b>, ma anche gli altri due. Se Lama, Orbita e Punta sono dello stesso tipo la combo è <b>«Coerente»</b>: <b>+8%</b>." },
+      { id: "peso", kind: "ok", skip: function(){ return !tutDeckAperta(); },
+        target: function(){ return tutFirst([".cc-corpo .cc-peso"]); },
+        title: "Il peso",
+        text: "Il peso si somma alla <b>Difesa</b> quando l'avversario colpisce forte: più pesi, meno rischi l'<b>Esplosione</b>. Il <b>Big Bang</b> (3 punti) lo fa solo una combo d'<b>Attacco</b>, con un lancio forte e dritto." },
+      { id: "tre-combo", center: true, kind: "ok", title: "Le 3 combo insieme",
+        text: "Non sai che combo userà l'avversario: con <b>tre tipi diversi</b> almeno una avrà il vantaggio. La tua <b>Lega</b> dà +4% alle combo del suo tipo." },
+      { id: "fine", center: true, kind: "end", title: "Ora tocca a te",
+        text: "Prova a cambiare un pezzo e guarda come si muove la barra della combo. Poi tocca <b>«Salva le combo»</b>." }
+    ]) }
+  };
+
+  function tutStart(manual, guida){
+    guida = TUT_GUIDE[guida] ? guida : "prima";
     if (manual && tutScreen() !== "screen-home") show("screen-home");
+    tut.guida = guida; tut.steps = TUT_GUIDE[guida].steps; tut.entered = -1; tut.snap = null;
     tut.on = true; tut.i = 0; tut.key = ""; tut.branch = null; tut.guest = false; tut.manual = !!manual;
     $("tut-layer").classList.add("show");
     tutTick();
     if (!tut.timer) tut.timer = setInterval(tutTick, 250);
   }
   function tutStop(mode){
-    var s = tutGet();
-    if (mode === "never") s.never = true;
-    if (mode === "done") s.done = true;
-    tutSet(s);
+    // Solo la prima guida si ricorda (proposta ai primi accessi)
+    if (tut.guida === "prima"){
+      var s = tutGet();
+      if (mode === "never") s.never = true;
+      if (mode === "done") s.done = true;
+      tutSet(s);
+    }
     tut.on = false;
     if (tut.timer){ clearInterval(tut.timer); tut.timer = null; }
     $("tut-layer").classList.remove("show", "modal");
@@ -13824,19 +13934,21 @@
   function tutTick(){
     if (!tut.on) return;
     var st;
-    while (tut.i < TUT_STEPS.length){
-      st = TUT_STEPS[tut.i];
+    var steps = tut.steps || TUT_STEPS;
+    while (tut.i < steps.length){
+      st = steps[tut.i];
       if ((st.skip && st.skip()) || (st.done && st.done())){ tut.i++; tut.key = ""; continue; }
       break;
     }
-    if (tut.i >= TUT_STEPS.length){ tutStop("done"); return; }
-    st = TUT_STEPS[tut.i];
+    if (tut.i >= steps.length){ tutStop("done"); return; }
+    st = steps[tut.i];
+    if (tut.entered !== tut.i){ tut.entered = tut.i; if (st.enter) st.enter(); }
     var layer = $("tut-layer"), spot = $("tut-spot"), box = $("tut-box");
     var el = st.target ? st.target() : null;
     var key = tut.i + "|" + (el ? (el.id || "t") : "n");
     if (tut.key !== key){
       tut.key = key;
-      $("tut-step").textContent = st.hidden ? "" : "Guida passo passo";
+      $("tut-step").textContent = st.hidden ? "" : tut.guida === "prima" ? "Guida passo passo" : "Guida · " + TUT_GUIDE[tut.guida].nome;
       $("tut-title").textContent = st.title || "";
       $("tut-text").innerHTML = typeof st.text === "function" ? st.text() : (st.text || "");
       var acts = $("tut-actions");
@@ -13895,6 +14007,9 @@
   });
   $("tut-close").addEventListener("click", function(){ tutStop("later"); });
   $("btn-tutorial-open").addEventListener("click", function(){ tutStart(true); });
+  document.querySelectorAll("[data-guida]").forEach(function(b){
+    b.addEventListener("click", function(){ tutStart(true, b.getAttribute("data-guida")); });
+  });
   window.addEventListener("resize", function(){ if (tut.on) tutTick(); });
 
   // Proposta automatica ai primi 3 accessi (se non completata o rifiutata)
