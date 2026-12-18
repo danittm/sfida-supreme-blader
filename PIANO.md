@@ -30,6 +30,7 @@ in quale versione finisce. Non si realizza subito.
 | 17 dicembre | Richiesta di Daniele: «Come si gioca» più compatta (solo cantiere, NON online): «Guide passo passo» e «Le regole complete» in due riquadri chiusi; la guida di prima si chiama «La prima partita». 18/12, sì di Daniele: guide «Le tue combo» e «Scegliere i pezzi» e riga dei **punti forti** sotto il pezzo scelto nell'editor delle combo (prova `supabase/tests/guide-locale.mjs`). A fine guida si torna all'elenco delle guide, con «✓ Fatta» e «Prossima» |
 | 25 dicembre – 4 gennaio | Torneo di Natale come prova vera: solo correzioni |
 | 18 dicembre | Decisione di Daniele: la **4.0 esce subito** (non il 5/1), così i tester la conoscono già al lancio. Ordine: manutenzione accesa in Regia, migrazioni `cielo` + `assistenza`, funzioni `gioca` + `regia`, sito su `main`, manutenzione spenta. I link si adattano da soli all'indirizzo (github.io fino al trasloco del 30/12). Le Stelle restano in anteprima fino al 5/1 (`stagione.da` invariata, salvo diversa scelta di Daniele). **Online il 18/12 alle 10:07** |
+| 18 dicembre | 4.0.1, correzione segnalata da Daniele: «il tuo accesso è scaduto» salvando l'ordine in un duello online. Se l'accesso non si rinnova (sessione chiusa dal server), il gioco esce da solo su quel dispositivo e prepara l'accesso con l'email già scritta; se si rinnova ma il server dice ancora no, messaggio «non ha riconosciuto, riprova». Solo sito, online col suo sì (prova `supabase/tests/accesso-locale.mjs`) |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
 

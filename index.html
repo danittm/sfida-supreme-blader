@@ -3503,7 +3503,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.0";
+  var APP_VERSION = "4.0.1";
   (function(){
     var els = document.querySelectorAll(".app-version");
     for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
@@ -7918,6 +7918,9 @@
   function onlMsg(id, text, ok){
     var el = $(id); if (!el) return;
     if (text && !ok && ultimoBlocco && Date.now() - ultimoBlocco.quando < 4000 && text.indexOf("Non sono riuscito") === 0) text = ultimoBlocco.testo;
+    // Accesso chiuso dal server: al posto di «riprova tra un momento» (che non
+    // servirebbe) si dice cosa fare davvero.
+    if (text && !ok && accessoPersoQuando && Date.now() - accessoPersoQuando < 4000 && text.indexOf("Non sono riuscito") === 0) text = ACCESSO_PERSO_TESTO;
     el.textContent = text || "";
     el.className = "msg" + (text ? " show " + (ok ? "ok" : "err") : "");
   }
@@ -10309,6 +10312,7 @@
         });
       } else if (event === "SIGNED_OUT"){
         sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {}; try { localStorage.removeItem("ssb_uso"); } catch(e){}
+        try { updateAccountView(); } catch(e){}
       }
     });
   }
@@ -10323,7 +10327,8 @@
     try {
       var r = await chiamaFunzione("torneo", body);
       if (r.error){
-        if (r.error.scaduto) return { error: "Il tuo accesso è scaduto: esci ed entra di nuovo con la tua email." };
+        if (r.error.scaduto) return { error: ACCESSO_PERSO_TESTO };
+        if (r.error.rifiutato) return { error: "Il server non ha riconosciuto il tuo accesso: riprova tra un momento." };
         var msg = "";
         try { msg = (await r.error.context.json()).error || ""; } catch(e){}
         return { error: msg || "Connessione assente: riprova." };
@@ -10788,15 +10793,33 @@
   // Chiama una funzione del server. Se il server non riconosce l'accesso
   // (401: token scaduto mentre l'app era in pausa, o sessione chiusa da un
   // altro dispositivo) rinnova l'accesso e riprova una volta sola.
-  var ACCESSO_SCADUTO = "il tuo accesso è scaduto: esci ed entra di nuovo con la tua email";
+  // Due casi diversi:
+  // - l'accesso non si rinnova (sessione chiusa dal server, per esempio
+  //   perché l'iPhone ha messo in pausa l'app mentre lo rinnovava): l'app
+  //   esce da sola su questo dispositivo e porta all'accesso con l'email già
+  //   scritta, perché riprovare non servirebbe;
+  // - l'accesso si rinnova ma il server dice ancora di no: è un problema del
+  //   server, e lì «riprova tra un momento» ha senso.
+  var ACCESSO_SCADUTO = "il tuo accesso è scaduto: entra di nuovo con la tua email";
+  var ACCESSO_NON_RICONOSCIUTO = "il server non ha riconosciuto il tuo accesso";
+  var ACCESSO_PERSO_TESTO = "Il tuo accesso su questo dispositivo è stato chiuso, quindi non ho salvato niente. Tocca Home ed entra di nuovo con la tua email (è già scritta): poi riprendi da dove eri.";
+  var accessoPersoQuando = 0;
+  function accessoPerso(){
+    var email = sbUser && sbUser.email ? sbUser.email : "";
+    accessoPersoQuando = Date.now();
+    try { if (sb) sb.auth.signOut({ scope: "local" }); } catch(e){}
+    sbUser = null; sbProfile = null; sbPrivate = {}; premiEsci(); att.conto = {}; try { localStorage.removeItem("ssb_uso"); } catch(e){}
+    try { setAuthPanel("login"); if (email) $("onl-email-login").value = email; } catch(e){}
+    try { updateAccountView(); } catch(e){}
+  }
   async function chiamaFunzione(nome, body){
     var r = await sb.functions.invoke(nome, { body: body });
     if (r.error && r.error.context && r.error.context.status === 401){
       var rin = null;
       try { rin = await sb.auth.refreshSession(); } catch(e){}
-      if (!rin || rin.error || !rin.data || !rin.data.session) return { error: { scaduto: true } };
+      if (!rin || rin.error || !rin.data || !rin.data.session){ accessoPerso(); return { error: { scaduto: true } }; }
       r = await sb.functions.invoke(nome, { body: body });
-      if (r.error && r.error.context && r.error.context.status === 401) return { error: { scaduto: true } };
+      if (r.error && r.error.context && r.error.context.status === 401) return { error: { rifiutato: true } };
     }
     return r;
   }
@@ -10807,6 +10830,7 @@
       var r = await chiamaFunzione("gioca", body);
       if (r.error){
         if (r.error.scaduto) return { error: ACCESSO_SCADUTO };
+        if (r.error.rifiutato) return { error: ACCESSO_NON_RICONOSCIUTO };
         var msg = "";
         try { msg = (await r.error.context.json()).error || ""; } catch(e){}
         return { error: msg || "errore di rete" };
