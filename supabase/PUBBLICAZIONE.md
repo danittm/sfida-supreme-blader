@@ -115,6 +115,12 @@ Attenzione: `cantiere` contiene già anche la preparazione del trasloco: la **4.
 17/12 sera: unito anche **«Riaccendi il cielo»** (scelta di Daniele: esce al lancio; migrazione `20261225000000_cielo`, ritorno `supabase/rollback/annulla_cielo.sql`).
 Prove sul Mac, cantiere 4d809ff: sicurezza 55/0, gioca 30/0, regia 89/0, assistenza 12/0, premi-veri 53/0, pionieri 10/0, barra-sezioni 45/0, e2e-locale 48/0, motore allineato.
 
+**18/12: la 4.0 esce subito (decisione di Daniele), dal ramo `cantiere`.** Ordine, ogni passo col suo sì: (1) manutenzione accesa
+dalla Regia (Interruttori › Manutenzione: il gioco mostra «Torniamo tra poco»; allo spegnimento il tempo dei turni si restituisce);
+(2) backup in `~/SupremeBlader-backup`, `20261222000004_via_eta_comune` spostata fuori, `supabase db push` (cielo + assistenza);
+(3) `supabase functions deploy gioca` e `regia`; (4) push `cantiere:main`; (5) controllo sul sito e manutenzione spenta.
+La preparazione del trasloco esce dentro la 4.0 (i link seguono l'indirizzo da soli; nessun file CNAME fino al 30/12).
+
 Nota: le impostazioni di Supabase (auth, ecc.) non stanno in `supabase/config.jsonc`, che è
 la configurazione della copia locale. Per cambiarle online: `supabase config pull` in una
 cartella temporanea, modificare solo la voce voluta, `supabase config diff`, poi `config push`.
