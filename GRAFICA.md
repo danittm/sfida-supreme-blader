@@ -336,9 +336,10 @@ scritte sopra. Subito dopo tornano in **replay** al rallentatore al massimo 3 mo
 finale), ognuno con la sua frase in un riquadro scuro arrotondato **sotto l'arena** (l'arena resta libera), con l'etichetta gialla «⏪ REPLAY»
 e «tocca per saltare»; ogni momento dura il tempo di leggere la frase (18 caratteri al secondo, tra 1,2 e 2,4 s). Poi l'esito in
 sovraimpressione per 3,5 s, solo colpo finale e battuta (le frasi chiave le ha già mostrate il replay). Il riquadro «Telecronaca»
-sotto l'arena non si mostra più. Una battle intera dura circa 12 s. Nel replay la **ripresa drone**: la camera gira intorno
-all'arena (circa 30° al secondo), inclinata (l'arena diventa un'ellisse, schiacciata del 24%) e un po' più vicina allo scontro;
-entra ed esce morbida. Con «riduci movimento» niente drone.
+sotto l'arena non si mostra più. Una battle intera dura circa 12 s. Nel replay la **ripresa drone a sorvolo**: in ogni momento
+rivisto la camera arriva bassa e inclinata da un lato (arena schiacciata fino al 42%), passa sopra lo scontro guardando giù e più
+vicina (fino a +32%) ed esce dall'altro lato; ogni momento è un'inquadratura da un'altra direzione. Durante il sorvolo l'inquadratura
+è rotonda (niente bordi dritti). Finito il replay l'arena torna dritta e intera con la posizione finale. Con «riduci movimento» niente drone.
 
 **Dettaglio della battle a barre** (il «(*)» sotto il risultato): al posto della tabella, i due giocatori con pallino del loro colore
 e combo su una riga, poi Combo, Lancio e Prestazione come coppie di barre sottili (6 px) nei colori dei due lati, numero a destra,

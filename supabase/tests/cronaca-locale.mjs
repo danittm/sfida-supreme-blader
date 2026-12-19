@@ -40,6 +40,7 @@ try {
   ok("poi il replay al rallentatore con la frase in primo piano", /REPLAY/.test(prima) && prima.length > 20, prima);
   ok("la frase del replay sta sotto l'arena, non la copre", await page.evaluate(() => document.getElementById("tc-cap").getBoundingClientRect().top >= document.getElementById("arena").getBoundingClientRect().bottom - 1));
   await sleep(300); if (FOTO) await page.screenshot({ path: FOTO + "/c1-frase.png" });
+  await sleep(700); if (FOTO) await page.screenshot({ path: FOTO + "/c1b-sorvolo.png" });
   await page.waitForSelector("#tc-overlay.show, #round-result.show", { timeout: 60000 }).catch(() => {});
   const cap = await page.evaluate(() => { const v = []; window.__cap.forEach((x) => { if (!v.length || v[v.length - 1][1] !== x[1]) v.push(x); }); return v; });
   const durata = await page.evaluate(() => performance.now() - window.__t0);
@@ -52,6 +53,7 @@ try {
   ok("dettaglio della battle a barre (combinazione, lancio, prestazione)", (await page.locator("#breakdown-body .rrb-voce").count()) >= 2 && (await page.locator("#breakdown-body .rrb-bar").count()) >= 4);
   ok("il dettaglio sta nello schermo", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator("#breakdown-body").scrollIntoViewIfNeeded(); if (FOTO) await page.screenshot({ path: FOTO + "/c2-barre.png" });
+  ok("finito il replay l'arena torna dritta e intera", await page.evaluate(() => { const m = document.getElementById("arena").getContext("2d").getTransform(); return m.a === 1 && m.b === 0 && m.c === 0 && m.d === 1 && m.e === 0 && m.f === 0; }));
   ok("a fine replay la frase sparisce", !(await page.evaluate(() => document.getElementById("tc-cap").classList.contains("on"))));
   // Seconda battle: un tocco sul replay lo salta
   await page.waitForSelector("#round-result.show", { timeout: 15000 }); await page.click("#btn-next");
