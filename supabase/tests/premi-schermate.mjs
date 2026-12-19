@@ -3,6 +3,7 @@
 import { createRequire } from "module";
 import { spawn } from "child_process";
 import { ok, fine, rest, post, patch, utente, sleep, apriSito, DECK } from "./aiuto.mjs";
+import * as M from "../functions/_shared/motore.js";
 const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url)("playwright");
 const FOTO = process.argv[2], BASE = "http://127.0.0.1:8768/";
 const a = await utente("Pia"), b = await utente("Rino"); await patch("profiles?id=eq." + a.id, { deck: DECK });
@@ -20,8 +21,11 @@ try {
   const p = await apriSito(browser, BASE + "index.html", a, errori), salvate = JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck), locali = () => p.evaluate(() => JSON.stringify([localStorage.ssb_my_deck, localStorage.ssb_deck_slot0])), prima = await locali();
   await p.locator("#card-premi-head").scrollIntoViewIfNeeded(); await foto(p, "p-home"); await p.click("#card-premi-head"); await p.locator(".premio-riga").first().waitFor(); await sleep(1200); await foto(p, "p-premi");
   const t = await p.textContent("#premi-punti"), v = await p.textContent("#premi-lista");
-  // Cielo: 2 stelle 40 giorni fa + 2 vittorie oggi (2+2), Fiamma spenta in mezzo = 6 stelle
-  ok("stelle: tutte le partite online, capitolo 1", /⭐ 6/.test(t) && /Capitolo 1 · Ardax/.test(t), t); ok("quanto manca al prossimo premio", /mancherebbero 9 a «Supernova Natale»/.test(t), t);
+  // Cielo: 2 stelle 40 giorni fa + 2 vittorie oggi (2+2), Fiamma spenta in mezzo = 6 stelle, più le missioni di quei giorni
+  // (cambiano con la data: il totale si rifà con il motore sulle stesse partite)
+  const S = M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&challenger_id=eq." + a.id)).data, [], a.id, null));
+  ok("6 stelle dalle partite, più al massimo 6 di missioni", S >= 6 && S <= 12, S);
+  ok("stelle: tutte le partite online, capitolo 1", t.includes("⭐ " + S) && /Capitolo 1 · Ardax/.test(t), t); ok("quanto manca al prossimo premio", t.includes("mancherebbero " + (15 - S) + " a «Supernova Natale»"), t);
   ok("mappa: capitoli in ordine con i premi, poi il regalo della beta", /Capitolo 1.*Supernova Natale.*Vortice.*Capitolo 2.*Titano Galassia.*Capitolo 3.*Nettuno.*Regali.*Cometa Pioniere.*È per te/s.test(v), v); ok("immagini caricate", await p.evaluate(() => [...document.querySelectorAll("#premi-lista img")].every((i) => i.complete && i.naturalWidth > 0))); ok("premi dentro lo schermo", await largo(p));
   await p.locator(".premio-riga", { hasText: "Nettuno" }).click(); await sleep(500); await foto(p, "p-eclissi"); ok("scheda con superpotere e punto debole", /Scudo.*Punto debole/s.test(await p.textContent("#premio-corpo"))); ok("scheda dentro lo schermo", await largo(p));
   // Partita di prova fino in fondo

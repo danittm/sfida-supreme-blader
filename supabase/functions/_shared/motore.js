@@ -47,7 +47,19 @@ var CIELO = {
       { nome: "Petrax", tipo: "difesa", stelle: 40 },
       { nome: "Eonax", tipo: "resistenza", stelle: 40 }
     ],
-    tettoGiorno: 6, stessoAvversario: 3, comune: 10000
+    tettoGiorno: 6, stessoAvversario: 3, comune: 10000,
+    /* Missioni del giorno: ogni giorno 3 di queste, uguali per tutti. Ognuna vale 1 stella, fuori dal tetto.
+       Si decidono solo dai risultati (le stesse colonne che legge il server). In ogni terna ce n'è almeno
+       una che si fa anche perdendo (posti pari). */
+    missioneStelle: 1,
+    missioni: [
+      { id: "gioca2", testo: "Gioca 2 partite online", chiave: "gioca", su: 2 },
+      { id: "vinci1", testo: "Vinci una partita online", chiave: "vinci", su: 1 },
+      { id: "tre", testo: "Fai almeno 3 punti in una partita", chiave: "tre", su: 1 },
+      { id: "netta", testo: "Vinci lasciando l'avversario a 1 punto o meno", chiave: "netta", su: 1 },
+      { id: "diversi", testo: "Gioca contro 2 Custodi diversi", chiave: "diversi", su: 2 },
+      { id: "vinci2", testo: "Vinci 2 partite online", chiave: "vinci", su: 2 }
+    ]
   };
 
 function pezzoBase(kind, id){ return partById(kind, id).base || id; }
@@ -369,8 +381,33 @@ function cieloGiorno(day){ return Math.round(Date.UTC(+day.slice(0, 4), +day.sli
 
 function fiammaBonus(n){ return n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0; }
 
+function missioniGiorno(day){
+    var n = cieloGiorno(day), m = CIELO.missioni, k = m.length;
+    return [m[n % k], m[(n + 1) % k], m[(n + 3) % k]];
+  }
+
+function missioniConto(lista){
+    var c = { gioca: 0, vinci: 0, tre: 0, netta: 0, diversi: 0 }, visti = {};
+    lista.forEach(function(g){
+      c.gioca++;
+      if (g.won) c.vinci++;
+      if (g.mine >= 3) c.tre++;
+      if (g.won && g.opp <= 1) c.netta++;
+      if (!visti[g.altro]){ visti[g.altro] = true; c.diversi++; }
+    });
+    return c;
+  }
+
+function missioniStato(games, oraIso){
+    var day = xpDayKey(oraIso || new Date().toISOString());
+    var c = missioniConto(cieloDettaglio(games).filter(function(r){ return r.g.day === day && !r.stessa; }).map(function(r){ return r.g; }));
+    return missioniGiorno(day).map(function(m){
+      return { id: m.id, testo: m.testo, su: m.su, n: Math.min(m.su, c[m.chiave]), fatta: c[m.chiave] >= m.su };
+    });
+  }
+
 function cieloDettaglio(games){
-    var perGiorno = {}, perCoppia = {}, serie = 0, ultimo = null, grazia = -99;
+    var perGiorno = {}, perCoppia = {}, serie = 0, ultimo = null, grazia = -99, contate = {}, fatte = {};
     return games.filter(function(g){ return /^\d{4}-\d\d-\d\d$/.test(g.day); })
       .sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
         var r = { g: g, gioca: 0, vince: 0, fiamma: 0 }, n = cieloGiorno(g.day), k = g.day + "|" + g.altro, resto;
@@ -391,7 +428,16 @@ function cieloDettaglio(games){
           perGiorno[g.day] = (perGiorno[g.day] || 0) + r.gioca + r.vince;
           if (!r.gioca) r.tetto = true;
         }
-        r.tot = r.gioca + r.vince + r.fiamma;
+        r.missioni = [];
+        if (!r.stessa){
+          (contate[g.day] = contate[g.day] || []).push(g);
+          var conto = missioniConto(contate[g.day]);
+          missioniGiorno(g.day).forEach(function(m){
+            var f = g.day + "|" + m.id;
+            if (!fatte[f] && conto[m.chiave] >= m.su){ fatte[f] = true; r.missioni.push(m.id); }
+          });
+        }
+        r.tot = r.gioca + r.vince + r.fiamma + r.missioni.length * CIELO.missioneStelle;
         return r;
       });
   }
@@ -458,4 +504,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato, missioniGiorno, missioniStato };

@@ -4,10 +4,13 @@
 import { createRequire } from "module";
 import { spawn } from "child_process";
 import { ok, fine, rest, post, patch, funzione, utente, sleep, apriSito, DECK, API, ANON } from "./aiuto.mjs";
+import * as M from "../functions/_shared/motore.js";
 const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url)("playwright");
 const FOTO = process.argv[2], BASE = "http://127.0.0.1:8769/", ORA = Date.now(), giorni = (n) => new Date(ORA - n * 864e5).toISOString();
 const inizioPrima = (await rest("stagione?id=eq.1")).data[0].da, inizio = (d) => patch("stagione?id=eq.1", { da: d });
 const rpc = (n, b, tok) => rest("rpc/" + n, { method: "POST", body: JSON.stringify(b) }, tok), premi = (u) => funzione("gioca", { azione: "premi" }, u.tok);
+// Stelle attese: le missioni del giorno cambiano con la data, quindi il totale si rifà con il motore sulle stesse partite
+const stelleDi = async (u, da) => M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&or=(challenger_id.eq." + u.id + ",opponent_id.eq." + u.id + ")")).data, [], u.id, da));
 const [a, b, c, capo, g] = [await utente("Ada"), await utente("Bruno"), await utente("Ciro"), await utente("Capo"), await utente("Gina")];
 for (const u of [a, b, c, capo]) await patch("profiles?id=eq." + u.id, { deck: DECK });
 await post("amministratori", { id: capo.id });
@@ -28,11 +31,13 @@ try {
   // --- Dopo: regalo a chi ha giocato prima, premi con le stelle del cielo
   await inizio(giorni(30)); r = await premi(a);
   ok("4 vittorie oggi con la stessa persona: 6 stelle, nessun premio a 15", r.data.nuovi?.sort().join() === "x-cometa-pioniere", r);
-  ok("riepilogo del cielo scritto dal server", (await rest("cielo?profile_id=eq." + a.id)).data[0]?.stelle === 6);
+  let S = await stelleDi(a, giorni(30)); ok("dalle partite 6 stelle, più al massimo 3 di missioni", S >= 6 && S <= 9, S);
+  ok("riepilogo del cielo scritto dal server", (await rest("cielo?profile_id=eq." + a.id)).data[0]?.stelle === S);
   // tre giorni di fila prima di oggi contro altri: 2 + (2+1) + (2+1) e oggi la Fiamma del 4° giorno (+2) = 16 stelle
   await finita(a, g, giorni(3)); await finita(a, capo, giorni(2)); await finita(a, g, giorni(1));
   r = await premi(a); ok("giorni di fila: arriva «Supernova Natale» (16 stelle su 15)", r.data.nuovi?.join() === "x-supernova-natale", r);
-  const ci = (await rest("cielo?profile_id=eq." + a.id)).data[0]; ok("stelle e Fiamma nel riepilogo", ci?.stelle === 16 && ci?.fiamma === 4 && ci?.capitolo === 0, ci);
+  const ci = (await rest("cielo?profile_id=eq." + a.id)).data[0]; S = await stelleDi(a, giorni(30)); ok("16 stelle da partite e Fiamma, più le missioni", S >= 16 && S <= 28, S);
+  ok("stelle e Fiamma nel riepilogo", ci?.stelle === S && ci?.fiamma === 4 && ci?.capitolo === 0, ci);
   ok("il riepilogo degli altri non si legge", (await rest("cielo?profile_id=eq." + a.id, {}, c.tok)).data.length === 0);
   ok("il cielo non si scrive dal gioco", (await post("cielo", { profile_id: c.id, stelle: 999 }, c.tok)).status >= 400 && ((x) => x.status >= 400 || !x.data?.length)(await patch("cielo?profile_id=eq." + a.id, { stelle: 999 }, a.tok)));
   const com = (await rpc("cielo_comune", {}, c.tok)).data; ok("obiettivo comune: solo il totale", com && typeof com.stelle === "number" && com.soglia === 10000 && Object.keys(com).length === 2, com);
@@ -68,9 +73,10 @@ try {
   // --- Schermate
   const p = await apriSito(browser, BASE + "index.html", a, errori), testo = (s) => p.textContent(s);
   await sleep(1500); ok("Home: barra del Livello in un colore", await p.evaluate(() => document.querySelectorAll("#acct-xp .xp-bar .xp-fill").length === 1 && !document.querySelector("#acct-xp .xp-bar.due")));
-  const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /161 XP/.test(home) && /⭐ 16 stelle · Cap\. 1 Ardax · 🔥 4/.test(home), home); ok("Home: prossimo premio", /Ne mancano 19 per «Vortice»/.test(home), home); await foto(p, "v-home");
+  S = await stelleDi(a, giorni(30));
+  const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /161 XP/.test(home) && home.includes("⭐ " + S + " stelle · Cap. 1 Ardax · 🔥 4"), home); ok("Home: prossimo premio", home.includes("Ne mancano " + (35 - S) + " per «Vortice»"), home); await foto(p, "v-home");
   await p.click("#acct-xp [data-premi]"); await sleep(1800); ok("Premi: quelli miei segnati", /È tuo|è tuo!/.test(await testo("#premi-lista")) && /STAGIONE 1/.test(await testo("#premi-tag")) && /Fiamma: 4 giorni di fila/.test(await testo("#cielo-fiamma")) && /Prima Luce/.test(await testo("#cielo-comune")));
-  const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => parseInt(x.textContent))); ok("«Come le hai riaccese» torna con il totale", come.reduce((x, y) => x + y, 0) === 16 && come.length === 7, come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
+  const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => parseInt(x.textContent))); ok("«Come le hai riaccese» torna con il totale", come.reduce((x, y) => x + y, 0) === S && come.length === 7, come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
   await p.evaluate(() => document.getElementById("premi-come").scrollIntoView()); await foto(p, "v-come"); ok("Premi dentro lo schermo", await largo(p));
   // Combo
   await p.evaluate(() => document.getElementById("btn-premi-back").click()); await p.locator('[data-tab="combo"]').click(); await sleep(700); await foto(p, "v-combo0"); ok("Combo: tre schede chiuse", await p.locator(".cc-testa").count() === 3 && await p.locator(".cc-corpo").count() === 0);
