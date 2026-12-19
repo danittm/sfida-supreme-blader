@@ -148,5 +148,7 @@ aggiornamento mensile (non prima del 2 febbraio), in quest'ordine e ognuno col s
 Partita lampo (19/12, stesso pacchetto o uscita successiva): nel passo 1 anche `20261227000001_lampo` (colonne nuove di `duels`,
 tabella `coda_lampo` con RLS e `grant` a service_role, `lampo_accoppia`, guardia che ignora anche `a_tavolino`): compatibile con il sito
 già online, che non usa le colonne nuove. Nel passo 2 la stessa `gioca`. Prove: `lampo.mjs`, `lampo-locale.mjs`, `sicurezza.sql`.
+Reazioni (19/12): nel passo 1 anche `20261227000002_reazioni` (tabella `reazioni` con RLS, solo le 6 faccine, aggiunta al
+tempo reale), dopo `lampo`. Nel passo 2 la stessa `gioca`. Prove: `reazioni.mjs`, `reazioni-locale.mjs`, `sicurezza.sql`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
 Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.

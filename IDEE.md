@@ -287,7 +287,7 @@ missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, 
 **Non fatto**, perché serve database o funzioni e va provato sul Mac con la copia locale:
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 bis). **Partita lampo**: pulsante «Gioca ora», coda tra chi è online, partita in diretta in 2–3 minuti; se non c'è nessuno, un avversario automatico.
   Servono una tabella per la coda (RLS: ognuno vede solo la sua riga), una funzione che accoppia e un tempo massimo per mossa.
-- **Reazioni in partita**: poche faccine già pronte, niente testo libero.
+- ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 ter). **Reazioni in partita**: poche faccine già pronte, niente testo libero.
 - **Settimane a regola speciale** (per esempio arena stretta): cambia il motore, quindi equilibrio da riprovare con `tattica.mjs`.
 - **Veto** di una combo avversaria nelle finali a 7.
 - **Obiettivo settimanale di club** e sfide tra club (punto 6).

@@ -225,6 +225,20 @@ reset role;
 insert into esiti (nome, ok) select 'B (che partecipa) NON trasforma il duello in lampo, non lo mette a tavolino, non cambia le scadenze',
   not lampo and not a_tavolino and saltate_b = 0 and scade_il is null from public.duels where id = '44444444-0000-0000-0000-000000000001';
 
+-- Reazioni in partita: le leggono solo i due giocatori, le scrive solo il server
+insert into public.reazioni (duello_id, da, faccina) values ('44444444-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000002', 'fuoco');
+select pg_temp.prova('C (che partecipa) vede la reazione di B', 'cccccccc-0000-0000-0000-000000000003',
+  $$select * from public.reazioni where duello_id = '44444444-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('A (estraneo) NON vede le reazioni del duello', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.reazioni where duello_id = '44444444-0000-0000-0000-000000000001'$$, 0);
+select pg_temp.prova('B NON scrive la tabella delle reazioni (testo libero o limiti saltati)', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$insert into public.reazioni (duello_id, da, faccina) values ('44444444-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000002', 'wow')$$, 0);
+select pg_temp.prova('C NON cancella le reazioni', 'cccccccc-0000-0000-0000-000000000003',
+  $$delete from public.reazioni$$, 0);
+insert into esiti (nome, ok) select 'Chi non è entrato NON vede le reazioni', not has_table_privilege('anon', 'public.reazioni', 'select');
+insert into esiti (nome, ok) select 'Solo le 6 faccine fisse, anche dal server',
+  (select count(*) from pg_constraint where conrelid = 'public.reazioni'::regclass and contype = 'c') = 1;
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

@@ -76,7 +76,10 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   «Un avversario in pochi secondi · partita in diretta di 2–3 minuti». L'attesa è una schermata senza barra (`screen-lampo`):
   fulmine che pulsa (fermo con «riduci movimento»), conto alla rovescia, le proprie combo, «Annulla»; «Riprova» solo se nessuno è libero.
   In partita, sotto il tabellone, la scheda del tempo (`#duel-lampo`): cosa tocca fare, secondi che restano in arancione (rossi sotto i 5) e barra.
- e c'è solo se un duello o una partita di torneo aspetta la tua mossa.
+- **Reazioni** (cantiere 19/12): nel duello online, sotto il lancio, «Reazioni» e una scheda con 6 tondi grigi da 46 px con la
+  faccina; dopo un tocco restano spenti 3 secondi. La faccina arriva come bolla bianca con ombra sopra l'angolo del riquadro di
+  chi l'ha mandata, 3 secondi (senza animazione con «riduci movimento»). Nel Profilo la scheda «In partita» con un interruttore verde.
+- **«Tocca a te»** è la prima scheda in Home e c'è solo se un duello o una partita di torneo aspetta la tua mossa.
   Il sottotitolo li conta a parte («Da giocare: 1 duello e 2 partite di torneo», richiesta di Daniele del 17/12);
   in Home il conto si rinnova ogni minuto e quando si torna nell'app, perché i turni dei tornei li apre il server.
 - **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la

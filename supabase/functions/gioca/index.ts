@@ -12,6 +12,7 @@
 //   { azione: "premi" }   sblocca i premi meritati da chi chiama; risposta { presi, nuovi }
 //   { azione: "lampo_entra", deck } / { azione: "lampo_stato" } / { azione: "lampo_esci" }   partita lampo:
 //     coda tra chi è online, accoppiamento, avversario automatico dopo 30 s; risposta { stato, duello?, mancano?, ora }
+//   { azione: "reazione", tipo: "duello", id, faccina }   una delle 6 faccine fisse (REAZIONI); risposta { ok }
 //   { azione: "sveglia" } dalla funzione "torneo" ogni 5 minuti, con il segreto x-sveglia:
 //     turno degli avversari automatici (tabella bot, vedi 20261223000000_bot.sql)
 // Risposta: { riga } con la partita aggiornata (e i miei segreti già inseriti),
@@ -566,6 +567,25 @@ async function lampoTempo(id: string) {
   return true;
 }
 
+// ---------------- Reazioni in partita ----------------
+// Sei faccine fisse, niente testo. Solo chi gioca il duello, mentre è in corso o nei 5 minuti dopo la fine;
+// al massimo una ogni 3 secondi e 20 a partita a testa.
+const REAZIONI = ["applauso", "wow", "fuoco", "stretta", "fiu", "festa"], REAZ_OGNI = 3, REAZ_MAX = 20;
+async function reazione(io: string, r: any, faccina: unknown) {
+  if (typeof faccina !== "string" || !REAZIONI.includes(faccina)) throw new Errore(400, "faccina non valida");
+  const aperta = r.status === "in_corso" || (r.status === "finito" && Date.parse(r.updated_at) > Date.now() - 5 * 60000);
+  if (!aperta) throw new Errore(409, "la partita non è in corso");
+  const { data: perche } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: "gioca" });
+  if (perche) throw new Errore(423, perche);
+  const { data: mie, error } = await admin.from("reazioni").select("creata_il").eq("duello_id", r.id).eq("da", io).order("creata_il", { ascending: false });
+  if (error) throw new Error(error.message);
+  if ((mie ?? []).length >= REAZ_MAX) throw new Errore(429, "hai già mandato tutte le reazioni di questa partita");
+  if (mie && mie[0] && Date.parse(mie[0].creata_il) > Date.now() - REAZ_OGNI * 1000) throw new Errore(429, "aspetta un attimo prima della prossima");
+  const ins = await admin.from("reazioni").insert({ duello_id: r.id, da: io, faccina });
+  if (ins.error) throw new Error(ins.error.message);
+  return { ok: true };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
@@ -595,6 +615,10 @@ Deno.serve(async (req) => {
     const lato: "a" | "b" | null = io === idA ? "a" : io === idB ? "b" : null;
     if (!lato) return risposta({ error: "non autorizzato" }, 403);
 
+    if (body.azione === "reazione") {
+      if (tipo !== "duello") throw new Errore(400, "le reazioni ci sono solo nei duelli");
+      return risposta(await reazione(io, r, body.faccina));
+    }
     if (body.azione === "ordine" || body.azione === "mossa") {
       const { data: perche, error } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: "gioca" });
       if (error) throw new Error(error.message);

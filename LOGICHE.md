@@ -103,6 +103,14 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 Codice: `lampoEntra`, `lampoStato`, `lampoTempo`, `lampoAvanza` in `supabase/functions/gioca/index.ts`; nel sito `lampoEntra` e `lampoTempoDisegna`.
 Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 
+### 5 ter. Reazioni in partita (nel cantiere dal 19/12, sì di Daniele; non online)
+
+- Solo **6 faccine fisse**: `applauso` 👏, `wow` 😮, `fuoco` 🔥, `stretta` 🤝, `fiu` 😅, `festa` 🎉. Niente testo libero (giocatori anche bambini).
+- Le manda solo `gioca` (azione `reazione`): chi partecipa al duello, mentre è in corso o nei **5 minuti** dopo la fine; **una ogni 3 s** e **20 a partita** a testa. Il database accetta solo le 6 (vincolo sulla colonna).
+- Tabella `reazioni`: la leggono solo i due giocatori (RLS); arriva in diretta all'avversario. Solo nei duelli (non nei tornei).
+- **Profilo › In partita › Reazioni in partita**: spente, non le vedi e non ne mandi. È una scelta del dispositivo (`localStorage ssb_reazioni`).
+- Prove: `supabase/tests/reazioni.mjs` (server) e `reazioni-locale.mjs` (sito).
+
 ## 6. Tornei online
 
 - Da **4 a 32** giocatori; parte con almeno 4 iscritti, da solo al completo o alla data scelta.
