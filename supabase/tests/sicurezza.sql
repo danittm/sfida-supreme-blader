@@ -294,6 +294,13 @@ insert into esiti (nome, ok) select 'Partita a 7 nata con il veto, a 4 senza',
   (select con_veto from public.matches where id = '33333333-0000-0000-0000-000000000007')
   and not (select con_veto from public.matches where id = '33333333-0000-0000-0000-000000000001');
 
+-- Abitudini: solo per chi è entrato, con i diritti di chi chiede (niente di più di quanto già legge), mai le partite in corso
+insert into esiti (nome, ok) select 'Chi non è entrato NON chiede le abitudini',
+  not has_function_privilege('anon', 'public.abitudini(uuid)', 'execute') and has_function_privilege('authenticated', 'public.abitudini(uuid)', 'execute');
+insert into esiti (nome, ok) select 'Abitudini con i diritti di chi chiede (non definer)',
+  not prosecdef from pg_proc where proname = 'abitudini';
+insert into esiti (nome, ok) select 'Abitudini: la partita in corso di B NON conta', (public.abitudini('bbbbbbbb-0000-0000-0000-000000000002')->>'partite')::int = 0;
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

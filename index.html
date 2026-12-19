@@ -1452,6 +1452,13 @@
   .regola-pill{ display:inline-block; background:#FFF1E6; color:#C2410C; border-radius:12px; padding:4px 10px; font-weight:700; font-size:13px; margin:0 0 10px; }
   body.dark .regola-pill, [data-theme="dark"] .regola-pill{ background:#3A2416; color:#FFB37A; }
   @media (prefers-color-scheme: dark){ .regola-pill{ background:#3A2416; color:#FFB37A; } }
+  /* Abitudini dell'avversario */
+  .abit{ background:var(--panel, #fff); border-radius:20px; padding:12px 16px; margin:0 0 12px; text-align:left; }
+  .abit summary{ font-weight:700; font-size:15px; cursor:pointer; min-height:28px; }
+  .abit-c{ margin-top:6px; }
+  .abit-r{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line, #e5e5ea); font-size:15px; }
+  .abit-r:first-child{ border-top:0; }
+  .abit-r span:last-child{ font-weight:700; text-align:right; }
   /* Veto nelle partite a 7 */
   .veto-combo{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:10px; text-align:left; border:0; cursor:pointer; font:inherit; color:inherit; }
   .veto-combo.sel{ outline:3px solid #FF3B30; }
@@ -12158,6 +12165,7 @@
       main.appendChild(oh);
       var oc = document.createElement("div");
       main.appendChild(oc);
+      if (groupNow === 0) abitudiniBox(main, oppId, oppRow ? oppRow.display_name : "");
       buildInlineOrder(oc, myDeckSnap, groupNow > 0 ? "Conferma il Reshuffle" : "Conferma l'ordine", async function(perm){
         await saveMatchOrder(m, iAmA, groupNow, perm);
         renderOnlineMatch();
@@ -12281,6 +12289,46 @@
   // true mentre il giocatore sta toccando le combo per l'ordine: gli
   // aggiornamenti automatici non ridisegnano (azzererebbero la scelta)
   var ordineInCorso = false;
+  /* Abitudini dell'avversario (LOGICHE 5 quater): solo totali delle sue ultime 20 partite finite, dalla funzione
+     abitudini del database. Sopra l'ordine; aperta la prima volta per ogni avversario, poi chiusa. */
+  var abitCache = {};
+  async function abitudiniBox(container, oppId, oppName){
+    if (!sb || !sbUser || !oppId || !container) return;
+    var c = abitCache[oppId], a;
+    if (c && Date.now() - c.t < 300000) a = c.a;
+    else {
+      var r = await sb.rpc("abitudini", { p_chi: oppId });
+      if (r.error || !r.data) return;
+      a = r.data; abitCache[oppId] = { a: a, t: Date.now() };
+    }
+    if (!container.isConnected) return;
+    var visti = {};
+    try { visti = JSON.parse(localStorage.getItem("ssb_abit_visti") || "{}") || {}; } catch(e){}
+    var box = document.createElement("details");
+    box.className = "abit"; box.id = "abit-box";
+    if (!visti[oppId]) box.open = true;
+    var nome = esc(oppName || "l'avversario");
+    var corpo;
+    if ((a.partite || 0) < 5){
+      corpo = "<p class=\"hint\" style=\"text-align:left;margin:0\">" + nome + " ha giocato meno di 5 partite: le sue abitudini si vedono da 5 partite in su.</p>";
+    } else {
+      var tipi = {}, tot = 0, top = null;
+      (a.aperture || []).forEach(function(x){ var d = beyStats(x.bey).dom; tipi[d] = (tipi[d] || 0) + x.volte; tot += x.volte; });
+      Object.keys(tipi).forEach(function(k){ if (!top || tipi[k] > tipi[top]) top = k; });
+      var riga = function(l, v){ return "<div class=\"abit-r\"><span>" + l + "</span><span>" + v + "</span></div>"; };
+      corpo = (top ? riga("Apre con", esc(PART_TYPE_NAME[top]) + " " + tipi[top] + " volte su " + tot) : "") +
+        (a.combo ? riga("Combo più usata", esc(comboNome(a.combo.bey))) : "") +
+        (a.tattica ? riga("Tattica preferita", esc(tattText(a.tattica))) : "") +
+        (a.lancio && a.lancio.lanci ? riga("Lancio medio", a.lancio.media + "% · " + a.lancio.perfetti + " perfetti su " + a.lancio.lanci) : "") +
+        (a.finale ? riga("Vince più spesso con", esc(finNome({ type: a.finale.tipo }))) : "") +
+        "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">Solo dalle battle già giocate e finite: l'ordine di questa partita resta segreto.</p>";
+    }
+    box.innerHTML = "<summary>Abitudini di " + nome + ((a.partite || 0) >= 5 ? " · ultime " + a.partite + " partite" : "") + "</summary><div class=\"abit-c\">" + corpo + "</div>";
+    box.addEventListener("toggle", function(){
+      if (!box.open){ visti[oppId] = 1; try { localStorage.setItem("ssb_abit_visti", JSON.stringify(visti)); } catch(e){} }
+    });
+    container.insertBefore(box, container.firstChild);
+  }
   function buildInlineOrder(container, deck, confirmText, cb){
     var picks = [];
     ordineInCorso = false;
@@ -13188,6 +13236,7 @@
       main.appendChild(doh);
       var doc2 = document.createElement("div");
       main.appendChild(doc2);
+      if (dGroup === 0) abitudiniBox(main, iAmA ? d.opponent_id : d.challenger_id, opp.name);
       buildInlineOrder(doc2, mySnap, dGroup > 0 ? "Conferma il Reshuffle" : "Conferma l'ordine", async function(perm){
         await saveDuelOrder(d, iAmA, dGroup, perm);
         renderDuel();

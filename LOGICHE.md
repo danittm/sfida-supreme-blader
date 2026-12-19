@@ -134,6 +134,17 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 - **Profilo › In partita › Reazioni in partita**: spente, non le vedi e non ne mandi. È una scelta del dispositivo (`localStorage ssb_reazioni`).
 - Prove: `supabase/tests/reazioni.mjs` (server) e `reazioni-locale.mjs` (sito).
 
+### 5 quater. Abitudini dell'avversario (nel cantiere dal 19/12, sì di Daniele; non online)
+
+- Funzione del database `abitudini(p_chi)`: totali delle **ultime 20 partite finite** con almeno una battle (duelli e tornei),
+  mai le partite una per una, mai partite in corso o ordini. Con meno di **5** partite dà solo `{"partite": n}`.
+- Restituisce: combo della prima battle di ogni partita (il sito ne calcola il tipo con il motore: «Apre con Attacco 6 volte su 10»),
+  combo più usata, tattica più usata (inclinazione e direzione), precisione media e lanci perfetti, finale più frequente nelle battle vinte.
+- Gira con i diritti di chi chiede (le battle delle partite finite sono già leggibili); solo per chi è entrato.
+- Nel sito: scheda «Abitudini di …» sopra il **primo** ordine (non al Reshuffle), nei duelli e nei tornei; aperta la prima volta
+  per ogni avversario, poi chiusa (`localStorage ssb_abit_visti`).
+- Prove: `supabase/tests/abitudini.mjs` (server), `abitudini-locale.mjs` (sito), `sicurezza.sql`.
+
 ## 6. Tornei online
 
 - Da **4 a 32** giocatori; parte con almeno 4 iscritti, da solo al completo o alla data scelta.
