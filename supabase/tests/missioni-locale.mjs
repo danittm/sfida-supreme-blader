@@ -70,6 +70,14 @@ try {
   ok("festa: stelle che cadono", await p.evaluate(() => !!document.querySelector(".festa")) === vinta);
   const fine1 = await p.textContent("#duel-punti"); console.log("fine duello:", fine1);
   ok("pulsante «Condividi il risultato»", /Condividi il risultato/.test(fine1));
+  // Condividi: l'immagine è pronta prima del tocco e la condivisione parte subito (su iPhone un'attesa la blocca)
+  await sleep(1200);
+  await p.evaluate(() => { window.__sh = null; navigator.share = (d) => { window.__sh = d; return Promise.resolve(); }; navigator.canShare = () => true; });
+  await p.locator("#duel-punti [data-condividi]").click();
+  ok("condividi: parte subito con l'immagine e il testo", await p.evaluate(() => !!(window.__sh && window.__sh.files && window.__sh.files.length === 1 && /Astrospin/.test(window.__sh.text))));
+  await p.evaluate(() => { window.__ap = null; delete Navigator.prototype.share; navigator.share = undefined; window.open = (u) => { window.__ap = u; return {}; }; });
+  await p.locator("#duel-punti [data-condividi]").click();
+  ok("condividi senza condivisione del telefono: apre WhatsApp", await p.evaluate(() => /^https:\/\/wa\.me\//.test(window.__ap || "")));
   console.log("avvisi:", /Sei salito al Livello/.test(fine1), /Nuovo grado di stagione/.test(fine1));
   if (vinta) ok("avviso di Livello o di grado", /Sei salito al Livello|Nuovo grado di stagione/.test(fine1), fine1);
   await sleep(3000); await p.locator("#duel-punti").scrollIntoViewIfNeeded(); await foto(p, "05-fine-duello-punti");

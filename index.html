@@ -9935,22 +9935,39 @@
     x.fillStyle = "#ffffff"; x.font = "700 48px system-ui, -apple-system, 'Segoe UI', sans-serif"; x.fillText("Mi sfidi?", 540, 970);
     return c;
   }
-  async function condividiRisultato(vinta, mine, opp){
-    var testo = condividiTesto(vinta, mine, opp);
+  /* Su iPhone la condivisione parte solo se chiamata subito al tocco: un'attesa (creare l'immagine) la fa rifiutare,
+     e la finestra di riserva viene bloccata. Per questo l'immagine si prepara prima, appena il pulsante compare,
+     e al tocco si condivide subito. Senza condivisione del telefono (per esempio su http, nel cantiere) si apre WhatsApp. */
+  var condFile = {};
+  function condividiPrepara(chiave){
+    if (condFile[chiave] !== undefined) return;
+    condFile[chiave] = null;
+    var v = chiave.split("|");
     try {
-      var blob = await new Promise(function(ok){ condividiImmagine(vinta, mine, opp).toBlob(ok, "image/png"); });
-      var file = blob && window.File ? new File([blob], "astrospin-risultato.png", { type: "image/png" }) : null;
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], text: testo }); return; }
-      if (navigator.share){ await navigator.share({ text: testo }); return; }
-    } catch(e){ if (e && e.name === "AbortError") return; }
-    window.open("https://wa.me/?text=" + encodeURIComponent(testo), "_blank", "noopener");
+      condividiImmagine(v[0] === "1", +v[1], +v[2]).toBlob(function(blob){
+        if (blob && window.File) condFile[chiave] = new File([blob], "astrospin-risultato.png", { type: "image/png" });
+      }, "image/png");
+    } catch(e){}
+  }
+  function condividiRisultato(chiave){
+    var v = chiave.split("|"), testo = condividiTesto(v[0] === "1", +v[1], +v[2]), file = condFile[chiave];
+    var whatsapp = function(){ var w = window.open("https://wa.me/?text=" + encodeURIComponent(testo), "_blank", "noopener"); if (!w) location.href = "https://wa.me/?text=" + encodeURIComponent(testo); };
+    if (!navigator.share){ whatsapp(); return; }
+    var dati = file && navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], text: testo } : { text: testo };
+    navigator.share(dati).catch(function(e){ if (!e || e.name !== "AbortError") location.href = "https://wa.me/?text=" + encodeURIComponent(testo); });
   }
   document.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-condividi]");
     if (!b) return;
-    var v = b.getAttribute("data-condividi").split("|");
-    condividiRisultato(v[0] === "1", +v[1], +v[2]);
+    condividiRisultato(b.getAttribute("data-condividi"));
   });
+  // L'immagine si prepara appena un pulsante «Condividi il risultato» compare nella pagina
+  var condGuarda = false;
+  new MutationObserver(function(){
+    if (condGuarda) return; condGuarda = true;
+    setTimeout(function(){ condGuarda = false;
+      document.querySelectorAll("[data-condividi]").forEach(function(b){ condividiPrepara(b.getAttribute("data-condividi")); }); }, 300);
+  }).observe(document.body, { childList: true, subtree: true });
   function premioProssimo(s){
     return premi.filter(function(r){ return r.stato !== "bozza" && r.stelle && r.stelle > s && !premioMio(r.id); })
       .sort(function(a, b){ return a.stelle - b.stelle; })[0];
