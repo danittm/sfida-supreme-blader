@@ -56,12 +56,15 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 | Stessa persona | contano solo le prime **3 partite del giorno** con lo stesso avversario (anti-accordi tra due account) |
 | Tetto | al massimo **6 stelle al giorno** dalle partite |
 | Fiamma 🔥 | giorni di fila con almeno una partita online; la prima partita del giorno dà +1 dal 2° giorno, +2 dal 4°, +3 dal 7° (fuori dal tetto) |
+| Missioni del giorno 🎯 (**in prova, 19/12, ramo `copilot/improve-game-engagement`**) | ogni giorno 3 missioni uguali per tutti, a rotazione su 6 (`CIELO.missioni`): Gioca 2 partite, Vinci 1, Fai almeno 3 punti, Vinci lasciando l'avversario a 1 o meno, Gioca contro 2 Custodi diversi, Vinci 2. **+1 stella** ciascuna, fuori dal tetto (al massimo +3 al giorno). In ogni terna almeno una si fa anche perdendo. Contano solo le partite che danno stelle (non oltre la terza con la stessa persona) |
 | Giorno di grazia | un giorno saltato non spegne la Fiamma, al massimo una volta ogni 7 giorni |
 | Computer / stesso telefono | niente Stelle né Fiamma (non arrivano al server) |
 | Capitoli | 1 Ardax 0–40, 2 Petrax 40–80, 3 Eonax 80–120 (`CIELO` in `index.html`), poi capitoli stagionali in arrivo |
 | Premi sulla mappa | `premi.stelle` = stelle totali: Supernova Natale 15, Vortice 35, Titano Galassia 55, Orbita 7-70 75, Eclissi (Nettuno) 120 |
 | Obiettivo comune | `cielo_comune()` = somma delle stelle di tutti (bot esclusi); a **10.000** il Torneo della Prima Luce (lo crea la Regia) |
 
+- Missioni: `missioniGiorno`, `missioniStato` (motore, due copie). Si decidono solo dai risultati (le colonne che il server legge già):
+  il codice di `gioca` non cambia, ma va **ripubblicata** perché usa il motore. Prova: `node supabase/tests/missioni.mjs`.
 - Codice: `cieloDettaglio`, `cieloStato`, `premiMeritati` (motore, due copie). Il server (`assegnaPremi` in `gioca`) ricalcola da zero
   a ogni fine partita e scrive il riepilogo `cielo` (stelle, capitolo, fiamma; leggibile solo dal proprietario). Anche i bot hanno stelle, ma nessun premio.
 - Un premio senza stelle segue la regola vecchia (**Punti del mese**: gli stessi punti degli XP del mese in corso, in un mese qualsiasi dalla sua uscita).
@@ -134,6 +137,22 @@ con `segnala()` (al massimo 5 in 24 ore; versione e dispositivo li allega il gio
 `segnalazioni` la legge solo la funzione `regia`. In Regia: avviso in «Oggi» e lista in Avvisi › Segnalazioni; «Risolta» si annulla.
 Dopo 365 giorni si cancellano (all'apertura della Regia); eliminando l'account spariscono subito.
 
+## 9 bis. In prova nel cantiere (19/12, ramo `copilot/improve-game-engagement`, non deciso)
+
+Solo aspetto, calcolato nel sito dalle partite finite (come gli XP); niente database, niente forza, niente premi.
+
+| Cosa | Regola |
+|---|---|
+| **Grado di stagione** | vale per il mese in corso (ora italiana), riparte il primo del mese. Vittoria **+3** (**+4** se l'avversario resta a 1 punto o meno), sconfitta **−1**, mai sotto zero. Bronzo 0, Argento 8, Oro 20, Platino 36, Diamante 56, Cosmo 80. `GRADI`, `gradoStagione` |
+| **Maestria delle Lame** | battle online vinte con ogni Lama (skin = la loro Lama): Apprendista 3, Esperto 10, Maestro 25, Gran Maestro 50, Leggenda 100. `MAESTRIA`, `maestriaDi` |
+| **Rivali** | i 5 avversari più incontrati con vinte e perse (`rivaliHtml`) |
+| **Festa** | stelle che cadono dopo una vittoria (non se vince il computer; niente con «riduci movimento») |
+| **Condividi il risultato** | immagine 1080×1080 con il proprio nome, punteggio, Livello e grado + link `?apri=sfide`. **Mai il nome dell'avversario** (possono essere bambini) |
+
+Da decidere con Daniele: il grado di stagione e i Titoli del Custode (punto 9) si somigliano; tenerne uno o distinguerli bene.
+Non fatti qui (servono database e funzioni, da provare sul Mac): partita lampo in diretta, reazioni in partita, settimane a regola speciale,
+veto nelle finali, obiettivo settimanale di club, pass estetico. Elenco in `IDEE.md` punto 11.
+
 ## 10. Numeri da tenere d'occhio insieme
 
 Le «sfide» si sommano: quando se ne aggiunge una, controllare che resti in equilibrio con le altre.
@@ -144,7 +163,7 @@ Le «sfide» si sommano: quando se ne aggiunge una, controllare che resti in equ
 | Una sconfitta | **1** |
 | Una settimana di fila (in arrivo) | 7 + 2 + 5 = **14** |
 | Un giorno pieno di sole partite | al massimo **10** dal «gioca» |
-| Stelle in un giorno (in prova) | al massimo **6** dalle partite + **3** di Fiamma |
+| Stelle in un giorno (in prova) | al massimo **6** dalle partite + **3** di Fiamma + **3** di missioni (in prova) |
 | Partite con i bot | al massimo **3 al giorno** |
 
 Media di oggi (beta): circa **8 punti a partita**.

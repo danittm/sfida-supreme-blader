@@ -295,6 +295,15 @@ la riga del cielo «⭐ 16 stelle · Cap. 1 Ardax · 🔥 4» con quanto manca a
 diventa **«Il cielo»**: stelle e capitolo, Fiamma, mappa a capitoli con i premi sulla strada, «Tutti insieme» (Torneo della Prima Luce),
 «Come le hai riaccese». La barra in basso resta a 5 voci (una sesta non sta su iPhone piccolo). Se Daniele approva, sostituisce quanto segue.
 
+**In prova nel cantiere (19/12, ramo `copilot/improve-game-engagement`, da decidere):**
+- sotto la riga del cielo una seconda riga uguale, col pallino nel colore della Lega: «🎯 Missioni di oggi: 1 su 3» e sotto la prossima da fare
+  (un tocco apre Il cielo). In «Il cielo», dopo la Fiamma, la scheda «Missioni di oggi» con tre righe (fatta = grigia con ✓);
+- accanto a «Livello N» il **grado di stagione** in piccolo e grigio («🥉 Bronzo»); stessa icona dopo il nome nelle Classifiche;
+- in «Le mie statistiche» tre schede chiuse in più, stesso stile: «Grado di stagione», «Maestria delle Lame», «Rivali»;
+- **festa**: stelle che cadono per circa 2 secondi dopo una vittoria, sopra tutto e senza bloccare i tocchi; niente con «riduci movimento»;
+- a fine partita online, nel riquadro delle stelle, il pulsante **grigio** «Condividi il risultato» (il nero resta «Rivincita»). L'immagine è
+  blu notte con stelle, «Vittoria!» in oro `#FFD60A`, punteggio grande, il proprio nome, Livello e grado. Mai il nome dell'avversario.
+
 - **Una sola barra, quella del Livello, in due colori**, in Home e nel Profilo: mesi passati nel colore di sempre, mese in
   corso in **ambra `#FF9F0A`** (colore non usato dalle Leghe). Se nel mese si è saliti di livello è tutta ambra.
 - Sotto la barra una riga con i Punti del mese e quanto manca al prossimo premio: un tocco apre Premi.

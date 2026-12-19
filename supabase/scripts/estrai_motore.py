@@ -26,12 +26,12 @@ FUNZIONI = [
     "onlineBeyForBattle", "randomLuck", "scoreLaunch",
     "valoreValido", "applicaValori",
     "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpDettaglio", "xpFromGames",
-    "cieloGiorno", "fiammaBonus", "cieloDettaglio", "cieloStelle", "cieloStato", "premiMeritati", "premiDelDeck",
+    "cieloGiorno", "fiammaBonus", "missioniGiorno", "missioniConto", "missioniStato", "cieloDettaglio", "cieloStelle", "cieloStato", "premiMeritati", "premiDelDeck",
 ]
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
            "validTattica", "tatticaUrti", "tatticaModifier",
-           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato"]
+           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato", "missioniGiorno", "missioniStato"]
 
 
 def blocco_graffe(testo, inizio):
