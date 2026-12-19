@@ -1444,6 +1444,14 @@
   .xp-bar{ height:12px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:9px; }
   /* Partita lampo */
   #btn-lampo-riprova[hidden]{ display:none; }
+  /* Club: obiettivo della settimana e sfida tra club */
+  .cs-num{ font-weight:800; font-size:22px; }
+  .cs-bar{ height:10px; border-radius:5px; background:var(--line); margin:10px 0 6px; overflow:hidden; }
+  .cs-bar i{ display:block; height:100%; background:#34C759; border-radius:5px; }
+  .cs-chip{ display:inline-block; background:var(--bg, #F2F2F7); border-radius:12px; padding:4px 10px; font-size:13px; margin:6px 6px 0 0; }
+  .cs-vs{ display:flex; align-items:center; text-align:center; gap:8px; }
+  .cs-vs > div{ flex:1; min-width:0; } .cs-vs b{ display:block; font-size:30px; font-weight:800; color:var(--accent); }
+  .cs-vs .loro b{ color:#FF9500; } .cs-vs .hint{ margin:0; overflow-wrap:anywhere; }
   /* Reazioni in partita */
   .reaz-riga{ display:flex; justify-content:space-between; gap:6px; }
   .reaz-riga button{ width:46px; height:46px; border-radius:23px; border:0; background:var(--bg, #F2F2F7); font-size:24px; line-height:1; cursor:pointer; padding:0; }
@@ -3297,6 +3305,7 @@
         <button class="info-btn" type="button" aria-expanded="false" aria-label="Spiegazione di questa sezione">i</button>
       </div>
     </div>
+    <div id="club-settimana"></div>
     <div class="mode-grid" id="club-grid">
       <div class="mode-card">
         <button class="mode-head" type="button" aria-expanded="false">
@@ -13824,6 +13833,7 @@
       }
       ensurePlayerLegas(ids);
       renderClubDetail();
+      loadClubSettimana();
       loadClubTourneys();
       loadClubRichieste();
       await loadClubStandings(ids);
@@ -13832,6 +13842,91 @@
       $("club-title").textContent = "Club";
       onlMsg("club-detail-msg", "Non sono riuscito a caricare il club. Controlla la connessione e riprova con «Aggiorna».", false);
     }
+  }
+  /* Obiettivo della settimana e sfida tra club: li conta il database (club_settimana),
+     li vedono solo i membri. Lancia e accetta la sfida solo il proprietario. */
+  async function loadClubSettimana(){
+    var box = $("club-settimana"), cid = currentClubId;
+    if (!box || !sb) return;
+    var r = null;
+    try { r = await sb.rpc("club_settimana", { p_club: cid }); } catch(e){}
+    if (cid !== currentClubId) return;
+    var s = r && r.data;
+    if (!s){ box.innerHTML = ""; return; }
+    var pct = Math.min(100, Math.round(100 * s.vittorie / Math.max(1, s.traguardo)));
+    var io = sbUser && s.membri.filter(function(m){ return m.id === sbUser.id; })[0];
+    var chips = s.membri.filter(function(m){ return m.vittorie > 0; }).slice(0, 4).map(function(m){
+      return "<span class=\"cs-chip\">" + (sbUser && m.id === sbUser.id ? "Tu" : esc(m.nome || "Custode")) + " " + m.vittorie + "</span>"; }).join("");
+    var altri = s.membri.filter(function(m){ return m.vittorie > 0; }).length - 4;
+    if (altri > 0) chips += "<span class=\"cs-chip\">+" + altri + (altri === 1 ? " altro" : " altri") + "</span>";
+    var h = "<div class=\"field-label\">Obiettivo della settimana · solo per i membri</div><div class=\"setup-card\" id=\"cs-obiettivo\">" +
+      "<div style=\"display:flex;justify-content:space-between;align-items:baseline;gap:8px\"><span class=\"cs-num\">" + (s.raggiunto ? "🏅 " : "🎯 ") + s.vittorie + " vittorie su " + s.traguardo + "</span><span class=\"hint\" style=\"margin:0;white-space:nowrap\">fino a dom</span></div>" +
+      "<div class=\"cs-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"" + s.traguardo + "\" aria-valuenow=\"" + s.vittorie + "\"><i style=\"width:" + pct + "%\"></i></div>" +
+      "<p class=\"hint\" style=\"text-align:left;margin:0\">" + (s.raggiunto
+        ? "Ce l'avete fatta! Chi ha dato almeno una vittoria ha il nastro <b>«Club in orbita»</b> di questa settimana" + (io && io.vittorie > 0 ? ": anche tu." : ". Vinci una partita online per averlo anche tu.")
+        : "Ogni vittoria online di un membro conta (non quelle a tavolino). Se il club arriva a " + s.traguardo + ", chi ha dato almeno una vittoria riceve il nastro «Club in orbita» della settimana.") + "</p>" +
+      (chips ? "<div>" + chips + "</div>" : "") + "</div>";
+    var sf = s.sfida, oraLimite = Date.parse(s.inizio) + 3 * 864e5;
+    h += "<div class=\"field-label\">Sfida tra club</div><div class=\"setup-card\" id=\"cs-sfida\">";
+    if (sf && (sf.stato === "accettata")){
+      h += "<div class=\"cs-vs\"><div><p class=\"hint\">Noi</p><b>" + sf.noi + "</b></div><div class=\"hint\" style=\"flex:0 0 auto\">contro</div><div class=\"loro\"><p class=\"hint\">" + esc(sf.avversario) + "</p><b>" + sf.loro + "</b></div></div>" +
+        "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">Vittorie online della settimana, al massimo 5 a testa. Finisce domenica alle 23:59.</p>";
+    } else if (sf && sf.stato === "proposta" && Date.now() < oraLimite){
+      if (sf.lanciata_da_noi){
+        h += "<p class=\"hint\" style=\"text-align:left;margin:0\">Avete sfidato <b>" + esc(sf.avversario) + "</b>: aspettiamo che il loro proprietario accetti (entro mercoledì).</p>";
+      } else {
+        h += "<p class=\"hint\" style=\"text-align:left;margin:0 0 10px\"><b>" + esc(sf.avversario) + "</b> sfida il vostro club per questa settimana: vince chi fa più vittorie online, al massimo 5 a testa." +
+          (s.proprietario ? "" : " Decide il proprietario, entro mercoledì.") + "</p>";
+        if (s.proprietario) h += "<div class=\"duel-actions\"><button class=\"btn small\" type=\"button\" data-cs-rispondi=\"si\">Accetta</button><button class=\"btn ghost small\" type=\"button\" data-cs-rispondi=\"no\">Rifiuta</button></div>";
+      }
+    } else if (s.proprietario && s.si_puo_sfidare){
+      h += "<p class=\"hint\" style=\"text-align:left;margin:0 0 10px\">Sfida un altro club per questa settimana: vince chi fa più vittorie online, al massimo 5 a testa. Si lancia da lunedì a mercoledì; si vedono solo i numeri.</p>" +
+        "<button class=\"btn small\" type=\"button\" id=\"cs-apri-lista\">Sfida un club</button><div id=\"cs-lista\"></div>";
+    } else {
+      h += "<p class=\"hint\" style=\"text-align:left;margin:0\">" + (s.si_puo_sfidare
+        ? "Nessuna sfida questa settimana. Il proprietario può sfidare un altro club fino a mercoledì."
+        : "Nessuna sfida questa settimana. Le sfide tra club si lanciano da lunedì a mercoledì.") + "</p>";
+    }
+    h += "<div class=\"msg\" id=\"cs-msg\" role=\"status\"></div></div>";
+    box.innerHTML = h;
+    var ap = $("cs-apri-lista");
+    if (ap) ap.addEventListener("click", clubSfideLista);
+    box.querySelectorAll("[data-cs-rispondi]").forEach(function(b){
+      b.addEventListener("click", async function(){
+        b.disabled = true;
+        var x = await sb.rpc("club_sfida_rispondi", { p_sfida: sf.id, p_si: b.getAttribute("data-cs-rispondi") === "si" });
+        if (x.error){ b.disabled = false; onlMsg("cs-msg", x.error.message || "Non ci sono riuscito, riprova.", false); return; }
+        loadClubSettimana();
+      });
+    });
+  }
+  async function clubSfideLista(){
+    var box = $("cs-lista"), cid = currentClubId;
+    if (!box) return;
+    $("cs-apri-lista").style.display = "none";
+    box.innerHTML = "<input class=\"name-input\" id=\"cs-cerca\" type=\"text\" maxlength=\"30\" placeholder=\"Cerca un club…\" aria-label=\"Cerca il club da sfidare\" style=\"margin-top:4px\" autocomplete=\"off\" /><div id=\"cs-righe\"></div>";
+    var r = null;
+    try { r = await sb.from("clubs").select("id, name, ambito").neq("id", cid).order("name").limit(200); } catch(e){}
+    var tutti = (r && r.data) || [];
+    function disegna(){
+      var q = ($("cs-cerca").value || "").trim().toLowerCase(), righe = $("cs-righe");
+      var vis = tutti.filter(function(c){ return !q || (c.name || "").toLowerCase().indexOf(q) >= 0; }).slice(0, 20);
+      righe.innerHTML = vis.length ? "" : "<p class=\"hint\" style=\"text-align:left\">Nessun club trovato.</p>";
+      vis.forEach(function(c){
+        var row = document.createElement("div"); row.className = "prow";
+        row.innerHTML = "<div class=\"pinfo\"><div class=\"pname2\">" + esc(c.name || "Club") + "</div><div class=\"psub\">" + (c.ambito === "locale" ? "LOCAL" : "🌍 tutta Italia") + "</div></div>";
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.style.width = "auto"; b.textContent = "Sfida";
+        b.addEventListener("click", async function(){
+          b.disabled = true;
+          var x = await sb.rpc("club_sfida_lancia", { p_da: cid, p_contro: c.id });
+          if (x.error){ b.disabled = false; onlMsg("cs-msg", x.error.message || "Non ci sono riuscito, riprova.", false); return; }
+          loadClubSettimana();
+        });
+        row.appendChild(b); righe.appendChild(row);
+      });
+    }
+    $("cs-cerca").addEventListener("input", disegna);
+    disegna();
   }
   // Tornei riservati al club: i membri entrano anche senza invito
   async function loadClubTourneys(){

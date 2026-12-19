@@ -239,6 +239,30 @@ insert into esiti (nome, ok) select 'Chi non è entrato NON vede le reazioni', n
 insert into esiti (nome, ok) select 'Solo le 6 faccine fisse, anche dal server',
   (select count(*) from pg_constraint where conrelid = 'public.reazioni'::regclass and contype = 'c') = 1;
 
+-- Obiettivo di club e sfide tra club: solo i membri dei club coinvolti; scrive solo il database
+insert into public.clubs (id, name, owner_id) values ('55555555-0000-0000-0000-000000000002','Club Ciro','cccccccc-0000-0000-0000-000000000003');
+insert into public.club_sfide (id, club_a, club_b, settimana) values
+  ('77777777-0000-0000-0000-000000000001','55555555-0000-0000-0000-000000000002','55555555-0000-0000-0000-000000000001', public.settimana_inizio());
+select pg_temp.prova('C (membro) vede l''obiettivo del suo club', 'cccccccc-0000-0000-0000-000000000003',
+  $$select 1 where public.club_settimana('55555555-0000-0000-0000-000000000001') is not null$$, 1);
+select pg_temp.prova('A (estraneo) NON vede l''obiettivo del club', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select 1 where public.club_settimana('55555555-0000-0000-0000-000000000001') is not null$$, 0);
+select pg_temp.prova('B (club sfidato) vede la sfida', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select * from public.club_sfide where id = '77777777-0000-0000-0000-000000000001'$$, 1);
+select pg_temp.prova('A (estraneo) NON vede la sfida tra club', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.club_sfide$$, 0);
+select pg_temp.prova('A NON scrive la tabella delle sfide', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.club_sfide (club_a, club_b, settimana) values ('55555555-0000-0000-0000-000000000001','55555555-0000-0000-0000-000000000002', now())$$, 0);
+select pg_temp.prova('B NON cambia lo stato della sfida a mano', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$update public.club_sfide set stato = 'accettata'$$, 0);
+select pg_temp.prova('A NON lancia una sfida a nome del club di B', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select public.club_sfida_lancia('55555555-0000-0000-0000-000000000001','55555555-0000-0000-0000-000000000002')$$, 0);
+select pg_temp.prova('C (chi ha sfidato) NON accetta al posto del club sfidato', 'cccccccc-0000-0000-0000-000000000003',
+  $$select public.club_sfida_rispondi('77777777-0000-0000-0000-000000000001', true)$$, 0);
+insert into esiti (nome, ok) select 'Chi non è entrato NON usa le funzioni dei club',
+  not has_function_privilege('anon', 'public.club_settimana(uuid)', 'execute') and not has_table_privilege('anon', 'public.club_sfide', 'select')
+  and not has_function_privilege('authenticated', 'public.club_vittorie(uuid, timestamptz)', 'execute');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

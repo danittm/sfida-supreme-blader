@@ -290,7 +290,7 @@ missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, 
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 ter). **Reazioni in partita**: poche faccine già pronte, niente testo libero.
 - **Settimane a regola speciale** (per esempio arena stretta): cambia il motore, quindi equilibrio da riprovare con `tattica.mjs`.
 - **Veto** di una combo avversaria nelle finali a 7.
-- **Obiettivo settimanale di club** e sfide tra club (punto 6).
+- ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 7 bis). **Obiettivo settimanale di club** e sfide tra club (punto 6).
 - **Abitudini dell'avversario** prima dell'ordine: da pensare bene, non deve svelare l'ordine segreto.
 - **Prima partita guidata** con vittoria e premio prima dell'email.
 - **Pass estetico e pacchetti di skin** (punto 5): solo aspetto, acquisti con il consenso di un adulto, niente casse a sorpresa.

@@ -127,6 +127,22 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
   Accettando una richiesta si chiudono anche gli inviti in sospeso.
 - Classifica del club: vittorie nei duelli online tra membri.
 
+### 7 bis. Obiettivo della settimana e sfide tra club (nel cantiere dal 19/12, sì di Daniele; non online)
+
+| Cosa | Regola |
+|---|---|
+| Settimana | da lunedì 00:00 a domenica 23:59, ora italiana (`settimana_inizio`) |
+| Vittorie | duelli online finiti vinti dai membri attuali (proprietario compreso) nella settimana, anche contro i bot (che sono già limitati a 3 al giorno); **non** quelle a tavolino |
+| Obiettivo | **3 vittorie per membro**, minimo 10, massimo 60 (`club_traguardo`) |
+| Nastro «Club in orbita» | se il club arriva all'obiettivo, a chi ha dato almeno una vittoria quella settimana. Solo un segno nella pagina del club: niente stelle né XP |
+| Sfida tra club | la lancia il **proprietario**, da lunedì a mercoledì, verso un club qualsiasi; il proprietario dell'altro club accetta o rifiuta **entro mercoledì**. Una sola sfida (proposta o accettata) per club alla settimana. Una proposta senza risposta decade |
+| Punteggio | vittorie della settimana, **al massimo 5 a testa**. Vince chi ne ha di più a fine domenica |
+| Chi vede | solo i membri dei club coinvolti (`club_settimana` restituisce nulla agli altri; `club_sfide` con RLS); solo numeri, mai combo o ordini |
+| Chi scrive | nessuno a mano: solo le funzioni `club_sfida_lancia` e `club_sfida_rispondi` (controllano proprietario, giorni, sfida unica, regia «club») |
+
+Prove: `supabase/tests/club-settimana.mjs` (database) e `club-settimana-locale.mjs` (sito). Le sfide si lanciano solo
+lunedì-mercoledì: negli altri giorni le prove inseriscono la sfida già accettata e controllano che il lancio sia rifiutato.
+
 ## 8. Avversari automatici (bot)
 
 Cinque profili che giocano come Custodi veri (Leo, Giuly, Tommy, Sofi, Marco): **non dichiarati**, contano come

@@ -150,5 +150,7 @@ tabella `coda_lampo` con RLS e `grant` a service_role, `lampo_accoppia`, guardia
 già online, che non usa le colonne nuove. Nel passo 2 la stessa `gioca`. Prove: `lampo.mjs`, `lampo-locale.mjs`, `sicurezza.sql`.
 Reazioni (19/12): nel passo 1 anche `20261227000002_reazioni` (tabella `reazioni` con RLS, solo le 6 faccine, aggiunta al
 tempo reale), dopo `lampo`. Nel passo 2 la stessa `gioca`. Prove: `reazioni.mjs`, `reazioni-locale.mjs`, `sicurezza.sql`.
+Club (19/12): nel passo 1 anche `20261227000003_club_settimana` (tabella `club_sfide` con RLS, funzioni `club_settimana`,
+`club_sfida_lancia`, `club_sfida_rispondi`), dopo `reazioni`. Nessuna funzione Edge. Prove: `club-settimana.mjs`, `club-settimana-locale.mjs`, `sicurezza.sql`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
 Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.
