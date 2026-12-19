@@ -106,5 +106,38 @@ for (let i = 0; i < 3000; i++) {
 ok("pochi urti ⇒ più Ultimo giro", spinPochi > spinMolti, spinPochi + " vs " + spinMolti);
 ok("niente Xtreme con lancio di rovescio", xtremeRov === 0);
 
+// 5. Settimane a regola speciale (LOGICHE 2 bis): la settimana normale è quella di sempre; in quelle speciali
+//    nessun tipo vince più del 60% delle battle su combo e lanci a caso, e il tipo della settimana guadagna qualcosa.
+const N0 = M.computeDeckBattle(ATT, RES, 70, 60, 0, 0, null, null, null, null, 0, 0);
+const N1 = M.computeDeckBattle(ATT, RES, 70, 60, 0, 0, null, null, null, null, 0, 0, "normale");
+const N2 = M.computeDeckBattle(ATT, RES, 70, 60, 0, 0, null, null, null, null, 0, 0, "inventata");
+ok("regola normale (o sconosciuta) = partita di sempre", N0.pA === N1.pA && N0.pB === N1.pB && N1.pA === N2.pA && N0.finish.name === N1.finish.name && N2.regola === "normale");
+ok("le tre regole speciali esistono", ["arena", "notte", "muro"].every((k) => M.REGOLE[k] && M.REGOLE[k].tipo && M.REGOLE[k].testo));
+const P = M.PARTS, pick = (a) => a[Math.floor(Math.random() * a.length)];
+const bey = () => ({ lama: pick(P.lame).id, ratchet: pick(P.ratchet).id, punta: pick(P.punte).id });
+const tat = () => ({ incl: pick(["sx", "piatto", "dx"]), dir: pick(["dritto", "rovescio"]) });
+const lancio = () => M.scoreLaunch(Math.max(0, Math.min(100, 85 + (Math.random() * 2 - 1) * 30))).accuracy;
+function giro(reg, n = 40000) {
+  const w = {}, g = {}, fin = {};
+  for (let i = 0; i < n; i++) {
+    const a = bey(), b = bey(), da = M.beyStats(a).dom, db = M.beyStats(b).dom;
+    const r = M.computeDeckBattle(a, b, lancio(), lancio(), M.randomLuck(), M.randomLuck(), null, null, tat(), tat(), 0, 0, reg);
+    if (r.winnerSide === null) continue;
+    g[da] = (g[da] || 0) + 1; g[db] = (g[db] || 0) + 1; const wd = r.winnerSide === 0 ? da : db; w[wd] = (w[wd] || 0) + 1;
+    fin[r.finish.type] = (fin[r.finish.type] || 0) + 1;
+  }
+  const q = {}; for (const k in g) q[k] = w[k] / g[k];
+  return { q, fin };
+}
+const sett0 = giro("normale");
+for (const k of ["arena", "notte", "muro"]) {
+  const x = giro(k), t = M.REGOLE[k].tipo;
+  ok("«" + M.REGOLE[k].nome + "»: nessun tipo oltre il 60%", Object.values(x.q).every((v) => v >= 0.40 && v <= 0.60), JSON.stringify(x.q));
+  ok("«" + M.REGOLE[k].nome + "»: il tipo della settimana vince di più", x.q[t] > sett0.q[t], x.q[t] + " vs " + sett0.q[t]);
+}
+ok("Arena stretta: meno Ultimo giro", giro("arena").fin.spin < sett0.fin.spin);
+ok("Notte lunga: più Ultimo giro", giro("notte").fin.spin > sett0.fin.spin);
+ok("Muro: meno Big Bang", (giro("muro").fin.xtreme || 0) < (sett0.fin.xtreme || 0));
+
 console.log(`${pass} passati, ${fail} falliti`);
 process.exit(fail ? 1 : 0);

@@ -251,7 +251,8 @@ async function risolvi(tipo: Tipo, id: string) {
   caricaPezziExtra(premi);
   const arrivo = r.target || 4;
   const res = computeDeckBattle(beyA, beyB, lanciaDa(mA), lanciaDa(mB), r.luck_a, r.luck_b, decks.a.lega, decks.b.lega,
-    tatticaDa(mA), tatticaDa(mB), potereMod(beyA, n, r.score_a, r.score_b, arrivo), potereMod(beyB, n, r.score_b, r.score_a, arrivo));
+    tatticaDa(mA), tatticaDa(mB), potereMod(beyA, n, r.score_a, r.score_b, arrivo), potereMod(beyB, n, r.score_b, r.score_a, arrivo),
+    r.regola || "normale"); // la regola con cui è nata la partita (LOGICHE 2 bis)
   let sA = r.score_a, sB = r.score_b;
   if (res.winnerSide === 0) sA += res.finish.pts;
   else if (res.winnerSide === 1) sB += res.finish.pts;
@@ -264,6 +265,7 @@ async function risolvi(tipo: Tipo, id: string) {
     c_a: res.cA, c_b: res.cB,
     launch_a: { pos: mA.pos, accuracy: mA.accuracy, perfect: !!mA.perfect, label: mA.label || "", incl: res.tattA.incl, dir: res.tattA.dir },
     launch_b: { pos: mB.pos, accuracy: mB.accuracy, perfect: !!mB.perfect, label: mB.label || "", incl: res.tattB.incl, dir: res.tattB.dir },
+    regola: res.regola, reg_mod_a: res.regModA, reg_mod_b: res.regModB,
     urti: res.urti, tatt_mod_a: res.tattModA, tatt_mod_b: res.tattModB, pot_mod_a: res.potModA, pot_mod_b: res.potModB,
     totals: res.totals,
     winner: res.winnerSide === null ? null : (res.winnerSide === 0 ? idA : idB),

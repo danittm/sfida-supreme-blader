@@ -263,6 +263,22 @@ insert into esiti (nome, ok) select 'Chi non è entrato NON usa le funzioni dei 
   not has_function_privilege('anon', 'public.club_settimana(uuid)', 'execute') and not has_table_privilege('anon', 'public.club_sfide', 'select')
   and not has_function_privilege('authenticated', 'public.club_vittorie(uuid, timestamptz)', 'execute');
 
+-- Settimane a regola speciale: la regola della partita la decide il database e non cambia
+select pg_temp.prova('A NON decide la regola di una settimana', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.regole_calendario (settimana, regola) values (now(), 'arena')$$, 0);
+select pg_temp.prova('A NON legge il calendario delle regole', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.regole_calendario$$, 0);
+select pg_temp.prova('C (che partecipa) legge la regola della settimana', 'cccccccc-0000-0000-0000-000000000003',
+  $$select public.regola_settimana()$$, 1);
+create temp table regola_prima as select regola from public.duels where id = '44444444-0000-0000-0000-000000000001';
+select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-0000-0000-0000-000000000002","role":"authenticated"}', true) \g /dev/null
+set local role authenticated;
+update public.duels set regola = case when regola = 'muro' then 'arena' else 'muro' end where id = '44444444-0000-0000-0000-000000000001';
+reset role;
+insert into esiti (nome, ok) select 'B (che partecipa) NON cambia la regola del duello',
+  (select regola from public.duels where id = '44444444-0000-0000-0000-000000000001') = (select regola from regola_prima);
+insert into esiti (nome, ok) select 'Chi non è entrato NON tocca il calendario delle regole', not has_table_privilege('anon', 'public.regole_calendario', 'select');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

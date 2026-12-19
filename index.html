@@ -1444,6 +1444,14 @@
   .xp-bar{ height:12px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:9px; }
   /* Partita lampo */
   #btn-lampo-riprova[hidden]{ display:none; }
+  /* Regola della settimana */
+  .regola-box{ background:linear-gradient(135deg,#FF5A3C,#FF9500); color:#fff; border-radius:22px; padding:16px; margin:0 0 14px; text-align:left; }
+  .regola-box.notte{ background:linear-gradient(135deg,#3B3B98,#6C5CE7); } .regola-box.muro{ background:linear-gradient(135deg,#4B5563,#8D99AE); }
+  .regola-box .rt{ display:inline-block; background:rgba(255,255,255,.25); border-radius:10px; padding:2px 8px; font-weight:700; font-size:12px; margin-bottom:6px; }
+  .regola-box b{ display:block; font-size:20px; } .regola-box p{ margin:4px 0 0; font-size:14px; line-height:1.4; opacity:.95; }
+  .regola-pill{ display:inline-block; background:#FFF1E6; color:#C2410C; border-radius:12px; padding:4px 10px; font-weight:700; font-size:13px; margin:0 0 10px; }
+  body.dark .regola-pill, [data-theme="dark"] .regola-pill{ background:#3A2416; color:#FFB37A; }
+  @media (prefers-color-scheme: dark){ .regola-pill{ background:#3A2416; color:#FFB37A; } }
   /* Club: obiettivo della settimana e sfida tra club */
   .cs-num{ font-weight:800; font-size:22px; }
   .cs-bar{ height:10px; border-radius:5px; background:var(--line); margin:10px 0 6px; overflow:hidden; }
@@ -1846,6 +1854,7 @@
         <div id="acct-xp"></div>
         <div class="msg" id="acct-deck-msg" role="status"></div>
       </div>
+      <div id="regola-home"></div>
       <div class="lampo-home">
         <button class="btn" id="btn-lampo" type="button">⚡ Gioca ora</button>
         <p class="hint">Un avversario in pochi secondi · partita in diretta di 2–3 minuti</p>
@@ -3179,6 +3188,7 @@
       </div>
     </div>
     <div id="duel-board"></div>
+    <div id="duel-regola"></div>
     <div id="duel-lampo"></div>
     <div class="msg" id="duel-play-msg" role="status"></div>
     <div id="duel-main"></div>
@@ -3699,6 +3709,20 @@
   /* Superpoteri: piccoli spostamenti della probabilità di vincere la battle,
      sempre con un punto debole. Valgono solo quando la combo è in campo.
      n = numero della battle (da 1), mie/sue = punti prima della battle. */
+  /* Settimane a regola speciale (cantiere 19/12, sì di Daniele): a turno una settimana normale e una speciale.
+     Ogni partita si gioca con la regola con cui è nata (duels.regola, matches.regola, la decide il database).
+     mod: si somma alla Lega per il tipo avvantaggiato; spin/burst: soglie dei finali (normale 10 e 12). */
+  var REGOLE = {
+    normale: { nome: "Settimana normale", icona: "", testo: "" },
+    arena: { nome: "Arena stretta", icona: "☄️", tipo: "attacco", mod: 0.03, spin: 7,
+             testo: "L'arena è più piccola: le uscite «Fuori orbita» arrivano più facilmente. Le combo d'Attacco sono un po' avvantaggiate." },
+    notte: { nome: "Notte lunga", icona: "🌙", tipo: "resistenza", mod: 0.03, spin: 14,
+             testo: "Le battle durano di più: più «Ultimo giro». Le combo di Resistenza sono un po' avvantaggiate." },
+    muro: { nome: "Muro", icona: "🪨", tipo: "difesa", mod: 0.01, burst: 16, bigbang: 90,
+            testo: "Gli urti sono attutiti: meno esplosioni e Big Bang solo con un lancio quasi perfetto. Le combo di Difesa sono appena avvantaggiate." }
+  };
+  function regolaDi(k){ return REGOLE[k] ? k : "normale"; }
+  function regolaMod(regola, dom){ var r = REGOLE[regolaDi(regola)]; return r.tipo && r.tipo === dom ? r.mod : 0; }
   var POTERI = {
     scudo:    { nome: "Scudo",    icona: "🛡️", fa: "Nella prima battle è più resistente.", debole: "Dalla seconda battle in poi perde un po' di forza." },
     rimonta:  { nome: "Rimonta",  icona: "🔥", fa: "È più forte quando sei sotto nel punteggio.", debole: "È più debole quando sei in vantaggio." },
@@ -4411,7 +4435,7 @@
   /* ---------------- Calcolo della battle (combinazione + lancio + fortuna) ----------------
      La fortuna W è estratta una volta per PARTITA, è diversa per giocatore
      e non viene MAI mostrata: qui entra solo nel calcolo di P. */
-  function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB, potA, potB){
+  function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB, potA, potB, regola){
     var cA = comboNorm(beyA, beyB), cB = comboNorm(beyB, beyA);
     var abA = 0.60 * cA + 0.40 * launchA;
     var abB = 0.60 * cB + 0.40 * launchB;
@@ -4434,6 +4458,9 @@
     // Superpoteri (vedi potereMod): senza, l'esito resta quello di sempre
     potA = potA || 0; potB = potB || 0;
     modA += potA; modB += potB;
+    // Regola della settimana: piccolo vantaggio al tipo della settimana (0 nella settimana normale)
+    var regA = regolaMod(regola, beyStats(beyA).dom), regB = regolaMod(regola, beyStats(beyB).dom);
+    modA += regA; modB += regB;
     var sum = pA + pB;
     var probA = sum > 0 ? pA / sum : 0.5;
     var adjProbA = Math.max(0.02, Math.min(0.98, probA + modA - modB));
@@ -4446,7 +4473,7 @@
     if (Math.abs(diff) >= 0.001){
       winnerSide = diff > 0 ? 0 : 1;
       // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Ultimo giro
-      finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB);
+      finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB, regola);
     }
     return {
       cA: Math.round(cA), cB: Math.round(cB),
@@ -4456,16 +4483,17 @@
       legaA: validLega(legaA), legaB: validLega(legaB),
       legaModA: legaModA, legaModB: legaModB,
       tattA: tA, tattB: tB, urti: urti, tattModA: tmA, tattModB: tmB, potModA: potA, potModB: potB,
+      regola: regolaDi(regola), regModA: regA, regModB: regB,
       probA: Math.round(adjProbA * 100)
     };
   }
-  function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt){
-    var wst = beyStats(winBey), lst = beyStats(loseBey);
-    var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
-    if (delta < 10) return { type:"spin", name:"Ultimo giro", pts:1 };
+  function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt, regola){
+    var wst = beyStats(winBey), lst = beyStats(loseBey), rg = REGOLE[regolaDi(regola)];
+    var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= (rg.burst || 12);
+    if (delta < (rg.spin || 10)) return { type:"spin", name:"Ultimo giro", pts:1 };
     if (delta < 22) return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
     // Xtreme solo con un lancio dritto: di rovescio la trottola scappa
-    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
+    if (wst.dom === "attacco" && winLaunch >= (rg.bigbang || 80) && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
     return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
   }
   function battleExplain(res, beyA, beyB, launchA, launchB, nameA, nameB){
@@ -4490,6 +4518,7 @@
   var MATCH_SCREENS = { "screen-pass":1, "screen-battle":1, "screen-order":1 };
   function show(screenId){
     attSchermata(screenId);
+    if (screenId === "screen-home") try { regolaHome(); } catch(e){}
     var screens = document.querySelectorAll(".screen");
     for (var i=0;i<screens.length;i++) screens[i].classList.remove("active");
     $(screenId).classList.add("active");
@@ -5762,7 +5791,8 @@
       sidePlayer(0).lega, sidePlayer(1).lega,
       match.launches[0], match.launches[1],
       potereMod(match.beys[0], match.round, match.scores[0], match.scores[1], match.target),
-      potereMod(match.beys[1], match.round, match.scores[1], match.scores[0], match.target));
+      potereMod(match.beys[1], match.round, match.scores[1], match.scores[0], match.target),
+      match.regola || regolaOra);
   }
 
   function startBattle(){
@@ -12645,6 +12675,21 @@
     }
   }
 
+  /* ---------------- Regola della settimana ----------------
+     La decide il database (regola_settimana): qui solo la si mostra in Home e la si usa
+     nelle partite contro il computer e sullo stesso telefono. Le partite online usano la
+     regola con cui sono nate (duels.regola), anche se finiscono la settimana dopo. */
+  var regolaOra = "normale", regolaLetta = 0;
+  async function regolaHome(){
+    var box = $("regola-home");
+    if (!box) return;
+    if (sb && Date.now() - regolaLetta > 5 * 60000){
+      try { var r = await sb.rpc("regola_settimana"); if (r && !r.error){ regolaOra = regolaDi(r.data); regolaLetta = Date.now(); } } catch(e){}
+    }
+    var rg = REGOLE[regolaDi(regolaOra)];
+    box.innerHTML = rg.tipo ? "<div class=\"regola-box " + regolaOra + "\"><span class=\"rt\">REGOLA DELLA SETTIMANA · fino a dom</span><b>" + rg.icona + " " + esc(rg.nome) + "</b><p>" + esc(rg.testo) + "</p></div>" : "";
+  }
+
   /* ---------------- Reazioni in partita ----------------
      Sei faccine fisse: le manda la funzione «gioca» (controlli e limiti), arrivano
      all'avversario in diretta. Si spengono nel Profilo › In partita (solo su questo dispositivo). */
@@ -12902,6 +12947,8 @@
     duelRenderedKey = statoPartitaKey(d);
     lampoTempoDisegna();
     reazDisegna();
+    var rgBox = $("duel-regola"), rg = REGOLE[regolaDi(d.regola)];
+    if (rgBox) rgBox.innerHTML = rg.tipo ? "<span class=\"regola-pill\" title=\"" + esc(rg.testo) + "\">" + rg.icona + " " + esc(rg.nome) + "</span>" : "";
     var main = $("duel-main");
     $("duel-stats").innerHTML = "";
     if (!d || !sbUser){

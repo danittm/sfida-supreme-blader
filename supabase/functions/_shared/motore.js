@@ -34,6 +34,16 @@ var PARTS = {
 
 var PARTS_EXTRA = { lame: [], ratchet: [], punte: [] };
 
+var REGOLE = {
+    normale: { nome: "Settimana normale", icona: "", testo: "" },
+    arena: { nome: "Arena stretta", icona: "☄️", tipo: "attacco", mod: 0.03, spin: 7,
+             testo: "L'arena è più piccola: le uscite «Fuori orbita» arrivano più facilmente. Le combo d'Attacco sono un po' avvantaggiate." },
+    notte: { nome: "Notte lunga", icona: "🌙", tipo: "resistenza", mod: 0.03, spin: 14,
+             testo: "Le battle durano di più: più «Ultimo giro». Le combo di Resistenza sono un po' avvantaggiate." },
+    muro: { nome: "Muro", icona: "🪨", tipo: "difesa", mod: 0.01, burst: 16, bigbang: 90,
+            testo: "Gli urti sono attutiti: meno esplosioni e Big Bang solo con un lancio quasi perfetto. Le combo di Difesa sono appena avvantaggiate." }
+  };
+
 var POTERI = {
     scudo:    { nome: "Scudo",    icona: "🛡️", fa: "Nella prima battle è più resistente.", debole: "Dalla seconda battle in poi perde un po' di forza." },
     rimonta:  { nome: "Rimonta",  icona: "🔥", fa: "È più forte quando sei sotto nel punteggio.", debole: "È più debole quando sei in vantaggio." },
@@ -61,6 +71,10 @@ var CIELO = {
       { id: "vinci2", testo: "Vinci 2 partite online", chiave: "vinci", su: 2 }
     ]
   };
+
+function regolaDi(k){ return REGOLE[k] ? k : "normale"; }
+
+function regolaMod(regola, dom){ var r = REGOLE[regolaDi(regola)]; return r.tipo && r.tipo === dom ? r.mod : 0; }
 
 function pezzoBase(kind, id){ return partById(kind, id).base || id; }
 
@@ -232,7 +246,7 @@ function unwrapDeck(data){
     return null;
   }
 
-function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB, potA, potB){
+function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, legaB, tattA, tattB, potA, potB, regola){
     var cA = comboNorm(beyA, beyB), cB = comboNorm(beyB, beyA);
     var abA = 0.60 * cA + 0.40 * launchA;
     var abB = 0.60 * cB + 0.40 * launchB;
@@ -255,6 +269,9 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
     // Superpoteri (vedi potereMod): senza, l'esito resta quello di sempre
     potA = potA || 0; potB = potB || 0;
     modA += potA; modB += potB;
+    // Regola della settimana: piccolo vantaggio al tipo della settimana (0 nella settimana normale)
+    var regA = regolaMod(regola, beyStats(beyA).dom), regB = regolaMod(regola, beyStats(beyB).dom);
+    modA += regA; modB += regB;
     var sum = pA + pB;
     var probA = sum > 0 ? pA / sum : 0.5;
     var adjProbA = Math.max(0.02, Math.min(0.98, probA + modA - modB));
@@ -267,7 +284,7 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
     if (Math.abs(diff) >= 0.001){
       winnerSide = diff > 0 ? 0 : 1;
       // Molti urti ⇒ finali più violenti; pochi urti ⇒ più Ultimo giro
-      finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB);
+      finish = deckFinish(winnerSide, Math.abs(diff) * (1 + 0.25 * urti), winnerSide === 0 ? beyA : beyB, winnerSide === 0 ? beyB : beyA, winnerSide === 0 ? launchA : launchB, winnerSide === 0 ? tA : tB, regola);
     }
     return {
       cA: Math.round(cA), cB: Math.round(cB),
@@ -277,17 +294,18 @@ function computeDeckBattle(beyA, beyB, launchA, launchB, luckA, luckB, legaA, le
       legaA: validLega(legaA), legaB: validLega(legaB),
       legaModA: legaModA, legaModB: legaModB,
       tattA: tA, tattB: tB, urti: urti, tattModA: tmA, tattModB: tmB, potModA: potA, potModB: potB,
+      regola: regolaDi(regola), regModA: regA, regModB: regB,
       probA: Math.round(adjProbA * 100)
     };
   }
 
-function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt){
-    var wst = beyStats(winBey), lst = beyStats(loseBey);
-    var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= 12;
-    if (delta < 10) return { type:"spin", name:"Ultimo giro", pts:1 };
+function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt, regola){
+    var wst = beyStats(winBey), lst = beyStats(loseBey), rg = REGOLE[regolaDi(regola)];
+    var burst = (wst.v.a - (lst.v.d + weightNorm(loseBey))) >= (rg.burst || 12);
+    if (delta < (rg.spin || 10)) return { type:"spin", name:"Ultimo giro", pts:1 };
     if (delta < 22) return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
     // Xtreme solo con un lancio dritto: di rovescio la trottola scappa
-    if (wst.dom === "attacco" && winLaunch >= 80 && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
+    if (wst.dom === "attacco" && winLaunch >= (rg.bigbang || 80) && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
     return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
   }
 
@@ -504,4 +522,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato, missioniGiorno, missioniStato };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi };

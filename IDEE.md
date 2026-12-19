@@ -288,7 +288,7 @@ missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, 
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 bis). **Partita lampo**: pulsante «Gioca ora», coda tra chi è online, partita in diretta in 2–3 minuti; se non c'è nessuno, un avversario automatico.
   Servono una tabella per la coda (RLS: ognuno vede solo la sua riga), una funzione che accoppia e un tempo massimo per mossa.
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 ter). **Reazioni in partita**: poche faccine già pronte, niente testo libero.
-- **Settimane a regola speciale** (per esempio arena stretta): cambia il motore, quindi equilibrio da riprovare con `tattica.mjs`.
+- ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 2 bis). **Settimane a regola speciale** (per esempio arena stretta): cambia il motore, quindi equilibrio da riprovare con `tattica.mjs`.
 - **Veto** di una combo avversaria nelle finali a 7.
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 7 bis). **Obiettivo settimanale di club** e sfide tra club (punto 6).
 - **Abitudini dell'avversario** prima dell'ordine: da pensare bene, non deve svelare l'ordine segreto.

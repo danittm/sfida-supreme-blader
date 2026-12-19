@@ -136,6 +136,8 @@ node supabase/tests/reazioni.mjs           # reazioni: solo 6 faccine, solo chi 
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/reazioni-locale.mjs   # reazioni nel sito: arrivano all'avversario, interruttore
 node supabase/tests/club-settimana.mjs     # obiettivo di club e sfide tra club: conteggio, chi vede, chi sfida
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/club-settimana-locale.mjs   # obiettivo e sfida nella pagina del club
+node supabase/tests/regole.mjs             # settimane a regola speciale: giro, regola salvata nella partita, regia
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regole-locale.mjs   # regola della settimana in Home e in partita
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)

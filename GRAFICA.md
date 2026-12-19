@@ -79,6 +79,10 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - **Reazioni** (cantiere 19/12): nel duello online, sotto il lancio, «Reazioni» e una scheda con 6 tondi grigi da 46 px con la
   faccina; dopo un tocco restano spenti 3 secondi. La faccina arriva come bolla bianca con ombra sopra l'angolo del riquadro di
   chi l'ha mandata, 3 secondi (senza animazione con «riduci movimento»). Nel Profilo la scheda «In partita» con un interruttore verde.
+- **Regola della settimana** (cantiere 19/12): in Home, tra la scheda del giocatore e «⚡ Gioca ora», un riquadro a
+  colori con testo bianco: «REGOLA DELLA SETTIMANA · fino a dom», nome con l'icona e una frase. Arancione per Arena stretta,
+  viola per Notte lunga, grigio per Muro. Nella settimana normale non c'è. In partita, sotto il tabellone, una pillola
+  arancio chiaro con icona e nome (`#duel-regola`).
 - **Pagina del club** (cantiere 19/12): sopra la pila delle schede, «Obiettivo della settimana · solo per i membri» (numero
   grande con 🎯, 🏅 se raggiunto, barra verde, pillole grigie con le vittorie a testa, al massimo 4 più «+N altri») e
   «Sfida tra club» (Noi in blu contro loro in arancione, oppure la frase sullo stato e i pulsanti Accetta/Rifiuta o «Sfida un club»

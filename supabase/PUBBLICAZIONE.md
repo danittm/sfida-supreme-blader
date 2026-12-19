@@ -152,5 +152,10 @@ Reazioni (19/12): nel passo 1 anche `20261227000002_reazioni` (tabella `reazioni
 tempo reale), dopo `lampo`. Nel passo 2 la stessa `gioca`. Prove: `reazioni.mjs`, `reazioni-locale.mjs`, `sicurezza.sql`.
 Club (19/12): nel passo 1 anche `20261227000003_club_settimana` (tabella `club_sfide` con RLS, funzioni `club_settimana`,
 `club_sfida_lancia`, `club_sfida_rispondi`), dopo `reazioni`. Nessuna funzione Edge. Prove: `club-settimana.mjs`, `club-settimana-locale.mjs`, `sicurezza.sql`.
+Regole della settimana (19/12): nel passo 1 anche `20261227000004_regole_settimana` (colonne `regola` in duels e matches,
+`regola_settimana`, `regole_calendario`, interruttore `regole`), dopo `club_settimana`. Nel passo 2 `gioca` **e `regia`**
+(interruttore nuovo) con il motore rigenerato (`estrai_motore.py --check`); nel passo 3 anche `assets/regia.js`.
+Attenzione: il sito vecchio con il database nuovo gioca contro il computer senza regola, ed è giusto così.
+Prove: `regole.mjs`, `regole-locale.mjs`, `tattica.mjs`, `sicurezza.sql`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
 Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.

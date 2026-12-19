@@ -30,6 +30,29 @@ Ultimo aggiornamento: 18/12/2026 (versione 4.0.1).
 
 Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide il risultato delle partite online.
 
+### 2 bis. Settimane a regola speciale (nel cantiere dal 19/12, sì di Daniele; non online)
+
+- A turno una settimana **normale** e una **speciale**, da lunedì 00:00 a domenica 23:59 (ora italiana). Il giro parte
+  dalla settimana del lancio (4 gennaio 2027 = normale): 11/1 Arena stretta, 25/1 Notte lunga, 8/2 Muro, 22/2 di nuovo Arena…
+  Lo decide il database (`regola_settimana`); `regole_calendario` permette di fissare a mano una settimana.
+
+| Regola | Tipo avvantaggiato | Effetto (`REGOLE` nel motore) |
+|---|---|---|
+| ☄️ Arena stretta (`arena`) | Attacco **+3%** | Ultimo giro solo sotto 7 di scarto (normale 10): più Fuori orbita |
+| 🌙 Notte lunga (`notte`) | Resistenza **+3%** | Ultimo giro sotto 14 di scarto: più Ultimo giro |
+| 🪨 Muro (`muro`) | Difesa **+1%** | Esplosione solo con 16 di differenza (normale 12); Big Bang con lancio da 90 (normale 80) |
+
+- Il vantaggio si somma alla Lega, come la tattica. La settimana normale è identica a prima (prova in `tattica.mjs`).
+- Equilibrio provato su combo, lanci e tattiche a caso (200.000 battle per regola): ogni tipo vince tra il 43% e il 58%
+  delle battle (normale: Difesa 57%, Resistenza 49%, Attacco 46%). Gli scontri diretti tra tipi restano sbilanciati come
+  sempre (il tipo che batte l'altro vince circa 4 volte su 5): è la regola dei tipi, non cambia.
+- **Ogni partita si ricorda la sua regola** (`duels.regola`, `matches.regola`, come `valori_v` per i valori dei pezzi):
+  la mette il database alla nascita e non cambia più. Un torneo usa la regola della sua prima partita. Il risultato di ogni
+  battle salva `regola` e `reg_mod_a/b`.
+- Contro il computer e sullo stesso telefono vale la regola della settimana in corso.
+- **Regia**: interruttore «Settimane a regola speciale». Spento, le partite nuove sono normali; quelle iniziate tengono la loro.
+- Prove: `supabase/tests/regole.mjs` (database e `gioca`), `regole-locale.mjs` (sito), `tattica.mjs` (equilibrio).
+
 ## 3. XP e Livello
 
 | Voce | Punti |

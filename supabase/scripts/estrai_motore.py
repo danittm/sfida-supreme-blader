@@ -17,9 +17,9 @@ RADICE = Path(__file__).resolve().parents[2]
 SORGENTE = RADICE / "index.html"
 DESTINAZIONE = RADICE / "supabase" / "functions" / "_shared" / "motore.js"
 
-VARIABILI = ["TYPES", "PARTS", "PARTS_EXTRA", "POTERI", "CIELO"]
+VARIABILI = ["TYPES", "PARTS", "PARTS_EXTRA", "REGOLE", "POTERI", "CIELO"]
 FUNZIONI = [
-    "pezzoBase", "partById", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "partDisplayName", "beyStats", "validLega", "legaModifier",
+    "regolaDi", "regolaMod", "pezzoBase", "partById", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "partDisplayName", "beyStats", "validLega", "legaModifier",
     "validTattica", "tatticaUrti", "tatticaModifier",
     "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems",
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
@@ -31,7 +31,7 @@ FUNZIONI = [
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
            "validTattica", "tatticaUrti", "tatticaModifier",
-           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato", "missioniGiorno", "missioniStato"]
+           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato", "missioniGiorno", "missioniStato", "REGOLE", "regolaDi"]
 
 
 def blocco_graffe(testo, inizio):
