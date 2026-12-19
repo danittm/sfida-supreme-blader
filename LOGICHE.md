@@ -58,9 +58,14 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
 | Voce | Punti |
 |---|---|
 | Partita giocata | +1 (solo le prime **10 del giorno**) |
-| Vittoria | +10 |
+| Vittoria | +10 (dal 19/12/2026 solo nelle prime **10 partite del giorno**, vedi sotto) |
 | Scarto (vittoria netta) | a 4 punti: (4 − punti avversario) × 3 → massimo +12 col 4-0; a 7 punti: (7 − punti avversario) × 2 |
 | Vittoria a tavolino | conta in classifica, **0 XP** |
+
+**Tetto del giorno** (scelta di Daniele del 19/12: «si può giocare sempre, ma dopo un tot non si guadagna più»): dalla
+11ª partita del giorno in poi niente XP (né partecipazione, né vittoria, né scarto); le stelle hanno già il loro tetto
+(6 al giorno, 3 partite con la stessa persona). Vale dalle partite del 19/12/2026 (`XP_TETTO_DAL` in `xpDettaglio`):
+quelle di prima non cambiano. A fine partita, oltre il tetto, il sito lo dice. Prova: `supabase/tests/tetto.mjs`.
 
 - Livello: soglia del Livello L = `50 × (L − 1)^1,6` XP (L2 50, L3 152, L4 290, L5 459, L10 1.680, L20 5.570). Massimo 200.
 - La Regia può correggere gli XP di un giocatore (`xp_correzioni`).
@@ -130,7 +135,7 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 |---|---|
 | Coda | tabella `coda_lampo`, una riga a testa; la scrive solo `gioca` (`lampo_entra`, `lampo_stato` ogni 2 s, `lampo_esci`). Chi non si fa vivo da **10 s** non viene accoppiato |
 | Accoppiamento | `lampo_accoppia()` nel database, atomico: chi chiama con chi aspetta da più tempo. Aspettava prima = sfidante |
-| Nessuno libero | dopo **30 s** gioca un bot, ma solo se oggi (ultime 24 ore) il giocatore ha meno di **3 partite con i bot** (le stesse delle sfide ai bot) e mai con un bot con cui ha già un duello aperto. Altrimenti «Nessuno libero ora» |
+| Nessuno libero | dopo **30 s** gioca un bot, **senza limite al giorno** (dal 19/12, scelta di Daniele: si gioca sempre; oltre il tetto del giorno niente stelle né XP), mai con un bot con cui ha già un duello aperto. Solo se tutti i 12 sono già in partita con lui: «Nessuno libero ora» |
 | Tempo | **30 s** per l'ordine, **20 s** per ogni lancio, **+12 s** dopo ogni battle per guardarla (`scade_il`, ora del server) |
 | Tempo scaduto | il server gioca per chi manca: ordine a caso, lancio al centro (posizione 50, piatto, dritto). `saltate_a/b` conta le mosse saltate di fila, si azzera quando si gioca |
 | Abbandono | **2 mosse saltate di fila**: persa **a tavolino** (`a_tavolino`: niente XP né stelle per nessuno). Se le saltano tutti e due, perde chi ha meno punti (pari: lo sfidante) |
@@ -222,13 +227,14 @@ lunedì-mercoledì: negli altri giorni le prove inseriscono la sfida già accett
 
 ## 8. Avversari automatici (bot)
 
-Cinque profili che giocano come Custodi veri (Leo, Giuly, Tommy, Sofi, Marco): **non dichiarati**, contano come
+Dodici profili che giocano come Custodi veri, quattro per Lega (Leo, Sofi, Fede, Vale in attacco; Giuly, Marco, Bea, Matti
+in difesa; Tommy, Ale, Nina, Gio in resistenza; i sette nuovi dal 19/12, migrazione `piu_custodi`): **non dichiarati**, contano come
 giocatori normali (XP, classifiche, titoli). Tabella `bot`, spegnimento con `update public.bot set attivo=false`.
 
 | Cosa | Regola |
 |---|---|
 | Accettano una sfida | **subito** (il database li sveglia alla nuova sfida); riserva: giro dei 5 minuti |
-| Limite per giocatore | **3 partite al giorno** con i bot (tutti insieme), **una alla volta** con lo stesso bot; le altre aspettano, dopo 12 ore rifiutano |
+| Limite per giocatore | sfide dirette: **10 partite al giorno** con i bot (tutti insieme, prima erano 3), **una alla volta** con lo stesso bot; le altre aspettano, dopo 12 ore rifiutano. Partite lampo: nessun limite |
 | Sfidano i giocatori | tra le 9 e le 21, chi ha giocato negli ultimi 7 giorni, **al massimo una volta ogni 2 giorni**; mai gli amministratori |
 | Tra loro | tra le 8 e le 23, in media una ogni 3 ore, **una aperta alla volta, al massimo 4 al giorno**, una battle ogni 5 minuti, nessuna notifica |
 | Combo | 3 nuove a caso a ogni sfida, senza pezzi ripetuti |

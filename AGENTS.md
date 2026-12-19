@@ -144,6 +144,7 @@ node supabase/tests/abitudini.mjs          # abitudini dell'avversario: solo tot
 node supabase/tests/prima-partita.mjs      # premio della prima partita guidata: una volta per account, mai dalle partite
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/partita-stat-locale.mjs   # fine partita: statistiche in un pulsante, battle leggibili
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/home-locale.mjs      # Home compatta: Gioca ora in evidenza, sfida un amico
+node supabase/tests/tetto.mjs              # tetto del giorno: dall'11ª partita niente XP (motore)
 node supabase/tests/negozio.mjs            # negozio del cielo: saldo, compra solo il server, la mappa non cala
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/negozio-locale.mjs   # negozio nel sito: saldo, conferma, «È tua»
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/abitudini-locale.mjs   # scheda abitudini sopra l'ordine

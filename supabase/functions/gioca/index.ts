@@ -349,7 +349,9 @@ async function botGioca(id: string, risolvere: boolean) {
 }
 async function botProva(id: string, risolvere = true) { try { await botGioca(id, risolvere); } catch (e) { console.error("bot", id, e); } }
 
-const BOT_GIORNO = 3, BOT_TRA_GIORNO = 4; // partite al giorno: di un giocatore con i bot; dei bot tra loro
+// Sfide dirette ai bot: al massimo BOT_GIORNO al giorno per giocatore. Le partite lampo con i bot non hanno limite
+// (scelta di Daniele del 19/12): si gioca sempre, ma oltre il tetto del giorno non si guadagnano stelle né XP (motore).
+const BOT_GIORNO = 10, BOT_TRA_GIORNO = 4; // partite al giorno: sfide di un giocatore ai bot; dei bot tra loro
 async function botSveglia(forza = false, subito = false) {
   const leghe = await botLeghe(), ids = [...leghe.keys()];
   if (!ids.length) return { bot: 0 };
@@ -474,7 +476,7 @@ async function botSveglia(forza = false, subito = false) {
 
 // ---------------- Partita lampo ----------------
 // «Gioca ora»: coda (tabella coda_lampo, solo il server scrive), accoppiamento atomico nel database
-// (lampo_accoppia), dopo 30 secondi un avversario automatico (nel limite di BOT_GIORNO al giorno).
+// (lampo_accoppia), dopo 30 secondi un avversario automatico (senza limite al giorno).
 // In partita: 30 s per l'ordine, 20 s per ogni lancio (più il tempo per guardare la battle).
 // Se il tempo finisce il server gioca al posto di chi manca: ordine a caso, lancio al centro.
 // Due mosse saltate di fila: partita persa a tavolino (niente XP né stelle per nessuno).
@@ -518,9 +520,9 @@ async function lampoStato(io: string): Promise<Record<string, unknown>> {
   if (!tolta || !tolta.length) return await lampoStato(io);
   const leghe = await botLeghe(), ids = [...leghe.keys()];
   if (!ids.length) return { stato: "nessuno" };
+  // Nessun limite al giorno: solo un bot già in partita con me non è libero
   const { data: giocate } = await admin.from("duels").select("opponent_id, status").eq("challenger_id", io).in("opponent_id", ids)
-    .in("status", ["in_corso", "finito"]).gte("created_at", new Date(Date.now() - 86400000).toISOString());
-  if ((giocate ?? []).length >= BOT_GIORNO) return { stato: "nessuno", limite: true };
+    .eq("status", "in_corso");
   const occupati = new Set((giocate ?? []).filter((g: any) => g.status === "in_corso").map((g: any) => g.opponent_id));
   const liberi = ids.filter((b) => !occupati.has(b));
   if (!liberi.length) return { stato: "nessuno" };

@@ -6569,10 +6569,13 @@
   }
   // Punti di ogni partita: gioca = 1 (solo le prime 10 del giorno), vince = 10, scarto = vittoria netta
   function xpDettaglio(games){
-    var perDay = {};
+    var perDay = {}, XP_TETTO = 10, XP_TETTO_DAL = "2026-12-19";
     return games.slice().sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
       perDay[g.day] = (perDay[g.day] || 0) + 1;
-      var r = { g: g, gioca: perDay[g.day] <= 10 ? 1 : 0, vince: g.won ? 10 : 0, scarto: g.won ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0 };
+      // Tetto del giorno (scelta di Daniele del 19/12, dal 19/12/2026): oltre le prime XP_TETTO partite del giorno si gioca
+      // quanto si vuole (anche con gli avversari automatici) ma non si guadagnano più XP. Prima di quella data contava solo la partecipazione.
+      var oltre = perDay[g.day] > XP_TETTO, nuovo = g.day >= XP_TETTO_DAL;
+      var r = { g: g, gioca: oltre ? 0 : 1, vince: g.won && !(oltre && nuovo) ? 10 : 0, scarto: g.won && !(oltre && nuovo) ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0, tetto: oltre && nuovo };
       r.tot = r.gioca + r.vince + r.scarto;
       return r;
     });
@@ -9876,7 +9879,8 @@
     var sali = (lv > lvPrima ? "<p><b>⬆️ Sei salito al Livello " + lv + "!</b></p>" : "") +
       (gr.i > grPrima.i ? "<p><b>" + gr.icona + " Nuovo grado di stagione: " + gr.nome + "!</b></p>" : "");
     if (nuova && x.g.won){ festa(); }
-    box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + s.tot + (s.tot === 1 ? " stella" : " stelle") + " · +" + x.tot + " XP</b><p class=\"hint\" style=\"text-align:left\">" + esc(cieloPerche(s)) + "</p>" +
+    box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + s.tot + (s.tot === 1 ? " stella" : " stelle") + " · +" + x.tot + " XP</b><p class=\"hint\" style=\"text-align:left\">" + esc(cieloPerche(s)) +
+      (x.tetto ? ". Oggi hai già giocato 10 partite: puoi continuare quanto vuoi, ma fino a domani non danno più XP" : "") + "</p>" +
       (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") +
       sali + cieloRigaHtml(c) +
       "<button class=\"btn ghost small\" type=\"button\" style=\"margin-top:10px\" data-condividi=\"" + (x.g.won ? 1 : 0) + "|" + (+x.g.mine || 0) + "|" + (+x.g.opp || 0) + "\">Condividi il risultato</button></div>";
@@ -12889,7 +12893,7 @@
     lampoFerma();
     $("lampo-tit").textContent = "Nessuno libero ora";
     $("lampo-num").textContent = "–";
-    $("lampo-spiega").textContent = r.limite ? "Oggi hai già giocato 3 partite con gli avversari automatici e ora non c'è nessun altro Custode online. Riprova più tardi o sfida un amico." : "In questo momento non c'è nessun Custode libero. Riprova tra poco.";
+    $("lampo-spiega").textContent = "In questo momento non c'è nessun Custode libero. Riprova tra poco.";
     $("btn-lampo-riprova").hidden = false;
   }
   async function lampoEntra(){

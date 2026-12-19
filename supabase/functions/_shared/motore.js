@@ -387,10 +387,13 @@ function gamesOfPlayer(duels, matches, pid, da){
   }
 
 function xpDettaglio(games){
-    var perDay = {};
+    var perDay = {}, XP_TETTO = 10, XP_TETTO_DAL = "2026-12-19";
     return games.slice().sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
       perDay[g.day] = (perDay[g.day] || 0) + 1;
-      var r = { g: g, gioca: perDay[g.day] <= 10 ? 1 : 0, vince: g.won ? 10 : 0, scarto: g.won ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0 };
+      // Tetto del giorno (scelta di Daniele del 19/12, dal 19/12/2026): oltre le prime XP_TETTO partite del giorno si gioca
+      // quanto si vuole (anche con gli avversari automatici) ma non si guadagnano più XP. Prima di quella data contava solo la partecipazione.
+      var oltre = perDay[g.day] > XP_TETTO, nuovo = g.day >= XP_TETTO_DAL;
+      var r = { g: g, gioca: oltre ? 0 : 1, vince: g.won && !(oltre && nuovo) ? 10 : 0, scarto: g.won && !(oltre && nuovo) ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0, tetto: oltre && nuovo };
       r.tot = r.gioca + r.vince + r.scarto;
       return r;
     });

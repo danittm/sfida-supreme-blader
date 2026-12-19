@@ -18,9 +18,9 @@ try {
   capo = await utente("Regia"); const io = await utente("Gioca");
   await post("amministratori", { id: capo.id });
   ok("un giocatore legge la tabella bot vuota", (await rest("bot?select=profile_id", {}, io.tok)).data.length === 0);
-  ok("chi gestisce il gioco la legge", (await rest("bot?select=profile_id", {}, capo.tok)).data.length === 5);
+  ok("chi gestisce il gioco la legge", (await rest("bot?select=profile_id", {}, capo.tok)).data.length === 12);
   const a = await apriSito(browser, URL_, capo, errori); await apriLista(a);
-  ok("chi gestisce vede 🤖 sui 5 bot", (await segnati(a)) === 5, await segnati(a));
+  ok("chi gestisce vede 🤖 sui 12 bot", (await segnati(a)) === 12, await segnati(a));
   if (process.env.FOTO) { await a.locator("#duel-players .prow", { hasText: "@leo_spin" }).scrollIntoViewIfNeeded(); await sleep(500); await a.screenshot({ path: process.env.FOTO + "/d-bot-regia.png" }); }
   const g = await apriSito(browser, URL_, io, errori); await apriLista(g);
   ok("un giocatore non vede nessun 🤖", (await segnati(g)) === 0 && !(await g.evaluate(() => !!document.getElementById("segna-bot"))));

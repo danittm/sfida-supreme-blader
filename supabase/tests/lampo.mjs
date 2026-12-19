@@ -1,5 +1,5 @@
 // Partita lampo SOLO sulla copia locale: coda, accoppiamento, tempo scaduto, persa a tavolino,
-// avversario automatico dopo 30 secondi e limite di 3 partite al giorno con i bot. Niente browser.
+// avversario automatico dopo 30 secondi, senza limite al giorno (oltre il tetto niente stelle né XP). Niente browser.
 // Uso: node supabase/tests/lampo.mjs
 import { ok, fine, rest, post, patch, funzione, utente, sleep, DECK, API, ANON } from "./aiuto.mjs";
 
@@ -64,17 +64,18 @@ d = await riga(d2); ok("ordine saltato: il server lo sceglie per Max", d.saltate
 await G(b, d2, "mossa", { pos: 70 });
 d = await riga(d2); ok("Max torna a giocare: conto azzerato", d.saltate_b === 0, d.saltate_b);
 
-// 5. Nessuno libero: avversario automatico dopo 30 secondi, nel limite di 3 al giorno
+// 5. Nessuno libero: avversario automatico dopo 30 secondi, anche dopo tante partite nello stesso giorno
 r = await L(e, "lampo_entra", { deck: DECK }); ok("Ugo in attesa", r.data?.stato === "attesa", r);
 await patch("coda_lampo?profile_id=eq." + e.id, { entrata: fa(31) });
 r = await L(e, "lampo_stato");
 ok("dopo 30 secondi: un avversario automatico", r.data?.stato === "pronto" && r.data.bot === true, r);
 d = await riga(r.data.duello);
 ok("duello lampo con un bot, che ha già scelto l'ordine", d.lampo && bot.includes(d.opponent_id) && (d.orders_b || [])[0] === true, d);
-for (let i = 0; i < 3; i++) await post("duels", { challenger_id: f.id, opponent_id: bot[i % bot.length], challenger_name: f.nome, opponent_name: "b", challenger_username: "z", opponent_username: "b", deck_a: DECK, deck_b: DECK, status: "finito", winner: f.id, score_a: 4, score_b: 0, target: 4, created_at: fa(3600) });
+for (let i = 0; i < 12; i++) await post("duels", { challenger_id: f.id, opponent_id: bot[i % bot.length], challenger_name: f.nome, opponent_name: "b", challenger_username: "z", opponent_username: "b", deck_a: DECK, deck_b: DECK, status: "finito", winner: f.id, score_a: 4, score_b: 0, target: 4, created_at: fa(3600) });
 await L(f, "lampo_entra", { deck: DECK }); await patch("coda_lampo?profile_id=eq." + f.id, { entrata: fa(31) });
 r = await L(f, "lampo_stato");
-ok("già 3 partite oggi con i bot: nessun avversario, si riprova", r.data?.stato === "nessuno" && r.data.limite === true, r);
+ok("già 12 partite oggi con i bot: un avversario automatico lo stesso", r.data?.stato === "pronto" && r.data.bot === true, r);
+ok("ci sono 12 avversari automatici", bot.length === 12, bot.length);
 ok("e la coda è vuota", (await rest("coda_lampo?profile_id=eq." + f.id)).data.length === 0);
 ok("senza login: rifiutato", (await funzione("gioca", { azione: "lampo_entra", deck: DECK })).status === 401);
 fine();
