@@ -325,6 +325,17 @@ profilo»), sotto la barra del Livello solo «Mancano N XP al Livello X». Subit
 e arancione (sfumatura `#FF5A3C → #FF9500`, ombra), con la riga piccola «Un avversario in pochi secondi · 2–3 minuti» dentro;
 sotto il link «oppure **sfida un amico** ›» che apre Sfide › Nuova sfida. La regola della settimana viene dopo, più bassa (16 px).
 
+**Spiegazioni come bolle** (cantiere 19/12, richiesta di Daniele): nessun testo di spiegazione resta fisso sullo schermo.
+Ogni spiegazione sta dietro una piccola «i» tonda (28 px, accanto al titolo di sezione quando c'è, 24 px): toccandola si apre
+una bolla bianca con freccina e ombra sotto la «i», che si richiude da sola (6–16 s secondo la lunghezza) o toccando altrove.
+Anche la «i» grande delle schermate si richiude allo stesso modo. Restano sempre visibili solo i testi che servono per forza:
+istruzioni per entrare, avviso di non scrivere dati personali, conferme (attributo `data-resta`).
+
+**Telecronaca leggibile** (cantiere 19/12, richiesta di Daniele): ogni frase della telecronaca compare in primo piano sull'arena,
+in un riquadro scuro arrotondato in alto («tocca per continuare»); mentre si legge le trottole rallentano fino quasi a fermarsi
+(4% della velocità), poi l'azione riparte da dove era. Tempo di lettura: circa 15 caratteri al secondo, tra 1,6 e 3,6 s. Un tocco salta.
+Il riquadro «Telecronaca» sotto l'arena segue le stesse frasi, una alla volta.
+
 **Fine partita ridisegnata** (cantiere 19/12, richiesta di Daniele): riquadro compatto «🏆 Duello finito · 4 – 2 / Hai vinto tu! /
 una riga», poi Rivincita e stelle/XP. **Tutte le statistiche** (schede delle battle e grafici) stanno in un solo pulsante chiuso
 «📊 Statistiche della partita · N battle». Ogni battle è una scheda grigia con bordo a sinistra verde (vinta) o rosso (persa):

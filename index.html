@@ -517,7 +517,13 @@
   .mu .what{ font-weight:600; font-size:13px; line-height:1.3; margin-top:4px; }
   .mu .pow{ color:var(--muted); font-size:13px; font-weight:600; margin-top:2px; }
   .mu-vs{ font-weight:800; font-size:22px; color:var(--accent); white-space:nowrap; }
-  .arena-box{ margin:14px auto 0; max-width:460px; }
+  .arena-box{ margin:14px auto 0; max-width:460px; position:relative; }
+  /* Frase della telecronaca in primo piano sull'arena (richiesta di Daniele del 19/12) */
+  .tc-cap{ position:absolute; left:6%; right:6%; top:6%; z-index:4; background:rgba(10,14,30,.86); color:#fff; border-radius:16px;
+    padding:10px 14px; font-weight:800; font-size:17px; line-height:1.3; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.35);
+    opacity:0; transform:translateY(-6px) scale(.97); transition:opacity .2s, transform .2s; pointer-events:none; }
+  .tc-cap.on{ opacity:1; transform:none; pointer-events:auto; cursor:pointer; }
+  .tc-cap small{ display:block; font-size:11px; font-weight:700; opacity:.7; margin-top:4px; letter-spacing:.3px; }
   canvas#arena{ width:100%; height:auto; display:block; }
   /* ---------- Telecronaca ---------- */
   .telecronaca{
@@ -1600,6 +1606,26 @@
   .info-panel .hint:first-child{ margin-top:0; }
   .info-panel .hint:last-child{ margin-bottom:0; }
   /* Testi di aiuto dentro le schede: nascosti finché non si tocca la «i» della schermata */
+  /* Spiegazioni come bolle (richiesta di Daniele del 19/12): ogni testo di spiegazione sta dietro una piccola «i»;
+     toccandola si apre una bolla, che si richiude da sola dopo qualche secondo o toccando altrove.
+     Restano visibili solo i testi che servono per forza (accesso, avvisi, conferme): attributo data-resta. */
+  .ib-riga{ position:relative; display:flex; justify-content:flex-start; margin:4px 0; }
+  .ib-btn{ width:28px; height:28px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--accent);
+    font-family:Georgia, "Times New Roman", serif; font-style:italic; font-weight:700; font-size:15px; line-height:1; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; padding:0; box-shadow:var(--shadow); }
+  .ib-btn[aria-expanded="true"]{ background:var(--accent-solid, var(--accent)); color:#fff; border-color:transparent; }
+  .ib-riga > p.hint.ib-testo{ display:none; position:absolute; z-index:30; top:36px; left:0; right:0; margin:0 !important;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:12px 14px;
+    text-align:left !important; box-shadow:0 10px 30px rgba(0,0,0,.18); font-size:14.5px; line-height:1.45; }
+  .ib-riga > p.hint.ib-testo::before{ content:""; position:absolute; top:-7px; left:9px; width:12px; height:12px; background:inherit;
+    border-left:1px solid var(--line); border-top:1px solid var(--line); transform:rotate(45deg); }
+  .field-label.con-ib{ display:flex; align-items:center; gap:8px; } .field-label.con-ib .ib-btn{ width:24px; height:24px; font-size:13px; box-shadow:none; }
+  .ib-riga.sotto-titolo{ margin:0; height:0; } .ib-riga.sotto-titolo > p.hint.ib-testo{ top:4px; }
+  .ib-riga.aperta > p.hint.ib-testo{ display:block; animation:ibApri .18s ease-out; }
+  @keyframes ibApri{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .ib-riga.aperta > p.hint.ib-testo{ animation:none; } }
+  /* Anche le spiegazioni sotto la «i» delle schermate diventano bolle che si richiudono */
+  .info-panel.open{ position:relative; animation:ibApri .18s ease-out; }
   .info-gated{ display:none !important; }
   .screen.info-open .info-gated{ display:block !important; }
   /* Descrizioni delle schede modalità: stanno nel corpo della scheda,
@@ -1849,7 +1875,7 @@
       <button class="auth-tab" id="auth-tab-register" type="button" role="tab" aria-selected="false" aria-controls="auth-panel-register">Crea un account</button>
     </div>
     <div id="auth-panel-login" role="tabpanel" aria-labelledby="auth-tab-login">
-      <p class="hint" style="text-align:left">Hai già un account? Scrivi <b>solo la tua email</b>: ti mando il codice e ritrovi il tuo profilo com'era — nome, @nome, combo e Lega — senza riscrivere niente.</p>
+      <p class="hint" data-resta style="text-align:left">Hai già un account? Scrivi <b>solo la tua email</b>: ti mando il codice e ritrovi il tuo profilo com'era — nome, @nome, combo e Lega — senza riscrivere niente.</p>
       <div class="setup-card">
         <div class="field-label" style="margin-top:0">La tua email</div>
         <input class="name-input" id="onl-email-login" type="email" placeholder="nome@esempio.it" aria-label="La tua email" autocomplete="email" />
@@ -1859,7 +1885,7 @@
       </div>
     </div>
     <div id="auth-panel-register" role="tabpanel" aria-labelledby="auth-tab-register" style="display:none">
-      <p class="hint" style="text-align:left">Prima volta qui? Crea il tuo profilo: scrivi il tuo nome da giocatore e la tua email, ti mando il codice e il tuo account nasce.</p>
+      <p class="hint" data-resta style="text-align:left">Prima volta qui? Crea il tuo profilo: scrivi il tuo nome da giocatore e la tua email, ti mando il codice e il tuo account nasce.</p>
       <div class="setup-card">
         <div class="field-label" style="margin-top:0">Il tuo nome da giocatore</div>
         <input class="name-input" id="onl-name" type="text" maxlength="18" placeholder="Esempio: FulmineBlu" aria-label="Il tuo nome da giocatore" autocomplete="nickname" />
@@ -2032,6 +2058,7 @@
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Ardax</b> (Attacco), <b>Petrax</b> (Difesa) o <b>Eonax</b> (Stamina) — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
+        <li>Durante la battle ogni frase della telecronaca compare in grande sopra l'arena e le trottole rallentano quasi fino a fermarsi: leggila con calma, poi lo scontro riparte. Tocca la frase per andare avanti subito.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b> (potenza tra il 78% e il 92%, meglio ancora verso l'85%). Prima del verde il tiro è più debole; oltre, nella zona rossa, la trottola sbanda.</li>
@@ -2541,6 +2568,8 @@
 
     <div class="arena-box">
       <canvas id="arena" width="920" height="920" aria-label="Arena con le due trottole che si scontrano"></canvas>
+      <!-- La frase della telecronaca in primo piano: mentre si legge l'azione rallenta fino quasi a fermarsi -->
+      <div class="tc-cap" id="tc-cap" aria-hidden="true"></div>
     </div>
 
     <div class="telecronaca" id="tc-box" aria-label="Telecronaca della battle">
@@ -3472,7 +3501,7 @@
           <div class="msg" id="club-detail-msg" role="status"></div>
     <div id="club-dissolve-confirm" style="display:none">
       <div class="setup-card">
-        <p class="hint" style="text-align:left;margin:0">Sei sicuro? Il club verrà <b>cancellato per tutti i membri</b> e non si potrà tornare indietro.</p>
+        <p class="hint" data-resta style="text-align:left;margin:0">Sei sicuro? Il club verrà <b>cancellato per tutti i membri</b> e non si potrà tornare indietro.</p>
         <div class="duel-actions">
           <button class="btn small" id="btn-club-dissolve-yes" type="button" style="background:var(--red);color:#fff">Sì, sciogli il club</button>
           <button class="btn ghost small" id="btn-club-dissolve-no" type="button">Annulla</button>
@@ -3575,7 +3604,7 @@
     <div class="avvisi-top"><h3 id="ass-tit">Assistenza</h3><button class="info-btn" id="ass-x" type="button" aria-label="Chiudi">✕</button></div>
     <div class="avvisi-list">
       <div id="ass-form">
-        <p class="hint" style="margin:0">Scrivi a chi fa il gioco. Di che cosa si tratta?</p>
+        <p class="hint" data-resta style="margin:0">Scrivi a chi fa il gioco. Di che cosa si tratta?</p>
         <div class="ass-tipi" role="group" aria-label="Di che cosa si tratta">
           <button class="ass-tipo" type="button" data-ass="gioco" aria-pressed="false">Problema nel gioco</button>
           <button class="ass-tipo" type="button" data-ass="account" aria-pressed="false">Account</button>
@@ -3584,7 +3613,7 @@
         </div>
         <textarea class="ass-testo" id="ass-testo" maxlength="1000" aria-label="Il tuo messaggio" placeholder="Racconta che cosa è successo o che idea hai"></textarea>
         <p class="hint" id="ass-nota" style="margin-top:8px"></p>
-        <p class="hint" style="margin-top:4px">Non scrivere numero di telefono, indirizzo o altri dati personali. Ti rispondiamo con un avviso nella campanella.</p>
+        <p class="hint" data-resta style="margin-top:4px">Non scrivere numero di telefono, indirizzo o altri dati personali. Ti rispondiamo con un avviso nella campanella.</p>
         <button class="btn" id="ass-manda" type="button" style="margin-top:12px">Invia</button>
       </div>
       <p class="hint" id="ass-ospite" style="display:none;margin:0">Per scriverci entra con il tuo account: così sappiamo a chi rispondere. Per i dati personali puoi scrivere a <b>privacy@astrospin.it</b>.</p>
@@ -5669,6 +5698,8 @@
   }
   function tcSay(text){
     if (!text) return;
+    // Durante la presentazione le frasi dopo le prime due aspettano: le dice l'arena una alla volta (animateBattle)
+    if (tcIntroLines){ tcIntroLines.push(text); if (tcIntroLines.length > 2) return; }
     if (tcCurrent && tcCurrent !== text){
       tcHistory.push(tcCurrent);
       if (tcHistory.length > 4) tcHistory.shift();
@@ -5688,8 +5719,10 @@
   }
   /* Apertura di ogni battle: presentazione delle combo, riepilogo dei
      lanci e partenza — in quest'ordine, come in una vera telecronaca. */
+  var tcIntroLines = null;
   function tcBattleIntro(){
     tcReset();
+    tcIntroLines = [];
     tcSay(sidePlayer(0).name + " schiera " + animBeyNames[0] + "!");
     tcSay(sidePlayer(1).name + " risponde con " + animBeyNames[1] + "!");
     if (match && match.launches && match.launches[0] && match.launches[1]){
@@ -5699,7 +5732,12 @@
         (u > 0 ? " Traiettorie incrociate: sarà uno scontro durissimo!" : (u < 0 ? " Le trottole si sfiorano: partita di resistenza!" : "")));
     }
     tcSay("3, 2, 1… VIA! Le trottole si lanciano nell'arena!");
+    tcIntroLines = tcIntroLines.slice(2);   // le due presentazioni restano nel riquadro: in primo piano lanci, tattiche e via
+    tcIntroPronte = tcIntroLines; tcIntroLines = null;
   }
+  var tcIntroPronte = [];
+  /* Tempo per leggere una frase: circa 18 caratteri al secondo, tra 1,2 e 2,8 secondi */
+  function tcTempoLettura(t){ return Math.max(1.2, Math.min(2.8, String(t).length / 18)); }
   /* Sequenza di fine battle, uguale per tutte le modalità con arena:
      1) la telecronaca annuncia il finish nel riquadro sotto l'arena;
      2) il momento clou: la sovraimpressione AL CENTRO dello schermo,
@@ -7139,6 +7177,18 @@
        Con «riduci movimento» niente scuotimenti, scintille né
        rallentatore, e oscillazioni ridotte al minimo. */
     var decisive = winnerSide !== null && finishType !== null;
+    /* Telecronaca leggibile (richiesta di Daniele del 19/12): a ogni frase l'azione rallenta fino quasi a fermarsi
+       e la frase sta in primo piano sull'arena per il tempo di leggerla; poi riparte. Un tocco sulla frase la salta. */
+    var cap = $("tc-cap"), coda = (tcIntroPronte || []).slice(), legge = 0, leggeTot = 0;
+    tcIntroPronte = [];
+    function leggi(testo){ coda.push(testo); }
+    function prossima(){
+      var t = coda.shift(); if (!t) return;
+      if (!cap){ tcSay(t); return; }
+      tcSay(t); cap.innerHTML = esc2(t) + "<small>tocca per continuare</small>"; cap.classList.add("on");
+      legge = leggeTot = tcTempoLettura(t);
+    }
+    if (cap){ cap.classList.remove("on"); cap.onclick = function(){ legge = Math.min(legge, 0.15); }; }
     var shakeT = 0, shakeAmp = 0;
     var wobPhaseA = 0, wobPhaseB = 0;
     var flash = null;          // lampo dell'impatto Xtreme {x, y, k}
@@ -7248,6 +7298,14 @@
       // (t 0,795–0,832) il tempo scorre a un terzo per circa mezzo
       // secondo reale, poi il finale parte a piena velocità.
       var timeScale = (!reduced && decisive && tPrev >= 0.795 && tPrev <= 0.832) ? 0.32 : 1;
+      if (legge <= 0 && coda.length) prossima();
+      if (legge > 0){
+        legge -= dt;
+        // entra piano e riparte piano: quasi fermo mentre si legge
+        var dentro = Math.min(leggeTot - legge, legge);
+        timeScale = Math.min(timeScale, dentro < 0.25 ? 0.04 + 0.96 * Math.max(0, 0.25 - dentro) / 0.25 : 0.04);
+        if (legge <= 0 && cap && !coda.length) cap.classList.remove("on");
+      }
       var sdt = dt * timeScale;
       elapsed += sdt;
       var t = Math.min(1, elapsed/durSec);
@@ -7311,13 +7369,13 @@
           clashSound(big);
           buzz(big ? 90 : 35);
           if (!big && idx < clashTimes.length-1 && linesShown < CLASH_LINES.length){
-            tcSay(CLASH_LINES[linesShown++]);
+            leggi(CLASH_LINES[linesShown++]);
           } else if (idx === clashTimes.length-1){
-            tcSay(
-              finishType === "xtreme" ? "IMPATTO NEL CUORE DELL'ARENA!" :
+            var fin = finishType === "xtreme" ? "IMPATTO NEL CUORE DELL'ARENA!" :
               finishType === "burst" ? "IMPATTO FINALE DEVASTANTE!" :
               finishType === "over" ? "Colpo finale: una trottola vola verso il bordo!" :
-              (winnerSide !== null ? "Colpo finale! Una trottola sta cedendo…" : "Ultimo impatto… si fermano insieme?!"));
+              (winnerSide !== null ? "Colpo finale! Una trottola sta cedendo…" : "Ultimo impatto… si fermano insieme?!");
+            leggi(fin);
           }
         }
       });
@@ -7422,8 +7480,8 @@
       if (!reduced) drawSparks(sdt);
       ctx.restore();
 
-      if (t < 1){ requestAnimationFrame(frame); }
-      else { done(); }
+      if (t < 1 || legge > 0 || coda.length){ requestAnimationFrame(frame); }
+      else { if (cap) cap.classList.remove("on"); done(); }
     }
     requestAnimationFrame(frame);
   }
@@ -8042,6 +8100,56 @@
         else open = screen.classList.toggle("info-open");
       }
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  /* Spiegazioni come bolle: ogni <p class="hint"> fisso diventa una «i» con la sua bolla.
+     Non si toccano: i testi con id (li riempie il gioco), quelli già dietro la «i» della schermata,
+     i segnaposto delle liste («Carico…») e quelli con data-resta. */
+  var ibTimer = null;
+  function ibChiudi(tranne){
+    document.querySelectorAll(".ib-riga.aperta").forEach(function(r){ if (r !== tranne){ r.classList.remove("aperta"); if (r._ib) r._ib.setAttribute("aria-expanded", "false"); } });
+    document.querySelectorAll(".info-panel.open").forEach(function(p){
+      if (tranne && (tranne === p || p.contains(tranne))) return;
+      var b = document.querySelector('[aria-controls="' + p.id + '"]'); if (b && b === tranne) return;
+      p.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false");
+      var sc = p.closest(".screen"); if (sc) sc.classList.remove("info-open");
+    });
+  }
+  function ibTempo(el){
+    clearTimeout(ibTimer);
+    var testo = el.textContent || "";
+    ibTimer = setTimeout(function(){ ibChiudi(null); }, Math.max(6000, Math.min(16000, testo.length * 70)));
+  }
+  document.querySelectorAll("p.hint").forEach(function(p){
+    if (p.id || p.hasAttribute("data-resta") || p.closest(".info-panel") || p.closest(".ib-riga")) return;
+    var padre = p.parentNode;
+    if (padre && padre.id && padre.children.length === 1) return;   // segnaposto di una lista
+    if (!p.textContent.trim()) return;
+    var riga = document.createElement("div"), b = document.createElement("button");
+    riga.className = "ib-riga"; riga._ib = b; b.className = "ib-btn"; b.type = "button"; b.textContent = "i";
+    b.setAttribute("aria-label", "Spiegazione"); b.setAttribute("aria-expanded", "false");
+    var prec = p.previousElementSibling;
+    padre.insertBefore(riga, p); riga.appendChild(p); p.classList.add("ib-testo");
+    // Se sopra c'è un titolo di sezione, la «i» va accanto al titolo
+    if (prec && prec.classList.contains("field-label")){ prec.classList.add("con-ib"); prec.appendChild(b); riga.classList.add("sotto-titolo"); }
+    else riga.insertBefore(b, p);
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      var apri = !riga.classList.contains("aperta");
+      ibChiudi(null);
+      if (apri){ riga.classList.add("aperta"); b.setAttribute("aria-expanded", "true"); ibTempo(p); }
+    });
+  });
+  // Un tocco fuori chiude le bolle; anche la «i» delle schermate si richiude da sola
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.closest && (t.closest(".ib-riga.aperta") || t.closest(".info-panel.open") || t.closest(".info-btn"))) return;
+    ibChiudi(null);
+  });
+  document.querySelectorAll(".info-btn:not(#avvisi-btn):not(#avvisi-x)").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pid = btn.getAttribute("aria-controls"), p = pid ? $(pid) : null;
+      if (btn.getAttribute("aria-expanded") === "true") ibTempo(p || btn);
     });
   });
   document.querySelectorAll(".fold-head").forEach(function(head){

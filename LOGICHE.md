@@ -136,7 +136,7 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 | Coda | tabella `coda_lampo`, una riga a testa; la scrive solo `gioca` (`lampo_entra`, `lampo_stato` ogni 2 s, `lampo_esci`). Chi non si fa vivo da **10 s** non viene accoppiato |
 | Accoppiamento | `lampo_accoppia()` nel database, atomico: chi chiama con chi aspetta da più tempo. Aspettava prima = sfidante |
 | Nessuno libero | dopo **30 s** gioca un bot, **senza limite al giorno** (dal 19/12, scelta di Daniele: si gioca sempre; oltre il tetto del giorno niente stelle né XP), mai con un bot con cui ha già un duello aperto. Solo se tutti i 12 sono già in partita con lui: «Nessuno libero ora» |
-| Tempo | **30 s** per l'ordine, **20 s** per ogni lancio, **+12 s** dopo ogni battle per guardarla (`scade_il`, ora del server) |
+| Tempo | **30 s** per l'ordine, **20 s** per ogni lancio, **+30 s** dopo ogni battle per guardarla (dal 19/12: la telecronaca rallenta l'azione, prima 12 s) (`scade_il`, ora del server) |
 | Tempo scaduto | il server gioca per chi manca: ordine a caso, lancio al centro (posizione 50, piatto, dritto). `saltate_a/b` conta le mosse saltate di fila, si azzera quando si gioca |
 | Abbandono | **2 mosse saltate di fila**: persa **a tavolino** (`a_tavolino`: niente XP né stelle per nessuno). Se le saltano tutti e due, perde chi ha meno punti (pari: lo sfidante) |
 | Chi fa scattare il tempo | il sito chiama `risolvi` quando il tempo finisce; se nessuno ha il gioco aperto ci pensa la sveglia dei 5 minuti |

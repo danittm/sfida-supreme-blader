@@ -42,7 +42,7 @@ async function nuovaPagina(browser, errori, nome) {
 // Gioca la partita contro il computer fino alla fine (tattica, tocco, battle, ordine)
 async function finoAllaFine(page, vistoScontro) {
   const t0 = Date.now();
-  while (Date.now() - t0 < 240000) {
+  while (Date.now() - t0 < 600000) {
     const st = await page.evaluate(() => ({
       s: (document.querySelector(".screen.active") || {}).id,
       tatt: document.getElementById("ring-tatt").classList.contains("show") && !document.querySelector("#ring-tatt button[disabled]"),

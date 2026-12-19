@@ -480,7 +480,7 @@ async function botSveglia(forza = false, subito = false) {
 // In partita: 30 s per l'ordine, 20 s per ogni lancio (più il tempo per guardare la battle).
 // Se il tempo finisce il server gioca al posto di chi manca: ordine a caso, lancio al centro.
 // Due mosse saltate di fila: partita persa a tavolino (niente XP né stelle per nessuno).
-const LAMPO_ATTESA = 30, LAMPO_ORDINE = 30, LAMPO_LANCIO = 20, LAMPO_VISTA = 12; // secondi
+const LAMPO_ATTESA = 30, LAMPO_ORDINE = 30, LAMPO_LANCIO = 20, LAMPO_VISTA = 30; // secondi (la battle si guarda con la telecronaca che rallenta l'azione: circa 25 s)
 const tra = (sec: number) => new Date(Date.now() + sec * 1000).toISOString();
 async function lampoDuelloAperto(io: string) {
   const { data } = await admin.from("duels").select("id").eq("lampo", true).eq("status", "in_corso")

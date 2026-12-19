@@ -32,7 +32,7 @@ try {
   await p.click("#btn-premio-prova"); await ordina(p); await foto(p, "p-ordine"); ok("si parte dalle mie combo con il pezzo nuovo", /Nettuno/.test(await p.textContent("#screen-order"))); await p.locator("#screen-order button", { hasText: "Gioca" }).click();
   let spiegato = false;
   for (let n = 1; n < 30; n++) {
-    await lancia(p); await p.waitForSelector("#round-result.show", { timeout: 40000 }); if (n === 1) { await foto(p, "p-battle"); spiegato = /Superpotere/.test(await p.textContent("#screen-battle")); ok("prima battle: si vede la combo «Nettuno»", /Nettuno/.test(await p.textContent("#scoreboard"))); }
+    await lancia(p); await p.waitForFunction(() => !document.getElementById("round-result").classList.contains("show"), null, { timeout: 20000 }); await p.waitForSelector("#round-result.show", { timeout: 90000 }); if (n === 1) { await foto(p, "p-battle"); spiegato = /Superpotere/.test(await p.textContent("#screen-battle")); ok("prima battle: si vede la combo «Nettuno»", /Nettuno/.test(await p.textContent("#scoreboard"))); }
     await p.click("#btn-next"); await sleep(600); const s = await schermo(p); if (s === "screen-match-end") break; if (s === "screen-order") { await ordina(p); await p.locator("#screen-order button", { hasText: "Gioca" }).click(); }
   }
   ok("partita di prova finita", (await schermo(p)) === "screen-match-end"); ok("il riepilogo spiega il superpotere", spiegato); await foto(p, "p-fine");
