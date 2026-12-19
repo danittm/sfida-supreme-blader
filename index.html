@@ -528,7 +528,7 @@
   .mu .pow{ color:var(--muted); font-size:13px; font-weight:600; margin-top:2px; }
   .mu-vs{ font-weight:800; font-size:22px; color:var(--accent); white-space:nowrap; }
   .arena-box{ margin:14px auto 0; max-width:460px; position:relative; }
-  /* Nel sorvolo del replay l'inquadratura è rotonda: niente bordi dritti del riquadro quando la camera si avvicina */
+  /* Nel replay l'inquadratura è rotonda: niente bordi dritti del riquadro quando la camera si avvicina */
   #arena.sorvolo{ border-radius:50%; }
   /* La telecronaca sta solo in primo piano sull'arena (richiesta di Daniele del 19/12): il riquadro sotto non si mostra */
   #tc-box{ display:none !important; }
@@ -2093,7 +2093,7 @@
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Ardax</b> (Attacco), <b>Petrax</b> (Difesa) o <b>Eonax</b> (Stamina) — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
-        <li>Lo scontro scorre a velocità normale; subito dopo i momenti chiave tornano in <b>replay al rallentatore</b>, ognuno con la sua frase sotto l'arena e la camera che sorvola l'arena come un drone. Tocca il replay per saltarlo.</li>
+        <li>Lo scontro scorre a velocità normale; subito dopo i momenti chiave tornano in <b>replay al rallentatore</b>, ognuno con la sua frase sotto l'arena e la camera che si avvicina piano allo scontro. Tocca il replay per saltarlo.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b> (potenza tra il 78% e il 92%, meglio ancora verso l'85%). Prima del verde il tiro è più debole; oltre, nella zona rossa, la trottola sbanda.</li>
@@ -7225,7 +7225,7 @@
     /* Battle e replay (richiesta di Daniele del 19/12): lo scontro scorre a velocità normale, senza scritte;
        subito dopo i momenti chiave (i tre urti e il colpo finale) tornano in REPLAY al rallentatore, ognuno con
        la sua frase di telecronaca in primo piano, il tempo giusto per leggerla. Un tocco salta il replay. */
-    var cap = $("tc-cap"), fase = "live", righe = [], segs = [], seg = 0, drone = 0, droneAng = Math.random() * 6.28;
+    var cap = $("tc-cap"), fase = "live", righe = [], segs = [], seg = 0, drone = 0, camX = null, camY = null;
     tcIntroPronte = [];
     function leggi(idx, testo){ righe[idx] = testo; tcSay(testo); }
     function capMostra(testo){
@@ -7408,16 +7408,16 @@
         var sh = shakeAmp * Math.max(0, shakeT/0.28);
         ctx.translate((Math.random()*2-1)*sh, (Math.random()*2-1)*sh);
       }
-      // Ripresa drone a sorvolo nel replay (richiesta di Daniele del 19/12): in ogni momento rivisto la camera
-      // arriva bassa e inclinata da un lato, passa sopra lo scontro guardando giù e più vicina, ed esce dall'altro
-      // lato; ogni momento è un'inquadratura nuova da un'altra direzione. Finito il replay, l'arena torna dritta.
-      if (!reduced && fase === "replay" && segs[seg]){
-        drone = Math.min(1, drone + dt * 4);
-        var sg = segs[seg], u = Math.max(0, Math.min(1, (t - sg.da) / (sg.a - sg.da))), arco = Math.sin(Math.PI * u);
-        var dirz = droneAng + seg * 2.3, px = Math.cos(dirz), py = Math.sin(dirz);
-        var zz = 1 + 0.32 * arco * drone, tilt = 1 - 0.42 * (1 - arco) * drone, pan = (u - 0.5) * 2 * ARENA_R * 0.45 * drone;
-        var fx = CX + (contactX - CX) * 0.6 * drone + px * pan, fy = CY + (contactY - CY) * 0.6 * drone + py * pan;
-        ctx.translate(CX, CY); ctx.rotate(-dirz * drone + (u - 0.5) * 0.5 * drone); ctx.scale(zz, zz * tilt); ctx.translate(-fx, -fy);
+      // Ripresa del replay (richiesta di Daniele del 19/12): calma, per non togliere l'occhio alla frase. La camera
+      // si avvicina piano allo scontro e si inclina appena, senza giri né stacchi tra un momento e l'altro;
+      // il punto inquadrato segue lo scontro con dolcezza. Finito il replay l'arena torna dritta.
+      if (!reduced && (fase === "replay" || fase === "fine")){
+        drone = fase === "replay" ? Math.min(1, drone + dt * 0.8) : Math.max(0, drone - dt * 2);
+        var ease = drone * drone * (3 - 2 * drone);
+        if (camX === null){ camX = contactX; camY = contactY; }
+        var k = Math.min(1, dt * 1.2); camX += (contactX - camX) * k; camY += (contactY - camY) * k;
+        var zz = 1 + 0.14 * ease, fx = CX + (camX - CX) * 0.35 * ease, fy = CY + (camY - CY) * 0.35 * ease;
+        ctx.translate(CX, CY); ctx.scale(zz, zz * (1 - 0.1 * ease)); ctx.translate(-fx, -fy);
       }
 
       drawArena(t*4);
@@ -7552,9 +7552,9 @@
         if (seg < segs.length){ elapsed = segs[seg].da * durSec; capMostra(segs[seg].testo); }
       }
       // Fine del replay: un ultimo fotogramma dell'arena dritta e intera, con la posizione finale
-      if (fase === "replay" && seg >= segs.length){ fase = "fine"; elapsed = durSec; drone = 0; canvas.classList.remove("sorvolo"); clashDone = clashDone.map(function(){ return true; }); burstFired = true; particles = []; sparks = []; requestAnimationFrame(frame); return; }
-      if (fase === "replay" || (fase === "live" && t < 1)){ requestAnimationFrame(frame); }
-      else { if (cap) cap.classList.remove("on"); done(); }
+      if (fase === "replay" && seg >= segs.length){ fase = "fine"; elapsed = durSec; if (reduced) drone = 0; clashDone = clashDone.map(function(){ return true; }); burstFired = true; particles = []; sparks = []; requestAnimationFrame(frame); return; }
+      if (fase === "replay" || (fase === "live" && t < 1) || (fase === "fine" && drone > 0)){ requestAnimationFrame(frame); }
+      else { canvas.classList.remove("sorvolo"); if (cap) cap.classList.remove("on"); done(); }
     }
     requestAnimationFrame(frame);
   }

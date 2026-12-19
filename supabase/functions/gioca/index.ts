@@ -352,6 +352,16 @@ async function botProva(id: string, risolvere = true) { try { await botGioca(id,
 // Sfide dirette ai bot: al massimo BOT_GIORNO al giorno per giocatore. Le partite lampo con i bot non hanno limite
 // (scelta di Daniele del 19/12): si gioca sempre, ma oltre il tetto del giorno non si guadagnano stelle né XP (motore).
 const BOT_GIORNO = 10, BOT_TRA_GIORNO = 4; // partite al giorno: sfide di un giocatore ai bot; dei bot tra loro
+// Tutte le righe di una lettura, a pagine da 1000 (il server ne dà al massimo 1000 per volta)
+async function tuttePagine(pagina: (da: number) => any): Promise<{ data: any[] }> {
+  const out: any[] = [];
+  for (;;) {
+    const { data, error } = await pagina(out.length);
+    if (error) console.error("pagine", error.message);
+    out.push(...(data ?? []));
+    if (!data || data.length < 1000) return { data: out };
+  }
+}
 async function botSveglia(forza = false, subito = false) {
   const leghe = await botLeghe(), ids = [...leghe.keys()];
   if (!ids.length) return { bot: 0 };
@@ -408,8 +418,8 @@ async function botSveglia(forza = false, subito = false) {
   if (!subito && (forza || (ora >= 9 && ora < 21))) {
     const sette = new Date(Date.now() - 7 * 86400000).toISOString(), due = new Date(Date.now() - 2 * 86400000).toISOString();
     const [dd, mm, nuovi] = await Promise.all([
-      admin.from("duels").select("challenger_id, opponent_id").gte("updated_at", sette),
-      admin.from("matches").select("player_a, player_b").gte("updated_at", sette),
+      tuttePagine((da) => admin.from("duels").select("id, challenger_id, opponent_id").gte("updated_at", sette).order("id").range(da, da + 999)),
+      tuttePagine((da) => admin.from("matches").select("id, player_a, player_b").gte("updated_at", sette).order("id").range(da, da + 999)),
       admin.from("profiles").select("id").gte("created_at", sette),
     ]);
     const attivi = new Set<string>();
@@ -423,9 +433,12 @@ async function botSveglia(forza = false, subito = false) {
       const [prof, { data: recenti }, { data: capi }] = await Promise.all([
         Promise.all(pezzi.map((x) => admin.from("profiles").select("id, display_name, username, eliminato").in("id", x)))
           .then((rr) => rr.flatMap((r: any) => r.data ?? [])),
-        admin.from("duels").select("challenger_id, opponent_id, status, created_at")
+        // A pagine da 1000: il server ne dà al massimo 1000 per volta, e con tante partite ai bot
+        // chi ha appena giocato rischierebbe di non risultare occupato (e di ricevere un'altra sfida)
+        tuttePagine((da) => admin.from("duels").select("id, challenger_id, opponent_id, status, created_at")
           .or(`challenger_id.in.(${ids.join(",")}),opponent_id.in.(${ids.join(",")})`)
-          .or(`created_at.gte.${due},status.in.(pending,in_corso)`),
+          .or(`created_at.gte.${due},status.in.(pending,in_corso)`)
+          .order("id").range(da, da + 999)),
         admin.from("amministratori").select("id"),
       ]);
       const occupati = new Set<string>();
