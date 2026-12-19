@@ -1452,6 +1452,12 @@
   .regola-pill{ display:inline-block; background:#FFF1E6; color:#C2410C; border-radius:12px; padding:4px 10px; font-weight:700; font-size:13px; margin:0 0 10px; }
   body.dark .regola-pill, [data-theme="dark"] .regola-pill{ background:#3A2416; color:#FFB37A; }
   @media (prefers-color-scheme: dark){ .regola-pill{ background:#3A2416; color:#FFB37A; } }
+  /* Negozio del cielo */
+  .negozio-riga{ display:flex; align-items:center; gap:12px; padding:8px 0; border-top:1px solid var(--line, #e5e5ea); }
+  .negozio-riga:first-of-type{ border-top:0; }
+  .negozio-riga .premio-txt{ flex:1; min-width:0; display:flex; flex-direction:column; text-align:left; }
+  .negozio-riga .btn.small{ width:auto; min-width:84px; margin:0; flex-shrink:0; }
+  .negozio-ok{ font-weight:700; color:var(--green, #34C759); flex-shrink:0; }
   /* Prima partita guidata: premio */
   .premio-attesa{ display:flex; gap:14px; align-items:center; text-align:left; }
   .premio-attesa img{ width:64px; height:64px; border-radius:50%; flex-shrink:0; box-shadow:0 0 0 3px #fff, 0 0 16px #FFD60A; }
@@ -3148,6 +3154,8 @@
     <div class="setup-card" id="cielo-missioni" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le missioni.</p></div>
     <div class="field-label">La mappa</div>
     <div class="setup-card" id="premi-lista" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Carico la mappa…</p></div>
+    <div class="field-label" id="negozio-tit">Negozio del cielo</div>
+    <div class="setup-card" id="negozio" style="padding-top:6px;padding-bottom:6px"></div>
     <div class="field-label">Tutti insieme</div>
     <div class="setup-card cielo-comune" id="cielo-comune"><p class="stats-empty">Carico…</p></div>
     <div class="field-label">Come le hai riaccese</div>
@@ -4321,7 +4329,7 @@
       b.innerHTML = "<span class=\"cc-fig\"><span class=\"cc-art\">" + partLeadHtml(kind, p) + "</span>" + (sel ? "<span class=\"cc-ok\" aria-hidden=\"true\">✓</span>" : "") +
           (chiuso && !sel ? "<span class=\"cc-luc\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>" : "") + "</span>" +
         "<span class=\"cc-n\">" + esc2(nomeBreve(p)) + "</span>" +
-        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : x.r.benvenuto ? "Prima partita" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
+        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : x.r.benvenuto ? "Prima partita" : x.r.prezzo ? "Negozio" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
       b.addEventListener("click", function(){
         if (sel) return;
         if (!chiuso){ scegli(p, uso); return; }
@@ -6645,6 +6653,7 @@
     return premi.filter(function(p){
       if (p.stato !== "anteprima") return false;
       if (p.benvenuto) return false;   // il regalo della prima partita guidata lo dà premio_benvenuto(), non le partite
+      if (p.prezzo) return false;      // le skin del negozio si prendono spendendo stelle (negozio_compra)
       if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);
@@ -9705,6 +9714,7 @@
   function premioRegola(r){
     if (r.stelle){ var c = cieloCapDi(r.stelle); return "si sblocca a " + r.stelle + " stelle" + (c ? ", capitolo " + (c.i + 1) + " " + c.nome : ""); }
     if (r.benvenuto) return "lo ricevi vincendo la prima partita guidata (Home › Come si gioca › Guide passo passo)";
+    if (r.prezzo) return "si prende nel negozio del cielo con " + r.prezzo + " stelle (le stelle della mappa non calano)";
     return r.punti ? "stelle ancora da decidere" : "lo riceve chi ha giocato online nella beta";
   }
   // Capitolo in cui cade un numero di stelle (il premio a fine capitolo resta in quel capitolo)
@@ -9871,6 +9881,7 @@
     if (!myCareer) await loadMyCareer();
     renderPremi();
     if (myCareer && sbUser) premiPartite();
+    negozioCaricaSaldo().then(function(){ renderNegozio(stagioneAttiva()); });
     try { localStorage.setItem("ssb_premi_visti_" + sbUser.id, JSON.stringify(premiMiei)); } catch(e){}
   }
   // Obiettivo comune: il server dà solo il totale di tutti
@@ -9887,13 +9898,13 @@
     } catch(e){ box.innerHTML = "<p class=\"stats-empty\">Il contatore di tutti non è disponibile, riprova più tardi.</p>"; }
   }
   function premioRigaHtml(r, c, vero, nuovi){
-    var mio = premioMio(r.id), arrivo = r.benvenuto ? false : r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
+    var mio = premioMio(r.id), arrivo = r.benvenuto || r.prezzo ? false : r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
     var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
       : arrivo ? "<small class=\"ok\">" + (r.stelle ? (vero ? "Raggiunto" : "Ci arrivi già") : vero ? "In arrivo" : "È per te") + "</small>"
-      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : r.benvenuto ? "vinci la partita guidata" : "per la beta") + "</small>";
+      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : r.benvenuto ? "vinci la partita guidata" : r.prezzo ? "nel negozio" : "per la beta") + "</small>";
     return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
       "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
-      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : r.benvenuto ? "Prima partita" : "Regalo") + "</b>" + stato + "</span></button>";
+      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : r.benvenuto ? "Prima partita" : r.prezzo ? "⭐ " + r.prezzo : "Regalo") + "</b>" + stato + "</span></button>";
   }
   function renderPremi(){
     var c = cieloOra(), vero = stagioneAttiva(), nuovi = premiNuovi();
@@ -9913,7 +9924,7 @@
         (c.fiamma ? "Fiamma: " + c.fiamma + (c.fiamma === 1 ? " giorno" : " giorni di fila") : "Fiamma spenta") + "</b><small>" + fi + "</small></span></div>";
     }
     $("cielo-missioni").innerHTML = missioniHtml() || "<p class=\"stats-empty\">" + (sb && sbUser ? "Carico le missioni…" : "Accedi per vedere le missioni.") + "</p>";
-    var html = "", regali = premi.filter(function(r){ return !r.stelle && !r.punti; }), vecchi = premi.filter(function(r){ return !r.stelle && r.punti; }), base = 0;
+    var html = "", regali = premi.filter(function(r){ return !r.stelle && !r.punti && !r.prezzo && !r.benvenuto; }), benv = premi.filter(function(r){ return r.benvenuto; }), vecchi = premi.filter(function(r){ return !r.stelle && r.punti; }), base = 0;
     CIELO.capitoli.forEach(function(cap, i){
       var da = base, a = base + cap.stelle, qui = premi.filter(function(r){ return r.stelle && r.stelle > da && r.stelle <= a; }).sort(function(x, y){ return x.stelle - y.stelle; });
       var dentro = c ? Math.max(0, Math.min(cap.stelle, c.stelle - da)) : 0, chiuso = c ? c.stelle < da : i > 0;
@@ -9923,10 +9934,49 @@
       base = a;
     });
     html += "<div class=\"cielo-cap chiuso\"><div class=\"cielo-cap-head\"><b>Capitoli stagionali</b><small>in arrivo</small></div><p class=\"hint\" style=\"text-align:left;margin:6px 0\">A fine capitolo arriverà il Custode Ombra; poi un capitolo nuovo con 1 skin e 1 pezzo nuovi.</p></div>";
+    if (benv.length) html += "<div class=\"cielo-cap\"><div class=\"cielo-cap-head\"><b>Benvenuto</b><small>prima partita guidata</small></div>" + benv.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
     if (regali.length) html += "<div class=\"cielo-cap\"><div class=\"cielo-cap-head\"><b>Regali</b><small>per la beta</small></div>" + regali.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
     if (vecchi.length) html += "<div class=\"cielo-cap\"><div class=\"cielo-cap-head\"><b>Altri premi</b><small>Punti del mese</small></div>" + vecchi.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
     $("premi-lista").innerHTML = premi.length ? html : "<p class=\"stats-empty\">" + (sb && sbUser ? "Nessun premio, per ora." : "Accedi per vedere la mappa.") + "</p>";
+    renderNegozio(vero);
   }
+  /* Negozio del cielo (LOGICHE 4 bis): skin pagate con le stelle guadagnate giocando. Saldo = stelle − stelle spese;
+     la mappa non cala. Compra solo il server (negozio_compra). Niente soldi veri, niente sorprese, niente offerte a tempo. */
+  var negozioSaldo = null;
+  async function negozioCaricaSaldo(){
+    if (!sb || !sbUser) { negozioSaldo = null; return; }
+    var r = await sb.rpc("stelle_da_spendere");
+    negozioSaldo = r.error ? null : +r.data || 0;
+  }
+  function renderNegozio(vero){
+    var box = $("negozio"), roba = premi.filter(function(r){ return r.prezzo && r.stato !== "bozza"; }).sort(function(a, b){ return a.prezzo - b.prezzo; });
+    if (!box) return;
+    if (!roba.length){ box.style.display = "none"; $("negozio-tit").style.display = "none"; return; }
+    box.style.display = ""; $("negozio-tit").style.display = "";
+    var saldo = negozioSaldo;
+    var testa = !sb || !sbUser ? "Accedi per spendere le tue stelle."
+      : !vero ? "Il negozio apre con la stagione: le stelle si spendono da quel giorno."
+      : saldo === null ? "Carico le tue stelle…"
+      : "Hai <b>⭐ " + saldo + "</b> da spendere. Spenderle non ti fa tornare indietro sulla mappa.";
+    box.innerHTML = "<p class=\"hint\" style=\"text-align:left;margin:6px 0 10px\">" + testa + "</p>" + roba.map(function(r){
+      var mio = premioMio(r.id), puoi = vero && saldo !== null && saldo >= r.prezzo;
+      return "<div class=\"negozio-riga\">" + premioFigura(r) + "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b><small>" + esc(premioChe(r)) + "</small></span>" +
+        (mio ? "<span class=\"negozio-ok\">È tua</span>"
+          : "<button class=\"btn small" + (puoi ? "" : " ghost") + "\" type=\"button\" data-compra=\"" + esc(r.id) + "\"" + (puoi ? "" : " disabled") + ">⭐ " + r.prezzo + "</button>") + "</div>";
+    }).join("") + "<div class=\"msg\" id=\"negozio-msg\" role=\"status\"></div>";
+  }
+  $("negozio").addEventListener("click", async function(e){
+    var b = e.target.closest("[data-compra]"); if (!b || b.disabled) return;
+    var r0 = premi.filter(function(r){ return r.id === b.getAttribute("data-compra"); })[0]; if (!r0) return;
+    if (!window.confirm("Prendi «" + r0.nome + "» per " + r0.prezzo + " stelle?\nLe stelle della mappa restano: cala solo quelle da spendere.")) return;
+    b.disabled = true;
+    var r = await sb.rpc("negozio_compra", { p_premio: r0.id });
+    var m = $("negozio-msg");
+    if (r.error){ if (m){ m.className = "msg err"; m.textContent = r.error.message || "Non è andata: riprova."; } b.disabled = false; return; }
+    premiMiei.push(r0.id); negozioSaldo = r.data && r.data.saldo != null ? r.data.saldo : negozioSaldo;
+    renderNegozio(stagioneAttiva());
+    m = $("negozio-msg"); if (m){ m.className = "msg ok"; m.textContent = "«" + r0.nome + "» è tua: la scegli nelle combo, al posto della Lama " + partById("lame", r0.base).name + "."; }
+  });
   function premioApri(id){
     var r = premi.filter(function(x){ return x.id === id; })[0];
     if (!r){ openPremi(); return; }

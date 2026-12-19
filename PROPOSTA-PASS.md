@@ -1,5 +1,10 @@
 # Proposta: pass estetico e pacchetti di skin
 
+> **Decisione di Daniele del 19/12:** si vende **con le stelle** (fatto nel cantiere: Negozio del cielo, `LOGICHE.md` 4 bis);
+> in futuro **pacchetti di stelle** a soldi veri. Per quelli valgono le regole qui sotto: acquisti spenti finché un adulto non li
+> accende, prezzo in euro chiaro, tetto al mese, niente offerte a tempo, e un consulente prima di vendere. Attenzione: comprare
+> stelle con soldi veri è proprio il caso che le autorità europee guardano di più quando ci sono bambini.
+
 Fase 2, punto 8. Solo proposta scritta, **niente codice**: da decidere con Daniele (19/12/2026).
 
 ## L'idea in breve

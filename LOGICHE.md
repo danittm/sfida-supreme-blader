@@ -101,6 +101,20 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
   Chi è pioniere lo dice la funzione `pionieri()` (solo gli id; `premi_presi` resta privato). Si vede da subito (migrazione `…24000001_pionieri_subito`).
 - Il server decide gli sblocchi (`assegnaPremi` in `gioca`); i bot non ricevono premi.
 
+### 4 bis. Negozio del cielo (nel cantiere dal 19/12, scelta di Daniele «vendere con le stelle»; non online)
+
+- Skin con `premi.prezzo` (stelle). Oggi: Supernova Ghiaccio 25, Titano Ametista 35, Cometa Rubino 50 (immagini virate dalle skin
+  di prima). Un premio è o della mappa (stelle), o del mese (punti), o di benvenuto, o del negozio: mai due cose insieme.
+- **Saldo** = `cielo.stelle` (calcolate dal server) − somma di `spese_stelle`: funzione `stelle_da_spendere()`. Spendere **non**
+  abbassa le stelle della mappa: capitoli e premi restano dove sono.
+- Compra solo `negozio_compra(premio)`: serve l'account, la stagione iniziata, il negozio acceso in regia (interruttore `negozio`),
+  la skin in vendita, non già presa e stelle sufficienti. Scrive `spese_stelle` e `premi_presi` insieme. Il browser non scrive nulla.
+- Nel sito: «Negozio del cielo» sotto la mappa, con saldo, prezzo sul pulsante (spento se non bastano) e conferma prima di spendere.
+  Niente offerte a tempo, niente sorprese, niente soldi veri.
+- **Pacchetti di stelle a soldi veri**: idea di Daniele per il futuro, NON fatti. Prima servono: consenso e pagamento dell'adulto,
+  prezzo in euro chiaro, tetto al mese, consulente (vedi `PROPOSTA-PASS.md`).
+- Prove: `supabase/tests/negozio.mjs` (server), `negozio-locale.mjs` (sito), `sicurezza.sql`.
+
 ## 5. Duelli online
 
 - Sfida per @nome, nome o dalla lista dei Custodi; l'altro accetta o rifiuta.

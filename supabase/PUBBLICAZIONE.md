@@ -179,9 +179,10 @@ Tutto con il sì di Daniele, non prima del 5/1, possibilmente senza finali di to
    `…04_regole_settimana`, `…05_veto`, `…06_abitudini`. Il sito di prima continua a funzionare, tranne le partite a 7 nate da qui
    in poi, che aspettano il veto: per questo i passi 2 e 4 vanno fatti subito dopo.
 2. **Funzioni**: `gioca`, `torneo`, `regia` (tutte con il motore rigenerato: `python3 supabase/scripts/estrai_motore.py --check`).
-3. **Database, seconda parte**: `20261227000007_prima_partita`. Va **dopo** `gioca`: la `gioca` di prima darebbe la skin
-   «Prima Scintilla» ai pionieri della beta come se fosse il loro regalo.
-4. **Sito**: unione su `main`, con `assets/regia.js` e `assets/premio-prima-scintilla.jpg`. Pochi minuti dopo il passo 2.
+3. **Database, seconda parte**: `20261227000007_prima_partita` e `…08_negozio_stelle`. Vanno **dopo** `gioca`: la `gioca` di
+   prima darebbe la skin «Prima Scintilla» e le skin del negozio ai pionieri della beta come se fossero il loro regalo.
+4. **Sito**: unione su `main`, con `assets/regia.js`, `assets/premio-prima-scintilla.jpg` e le 3 immagini del negozio
+   (`premio-supernova-ghiaccio`, `premio-titano-ametista`, `premio-cometa-rubino`). Pochi minuti dopo il passo 2.
 5. Controllo: le prove in sola lettura e una partita vera per tipo (duello, lampo, torneo con finale a 7) dal telefono.
 
 Il pass estetico (`PROPOSTA-PASS.md`) non esce: è solo una proposta.

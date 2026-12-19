@@ -320,6 +320,10 @@ la riga del cielo «⭐ 16 stelle · Cap. 1 Ardax · 🔥 4» con quanto manca a
 diventa **«Il cielo»**: stelle e capitolo, Fiamma, mappa a capitoli con i premi sulla strada, «Tutti insieme» (Torneo della Prima Luce),
 «Come le hai riaccese». La barra in basso resta a 5 voci (una sesta non sta su iPhone piccolo). Se Daniele approva, sostituisce quanto segue.
 
+**Negozio del cielo** (cantiere 19/12): nel cielo, dopo la mappa, «Negozio del cielo»: frase «Hai ⭐ N da spendere…» e righe con
+immagine tonda, nome, «Skin: cambia solo l'aspetto di …» e a destra il pulsante nero «⭐ prezzo» (grigio e spento se non bastano);
+presa: «È tua» in verde. Conferma con la finestra del sistema prima di spendere.
+
 **In prova nel cantiere (19/12, ramo `copilot/improve-game-engagement`, da decidere):**
 - sotto la riga del cielo una seconda riga uguale, col pallino nel colore della Lega: «🎯 Missioni di oggi: 1 su 3» e sotto la prossima da fare
   (un tocco apre Il cielo). In «Il cielo», dopo la Fiamma, la scheda «Missioni di oggi» con tre righe (fatta = grigia con ✓);

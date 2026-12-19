@@ -313,6 +313,16 @@ insert into esiti (nome, ok) select 'A (estraneo) prende il premio di benvenuto 
   (select count(*) from public.premi_presi p join public.premi x on x.id = p.premio_id where x.benvenuto and p.profile_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 1
   and (select count(*) from public.premi_presi p join public.premi x on x.id = p.premio_id where x.benvenuto and p.profile_id in ('bbbbbbbb-0000-0000-0000-000000000002', 'cccccccc-0000-0000-0000-000000000003')) = 0;
 
+-- Negozio del cielo: spese visibili solo a chi le ha fatte, scritte solo da negozio_compra
+insert into public.spese_stelle (profile_id, premio_id, stelle) values ('bbbbbbbb-0000-0000-0000-000000000002', 'x-supernova-ghiaccio', 25);
+select pg_temp.prova('A (estraneo) NON legge le spese di B', 'aaaaaaaa-0000-0000-0000-000000000001', $$select * from public.spese_stelle$$, 0);
+select pg_temp.prova('B legge le sue spese', 'bbbbbbbb-0000-0000-0000-000000000002', $$select * from public.spese_stelle$$, 1);
+select pg_temp.prova('B NON si scrive spese a mano', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$insert into public.spese_stelle (profile_id, premio_id, stelle) values ('bbbbbbbb-0000-0000-0000-000000000002', 'x-titano-ametista', 1)$$, 0);
+select pg_temp.prova('B NON si cancella le spese', 'bbbbbbbb-0000-0000-0000-000000000002', $$delete from public.spese_stelle$$, 0);
+insert into esiti (nome, ok) select 'Chi non è entrato NON compra nel negozio',
+  not has_function_privilege('anon', 'public.negozio_compra(text)', 'execute') and not has_function_privilege('anon', 'public.stelle_da_spendere()', 'execute');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;
