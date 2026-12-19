@@ -79,11 +79,12 @@ export function passoDopo(t) {
 // parte, poi la classifica, poi chi si è iscritto prima.
 export function aTavolino(m, players, matches) {
   if (m.score_a !== m.score_b) return m.score_a > m.score_b ? m.player_a : m.player_b;
-  const fatto = (mossa, ordini) => {
-    const g = Math.floor((m.battles || []).length / 3);
-    return mossa ? 2 : (ordini || [])[g] ? 1 : 0;
+  // Chi ha fatto di più nel turno: lancio, ordine, veto (partite a 7: veti {"a": true} finché non sono scoperti)
+  const fatto = (mossa, ordini, lato) => {
+    const g = Math.floor((m.battles || []).length / (m.con_veto ? 2 : 3));
+    return mossa ? 3 : (ordini || [])[g] ? 2 : (m.con_veto && m.veti && m.veti[lato] != null) ? 1 : 0;
   };
-  const fa = fatto(m.move_a, m.orders_a), fb = fatto(m.move_b, m.orders_b);
+  const fa = fatto(m.move_a, m.orders_a, "a"), fb = fatto(m.move_b, m.orders_b, "b");
   if (fa !== fb) return fa > fb ? m.player_a : m.player_b;
   const di = (id) => players.find((p) => p.profile_id === id) || { wins: 0, battle_points: 0, created_at: "9" };
   const a = di(m.player_a), b = di(m.player_b);

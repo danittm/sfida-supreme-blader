@@ -310,9 +310,16 @@ function deckFinish(winnerSide, delta, winBey, loseBey, winLaunch, winTatt, rego
   }
 
 function onlineBeyForBattle(deck, orders, battleNum){
-    var group = Math.floor((battleNum - 1) / 3), pos = (battleNum - 1) % 3;
-    var perm = (orders && orders[group]) || [0,1,2];
+    var k = deck.length || 3;
+    var group = Math.floor((battleNum - 1) / k), pos = (battleNum - 1) % k;
+    var perm = (orders && orders[group] && orders[group].length === k) ? orders[group] : (k === 2 ? [0, 1] : [0, 1, 2]);
     return deck[perm[pos]];
+  }
+
+function deckDopoVeto(deck, veti, lato){
+    var v = veti && typeof veti[lato === "a" ? "b" : "a"] === "number" && typeof veti[lato] === "number" ? veti[lato === "a" ? "b" : "a"] : null;
+    if (v === null || !deck || deck.length !== 3) return deck;
+    return deck.filter(function(_, i){ return i !== v; });
   }
 
 function randomLuck(){ return Math.round((0.10 + Math.random() * 0.55) * 1000) / 1000; }
@@ -522,4 +529,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi, deckDopoVeto };

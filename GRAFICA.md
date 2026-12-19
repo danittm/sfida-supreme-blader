@@ -83,6 +83,9 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   colori con testo bianco: «REGOLA DELLA SETTIMANA · fino a dom», nome con l'icona e una frase. Arancione per Arena stretta,
   viola per Notte lunga, grigio per Muro. Nella settimana normale non c'è. In partita, sotto il tabellone, una pillola
   arancio chiaro con icona e nome (`#duel-regola`).
+- **Veto** (partite a 7, cantiere 19/12): nella partita del torneo, prima dell'ordine, «Veto · una combo di …», una frase e
+  le 3 combo dell'avversario come schede toccabili con «Vieta» a destra; quella scelta ha il bordo rosso e «Vietata» in rosso;
+  sotto «Conferma il veto» (spento finché non scegli). Poi l'attesa e, scoperti, la scheda «Veti scoperti» sopra l'ordine di 2 combo.
 - **Pagina del club** (cantiere 19/12): sopra la pila delle schede, «Obiettivo della settimana · solo per i membri» (numero
   grande con 🎯, 🏅 se raggiunto, barra verde, pillole grigie con le vittorie a testa, al massimo 4 più «+N altri») e
   «Sfida tra club» (Noi in blu contro loro in arancione, oppure la frase sullo stato e i pulsanti Accetta/Rifiuta o «Sfida un club»

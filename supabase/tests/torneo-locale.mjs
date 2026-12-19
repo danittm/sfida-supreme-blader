@@ -90,9 +90,15 @@ try {
       for (let k = 0; k < 40; k++) {
         const r = (await rest("matches?id=eq." + m.id)).data[0];
         if (r.status === "finito") { giocate++; break; }
-        const g = Math.floor(r.battles.length / 3);
-        if (!r.orders_a[g]) await gioca(tokDi[r.player_a], { azione: "ordine", tipo: "partita", id: r.id, gruppo: g, perm: [0, 1, 2] });
-        if (!r.orders_b[g]) await gioca(tokDi[r.player_b], { azione: "ordine", tipo: "partita", id: r.id, gruppo: g, perm: [2, 1, 0] });
+        // Partite a 7: prima il veto (LOGICHE 6 bis), poi ordini di 2 combo
+        if (r.con_veto && !(typeof r.veti.a === "number" && typeof r.veti.b === "number")) {
+          if (r.veti.a == null) await gioca(tokDi[r.player_a], { azione: "veto", tipo: "partita", id: r.id, combo: 0 });
+          if (r.veti.b == null) await gioca(tokDi[r.player_b], { azione: "veto", tipo: "partita", id: r.id, combo: 2 });
+          continue;
+        }
+        const k = r.con_veto ? 2 : 3, g = Math.floor(r.battles.length / k);
+        if (!r.orders_a[g]) await gioca(tokDi[r.player_a], { azione: "ordine", tipo: "partita", id: r.id, gruppo: g, perm: k === 2 ? [0, 1] : [0, 1, 2] });
+        if (!r.orders_b[g]) await gioca(tokDi[r.player_b], { azione: "ordine", tipo: "partita", id: r.id, gruppo: g, perm: k === 2 ? [1, 0] : [2, 1, 0] });
         if (!r.move_a) await gioca(tokDi[r.player_a], { azione: "mossa", tipo: "partita", id: r.id, pos: 20 + Math.random() * 70 });
         if (!r.move_b) await gioca(tokDi[r.player_b], { azione: "mossa", tipo: "partita", id: r.id, pos: 20 + Math.random() * 70 });
       }

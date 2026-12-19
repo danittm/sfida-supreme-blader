@@ -12,6 +12,8 @@
 //   { azione: "premi" }   sblocca i premi meritati da chi chiama; risposta { presi, nuovi }
 //   { azione: "lampo_entra", deck } / { azione: "lampo_stato" } / { azione: "lampo_esci" }   partita lampo:
 //     coda tra chi è online, accoppiamento, avversario automatico dopo 30 s; risposta { stato, duello?, mancano?, ora }
+//   { azione: "veto", tipo: "partita", id, combo: 0-2 }   partite a 7 dei tornei (con_veto): combo dell'avversario
+//     vietata, segreta finché non hanno scelto tutti e due; poi 2 combo a testa, ordine di 2 (perm [0,1])
 //   { azione: "reazione", tipo: "duello", id, faccina }   una delle 6 faccine fisse (REAZIONI); risposta { ok }
 //   { azione: "sveglia" } dalla funzione "torneo" ogni 5 minuti, con il segreto x-sveglia:
 //     turno degli avversari automatici (tabella bot, vedi 20261223000000_bot.sql)
@@ -20,7 +22,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import {
-  PARTS, beyStats, applicaValori, caricaPezziExtra, cieloStato, computeDeckBattle, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  PARTS, beyStats, applicaValori, caricaPezziExtra, cieloStato, computeDeckBattle, deckDopoVeto, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -48,8 +50,11 @@ function decksDi(r: any) {
   const a = unwrapDeck(r.deck_a), b = unwrapDeck(r.deck_b);
   return { a: a && !validateDeck(a) ? a : null, b: b && !validateDeck(b) ? b : null };
 }
-function permValida(p: unknown): p is number[] {
-  return Array.isArray(p) && p.length === 3 && [...p].sort().join() === "0,1,2";
+// Combo a giro: 3, oppure 2 nelle partite con il veto (LOGICHE 6 bis)
+const misura = (r: any) => (r && r.con_veto ? 2 : 3);
+const vetiScoperti = (r: any) => !!r && typeof r.veti?.a === "number" && typeof r.veti?.b === "number";
+function permValida(p: unknown, k = 3): p is number[] {
+  return Array.isArray(p) && p.length === k && [...p].sort().join() === (k === 2 ? "0,1" : "0,1,2");
 }
 // Mossa "vera" lasciata nella riga da una versione precedente del gioco
 function mossaInRiga(m: any) {
@@ -90,7 +95,8 @@ function ordiniDi(r: any, segreto: any, lato: "a" | "b"): any[] {
   const segreti = (segreto && Array.isArray(segreto.ordini)) ? segreto.ordini : [];
   const n = Math.max(dallaRiga.length, segreti.length);
   const out = [];
-  for (let g = 0; g < n; g++) out.push(permValida(segreti[g]) ? segreti[g] : (permValida(dallaRiga[g]) ? dallaRiga[g] : null));
+  const k = misura(r);
+  for (let g = 0; g < n; g++) out.push(permValida(segreti[g], k) ? segreti[g] : (permValida(dallaRiga[g], k) ? dallaRiga[g] : null));
   return out;
 }
 // La riga come la vede chi chiama: con i SUOI ordini e il SUO lancio veri.
@@ -101,6 +107,8 @@ function conIMieiSegreti(r: any, segreti: Record<string, any>, mioLato: "a" | "b
   const n = (r.battles || []).length + 1;
   const col = mioLato === "a" ? "move_a" : "move_b";
   if (r[col] && s && s.mossa && s.mossa_n === n) out[col] = s.mossa;
+  // Il mio veto lo vedo io anche prima che si scoprano
+  if (r.con_veto && !vetiScoperti(r) && s && typeof s.veto === "number") out.veti = { ...(r.veti || {}), [mioLato]: s.veto };
   return out;
 }
 
@@ -117,9 +125,10 @@ async function fortuna(tipo: Tipo, r: any) {
 
 async function ordine(tipo: Tipo, r: any, lato: "a" | "b", gruppo: unknown, perm: unknown) {
   if (!giocabile(tipo, r)) throw new Errore(409, "la partita non è in corso");
-  const atteso = Math.floor((r.battles || []).length / 3);
+  if (r.con_veto && !vetiScoperti(r)) throw new Errore(409, "prima scegliete il veto");
+  const atteso = Math.floor((r.battles || []).length / misura(r));
   if (gruppo !== atteso) throw new Errore(409, "ordine per un gruppo di battle diverso da quello attuale");
-  if (!permValida(perm)) throw new Errore(400, "ordine non valido");
+  if (!permValida(perm, misura(r))) throw new Errore(400, "ordine non valido");
   const segreti = await leggiSegreti(tipo, r.id);
   const attuali = ordiniDi(r, segreti[lato], lato);
   if (attuali[atteso]) throw new Errore(409, "ordine già scelto");
@@ -143,7 +152,7 @@ async function mossa(tipo: Tipo, r: any, lato: "a" | "b", pos: unknown, incl: un
   const decks = decksDi(r);
   if (!decks.a || !decks.b) throw new Errore(409, "le combo non sono ancora pronte");
   const segreti = await leggiSegreti(tipo, r.id);
-  const gruppo = Math.floor((r.battles || []).length / 3);
+  const gruppo = Math.floor((r.battles || []).length / misura(r));
   if (!ordiniDi(r, segreti.a, "a")[gruppo] || !ordiniDi(r, segreti.b, "b")[gruppo]) {
     throw new Errore(409, "l'ordine delle combo non è ancora pronto");
   }
@@ -245,8 +254,8 @@ async function risolvi(tipo: Tipo, id: string) {
   if (!presa.data || !presa.data.length) return null;
 
   const ordA = ordiniDi(r, segreti.a, "a"), ordB = ordiniDi(r, segreti.b, "b");
-  const beyA = onlineBeyForBattle(decks.a, ordA, n);
-  const beyB = onlineBeyForBattle(decks.b, ordB, n);
+  const beyA = onlineBeyForBattle(deckDopoVeto(decks.a, r.veti, "a"), ordA, n);
+  const beyB = onlineBeyForBattle(deckDopoVeto(decks.b, r.veti, "b"), ordB, n);
   applicaValori(valori); // da qui al risultato niente attese: i valori sono di questa partita
   caricaPezziExtra(premi);
   const arrivo = r.target || 4;
@@ -569,6 +578,30 @@ async function lampoTempo(id: string) {
   return true;
 }
 
+// ---------------- Veto nelle partite a 7 ----------------
+// Ognuno vieta in segreto una combo dell'avversario; quando hanno scelto tutti e due si scoprono insieme.
+async function veto(r: any, lato: "a" | "b", combo: unknown) {
+  if (!r.con_veto) throw new Errore(409, "in questa partita non c'è il veto");
+  if (!giocabile("partita", r) || (r.battles || []).length) throw new Errore(409, "il veto si sceglie prima della prima battle");
+  if (vetiScoperti(r)) throw new Errore(409, "i veti sono già scoperti");
+  if (combo !== 0 && combo !== 1 && combo !== 2) throw new Errore(400, "combo non valida");
+  const s0 = await leggiSegreti("partita", r.id);
+  if (typeof s0[lato]?.veto === "number") throw new Errore(409, "hai già scelto il veto");
+  await salvaSegreto("partita", r.id, lato, { veto: combo });
+  // Segni «ha scelto», poi (ricontrollando, così due scelte insieme non si perdono) i veti scoperti
+  for (let i = 0; i < 2; i++) {
+    const s = await leggiSegreti("partita", r.id);
+    const va = s.a?.veto, vb = s.b?.veto, tutti = typeof va === "number" && typeof vb === "number";
+    const veti = tutti ? { a: va, b: vb } : { ...(typeof va === "number" ? { a: true } : {}), ...(typeof vb === "number" ? { b: true } : {}) };
+    let q = admin.from("matches").update({ veti }).eq("id", r.id);
+    // i soli segni non devono coprire veti già scoperti da una chiamata arrivata insieme
+    if (!tutti) for (const x of [0, 1, 2]) q = q.not("veti", "cs", JSON.stringify({ a: x }));
+    const { error } = await q;
+    if (error) throw new Error(error.message);
+    if (tutti) break;
+  }
+}
+
 // ---------------- Reazioni in partita ----------------
 // Sei faccine fisse, niente testo. Solo chi gioca il duello, mentre è in corso o nei 5 minuti dopo la fine;
 // al massimo una ogni 3 secondi e 20 a partita a testa.
@@ -617,6 +650,14 @@ Deno.serve(async (req) => {
     const lato: "a" | "b" | null = io === idA ? "a" : io === idB ? "b" : null;
     if (!lato) return risposta({ error: "non autorizzato" }, 403);
 
+    if (body.azione === "veto") {
+      if (tipo !== "partita") throw new Errore(400, "il veto c'è solo nelle partite dei tornei");
+      const { data: perche } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: "gioca" });
+      if (perche) throw new Errore(423, perche);
+      await veto(r, lato, body.combo);
+      r = await leggiRiga(tipo, body.id);
+      return risposta({ riga: conIMieiSegreti(r, await leggiSegreti(tipo, body.id), lato) });
+    }
     if (body.azione === "reazione") {
       if (tipo !== "duello") throw new Errore(400, "le reazioni ci sono solo nei duelli");
       return risposta(await reazione(io, r, body.faccina));

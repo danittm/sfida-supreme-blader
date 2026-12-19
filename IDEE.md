@@ -289,7 +289,7 @@ missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, 
   Servono una tabella per la coda (RLS: ognuno vede solo la sua riga), una funzione che accoppia e un tempo massimo per mossa.
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 ter). **Reazioni in partita**: poche faccine già pronte, niente testo libero.
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 2 bis). **Settimane a regola speciale** (per esempio arena stretta): cambia il motore, quindi equilibrio da riprovare con `tattica.mjs`.
-- **Veto** di una combo avversaria nelle finali a 7.
+- ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 6 bis). **Veto** di una combo avversaria nelle finali a 7.
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 7 bis). **Obiettivo settimanale di club** e sfide tra club (punto 6).
 - **Abitudini dell'avversario** prima dell'ordine: da pensare bene, non deve svelare l'ordine segreto.
 - **Prima partita guidata** con vittoria e premio prima dell'email.

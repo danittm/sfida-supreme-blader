@@ -23,7 +23,7 @@ FUNZIONI = [
     "validTattica", "tatticaUrti", "tatticaModifier",
     "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems",
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
-    "onlineBeyForBattle", "randomLuck", "scoreLaunch",
+    "onlineBeyForBattle", "deckDopoVeto", "randomLuck", "scoreLaunch",
     "valoreValido", "applicaValori",
     "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpDettaglio", "xpFromGames",
     "cieloGiorno", "fiammaBonus", "missioniGiorno", "missioniConto", "missioniStato", "cieloDettaglio", "cieloStelle", "cieloStato", "premiMeritati", "premiDelDeck",
@@ -31,7 +31,7 @@ FUNZIONI = [
 ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
            "validTattica", "tatticaUrti", "tatticaModifier",
-           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato", "missioniGiorno", "missioniStato", "REGOLE", "regolaDi"]
+           "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "cieloStato", "missioniGiorno", "missioniStato", "REGOLE", "regolaDi", "deckDopoVeto"]
 
 
 def blocco_graffe(testo, inizio):

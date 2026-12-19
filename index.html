@@ -1452,6 +1452,11 @@
   .regola-pill{ display:inline-block; background:#FFF1E6; color:#C2410C; border-radius:12px; padding:4px 10px; font-weight:700; font-size:13px; margin:0 0 10px; }
   body.dark .regola-pill, [data-theme="dark"] .regola-pill{ background:#3A2416; color:#FFB37A; }
   @media (prefers-color-scheme: dark){ .regola-pill{ background:#3A2416; color:#FFB37A; } }
+  /* Veto nelle partite a 7 */
+  .veto-combo{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:10px; text-align:left; border:0; cursor:pointer; font:inherit; color:inherit; }
+  .veto-combo.sel{ outline:3px solid #FF3B30; }
+  .veto-tag{ flex-shrink:0; background:var(--bg, #F2F2F7); border-radius:12px; padding:8px 12px; font-weight:700; font-size:14px; }
+  .veto-combo.sel .veto-tag{ background:#FF3B30; color:#fff; }
   /* Club: obiettivo della settimana e sfida tra club */
   .cs-num{ font-weight:800; font-size:22px; }
   .cs-bar{ height:10px; border-radius:5px; background:var(--line); margin:10px 0 6px; overflow:hidden; }
@@ -11980,7 +11985,7 @@
     ensurePlayerLegas([oppId, sbUser.id]);
     $("onl-match-over").textContent = "Torneo online · " + onlMatchLabel(m);
     $("onl-match-title").textContent = "Tu contro " + (oppRow ? oppRow.display_name : "—");
-    $("onl-match-hint").textContent = "Primo a " + m.target + " punti. Ordina le combo in segreto (ogni 3 battle c'è il Reshuffle) e lancia: l'avversario non vede il tuo lancio finché non ha lanciato anche lui.";
+    $("onl-match-hint").textContent = "Primo a " + m.target + " punti. " + (m.con_veto ? "Prima ognuno vieta una combo dell'avversario, poi si gioca con 2 combo (Reshuffle ogni 2 battle)" : "Ordina le combo in segreto (ogni 3 battle c'è il Reshuffle)") + " e lancia: l'avversario non vede il tuo lancio finché non ha lanciato anche lui.";
 
     var myScore = iAmA ? m.score_a : m.score_b;
     var opScore = iAmA ? m.score_b : m.score_a;
@@ -12097,15 +12102,59 @@
       return;
     }
 
+    // Veto (partite a 7): prima dell'ordine ognuno vieta una combo dell'avversario
+    var mioLato = iAmA ? "a" : "b", suoLato = iAmA ? "b" : "a", veti = m.veti || {};
+    var scoperti = typeof veti.a === "number" && typeof veti.b === "number";
+    if (m.con_veto && !scoperti){
+      var oppNome = oppRow ? oppRow.display_name : "l'avversario";
+      if (typeof veti[mioLato] === "number" || veti[mioLato] === true){
+        main.innerHTML = "<div class=\"wait-box\"><div class=\"pulse\">…</div><p class=\"hint\">Hai scelto il tuo veto" +
+          (typeof veti[mioLato] === "number" ? ": <b>" + esc(comboNome(opDeckSnap[veti[mioLato]])) + "</b>" : "") +
+          ". Aspettiamo quello di <b>" + esc(oppNome) + "</b>: li scoprite insieme. La pagina si aggiorna da sola.</p></div>";
+        return;
+      }
+      main.innerHTML = "<div class=\"field-label\">Veto · una combo di " + esc(oppNome) + "</div>" +
+        "<p class=\"hint\" style=\"text-align:left\">Scegli una combo di " + esc(oppNome) + " che non potrà usare in questa partita. Anche " + esc(oppNome) + " ne sceglie una tua: lo scoprite insieme. Poi si gioca con 2 combo a testa.</p><div id=\"veto-scelte\"></div>" +
+        "<button class=\"btn\" id=\"btn-veto\" type=\"button\" disabled>Conferma il veto</button>";
+      var vs = $("veto-scelte"), scelta = null;
+      opDeckSnap.forEach(function(bey, i){
+        var st = beyStats(bey), row = document.createElement("button");
+        row.type = "button"; row.className = "setup-card veto-combo"; row.setAttribute("data-veto", i); row.setAttribute("aria-pressed", "false");
+        row.innerHTML = "<span><b>" + lamaThumbHtml(bey, true) + esc(comboNome(bey)) + "</b><span class=\"hint\" style=\"display:block;margin:2px 0 0;text-align:left\">" + esc(st.name) + " · " + PART_TYPE_NAME[st.dom] + "</span></span><span class=\"veto-tag\">Vieta</span>";
+        row.addEventListener("click", function(){
+          scelta = i;
+          vs.querySelectorAll(".veto-combo").forEach(function(x){ var on = +x.getAttribute("data-veto") === i; x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on ? "true" : "false"); x.querySelector(".veto-tag").textContent = on ? "Vietata" : "Vieta"; });
+          $("btn-veto").disabled = false;
+        });
+        vs.appendChild(row);
+      });
+      $("btn-veto").addEventListener("click", async function(){
+        if (scelta === null) return;
+        this.disabled = true;
+        var r = await giocaServer("partita", m.id, { azione: "veto", combo: scelta });
+        onlMsg("onl-play-msg", r.error ? "Non sono riuscito a salvare il veto (" + r.error + "): riprova." : "", false);
+        if (r.riga) onlSetMatchRow(r.riga); else await onlReloadData();
+        onlNotifyTurn(onlTid, false, { matchId: m.id, opponentId: oppId });
+        renderOnlineMatch();
+      });
+      return;
+    }
+    var vetoBox = "";
+    if (m.con_veto && scoperti){
+      vetoBox = "<div class=\"setup-card\" style=\"text-align:left\"><b>Veti scoperti</b><p class=\"hint\" style=\"text-align:left;margin:6px 0 0\">Hai vietato <b>" + esc(comboNome(opDeckSnap[veti[mioLato]])) +
+        "</b>. " + esc(oppRow ? oppRow.display_name : "L'avversario") + " ha vietato la tua <b>" + esc(comboNome(myDeckSnap[veti[suoLato]])) + "</b>. Si gioca con 2 combo a testa: Reshuffle ogni 2 battle.</p></div>";
+      myDeckSnap = deckDopoVeto(myDeckSnap, veti, mioLato);
+    }
+    var K = myDeckSnap.length;
     var battleNum = battles.length + 1;
-    var groupNow = Math.floor((battleNum - 1) / 3);
+    var groupNow = Math.floor((battleNum - 1) / K);
     var myOrders = (iAmA ? m.orders_a : m.orders_b) || [];
     var opOrders = (iAmA ? m.orders_b : m.orders_a) || [];
     if (!myOrders[groupNow]){
-      main.innerHTML = "";
+      main.innerHTML = vetoBox;
       var oh = document.createElement("div");
-      oh.innerHTML = "<div class=\"field-label\">" + (groupNow > 0 ? "Reshuffle" : "Ordine delle combo") + " · Battle " + (groupNow * 3 + 1) + "-" + (groupNow * 3 + 3) + " · Metti le combo in ordine segreto</div>" +
-        "<p class=\"hint\" style=\"text-align:left\">Tocca le tue 3 combo nell'ordine in cui vuoi lanciarle. L'avversario non vede il tuo ordine.</p>";
+      oh.innerHTML = "<div class=\"field-label\">" + (groupNow > 0 ? "Reshuffle" : "Ordine delle combo") + " · Battle " + (groupNow * K + 1) + "-" + (groupNow * K + K) + " · Metti le combo in ordine segreto</div>" +
+        "<p class=\"hint\" style=\"text-align:left\">Tocca le tue " + K + " combo nell'ordine in cui vuoi lanciarle. L'avversario non vede il tuo ordine.</p>";
       main.appendChild(oh);
       var oc = document.createElement("div");
       main.appendChild(oc);
@@ -12251,7 +12300,7 @@
         b.addEventListener("click", function(){
           var p = picks.indexOf(idx);
           if (p >= 0) picks.splice(p, 1);
-          else if (picks.length < 3) picks.push(idx);
+          else if (picks.length < deck.length) picks.push(idx);
           ordineInCorso = picks.length > 0;
           tone(700, 0.07, "square", 0.04);
           render();
@@ -12263,7 +12312,7 @@
       btn.type = "button";
       btn.className = "btn";
       btn.textContent = confirmText;
-      btn.disabled = picks.length !== 3;
+      btn.disabled = picks.length !== deck.length;
       btn.addEventListener("click", function(){
         if (btn.disabled) return;
         btn.disabled = true;
@@ -12274,10 +12323,18 @@
     }
     render();
   }
+  /* Combo in campo: gruppi grandi quanto il deck (3, o 2 dopo il veto nelle partite a 7) */
   function onlineBeyForBattle(deck, orders, battleNum){
-    var group = Math.floor((battleNum - 1) / 3), pos = (battleNum - 1) % 3;
-    var perm = (orders && orders[group]) || [0,1,2];
+    var k = deck.length || 3;
+    var group = Math.floor((battleNum - 1) / k), pos = (battleNum - 1) % k;
+    var perm = (orders && orders[group] && orders[group].length === k) ? orders[group] : (k === 2 ? [0, 1] : [0, 1, 2]);
     return deck[perm[pos]];
+  }
+  /* Deck della partita dopo il veto: toglie la combo vietata dall'avversario (veti.a vieta una combo di B) */
+  function deckDopoVeto(deck, veti, lato){
+    var v = veti && typeof veti[lato === "a" ? "b" : "a"] === "number" && typeof veti[lato] === "number" ? veti[lato === "a" ? "b" : "a"] : null;
+    if (v === null || !deck || deck.length !== 3) return deck;
+    return deck.filter(function(_, i){ return i !== v; });
   }
   function deckLabelShort(deck){
     deck = unwrapDeck(deck);

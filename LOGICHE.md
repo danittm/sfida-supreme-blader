@@ -143,6 +143,21 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
   poi chi aveva già mosso, poi chi è meglio in classifica).
 - Il giro automatico (pg_cron ogni 5 minuti → `torneo`) fa partire i tornei e chiude i turni scaduti.
 
+### 6 bis. Veto nelle partite a 7 (nel cantiere dal 19/12, sì di Daniele; non online)
+
+- Vale nelle partite di torneo **a 7 punti** (eliminazione, terzo posto, finale) nate dopo la migrazione `veto`: `matches.con_veto`
+  lo decide il database alla nascita e non cambia.
+- Prima del primo ordine ciascuno manda a `gioca` l'azione `veto` con l'indice (0-2) di una combo **dell'avversario** (le combo
+  nei tornei sono già visibili; l'ordine resta segreto). Il veto sta in `segreti_partita.veto`; nella riga c'è solo il segno
+  `veti = {"a": true}`. Quando hanno scelto tutti e due, `veti = {"a": i, "b": j}` (scoperti insieme). Non si cambia idea.
+- Poi ognuno gioca con le sue **2 combo rimaste** (`deckDopoVeto`): ordine segreto di 2 (`perm` [0,1] o [1,0]) e
+  **Reshuffle ogni 2 battle** (`onlineBeyForBattle` usa gruppi grandi quanto il deck).
+- Tempo: quello del turno, come sempre. **Cambio rispetto alla proposta**: niente veto a caso a tempo scaduto, perché a turno
+  scaduto la partita si chiude comunque a tavolino; nell'ordine di chi ha fatto di più conta anche il veto (lancio, poi ordine,
+  poi veto). Nei tornei non ci sono avversari automatici, quindi niente veto dei bot.
+- Il browser non scrive `veti` né `con_veto` (`veto_guardia`).
+- Prove: `supabase/tests/veto.mjs` (server), `veto-locale.mjs` (sito), `sicurezza.sql`.
+
 ## 7. Club
 
 - Limiti: proprietario di al massimo **2 club locali e 2 mondiali**; membro di al massimo **5 club di altri**.

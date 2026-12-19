@@ -279,6 +279,21 @@ insert into esiti (nome, ok) select 'B (che partecipa) NON cambia la regola del 
   (select regola from public.duels where id = '44444444-0000-0000-0000-000000000001') = (select regola from regola_prima);
 insert into esiti (nome, ok) select 'Chi non è entrato NON tocca il calendario delle regole', not has_table_privilege('anon', 'public.regole_calendario', 'select');
 
+-- Veto nelle partite a 7: lo tiene il server; chi gioca non scrive i veti e non toglie il veto
+insert into public.matches (id, tournament_id, player_a, player_b, target, phase, round) values
+  ('33333333-0000-0000-0000-000000000007','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003', 7, 'finale', 9);
+select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-0000-0000-000000000003","role":"authenticated"}', true) \g /dev/null
+set local role authenticated;
+update public.matches set veti = '{"a":0,"b":0}', con_veto = false where id = '33333333-0000-0000-0000-000000000007';
+reset role;
+insert into esiti (nome, ok) select 'C (che partecipa) NON scrive i veti e NON toglie il veto', con_veto and veti = '{}'::jsonb
+  from public.matches where id = '33333333-0000-0000-0000-000000000007';
+select pg_temp.prova('A (estraneo) NON legge i veti segreti', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.segreti_partita$$, 0);
+insert into esiti (nome, ok) select 'Partita a 7 nata con il veto, a 4 senza',
+  (select con_veto from public.matches where id = '33333333-0000-0000-0000-000000000007')
+  and not (select con_veto from public.matches where id = '33333333-0000-0000-0000-000000000001');
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

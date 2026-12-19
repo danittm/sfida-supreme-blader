@@ -138,6 +138,8 @@ node supabase/tests/club-settimana.mjs     # obiettivo di club e sfide tra club:
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/club-settimana-locale.mjs   # obiettivo e sfida nella pagina del club
 node supabase/tests/regole.mjs             # settimane a regola speciale: giro, regola salvata nella partita, regia
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regole-locale.mjs   # regola della settimana in Home e in partita
+node supabase/tests/veto.mjs               # veto nelle partite a 7: segreto, scoperta insieme, 2 combo, Reshuffle ogni 2
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/veto-locale.mjs   # veto nel sito: scelta, attesa, veti scoperti
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)

@@ -157,5 +157,9 @@ Regole della settimana (19/12): nel passo 1 anche `20261227000004_regole_settima
 (interruttore nuovo) con il motore rigenerato (`estrai_motore.py --check`); nel passo 3 anche `assets/regia.js`.
 Attenzione: il sito vecchio con il database nuovo gioca contro il computer senza regola, ed è giusto così.
 Prove: `regole.mjs`, `regole-locale.mjs`, `tattica.mjs`, `sicurezza.sql`.
+Veto (19/12): nel passo 1 anche `20261227000005_veto` (colonne `con_veto` e `veti` in matches, `segreti_partita.veto`,
+`veto_guardia`), dopo `regole_settimana`. Nel passo 2 `gioca` e `torneo` (usa `torneo.js` per il tavolino) con il motore
+rigenerato. Attenzione all'ordine: le partite a 7 nate dopo la migrazione chiedono il veto, quindi sito e `gioca` nuovi
+vanno pubblicati subito dopo il database (meglio senza finali di torneo in corso). Prove: `veto.mjs`, `veto-locale.mjs`, `sicurezza.sql`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
 Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.
