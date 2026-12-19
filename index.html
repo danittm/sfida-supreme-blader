@@ -1447,6 +1447,15 @@
   .xp-mese{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; margin-top:10px; padding:8px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
   .xp-mese i{ flex:0 0 12px; height:12px; border-radius:50%; } .xp-mese span:nth-child(2){ flex:1; min-width:0; } .xp-mese b{ font-size:15.5px; } .xp-mese small{ display:block; font-size:13.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
   .pg-riga{ display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--line); } .pg-riga:first-child{ border-top:0; } .pg-riga>span{ flex:1; min-width:0; overflow-wrap:anywhere; } .pg-riga small{ display:block; color:var(--muted); font-size:13.5px; line-height:1.4; } .pg-riga>b{ font-size:18px; white-space:nowrap; }
+  .missioni-riga i{ background:var(--accent) !important; }
+  .pg-riga.missione.fatta b{ color:var(--muted); }
+  .grado-chip{ font-size:14px; font-weight:700; color:var(--muted); margin-left:6px; white-space:nowrap; }
+  .maestria-riga{ display:flex; gap:10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); } .maestria-riga:first-child{ border-top:0; }
+  .maestria-riga>span{ flex:1; min-width:0; } .maestria-riga b{ font-size:15.5px; } .maestria-riga .xp-bar{ margin:5px 0 3px; } .maestria-riga small{ display:block; color:var(--muted); font-size:13.5px; font-weight:600; }
+  .festa{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:9999; }
+  .festa span{ position:absolute; top:-40px; animation:festa-giu 2s ease-in forwards; }
+  @keyframes festa-giu{ from{ transform:translateY(0) rotate(0deg); opacity:1; } to{ transform:translateY(105vh) rotate(300deg); opacity:.2; } }
+  @media (prefers-reduced-motion: reduce){ .festa{ display:none; } }
   .punti-fine{ margin-top:12px; } .punti-fine b{ font-size:19px; } .punti-fine p{ margin:6px 0 0; }
   .xp-sub{ color:var(--muted); font-size:13.5px; font-weight:600; margin-top:7px; line-height:1.4; }
   .sb-xp{
@@ -3059,12 +3068,14 @@
       <p id="premi-spiega">Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa e sblocchi i premi.</p></div>
     <div class="setup-card cielo-stelle" id="premi-punti"></div>
     <div class="setup-card" id="cielo-fiamma"></div>
+    <div class="field-label" id="cielo-missioni-tit">Missioni di oggi</div>
+    <div class="setup-card" id="cielo-missioni" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le missioni.</p></div>
     <div class="field-label">La mappa</div>
     <div class="setup-card" id="premi-lista" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Carico la mappa…</p></div>
     <div class="field-label">Tutti insieme</div>
     <div class="setup-card cielo-comune" id="cielo-comune"><p class="stats-empty">Carico…</p></div>
     <div class="field-label">Come le hai riaccese</div>
-    <p class="hint" style="text-align:left;margin-top:0">Ogni partita online: <b>1 stella</b> per aver giocato e <b>1</b> se vinci. Con la stessa persona contano le prime 3 partite del giorno, in tutto al massimo 6 stelle al giorno. La <b>Fiamma</b> aggiunge stelle nei giorni di fila. Le partite contro il computer o sullo stesso telefono non contano. Gli <b>XP</b> restano a parte: dicono quanto sei forte.</p>
+    <p class="hint" style="text-align:left;margin-top:0">Ogni partita online: <b>1 stella</b> per aver giocato e <b>1</b> se vinci. Con la stessa persona contano le prime 3 partite del giorno, in tutto al massimo 6 stelle al giorno. La <b>Fiamma</b> aggiunge stelle nei giorni di fila. Ogni <b>missione del giorno</b> vale 1 stella in più. Le partite contro il computer o sullo stesso telefono non contano. Gli <b>XP</b> restano a parte: dicono quanto sei forte.</p>
     <div class="setup-card" id="premi-come" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le tue partite.</p></div>
     <button class="btn ghost" id="btn-premi-back" type="button">Torna alla home</button>
   </section>
@@ -5827,6 +5838,7 @@
       $("btn-match-home").textContent = "Torna alla home";
     }
     show("screen-match-end");
+    if (!(match.vsCpu && winnerSide === 1)) festa();
     fanfare();
     buzz([80,50,80,50,200]);
 
@@ -6500,10 +6512,11 @@
     var sub = played > 0
       ? "Mancano " + info.missing + " XP al Livello " + (info.level + 1) + " · " + played + (played === 1 ? " partita registrata" : " partite registrate")
       : "Gioca la tua prima sfida online per iniziare a guadagnare XP!";
-    return "<div class=\"xp-block\"><div class=\"xp-top\"><span class=\"xp-level\">Livello " + info.level + "</span>" +
+    var gr = gradoOra();
+    return "<div class=\"xp-block\"><div class=\"xp-top\"><span class=\"xp-level\">Livello " + info.level + (gr ? " <span class=\"grado-chip\" title=\"Grado di stagione\">" + gr.icona + " " + gr.nome + "</span>" : "") + "</span>" +
       "<span class=\"xp-total\">" + info.xp + " XP</span></div>" +
       "<div class=\"xp-bar\" role=\"img\" aria-label=\"" + info.xp + " XP\"><div class=\"xp-fill\" style=\"width:" + info.pct + "%\"></div></div>" +
-      "<div class=\"xp-sub\">" + sub + "</div>" + (c ? cieloRigaHtml(c) : "") + "</div>";
+      "<div class=\"xp-sub\">" + sub + "</div>" + (c ? cieloRigaHtml(c) + missioniRigaHtml() : "") + "</div>";
   }
   function cieloRigaHtml(c){
     var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
@@ -6577,7 +6590,7 @@
       return;
     }
     var given = emptyFinishCounts(), taken = emptyFinishCounts();
-    var comboCount = {}, comboBey = {};
+    var comboCount = {}, comboBey = {}, vintePerLama = {};
     function scan(rows, isDuel){
       (rows || []).forEach(function(r){
         var iAmA = isDuel ? r.challenger_id === me : r.player_a === me;
@@ -6588,6 +6601,10 @@
           }
           var beys = battleBeysOf(b);
           var myBey = beys[iAmA ? 0 : 1];
+          if (myBey && myBey.lama && b.winner === me){
+            var base = pezzoBase("lame", myBey.lama);
+            vintePerLama[base] = (vintePerLama[base] || 0) + 1;
+          }
           if (myBey && myBey.lama){
             var key = myBey.lama + "|" + myBey.ratchet + "|" + myBey.punta;
             comboCount[key] = (comboCount[key] || 0) + 1;
@@ -6608,6 +6625,9 @@
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Lega attuale</span><span class=\"v\">" + (lega ? legaNome(lega) : "Nessuna") + "</span></div>";
     riepilogo += "<div class=\"stat-kv\"><span class=\"k\">Combo più usata</span><span class=\"v\">" + (bestKey ? lamaThumbHtml(comboBey[bestKey], true) + esc2(comboNome(comboBey[bestKey])) + " · " + bestN + " battle" : "—") + "</span></div>";
     var html = statsSubFoldHtml("Riepilogo", riepilogo) +
+      statsSubFoldHtml("Grado di stagione", gradoHtml()) +
+      statsSubFoldHtml("Maestria delle Lame", maestriaHtml(vintePerLama)) +
+      statsSubFoldHtml("Rivali", rivaliHtml()) +
       statsSubFoldHtml("Colpi finali dati", statFinishBars(given)) +
       statsSubFoldHtml("Colpi finali subiti", statFinishBars(taken));
     setStatsHtml(html);
@@ -8786,7 +8806,8 @@
       var me = sbUser && r.id === sbUser.id;
       html += "<tr" + (me ? " class=\"me\"" : "") + "><td class=\"pos\">" + (idx + 1) + "</td>" +
         "<td class=\"pname\"><span class=\"rank-who\">" + avatarChipHtml(r.id, r.name, true) +
-        "<span class=\"rank-names\"><span class=\"rank-name\">" + esc(r.name) + (me ? " (tu)" : "") + "</span>" +
+        "<span class=\"rank-names\"><span class=\"rank-name\">" + esc(r.name) + (me ? " (tu)" : "") +
+        (r.grado && r.grado.partite ? " <span title=\"Grado di stagione: " + r.grado.nome + "\">" + r.grado.icona + "</span>" : "") + "</span>" +
         (r.username ? "<span class=\"rank-user\">@" + esc(r.username) + "</span>" : "") + "</span></span></td>" +
         "<td class=\"n\">" + r.level + "</td><td class=\"n\"><b>" + r.xp + "</b></td></tr>";
     });
@@ -8870,7 +8891,7 @@
         return {
           id: p.id, name: p.display_name || "Custode", username: p.username || "",
           lega: legaOfDeckData(p.deck), xp: agg.xp, level: xpLevelInfo(agg.xp).level,
-          played: agg.played, won: agg.won
+          played: agg.played, won: agg.won, grado: gradoStagione(gamesOfPlayer(data.duels, data.matches, p.id, xpDa()))
         };
       });
       rows.sort(function(a, b){
@@ -9330,6 +9351,161 @@
   // Il mio cielo, ricalcolato dalle mie partite con le regole del server (solo per mostrarlo)
   function mieiGiochi(){ return gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa()); }
   function cieloOra(){ return myCareer && sbUser ? cieloStato(mieiGiochi()) : null; }
+
+  /* ---------- Missioni del giorno (le regole sono nel motore: missioniStato) ---------- */
+  function missioniOra(){ return myCareer && sbUser ? missioniStato(mieiGiochi()) : null; }
+  function missioniRigaHtml(){
+    var m = missioniOra();
+    if (!m) return "";
+    var fatte = m.filter(function(x){ return x.fatta; }).length, pross = m.filter(function(x){ return !x.fatta; })[0];
+    return "<button type=\"button\" class=\"xp-mese missioni-riga\" data-premi><i aria-hidden=\"true\"></i><span><b>🎯 Missioni di oggi: " + fatte + " su " + m.length + "</b>" +
+      "<small>" + (pross ? esc(pross.testo) + (pross.su > 1 ? " (" + pross.n + " su " + pross.su + ")" : "") + " · +" + CIELO.missioneStelle + " ⭐" : "Tutte fatte: domani ne arrivano altre tre") + "</small>" +
+      "</span><span aria-hidden=\"true\">›</span></button>";
+  }
+  function missioniHtml(){
+    var m = missioniOra();
+    if (!m) return "";
+    return m.map(function(x){
+      return "<div class=\"pg-riga missione" + (x.fatta ? " fatta" : "") + "\"><span><b>" + (x.fatta ? "✓ " : "") + esc(x.testo) + "</b><small>" +
+        (x.fatta ? "Fatta" : x.su > 1 ? x.n + " su " + x.su : "Da fare") + "</small></span><b>" + (x.fatta ? "" : "+") + CIELO.missioneStelle + " ⭐</b></div>";
+    }).join("");
+  }
+
+  /* ---------- Grado di stagione: solo aspetto, si rifà ogni mese (ora italiana) ----------
+     Vittoria +3 (+1 se l'avversario resta a 1 punto o meno), sconfitta −1, mai sotto zero.
+     Non dà forza né premi: si calcola nel sito dalle partite finite, come gli XP. */
+  var GRADI = [
+    { nome: "Bronzo", icona: "🥉", da: 0 }, { nome: "Argento", icona: "🥈", da: 8 }, { nome: "Oro", icona: "🥇", da: 20 },
+    { nome: "Platino", icona: "💠", da: 36 }, { nome: "Diamante", icona: "💎", da: 56 }, { nome: "Cosmo", icona: "🌌", da: 80 }
+  ];
+  function gradoStagione(games, oraIso){
+    var mese = xpDayKey(oraIso || new Date().toISOString()).slice(0, 7), p = 0, n = 0, i = 0;
+    games.filter(function(g){ return g.day.slice(0, 7) === mese; })
+      .sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; })
+      .forEach(function(g){ n++; p = g.won ? p + 3 + (g.opp <= 1 ? 1 : 0) : Math.max(0, p - 1); });
+    while (i + 1 < GRADI.length && p >= GRADI[i + 1].da) i++;
+    var g = GRADI[i], pr = GRADI[i + 1];
+    return { punti: p, partite: n, i: i, nome: g.nome, icona: g.icona, prossimo: pr ? pr.nome : "", mancano: pr ? pr.da - p : 0,
+      pct: pr ? Math.round(100 * (p - g.da) / (pr.da - g.da)) : 100, mese: mese };
+  }
+  function gradoOra(){ return myCareer && sbUser ? gradoStagione(mieiGiochi()) : null; }
+  function gradoHtml(){
+    var g = gradoOra();
+    if (!g) return "";
+    return "<div class=\"xp-top\"><span class=\"xp-level\">" + g.icona + " " + g.nome + "</span><span class=\"xp-total\">" + g.punti + (g.punti === 1 ? " punto" : " punti") + "</span></div>" +
+      "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + g.pct + "%\"></div></div>" +
+      "<div class=\"xp-sub\">" + (g.prossimo ? "Mancano " + g.mancano + (g.mancano === 1 ? " punto" : " punti") + " a " + g.prossimo : "Sei al grado più alto") + " · " + MESI[+g.mese.slice(5) - 1] + "</div>" +
+      "<p class=\"hint\" style=\"text-align:left;margin:10px 0 0\">Vale per questo mese e riparte il primo del mese. Vittoria <b>+3</b> (<b>+4</b> se l'avversario resta a 1 punto o meno), sconfitta <b>−1</b>, mai sotto zero. " +
+      "È solo un distintivo: non cambia la forza delle combo. Gradi: " + GRADI.map(function(x){ return x.icona + " " + x.nome + " " + x.da; }).join(" · ") + ".</p>";
+  }
+
+  /* ---------- Maestria delle Lame: battle vinte online con ogni Lama (le skin contano per la loro Lama) ---------- */
+  var MAESTRIA = [{ nome: "Apprendista", da: 3 }, { nome: "Esperto", da: 10 }, { nome: "Maestro", da: 25 }, { nome: "Gran Maestro", da: 50 }, { nome: "Leggenda", da: 100 }];
+  function maestriaDi(vinte){
+    var i = -1;
+    while (i + 1 < MAESTRIA.length && vinte >= MAESTRIA[i + 1].da) i++;
+    var da = i >= 0 ? MAESTRIA[i].da : 0, pr = MAESTRIA[i + 1];
+    return { nome: i >= 0 ? MAESTRIA[i].nome : "", prossimo: pr ? pr.nome : "", mancano: pr ? pr.da - vinte : 0, pct: pr ? Math.round(100 * (vinte - da) / (pr.da - da)) : 100 };
+  }
+  function maestriaHtml(vintePerLama){
+    var righe = PARTS.lame.map(function(l){ return { l: l, n: vintePerLama[l.id] || 0 }; }).sort(function(a, b){ return b.n - a.n; });
+    return righe.map(function(r){
+      var m = maestriaDi(r.n);
+      return "<div class=\"maestria-riga\">" + lamaThumbHtml({ lama: r.l.id }, true) + "<span><b>" + esc(r.l.name) + (m.nome ? " · " + m.nome : "") + "</b>" +
+        "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + m.pct + "%\"></div></div>" +
+        "<small>" + r.n + (r.n === 1 ? " battle vinta" : " battle vinte") + (m.prossimo ? " · ne mancano " + m.mancano + " per " + m.prossimo : "") + "</small></span></div>";
+    }).join("") + "<p class=\"hint\" style=\"text-align:left;margin:10px 0 0\">Contano le battle vinte nelle partite online. È solo un distintivo: la Lama non diventa più forte.</p>";
+  }
+
+  /* ---------- Rivali: il bilancio con i Custodi che hai incontrato di più ---------- */
+  var rivaliChiesti = false;
+  function rivaliHtml(){
+    var per = {}, me = sbUser.id;
+    myCareer.duels.forEach(function(d){ nomiAvversari[d.challenger_id] = d.challenger_name; nomiAvversari[d.opponent_id] = d.opponent_name; });
+    gamesOfPlayer(myCareer.duels, myCareer.matches, me, null).forEach(function(g){
+      var r = per[g.altro] = per[g.altro] || { id: g.altro, v: 0, s: 0 };
+      if (g.won) r.v++; else r.s++;
+    });
+    var l = Object.keys(per).map(function(k){ return per[k]; }).sort(function(a, b){ return (b.v + b.s) - (a.v + a.s); }).slice(0, 5);
+    if (!l.length) return "<p class=\"stats-empty\">Ancora nessun rivale: gioca una sfida online.</p>";
+    var senza = l.map(function(r){ return r.id; }).filter(function(id){ return !nomiAvversari[id]; });
+    if (senza.length && !rivaliChiesti && sb){
+      rivaliChiesti = true;
+      sb.from("profiles").select("id, display_name").in("id", senza).then(function(pr){
+        (pr.data || []).forEach(function(p){ nomiAvversari[p.id] = p.display_name; });
+        if (sbUser && sbUser.id === me) renderProfileStats();
+      }, function(){});
+    }
+    return l.map(function(r){
+      return "<div class=\"stat-kv\"><span class=\"k\">" + esc(nomiAvversari[r.id] || "Custode") + "</span><span class=\"v\">" + r.v + (r.v === 1 ? " vinta · " : " vinte · ") + r.s + (r.s === 1 ? " persa" : " perse") + "</span></div>";
+    }).join("");
+  }
+
+  /* ---------- Festa: stelle che cadono dopo una vittoria. Niente con «riduci movimento». ---------- */
+  function festa(){
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var vecchia = document.querySelector(".festa");
+      if (vecchia) vecchia.remove();
+      var box = document.createElement("div"), simboli = ["⭐", "✨", "🌟", "💫"];
+      box.className = "festa"; box.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 26; i++){
+        var x = document.createElement("span");
+        x.textContent = simboli[i % simboli.length];
+        x.style.left = Math.round(Math.random() * 96) + "%";
+        x.style.fontSize = (16 + Math.round(Math.random() * 18)) + "px";
+        x.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+        x.style.animationDuration = (1.5 + Math.random() * 1.1).toFixed(2) + "s";
+        box.appendChild(x);
+      }
+      document.body.appendChild(box);
+      setTimeout(function(){ box.remove(); }, 3200);
+    } catch(e){}
+  }
+
+  /* ---------- Condividi il risultato: un'immagine con il proprio nome e il punteggio.
+     Il nome dell'avversario non esce dal gioco (i giocatori possono essere bambini). ---------- */
+  function condividiTesto(vinta, mine, opp){
+    return (vinta ? "🏆 Ho vinto " : "⚔️ Ho giocato ") + mine + "–" + opp + " su Astrospin Universe! Mi sfidi?\n\n" + sitoBase() + "?apri=sfide";
+  }
+  function condividiImmagine(vinta, mine, opp){
+    var c = document.createElement("canvas"), x, i, g = gradoOra(), nome = (sbProfile && sbProfile.display_name) || "Custode";
+    c.width = 1080; c.height = 1080; x = c.getContext("2d");
+    var f = x.createRadialGradient(540, 420, 80, 540, 540, 820);
+    f.addColorStop(0, "#1d3566"); f.addColorStop(1, "#070d1c");
+    x.fillStyle = f; x.fillRect(0, 0, 1080, 1080);
+    for (i = 0; i < 90; i++){ // stelle sempre uguali: l'immagine non cambia da un tocco all'altro
+      x.globalAlpha = 0.25 + ((i * 37) % 60) / 100;
+      x.beginPath(); x.arc((i * 211) % 1080, (i * 389) % 1080, 1.5 + (i % 4), 0, Math.PI * 2); x.fillStyle = "#fff"; x.fill();
+    }
+    x.globalAlpha = 1; x.textAlign = "center"; x.fillStyle = "#9bbcff";
+    x.font = "700 44px system-ui, -apple-system, 'Segoe UI', sans-serif"; x.fillText("ASTROSPIN UNIVERSE", 540, 150);
+    x.fillStyle = vinta ? "#FFD60A" : "#ffffff";
+    x.font = "800 96px system-ui, -apple-system, 'Segoe UI', sans-serif"; x.fillText(vinta ? "Vittoria!" : "Bella partita!", 540, 330);
+    x.fillStyle = "#ffffff";
+    x.font = "800 300px system-ui, -apple-system, 'Segoe UI', sans-serif"; x.fillText(mine + " – " + opp, 540, 640);
+    x.font = "700 60px system-ui, -apple-system, 'Segoe UI', sans-serif"; x.fillText(nome.slice(0, 24), 540, 770, 960);
+    x.fillStyle = "#9bbcff"; x.font = "600 46px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    x.fillText("Livello " + (myCareer ? myCareer.info.level : 1) + (g ? " · " + g.icona + " " + g.nome : ""), 540, 850, 960);
+    x.fillStyle = "#ffffff"; x.font = "700 48px system-ui, -apple-system, 'Segoe UI', sans-serif"; x.fillText("Mi sfidi?", 540, 970);
+    return c;
+  }
+  async function condividiRisultato(vinta, mine, opp){
+    var testo = condividiTesto(vinta, mine, opp);
+    try {
+      var blob = await new Promise(function(ok){ condividiImmagine(vinta, mine, opp).toBlob(ok, "image/png"); });
+      var file = blob && window.File ? new File([blob], "astrospin-risultato.png", { type: "image/png" }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], text: testo }); return; }
+      if (navigator.share){ await navigator.share({ text: testo }); return; }
+    } catch(e){ if (e && e.name === "AbortError") return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(testo), "_blank", "noopener");
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-condividi]");
+    if (!b) return;
+    var v = b.getAttribute("data-condividi").split("|");
+    condividiRisultato(v[0] === "1", +v[1], +v[2]);
+  });
   function premioProssimo(s){
     return premi.filter(function(r){ return r.stato !== "bozza" && r.stelle && r.stelle > s && !premioMio(r.id); })
       .sort(function(a, b){ return a.stelle - b.stelle; })[0];
@@ -9437,14 +9613,21 @@
      deciso gli sblocchi, qui si rileggono. */
   async function puntiFinePartita(box, id){
     if (!box || !sbUser) return;
-    if (!myCareer || !myCareer.duels.concat(myCareer.matches).some(function(x){ return x.id === id; })){ await caricaPremi(true); await loadMyCareer(); }
+    var nuova = !myCareer || !myCareer.duels.concat(myCareer.matches).some(function(x){ return x.id === id; });
+    if (nuova){ await caricaPremi(true); await loadMyCareer(); }
     if (!myCareer) return;
     var g = mieiGiochi(), x = xpDettaglio(g).filter(function(r){ return r.g.id === id; })[0], s = cieloDettaglio(g).filter(function(r){ return r.g.id === id; })[0];
     if (!x || !s) return;
     var c = cieloStato(g), nuovi = premiNuovi();
+    var senza = g.filter(function(y){ return y.id !== id; }), lvPrima = xpLevelInfo(Math.max(0, myCareer.agg.xp - x.tot)).level, lv = myCareer.info.level;
+    var grPrima = gradoStagione(senza), gr = gradoStagione(g);
+    var sali = (lv > lvPrima ? "<p><b>⬆️ Sei salito al Livello " + lv + "!</b></p>" : "") +
+      (gr.i > grPrima.i ? "<p><b>" + gr.icona + " Nuovo grado di stagione: " + gr.nome + "!</b></p>" : "");
+    if (nuova && x.g.won){ festa(); }
     box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + s.tot + (s.tot === 1 ? " stella" : " stelle") + " · +" + x.tot + " XP</b><p class=\"hint\" style=\"text-align:left\">" + esc(cieloPerche(s)) + "</p>" +
       (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") +
-      cieloRigaHtml(c) + "</div>";
+      sali + cieloRigaHtml(c) +
+      "<button class=\"btn ghost small\" type=\"button\" style=\"margin-top:10px\" data-condividi=\"" + (x.g.won ? 1 : 0) + "|" + (+x.g.mine || 0) + "|" + (+x.g.opp || 0) + "\">Condividi il risultato</button></div>";
   }
   function cieloPerche(r){
     var v = [];
@@ -9536,6 +9719,7 @@
       $("cielo-fiamma").innerHTML = "<div class=\"cielo-fiamma" + (c.fiamma ? "" : " spenta") + "\"><span class=\"fi\" aria-hidden=\"true\">🔥</span><span><b>" +
         (c.fiamma ? "Fiamma: " + c.fiamma + (c.fiamma === 1 ? " giorno" : " giorni di fila") : "Fiamma spenta") + "</b><small>" + fi + "</small></span></div>";
     }
+    $("cielo-missioni").innerHTML = missioniHtml() || "<p class=\"stats-empty\">" + (sb && sbUser ? "Carico le missioni…" : "Accedi per vedere le missioni.") + "</p>";
     var html = "", regali = premi.filter(function(r){ return !r.stelle && !r.punti; }), vecchi = premi.filter(function(r){ return !r.stelle && r.punti; }), base = 0;
     CIELO.capitoli.forEach(function(cap, i){
       var da = base, a = base + cap.stelle, qui = premi.filter(function(r){ return r.stelle && r.stelle > da && r.stelle <= a; }).sort(function(x, y){ return x.stelle - y.stelle; });

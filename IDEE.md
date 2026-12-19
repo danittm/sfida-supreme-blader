@@ -275,6 +275,23 @@ Come si legherebbe a quello che c'è:
 - **Avviso la sera** (notifica, solo a chi ha una serie in corso e oggi non ha ancora giocato), verso le 19, una volta sola.
 - **Non legato ai titoli** del punto 9: sono due cose separate.
 
+## 11. Gioco più avvincente (consigli del 19/12/2026)
+
+Daniele ha chiesto consigli guardando ai giochi di maggior successo e poi di provarli nel cantiere.
+**Fatto in prova** (ramo `copilot/improve-game-engagement`, da unire al cantiere e provare; regole in `LOGICHE.md` punti 4 e 9 bis):
+missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, festa dopo la vittoria, «Condividi il risultato».
+
+**Non fatto**, perché serve database o funzioni e va provato sul Mac con la copia locale:
+- **Partita lampo**: pulsante «Gioca ora», coda tra chi è online, partita in diretta in 2–3 minuti; se non c'è nessuno, un avversario automatico.
+  Servono una tabella per la coda (RLS: ognuno vede solo la sua riga), una funzione che accoppia e un tempo massimo per mossa.
+- **Reazioni in partita**: poche faccine già pronte, niente testo libero.
+- **Settimane a regola speciale** (per esempio arena stretta): cambia il motore, quindi equilibrio da riprovare con `tattica.mjs`.
+- **Veto** di una combo avversaria nelle finali a 7.
+- **Obiettivo settimanale di club** e sfide tra club (punto 6).
+- **Abitudini dell'avversario** prima dell'ordine: da pensare bene, non deve svelare l'ordine segreto.
+- **Prima partita guidata** con vittoria e premio prima dell'email.
+- **Pass estetico e pacchetti di skin** (punto 5): solo aspetto, acquisti con il consenso di un adulto, niente casse a sorpresa.
+
 ## Decisioni aperte collegate
 
 - **Ambito club: etichetta o regola vera?** Per ora l'ambito (🌍 nazionale o LOCAL con regioni/province) è solo un'etichetta informativa e gli inviti non sono bloccati per zona. Da decidere più avanti se i club locali devono accettare solo giocatori con città nelle zone scelte, e cosa fare per chi non ha impostato la città.

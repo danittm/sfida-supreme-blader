@@ -130,6 +130,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/attivita.mjs         # avvis
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/pionieri.mjs        # distintivo Pioniere: chi lo vede, premi_presi resta privato
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/assistenza.mjs      # Assistenza (segnala) e Profilo che si apre tutto chiuso
 python3 supabase/scripts/estrai_motore.py --check
+node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
 ```
