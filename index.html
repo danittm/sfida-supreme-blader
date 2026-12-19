@@ -492,6 +492,16 @@
 
   /* ---------- Launch ---------- */
   .launch{ text-align:center; padding:24px 0 4px; }
+  .launch.lancio-corto{ padding-top:4px; } .launch.lancio-corto .over{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .launch.lancio-corto h2{ font-size:26px; margin-top:2px; } .launch.lancio-corto .btn{ margin-top:10px; }
+  h2.con-ib{ display:flex; justify-content:center; align-items:center; gap:4px; }
+  .gia-lanciato{ display:inline-block; font-size:13px; font-weight:700; color:var(--green); background:rgba(52,199,89,.12); border-radius:999px; padding:5px 12px; margin-bottom:6px; }
+  /* Duello in corso più compatto: titolo, schede dei giocatori e orologio */
+  #screen-online-duel #duel-title{ font-size:28px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #duel-board .mu{ padding:8px 10px; } #duel-board .mu .who{ font-size:16px; }
+  #duel-board .mu .what{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12px; margin-top:2px; }
+  #duel-board .mu .pow{ font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #duel-lampo .lampo-tempo{ padding:10px 14px; margin:8px 0; }
   .launch .over{ font-weight:700; font-size:13px; color:var(--muted); }
   .launch h2{ font-size:clamp(30px,9vw,42px); line-height:1.05; margin-top:6px; word-break:break-word; }
   .bar-zone{ margin:30px 2px 8px; }
@@ -521,9 +531,10 @@
   /* La telecronaca sta solo in primo piano sull'arena (richiesta di Daniele del 19/12): il riquadro sotto non si mostra */
   #tc-box{ display:none !important; }
   /* Frase della telecronaca in primo piano sull'arena (richiesta di Daniele del 19/12) */
-  .tc-cap{ position:absolute; left:6%; right:6%; top:6%; z-index:4; background:rgba(10,14,30,.86); color:#fff; border-radius:16px;
+  /* Le scritte del replay stanno sotto l'arena (richiesta di Daniele del 19/12): l'arena resta tutta libera */
+  .tc-cap{ position:absolute; left:4%; right:4%; top:100%; margin-top:12px; z-index:4; background:rgba(10,14,30,.86); color:#fff; border-radius:16px;
     padding:10px 14px; font-weight:800; font-size:17px; line-height:1.3; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.35);
-    opacity:0; transform:translateY(-6px) scale(.97); transition:opacity .2s, transform .2s; pointer-events:none; }
+    opacity:0; transform:translateY(6px) scale(.97); transition:opacity .2s, transform .2s; pointer-events:none; }
   .tc-cap.on{ opacity:1; transform:none; pointer-events:auto; cursor:pointer; }
   .tc-cap .tc-replay{ display:block; font-size:11px; font-weight:800; letter-spacing:1px; color:#FFD60A; margin-bottom:3px; }
   .tc-cap small{ display:block; font-size:11px; font-weight:700; opacity:.7; margin-top:4px; letter-spacing:.3px; }
@@ -589,6 +600,18 @@
   .bt-c{ display:flex; align-items:center; gap:6px; min-width:0; } .bt-c:last-child{ flex-direction:row-reverse; text-align:right; }
   .bt-vs{ color:var(--muted); font-size:12px; font-weight:700; }
   @media (prefers-color-scheme: dark){ .bt-row.vinta .bt-top span{ color:#30D158; } .bt-row.persa .bt-top span{ color:#FF6961; } }
+  .rr-barre{ margin:12px 0 4px; text-align:left; }
+  .rrb-chi{ display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
+  .rrb-p{ display:flex; align-items:center; gap:6px; font-size:13px; min-width:0; }
+  .rrb-p i{ width:10px; height:10px; border-radius:50%; flex:none; }
+  .rrb-p b{ flex:none; } .rrb-p span{ color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .rrb-p span img{ width:16px; height:16px; vertical-align:-3px; margin-right:3px; }
+  .rrb-voce{ margin:8px 0; } .rrb-tit{ font-size:12px; font-weight:700; color:var(--muted); margin-bottom:3px; }
+  .rrb-riga{ display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .rrb-bar{ flex:1; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+  .rrb-bar > div{ height:100%; border-radius:3px; }
+  .rrb-riga span{ width:40px; text-align:right; font-size:13px; font-variant-numeric:tabular-nums; }
+  .rrb-riga.vince span, .rrb-p.vince b{ font-weight:800; }
   .breakdown{ width:100%; border-collapse:collapse; margin:14px 0 4px; font-size:15px; }
   .breakdown th,.breakdown td{ padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
   .breakdown th{ color:var(--muted); font-size:12px; }
@@ -2068,7 +2091,7 @@
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Ardax</b> (Attacco), <b>Petrax</b> (Difesa) o <b>Eonax</b> (Stamina) — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
-        <li>Lo scontro scorre a velocità normale; subito dopo i momenti chiave tornano in <b>replay al rallentatore</b>, ognuno con la sua frase della telecronaca in grande sopra l'arena. Tocca il replay per saltarlo.</li>
+        <li>Lo scontro scorre a velocità normale; subito dopo i momenti chiave tornano in <b>replay al rallentatore</b>, ognuno con la sua frase sotto l'arena e la camera che gira intorno. Tocca il replay per saltarlo.</li>
         <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b> (potenza tra il 78% e il 92%, meglio ancora verso l'85%). Prima del verde il tiro è più debole; oltre, nella zona rossa, la trottola sbanda.</li>
@@ -2578,7 +2601,7 @@
 
     <div class="arena-box">
       <canvas id="arena" width="920" height="920" aria-label="Arena con le due trottole che si scontrano"></canvas>
-      <!-- La frase della telecronaca in primo piano: mentre si legge l'azione rallenta fino quasi a fermarsi -->
+      <!-- La frase del replay, sotto l'arena -->
       <div class="tc-cap" id="tc-cap" aria-hidden="true"></div>
     </div>
 
@@ -2602,10 +2625,7 @@
         <button class="rr-star" id="btn-rr-details" type="button" aria-expanded="false" aria-controls="rr-details" aria-label="Mostra o nascondi la spiegazione del calcolo della battle">(*)</button>
       </div>
       <div class="rr-details" id="rr-details" hidden>
-        <table class="breakdown" aria-label="Dettaglio del round">
-          <thead><tr><th>Giocatore</th><th>Combo</th><th>Lancio</th><th>Prestazione</th></tr></thead>
-          <tbody id="breakdown-body"></tbody>
-        </table>
+        <div class="rr-barre" id="breakdown-body" aria-label="Dettaglio della battle"></div>
         <p class="explain-line" id="rr-explain"></p>
       </div>
     </div>
@@ -4592,6 +4612,32 @@
     if (wst.dom === "attacco" && winLaunch >= (rg.bigbang || 80) && !(winTatt && winTatt.dir === "rovescio")) return { type:"xtreme", name:"Big Bang", pts:3 };
     return burst ? { type:"burst", name:"Esplosione", pts:2 } : { type:"over", name:"Fuori orbita", pts:2 };
   }
+  /* Dettaglio della battle a barre sottili (richiesta di Daniele del 19/12): per ogni voce
+     (combinazione, lancio, prestazione) due barre, una per giocatore, nei colori dei due lati. */
+  function rrBarre(result){
+    var chi = [0, 1].map(function(s){
+      var st = beyStats(match.beys[s]), note = [];
+      if (TYPES[st.dom].beats === beyStats(match.beys[1 - s]).dom) note.push("tipo vincente");
+      if (st.coherent) note.push("coerente +8%");
+      return { nome: sidePlayer(s).name, combo: comboNome(match.beys[s]), note: note.join(" · "), c: PALETTE[s].main };
+    });
+    var voci = [];
+    if (result.cA != null) voci.push(["Combo", [result.cA, result.cB]]);
+    voci.push(["Lancio", [match.launches[0].pos, match.launches[1].pos], "%"]);
+    voci.push(["Prestazione", [result.totals[0], result.totals[1]]]);
+    var h = "<div class=\"rrb-chi\">" + chi.map(function(x, s){
+      return "<div class=\"rrb-p" + (result.winnerSide === s ? " vince" : "") + "\"><i style=\"background:" + x.c + "\"></i><b>" + esc(x.nome) + "</b>" +
+        "<span>" + lamaThumbHtml(match.beys[s], true) + esc(x.combo) + (x.note ? " · " + esc(x.note) : "") + "</span></div>";
+    }).join("") + "</div>";
+    voci.forEach(function(v){
+      var max = Math.max(100, Number(v[1][0]) || 0, Number(v[1][1]) || 0);
+      h += "<div class=\"rrb-voce\"><div class=\"rrb-tit\">" + v[0] + "</div>" + [0, 1].map(function(s){
+        var n = Number(v[1][s]) || 0;
+        return "<div class=\"rrb-riga" + (v[0] === "Prestazione" && result.winnerSide === s ? " vince" : "") + "\"><div class=\"rrb-bar\"><div style=\"width:" + Math.round(100 * Math.max(0, n) / max) + "%;background:" + chi[s].c + "\"></div></div><span>" + n + (v[2] || "") + "</span></div>";
+      }).join("") + "</div>";
+    });
+    return h;
+  }
   function battleExplain(res, beyA, beyB, launchA, launchB, nameA, nameB){
     var pA = res.pA != null ? res.pA : (res.totals ? res.totals[0] : "—");
     var pB = res.pB != null ? res.pB : (res.totals ? res.totals[1] : "—");
@@ -6009,19 +6055,7 @@
           " · Punteggio " + match.scores[0] + " – " + match.scores[1];
       }
 
-      var rows = "";
-      for (var s=0;s<2;s++){
-        var bst2 = beyStats(match.beys[s]);
-        var notes = "";
-        if (TYPES[bst2.dom].beats === beyStats(match.beys[1 - s]).dom) notes += " · tipo vincente";
-        if (bst2.coherent) notes += " · coerente +8%";
-        rows += "<tr" + (result.winnerSide === s ? " class=\"win-row\"" : "") + ">" +
-          "<td>" + esc2(sidePlayer(s).name) + "</td>" +
-          "<td>" + lamaThumbHtml(match.beys[s], true) + esc2(comboNome(match.beys[s])) + " · " + bst2.name + notes + "</td>" +
-          "<td>" + match.launches[s].pos + "%</td>" +
-          "<td>" + result.totals[s] + "</td></tr>";
-      }
-      $("breakdown-body").innerHTML = rows;
+      $("breakdown-body").innerHTML = rrBarre(result);
       $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
         match.launches[0].accuracy, match.launches[1].accuracy,
         sidePlayer(0).name, sidePlayer(1).name);
@@ -6935,7 +6969,8 @@
   function drawArena(t){
     // Margine extra: durante gli urti l'intera arena viene traslata di
     // qualche pixel (scuotimento) e i bordi devono restare puliti.
-    ctx.clearRect(-40,-40,W+80,H+80);
+    // pulizia senza trasformazioni: con la ripresa drone la scena è ruotata e inclinata
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); ctx.restore();
     var g = ctx.createRadialGradient(CX,CY,ARENA_R*0.2,CX,CY,ARENA_R*1.08);
     g.addColorStop(0,"#16294d"); g.addColorStop(0.75,"#0d1a33"); g.addColorStop(1,"rgba(13,26,51,0)");
     ctx.fillStyle = g;
@@ -7188,7 +7223,7 @@
     /* Battle e replay (richiesta di Daniele del 19/12): lo scontro scorre a velocità normale, senza scritte;
        subito dopo i momenti chiave (i tre urti e il colpo finale) tornano in REPLAY al rallentatore, ognuno con
        la sua frase di telecronaca in primo piano, il tempo giusto per leggerla. Un tocco salta il replay. */
-    var cap = $("tc-cap"), fase = "live", righe = [], segs = [], seg = 0;
+    var cap = $("tc-cap"), fase = "live", righe = [], segs = [], seg = 0, drone = 0, droneAng = 0;
     tcIntroPronte = [];
     function leggi(idx, testo){ righe[idx] = testo; tcSay(testo); }
     function capMostra(testo){
@@ -7370,6 +7405,16 @@
         shakeT -= dt;
         var sh = shakeAmp * Math.max(0, shakeT/0.28);
         ctx.translate((Math.random()*2-1)*sh, (Math.random()*2-1)*sh);
+      }
+      // Ripresa drone nel replay (richiesta di Daniele del 19/12): la camera gira intorno all'arena,
+      // inclinata e un po' più vicina al punto dello scontro; entra ed esce morbida.
+      if (!reduced){
+        drone += ((fase === "replay" ? 1 : 0) - drone) * Math.min(1, dt * 2.5);
+        droneAng += dt * 0.55 * drone;
+        if (drone > 0.01){
+          var zz = 1 + 0.08 * drone, fx = (contactX - CX) * 0.3 * drone, fy = (contactY - CY) * 0.3 * drone;
+          ctx.translate(CX, CY); ctx.scale(zz, zz * (1 - 0.24 * drone)); ctx.rotate(droneAng); ctx.translate(-CX - fx, -CY - fy);
+        }
       }
 
       drawArena(t*4);
@@ -8168,7 +8213,7 @@
     var titolo = null;
     if (!prec && padre.previousElementSibling && padre.previousElementSibling.tagName === "SUMMARY") prec = padre.previousElementSibling;
     if (prec && prec.classList.contains("xp-bar") && prec.previousElementSibling && prec.previousElementSibling.classList.contains("row")) prec = prec.previousElementSibling;
-    if (prec && (prec.classList.contains("field-label") || prec.tagName === "SUMMARY")) titolo = prec;
+    if (prec && (prec.classList.contains("field-label") || prec.tagName === "SUMMARY" || prec.tagName === "H2")) titolo = prec;
     else if (prec && prec.classList.contains("row")) titolo = prec.querySelector("b") || prec;
     if (titolo){ titolo.classList.add("con-ib"); titolo.appendChild(b); riga.classList.add("sotto-titolo"); }
     else riga.insertBefore(b, p);
@@ -12269,19 +12314,7 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        var rows = "";
-        for (var s2=0;s2<2;s2++){
-          var bst4 = beyStats(match.beys[s2]);
-          var notes = "";
-          if (TYPES[bst4.dom].beats === beyStats(match.beys[1 - s2]).dom) notes += " · tipo vincente";
-          if (bst4.coherent) notes += " · coerente +8%";
-          rows += "<tr" + (result.winnerSide === s2 ? " class=\"win-row\"" : "") + ">" +
-            "<td>" + esc(sidePlayer(s2).name) + "</td>" +
-            "<td>" + lamaThumbHtml(match.beys[s2], true) + esc(comboNome(match.beys[s2])) + " · " + bst4.name + notes + "</td>" +
-            "<td>" + match.launches[s2].pos + "%</td>" +
-            "<td>" + result.totals[s2] + "</td></tr>";
-        }
-        $("breakdown-body").innerHTML = rows;
+        $("breakdown-body").innerHTML = rrBarre(result);
         if (result.cA != null) $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
           match.launches[0].accuracy, match.launches[1].accuracy, sidePlayer(0).name, sidePlayer(1).name);
         else $("rr-explain").textContent = "";
@@ -12493,9 +12526,10 @@
     var myBeyNow = onlineBeyForBattle(myDeckSnap, myOrders, battleNum);
     var myBeySt = beyStats(myBeyNow);
     var html = "";
-    if (opMove) html += "<div class=\"format-info\">L'avversario ha già lanciato la sua combo! Il suo lancio resta segreto finché non lanci anche tu.</div>";
-    html += "<div class=\"launch\" style=\"padding-top:6px\">" +
-      "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboNome(myBeyNow)) + " · " + esc(myBeySt.name) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
+    // Schermata del lancio compatta (richiesta di Daniele del 19/12): il pulsante si vede senza scorrere
+    html += "<div class=\"launch lancio-corto\">" +
+      (opMove ? "<div class=\"gia-lanciato\">⚡ L'avversario ha già lanciato: il suo lancio resta segreto</div>" : "") +
+      "<div class=\"over\">Battle " + battleNum + " · " + esc(comboNome(myBeyNow)) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
       "<p class=\"hint spiega\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-onl-pronti\" type=\"button\">Lancia la combo</button></div>";
@@ -13324,19 +13358,7 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        var rows = "";
-        for (var s2=0;s2<2;s2++){
-          var bst4 = beyStats(match.beys[s2]);
-          var notes = "";
-          if (TYPES[bst4.dom].beats === beyStats(match.beys[1 - s2]).dom) notes += " · tipo vincente";
-          if (bst4.coherent) notes += " · coerente +8%";
-          rows += "<tr" + (result.winnerSide === s2 ? " class=\"win-row\"" : "") + ">" +
-            "<td>" + esc(sidePlayer(s2).name) + "</td>" +
-            "<td>" + lamaThumbHtml(match.beys[s2], true) + esc(comboNome(match.beys[s2])) + " · " + bst4.name + notes + "</td>" +
-            "<td>" + match.launches[s2].pos + "%</td>" +
-            "<td>" + result.totals[s2] + "</td></tr>";
-        }
-        $("breakdown-body").innerHTML = rows;
+        $("breakdown-body").innerHTML = rrBarre(result);
         if (result.cA != null) $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
           match.launches[0].accuracy, match.launches[1].accuracy, sidePlayer(0).name, sidePlayer(1).name);
         else $("rr-explain").textContent = "";
@@ -13558,9 +13580,10 @@
     var dBeyNow = onlineBeyForBattle(mySnap, myOrd, battleNum);
     var dBeySt = beyStats(dBeyNow);
     var html = "";
-    if (opMove) html += "<div class=\"format-info\">L'avversario ha già lanciato la sua combo! Il suo lancio resta segreto finché non lanci anche tu.</div>";
-    html += "<div class=\"launch\" style=\"padding-top:6px\">" +
-      "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboNome(dBeyNow)) + " · " + esc(dBeySt.name) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
+    // Schermata del lancio compatta (richiesta di Daniele del 19/12): il pulsante si vede senza scorrere
+    html += "<div class=\"launch lancio-corto\">" +
+      (opMove ? "<div class=\"gia-lanciato\">⚡ L'avversario ha già lanciato: il suo lancio resta segreto</div>" : "") +
+      "<div class=\"over\">Battle " + battleNum + " · " + esc(comboNome(dBeyNow)) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
       "<p class=\"hint spiega\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-duel-pronti\" type=\"button\">Lancia la combo</button></div>";

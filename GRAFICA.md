@@ -333,10 +333,21 @@ istruzioni per entrare, avviso di non scrivere dati personali, conferme (attribu
 
 **Battle e replay al rallentatore** (cantiere 19/12, richiesta di Daniele): lo scontro scorre a velocità normale (circa 5 s) senza
 scritte sopra. Subito dopo tornano in **replay** al rallentatore al massimo 3 momenti chiave (i primi due urti raccontati e il colpo
-finale), ognuno con la sua frase in primo piano sull'arena in un riquadro scuro arrotondato in alto, con l'etichetta gialla «⏪ REPLAY»
+finale), ognuno con la sua frase in un riquadro scuro arrotondato **sotto l'arena** (l'arena resta libera), con l'etichetta gialla «⏪ REPLAY»
 e «tocca per saltare»; ogni momento dura il tempo di leggere la frase (18 caratteri al secondo, tra 1,2 e 2,4 s). Poi l'esito in
 sovraimpressione per 3,5 s, solo colpo finale e battuta (le frasi chiave le ha già mostrate il replay). Il riquadro «Telecronaca»
-sotto l'arena non si mostra più. Una battle intera dura circa 12 s.
+sotto l'arena non si mostra più. Una battle intera dura circa 12 s. Nel replay la **ripresa drone**: la camera gira intorno
+all'arena (circa 30° al secondo), inclinata (l'arena diventa un'ellisse, schiacciata del 24%) e un po' più vicina allo scontro;
+entra ed esce morbida. Con «riduci movimento» niente drone.
+
+**Dettaglio della battle a barre** (il «(*)» sotto il risultato): al posto della tabella, i due giocatori con pallino del loro colore
+e combo su una riga, poi Combo, Lancio e Prestazione come coppie di barre sottili (6 px) nei colori dei due lati, numero a destra,
+chi vince in grassetto. Sotto resta la riga di spiegazione del calcolo.
+
+**Schermata del lancio compatta** (duello online e torneo): il pulsante «Lancia la combo» si vede senza scorrere anche su 375×667.
+Titolo 28 px su una riga, schede dei giocatori con le combo su una riga, orologio della partita lampo più basso, sopra il lancio
+solo «Battle N · combo (tipo)», «Lancia la tua combo!» a 26 px con la «i» accanto; se l'avversario ha già lanciato, una pillola
+verde «⚡ L'avversario ha già lanciato» al posto del riquadro.
 
 **Spiegazioni nella partita**: anche ordine delle combo, lancio, veto, abitudini dell'avversario e orologio della partita lampo
 hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del riquadro che si apre o della riga con l'orologio).

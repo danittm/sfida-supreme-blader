@@ -144,6 +144,7 @@ node supabase/tests/abitudini.mjs          # abitudini dell'avversario: solo tot
 node supabase/tests/prima-partita.mjs      # premio della prima partita guidata: una volta per account, mai dalle partite
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/cronaca-locale.mjs   # battle a velocità normale, poi replay al rallentatore con le frasi
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/reazioni-locale.mjs  # faccine grandi a tutto schermo
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-compatto-locale.mjs  # «Lancia la combo» senza scorrere (390×844 e 375×667)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/bolle-locale.mjs     # spiegazioni dietro la «i», bolle che si richiudono
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/partita-stat-locale.mjs   # fine partita: statistiche in un pulsante, battle leggibili
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/home-locale.mjs      # Home compatta: Gioca ora in evidenza, sfida un amico
