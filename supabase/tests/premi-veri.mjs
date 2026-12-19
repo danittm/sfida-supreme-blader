@@ -74,7 +74,7 @@ try {
   const p = await apriSito(browser, BASE + "index.html", a, errori), testo = (s) => p.textContent(s);
   await sleep(1500); ok("Home: barra del Livello in un colore", await p.evaluate(() => document.querySelectorAll("#acct-xp .xp-bar .xp-fill").length === 1 && !document.querySelector("#acct-xp .xp-bar.due")));
   S = await stelleDi(a, giorni(30));
-  const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /161 XP/.test(home) && home.includes("⭐ " + S + " stelle · Cap. 1 Ardax · 🔥 4"), home); ok("Home: prossimo premio", home.includes("Ne mancano " + (35 - S) + " per «Vortice»"), home); await foto(p, "v-home");
+  const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /161 XP/.test(home) && home.includes("⭐ " + S + " stelle · Cap. 1 Ardax · 🔥 4"), home); ok("Home: prossimo premio", home.includes("Ne mancano " + (45 - S) + " per «Vortice»"), home); await foto(p, "v-home");
   await p.click("#acct-xp [data-premi]"); await sleep(1800); ok("Premi: quelli miei segnati", /È tuo|è tuo!/.test(await testo("#premi-lista")) && /STAGIONE 1/.test(await testo("#premi-tag")) && /Fiamma: 4 giorni di fila/.test(await testo("#cielo-fiamma")) && /Prima Luce/.test(await testo("#cielo-comune")));
   const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => parseInt(x.textContent))); ok("«Come le hai riaccese» torna con il totale", come.reduce((x, y) => x + y, 0) === S && come.length === 7, come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
   await p.evaluate(() => document.getElementById("premi-come").scrollIntoView()); await foto(p, "v-come"); ok("Premi dentro lo schermo", await largo(p));

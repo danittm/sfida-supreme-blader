@@ -140,9 +140,9 @@ Il blocco di una persona o di una funzione si toglie anche a mano da `sospension
 ## Missioni del giorno e compagnia (prova del 19/12/2026, NON online)
 
 Unito nel `cantiere` il 19/12 (ramo `copilot/improve-game-engagement`): missioni del giorno (stelle, motore), grado di stagione,
-maestria delle Lame, rivali, festa, «Condividi il risultato». **Nessuna migrazione.** Se Daniele lo approva, esce con un
+maestria delle Lame, rivali, festa, «Condividi il risultato». Una sola migrazione (le soglie). Se Daniele lo approva, esce con un
 aggiornamento mensile (non prima del 2 febbraio), in quest'ordine e ognuno col suo sì:
-1. Database: niente da fare (le missioni si calcolano dalle colonne che `gioca` legge già; `cielo` resta com'è).
+1. Database: migrazione `20261227000000_soglie_cielo` (soglie dei premi più alte, scelta del 19/12; cambia solo i valori ancora uguali a quelli di prima). Le missioni non hanno bisogno di altro: si calcolano dalle colonne che `gioca` legge già.
 2. Funzione: `supabase functions deploy gioca` (usa il motore nuovo: senza, il server scriverebbe meno stelle di quelle che mostra il sito).
 3. Sito: unione su `main`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.

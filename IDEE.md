@@ -203,6 +203,9 @@ dichiararli; Daniele ha deciso di no. Nota: finché il repository è pubblico, c
 
 ## 9. Titoli del Custode per fasce di Livello (idea del 16/12/2026, da valutare dopo il lancio)
 
+**19/12, deciso da Daniele:** i Titoli vengono **solo dal Livello e restano per sempre** (la tenuta con le vittorie degli ultimi 30 giorni
+qui sotto è superata). La parte che sale, scende e riparte ogni mese la fa il **Grado di stagione** (`LOGICHE.md` 9 bis).
+
 **17/12, struttura «Riaccendi il cielo»:** propone titoli legati **solo al Livello** (non scendono). Qui sotto c'era anche la tenuta con
 le vittorie degli ultimi 30 giorni: Daniele deve scegliere quale delle due tenere. Non ancora fatti.
 

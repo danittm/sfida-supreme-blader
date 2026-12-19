@@ -59,8 +59,8 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 | Missioni del giorno 🎯 (**in prova, 19/12, ramo `copilot/improve-game-engagement`**) | ogni giorno 3 missioni uguali per tutti, a rotazione su 6 (`CIELO.missioni`): Gioca 2 partite, Vinci 1, Fai almeno 3 punti, Vinci lasciando l'avversario a 1 o meno, Gioca contro 2 Custodi diversi, Vinci 2. **+1 stella** ciascuna, fuori dal tetto (al massimo +3 al giorno). In ogni terna almeno una si fa anche perdendo. Contano solo le partite che danno stelle (non oltre la terza con la stessa persona) |
 | Giorno di grazia | un giorno saltato non spegne la Fiamma, al massimo una volta ogni 7 giorni |
 | Computer / stesso telefono | niente Stelle né Fiamma (non arrivano al server) |
-| Capitoli | 1 Ardax 0–40, 2 Petrax 40–80, 3 Eonax 80–120 (`CIELO` in `index.html`), poi capitoli stagionali in arrivo |
-| Premi sulla mappa | `premi.stelle` = stelle totali: Supernova Natale 15, Vortice 35, Titano Galassia 55, Orbita 7-70 75, Eclissi (Nettuno) 120 |
+| Capitoli | 1 Ardax 0–50, 2 Petrax 50–105, 3 Eonax 105–160 (`CIELO` in `index.html`; prima 0–40–80–120, alzati il 19/12 per le missioni), poi capitoli stagionali in arrivo |
+| Premi sulla mappa | `premi.stelle` = stelle totali: Supernova Natale 15, Vortice 45, Titano Galassia 70, Orbita 7-70 100, Eclissi (Nettuno) 160 (migrazione `20261227000000_soglie_cielo`; prima 35/55/75/120). **Scelta di Daniele del 19/12**: con le missioni il massimo passa da 9 a 12 stelle al giorno e un giocatore da 2 partite al giorno da ~5,6 a ~7,8; le soglie alzate rimettono la mappa a circa 3 settimane |
 | Obiettivo comune | `cielo_comune()` = somma delle stelle di tutti (bot esclusi); a **10.000** il Torneo della Prima Luce (lo crea la Regia) |
 
 - Missioni: `missioniGiorno`, `missioniStato` (motore, due copie). Si decidono solo dai risultati (le colonne che il server legge già):
@@ -149,7 +149,7 @@ Solo aspetto, calcolato nel sito dalle partite finite (come gli XP); niente data
 | **Festa** | stelle che cadono dopo una vittoria (non se vince il computer; niente con «riduci movimento») |
 | **Condividi il risultato** | immagine 1080×1080 con il proprio nome, punteggio, Livello e grado + link `?apri=sfide`. **Mai il nome dell'avversario** (possono essere bambini) |
 
-Da decidere con Daniele: il grado di stagione e i Titoli del Custode (punto 9) si somigliano; tenerne uno o distinguerli bene.
+**Deciso da Daniele il 19/12: tenerli tutti e due, ben distinti.** Il **Grado di stagione** è l'unica cosa che sale, scende e riparte ogni mese. I **Titoli del Custode** (punto 9, `IDEE.md` 9, non ancora fatti) vengono **solo dal Livello** e restano per sempre: niente vittorie negli ultimi 30 giorni, non si scende.
 Non fatti qui (servono database e funzioni, da provare sul Mac): partita lampo in diretta, reazioni in partita, settimane a regola speciale,
 veto nelle finali, obiettivo settimanale di club, pass estetico. Elenco in `IDEE.md` punto 11.
 
