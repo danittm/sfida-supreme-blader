@@ -331,17 +331,24 @@ una bolla bianca con freccina e ombra sotto la «i», che si richiude da sola (6
 Anche la «i» grande delle schermate si richiude allo stesso modo. Restano sempre visibili solo i testi che servono per forza:
 istruzioni per entrare, avviso di non scrivere dati personali, conferme (attributo `data-resta`).
 
-**Telecronaca leggibile** (cantiere 19/12, richiesta di Daniele): ogni frase della telecronaca compare in primo piano sull'arena,
-in un riquadro scuro arrotondato in alto («tocca per continuare»); mentre si legge le trottole rallentano fino quasi a fermarsi
-(4% della velocità), poi l'azione riparte da dove era. Tempo di lettura: circa 15 caratteri al secondo, tra 1,6 e 3,6 s. Un tocco salta.
-Il riquadro «Telecronaca» sotto l'arena segue le stesse frasi, una alla volta.
+**Battle e replay al rallentatore** (cantiere 19/12, richiesta di Daniele): lo scontro scorre a velocità normale (circa 5 s) senza
+scritte sopra. Subito dopo tornano in **replay** al rallentatore al massimo 3 momenti chiave (i primi due urti raccontati e il colpo
+finale), ognuno con la sua frase in primo piano sull'arena in un riquadro scuro arrotondato in alto, con l'etichetta gialla «⏪ REPLAY»
+e «tocca per saltare»; ogni momento dura il tempo di leggere la frase (18 caratteri al secondo, tra 1,2 e 2,4 s). Poi l'esito in
+sovraimpressione per 3,5 s, solo colpo finale e battuta (le frasi chiave le ha già mostrate il replay). Il riquadro «Telecronaca»
+sotto l'arena non si mostra più. Una battle intera dura circa 12 s.
+
+**Spiegazioni nella partita**: anche ordine delle combo, lancio, veto, abitudini dell'avversario e orologio della partita lampo
+hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del riquadro che si apre o della riga con l'orologio).
+Restano scritti solo gli stati («In attesa che…», «Lancio registrato»).
 
 **Fine partita ridisegnata** (cantiere 19/12, richiesta di Daniele): riquadro compatto «🏆 Duello finito · 4 – 2 / Hai vinto tu! /
 una riga», poi Rivincita e stelle/XP. **Tutte le statistiche** (schede delle battle e grafici) stanno in un solo pulsante chiuso
 «📊 Statistiche della partita · N battle». Ogni battle è una scheda grigia con bordo a sinistra verde (vinta) o rosso (persa):
 sopra «Battle N» e l'esito colorato, sotto le due combo con la miniatura, «vs» in mezzo. Vale per duelli e partite di torneo.
 La **barra delle reazioni** resta in fondo allo schermo mentre si scorre (sticky, con ombra); le faccine in arrivo compaiono
-sopra la barra con il nome di chi le manda (le mie a destra).
+**grandi a tutto schermo** (fino a 260 px, con un leggero velo scuro e il nome di chi la manda in una pillola, «Tu» per le mie),
+per 2,2 s; non bloccano i tocchi.
 
 **Negozio del cielo** (cantiere 19/12): nel cielo, dopo la mappa, «Negozio del cielo»: frase «Hai ⭐ N da spendere…» e righe con
 immagine tonda, nome, «Skin: cambia solo l'aspetto di …» e a destra il pulsante nero «⭐ prezzo» (grigio e spento se non bastano);

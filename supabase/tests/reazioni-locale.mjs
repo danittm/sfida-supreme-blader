@@ -20,17 +20,18 @@ try {
   ok("dentro lo schermo", await p.evaluate(() => document.documentElement.scrollWidth <= 375));
   await p.evaluate(() => { const r = document.getElementById("duel-reazioni"); scrollTo(0, r.getBoundingClientRect().top + scrollY - 420); }); await foto(p, "r2-faccine");
   await p.click("[data-reaz=fuoco]"); await sleep(300);
-  ok("la mia faccina sopra la barra, a destra", (await p.textContent("#duel-reazioni .reaz-bolla.mia").catch(() => "")) === "🔥");
+  ok("la mia faccina grande a tutto schermo", (await p.textContent(".reaz-grande.mia .reaz-faccia").catch(() => "")) === "🔥" && await p.evaluate(() => { const r = document.querySelector(".reaz-grande .reaz-faccia").getBoundingClientRect(); return r.width > 150; }));
   ok("dopo averla mandata, 3 secondi di pausa", await p.isDisabled("[data-reaz=wow]"));
-  // L'avversario ha scorso in fondo alla pagina: la barra resta in vista e la faccina arriva lì
+  // L'avversario ha scorso in fondo alla pagina: la faccina gli arriva comunque a tutto schermo
   await q.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  await q.waitForSelector("#duel-reazioni .reaz-bolla.sua", { timeout: 6000 }).catch(() => {});
-  const bolla = await q.locator("#duel-reazioni .reaz-bolla.sua").textContent().catch(() => "");
-  ok("l'avversario la vede sopra la barra, con il mio nome", bolla === a.nome + "🔥", bolla);
+  await q.waitForSelector(".reaz-grande.sua", { timeout: 6000 }).catch(() => {});
+  const bolla = await q.locator(".reaz-grande.sua").textContent().catch(() => "");
+  ok("l'avversario la vede grande, con il mio nome", bolla === "🔥" + a.nome, bolla);
+  ok("non blocca i tocchi", await q.evaluate(() => getComputedStyle(document.querySelector(".reaz-grande")).pointerEvents === "none"));
   ok("anche scorrendo la barra resta nello schermo", await q.evaluate(() => { const r = document.querySelector("#duel-reazioni .reaz-riga").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
-  await sleep(300); await foto(q, "r1-arriva");
+  await sleep(450); await foto(q, "r1-arriva");
   const d = (await rest("reazioni?da=eq." + a.id)).data; ok("salvata dal server", d.length === 1 && d[0].faccina === "fuoco");
-  await sleep(3200); ok("dopo 3 secondi la bolla sparisce", (await q.locator(".reaz-bolla").count()) === 0);
+  await sleep(2200); ok("dopo 2 secondi la faccina sparisce", (await q.locator(".reaz-bolla").count()) === 0);
   // Spente nel Profilo: niente faccine, e niente bolle in arrivo
   await q.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await q.evaluate(() => { const c = document.getElementById("reaz-attive"); c.checked = false; c.dispatchEvent(new Event("change")); }); await sleep(800);

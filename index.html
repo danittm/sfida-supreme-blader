@@ -518,11 +518,14 @@
   .mu .pow{ color:var(--muted); font-size:13px; font-weight:600; margin-top:2px; }
   .mu-vs{ font-weight:800; font-size:22px; color:var(--accent); white-space:nowrap; }
   .arena-box{ margin:14px auto 0; max-width:460px; position:relative; }
+  /* La telecronaca sta solo in primo piano sull'arena (richiesta di Daniele del 19/12): il riquadro sotto non si mostra */
+  #tc-box{ display:none !important; }
   /* Frase della telecronaca in primo piano sull'arena (richiesta di Daniele del 19/12) */
   .tc-cap{ position:absolute; left:6%; right:6%; top:6%; z-index:4; background:rgba(10,14,30,.86); color:#fff; border-radius:16px;
     padding:10px 14px; font-weight:800; font-size:17px; line-height:1.3; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.35);
     opacity:0; transform:translateY(-6px) scale(.97); transition:opacity .2s, transform .2s; pointer-events:none; }
   .tc-cap.on{ opacity:1; transform:none; pointer-events:auto; cursor:pointer; }
+  .tc-cap .tc-replay{ display:block; font-size:11px; font-weight:800; letter-spacing:1px; color:#FFD60A; margin-bottom:3px; }
   .tc-cap small{ display:block; font-size:11px; font-weight:700; opacity:.7; margin-top:4px; letter-spacing:.3px; }
   canvas#arena{ width:100%; height:auto; display:block; }
   /* ---------- Telecronaca ---------- */
@@ -1519,6 +1522,12 @@
   .reaz-bolla small{ display:block; font-size:11px; font-weight:700; color:var(--muted); text-align:center; }
   #duel-reazioni .reaz-bolla{ top:-52px; right:auto; left:12px; } #duel-reazioni .reaz-bolla.mia{ left:auto; right:12px; }
   .reaz-bolla{ position:absolute; top:-30px; right:-6px; background:var(--card, #fff); border-radius:18px; padding:3px 9px; font-size:26px; box-shadow:0 4px 14px rgba(0,0,0,.18); animation:reazSu 3s ease-out forwards; pointer-events:none; z-index:3; }
+  .reaz-grande{ position:fixed; inset:0; top:0; left:0; right:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:rgba(0,0,0,.28); border-radius:0; padding:0; box-shadow:none; z-index:9000; pointer-events:none; animation:reazGrande 2.2s ease-out forwards; }
+  .reaz-grande .reaz-faccia{ font-size:min(52vw, 260px); line-height:1; filter:drop-shadow(0 10px 26px rgba(0,0,0,.35)); animation:reazFaccia 2.2s cubic-bezier(.2,1.4,.4,1) forwards; }
+  .reaz-grande small{ font-size:18px; font-weight:800; color:#fff; background:rgba(0,0,0,.55); padding:4px 14px; border-radius:999px; }
+  @keyframes reazGrande{ 0%{ opacity:0; } 10%{ opacity:1; } 78%{ opacity:1; } 100%{ opacity:0; } }
+  @keyframes reazFaccia{ 0%{ transform:scale(.3); } 18%{ transform:scale(1.08); } 30%{ transform:scale(1); } 100%{ transform:scale(1.05) translateY(-14px); } }
+  @media (prefers-reduced-motion: reduce){ .reaz-grande, .reaz-grande .reaz-faccia{ animation:none; } }
   @keyframes reazSu{ 0%{ transform:translateY(8px) scale(.6); opacity:0; } 12%{ transform:none; opacity:1; } 80%{ opacity:1; } 100%{ opacity:0; transform:translateY(-10px); } }
   @media (prefers-reduced-motion: reduce){ .reaz-bolla{ animation:none; } }
   .interruttore{ display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; }
@@ -1619,7 +1628,8 @@
     text-align:left !important; box-shadow:0 10px 30px rgba(0,0,0,.18); font-size:14.5px; line-height:1.45; }
   .ib-riga > p.hint.ib-testo::before{ content:""; position:absolute; top:-7px; left:9px; width:12px; height:12px; background:inherit;
     border-left:1px solid var(--line); border-top:1px solid var(--line); transform:rotate(45deg); }
-  .field-label.con-ib{ display:flex; align-items:center; gap:8px; } .field-label.con-ib .ib-btn{ width:24px; height:24px; font-size:13px; box-shadow:none; }
+  .field-label.con-ib{ display:flex; align-items:center; gap:8px; } .con-ib .ib-btn{ width:24px; height:24px; font-size:13px; box-shadow:none; vertical-align:middle; margin-left:6px; }
+  b.con-ib{ display:inline-flex; align-items:center; } summary.con-ib .ib-btn{ display:inline-flex; }
   .ib-riga.sotto-titolo{ margin:0; height:0; } .ib-riga.sotto-titolo > p.hint.ib-testo{ top:4px; }
   .ib-riga.aperta > p.hint.ib-testo{ display:block; animation:ibApri .18s ease-out; }
   @keyframes ibApri{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
@@ -2058,8 +2068,8 @@
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Ardax</b> (Attacco), <b>Petrax</b> (Difesa) o <b>Eonax</b> (Stamina) — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
-        <li>Durante la battle ogni frase della telecronaca compare in grande sopra l'arena e le trottole rallentano quasi fino a fermarsi: leggila con calma, poi lo scontro riparte. Tocca la frase per andare avanti subito.</li>
-        <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale e le frasi chiave: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
+        <li>Lo scontro scorre a velocità normale; subito dopo i momenti chiave tornano in <b>replay al rallentatore</b>, ognuno con la sua frase della telecronaca in grande sopra l'arena. Tocca il replay per saltarlo.</li>
+        <li>A fine battle le trottole si fermano e la <b>telecronaca</b> compare in <b>sovraimpressione</b> al centro dello schermo per qualche secondo, con il colpo finale: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.</li>
         <li>Prima della partita, <b>in segreto</b>, metti le 3 combo in ordine: le prime 3 battle si giocano in quell'ordine. Se nessuno vince, <b>Reshuffle</b>: si riordina in segreto e si va avanti.</li>
         <li>A ogni battle conta il <b>lancio</b>: prima scegli la tattica (frecce in alto = dritto verso l'avversario, in basso = rovescio, di lato = inclinazione), poi tocca lo schermo quando l'anello, che accelera, è nella zona verde <b>PERFETTO</b> (potenza tra il 78% e il 92%, meglio ancora verso l'85%). Prima del verde il tiro è più debole; oltre, nella zona rossa, la trottola sbanda.</li>
         <li>Tattica: inclinati dallo stesso lato dell'avversario = molti urti (bene l'Attacco); da lati opposti = pochi urti (bene la Stamina); rovescio contro dritto = contrattacco (bene la Difesa). Effetto massimo ±5%; il Big Bang solo con lancio dritto.</li>
@@ -5698,8 +5708,6 @@
   }
   function tcSay(text){
     if (!text) return;
-    // Durante la presentazione le frasi dopo le prime due aspettano: le dice l'arena una alla volta (animateBattle)
-    if (tcIntroLines){ tcIntroLines.push(text); if (tcIntroLines.length > 2) return; }
     if (tcCurrent && tcCurrent !== text){
       tcHistory.push(tcCurrent);
       if (tcHistory.length > 4) tcHistory.shift();
@@ -5737,7 +5745,7 @@
   }
   var tcIntroPronte = [];
   /* Tempo per leggere una frase: circa 18 caratteri al secondo, tra 1,2 e 2,8 secondi */
-  function tcTempoLettura(t){ return Math.max(1.2, Math.min(2.8, String(t).length / 18)); }
+  function tcTempoLettura(t){ return Math.max(1.2, Math.min(2.4, String(t).length / 18)); }
   /* Sequenza di fine battle, uguale per tutte le modalità con arena:
      1) la telecronaca annuncia il finish nel riquadro sotto l'arena;
      2) il momento clou: la sovraimpressione AL CENTRO dello schermo,
@@ -5773,7 +5781,8 @@
     $("tc-ov-quote").style.display = quote ? "" : "none";
     var ll = $("tc-ov-lines");
     ll.innerHTML = "";
-    keyLines.forEach(function(l){
+    // Le frasi dei momenti chiave le ha già mostrate il replay: qui solo l'esito (richiesta di Daniele del 19/12)
+    [].forEach(function(l){
       var d = document.createElement("div");
       d.className = "tc-ov-line";
       d.textContent = l;
@@ -5799,9 +5808,8 @@
       setTimeout(function(){ if (showResult) showResult(); }, reduced ? 150 : 550);
     };
     tcOvProceed = proceed;
-    // Durata raddoppiata: la telecronaca centrale resta circa 7 secondi
-    // (si salta subito toccando lo schermo, come prima).
-    tcOvTimer = setTimeout(proceed, reduced ? 3000 : 7000);
+    // Il replay ha già raccontato lo scontro: l'esito resta circa 3,5 secondi (si salta toccando lo schermo)
+    tcOvTimer = setTimeout(proceed, reduced ? 2500 : 3500);
   }
   (function(){
     var ov = $("tc-overlay");
@@ -7177,18 +7185,34 @@
        Con «riduci movimento» niente scuotimenti, scintille né
        rallentatore, e oscillazioni ridotte al minimo. */
     var decisive = winnerSide !== null && finishType !== null;
-    /* Telecronaca leggibile (richiesta di Daniele del 19/12): a ogni frase l'azione rallenta fino quasi a fermarsi
-       e la frase sta in primo piano sull'arena per il tempo di leggerla; poi riparte. Un tocco sulla frase la salta. */
-    var cap = $("tc-cap"), coda = (tcIntroPronte || []).slice(), legge = 0, leggeTot = 0;
+    /* Battle e replay (richiesta di Daniele del 19/12): lo scontro scorre a velocità normale, senza scritte;
+       subito dopo i momenti chiave (i tre urti e il colpo finale) tornano in REPLAY al rallentatore, ognuno con
+       la sua frase di telecronaca in primo piano, il tempo giusto per leggerla. Un tocco salta il replay. */
+    var cap = $("tc-cap"), fase = "live", righe = [], segs = [], seg = 0;
     tcIntroPronte = [];
-    function leggi(testo){ coda.push(testo); }
-    function prossima(){
-      var t = coda.shift(); if (!t) return;
-      if (!cap){ tcSay(t); return; }
-      tcSay(t); cap.innerHTML = esc2(t) + "<small>tocca per continuare</small>"; cap.classList.add("on");
-      legge = leggeTot = tcTempoLettura(t);
+    function leggi(idx, testo){ righe[idx] = testo; tcSay(testo); }
+    function capMostra(testo){
+      if (!cap) return;
+      cap.innerHTML = "<span class=\"tc-replay\">⏪ REPLAY</span>" + esc2(testo) + "<small>tocca per saltare</small>"; cap.classList.add("on");
     }
-    if (cap){ cap.classList.remove("on"); cap.onclick = function(){ legge = Math.min(legge, 0.15); }; }
+    function avviaReplay(){
+      // al massimo 3 momenti: i primi due urti raccontati e il colpo finale
+      var scelti = 0;
+      clashTimes.forEach(function(ct, i){
+        var last = i === clashTimes.length - 1, da = last ? 0.78 : ct - 0.05, a = last ? 1 : ct + 0.035, testo = righe[i];
+        if (!testo || (!last && scelti >= 2)) return;
+        if (!last) scelti++;
+        var dur = (a - da) * durSec;
+        segs.push({ da: da, a: a, testo: testo, scala: Math.min(0.45, dur / tcTempoLettura(testo)) });
+      });
+      if (!segs.length) return false;
+      fase = "replay"; seg = 0;
+      clashDone = clashDone.map(function(){ return false; }); burstFired = false; xtremeHit = false; flash = null;
+      particles = []; sparks = [];
+      elapsed = segs[0].da * durSec; capMostra(segs[0].testo);
+      return true;
+    }
+    if (cap){ cap.classList.remove("on"); cap.onclick = function(){ if (fase === "replay") seg = segs.length; }; }
     var shakeT = 0, shakeAmp = 0;
     var wobPhaseA = 0, wobPhaseB = 0;
     var flash = null;          // lampo dell'impatto Xtreme {x, y, k}
@@ -7298,14 +7322,7 @@
       // (t 0,795–0,832) il tempo scorre a un terzo per circa mezzo
       // secondo reale, poi il finale parte a piena velocità.
       var timeScale = (!reduced && decisive && tPrev >= 0.795 && tPrev <= 0.832) ? 0.32 : 1;
-      if (legge <= 0 && coda.length) prossima();
-      if (legge > 0){
-        legge -= dt;
-        // entra piano e riparte piano: quasi fermo mentre si legge
-        var dentro = Math.min(leggeTot - legge, legge);
-        timeScale = Math.min(timeScale, dentro < 0.25 ? 0.04 + 0.96 * Math.max(0, 0.25 - dentro) / 0.25 : 0.04);
-        if (legge <= 0 && cap && !coda.length) cap.classList.remove("on");
-      }
+      if (fase === "replay" && segs[seg]) timeScale = Math.min(timeScale, segs[seg].scala);
       var sdt = dt * timeScale;
       elapsed += sdt;
       var t = Math.min(1, elapsed/durSec);
@@ -7368,14 +7385,15 @@
           }
           clashSound(big);
           buzz(big ? 90 : 35);
-          if (!big && idx < clashTimes.length-1 && linesShown < CLASH_LINES.length){
-            leggi(CLASH_LINES[linesShown++]);
+          if (fase !== "live"){ /* nel replay le frasi le mostra il riquadro in primo piano */ }
+          else if (!big && idx < clashTimes.length-1 && linesShown < CLASH_LINES.length){
+            leggi(idx, CLASH_LINES[linesShown++]);
           } else if (idx === clashTimes.length-1){
             var fin = finishType === "xtreme" ? "IMPATTO NEL CUORE DELL'ARENA!" :
               finishType === "burst" ? "IMPATTO FINALE DEVASTANTE!" :
               finishType === "over" ? "Colpo finale: una trottola vola verso il bordo!" :
               (winnerSide !== null ? "Colpo finale! Una trottola sta cedendo…" : "Ultimo impatto… si fermano insieme?!");
-            leggi(fin);
+            leggi(idx, fin);
           }
         }
       });
@@ -7480,7 +7498,12 @@
       if (!reduced) drawSparks(sdt);
       ctx.restore();
 
-      if (t < 1 || legge > 0 || coda.length){ requestAnimationFrame(frame); }
+      if (fase === "live" && t >= 1 && avviaReplay()){ requestAnimationFrame(frame); return; }
+      if (fase === "replay" && seg < segs.length && t >= segs[seg].a){
+        seg++;
+        if (seg < segs.length){ elapsed = segs[seg].da * durSec; capMostra(segs[seg].testo); }
+      }
+      if (fase === "replay" ? seg < segs.length : t < 1){ requestAnimationFrame(frame); }
       else { if (cap) cap.classList.remove("on"); done(); }
     }
     requestAnimationFrame(frame);
@@ -8124,22 +8147,38 @@
     if (p.id || p.hasAttribute("data-resta") || p.closest(".info-panel") || p.closest(".ib-riga")) return;
     var padre = p.parentNode;
     if (padre && padre.id && padre.children.length === 1) return;   // segnaposto di una lista
-    if (!p.textContent.trim()) return;
+    ibConverti(p);
+  });
+  // Le spiegazioni che il gioco scrive mentre si gioca (classe «spiega»: ordine, lancio…) diventano bolle anche loro
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){
+      if (n.nodeType !== 1) return;
+      (n.matches && n.matches("p.hint.spiega") ? [n] : [].slice.call(n.querySelectorAll ? n.querySelectorAll("p.hint.spiega") : [])).forEach(function(p){ if (!p.closest(".ib-riga")) ibConverti(p); });
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+  function ibConverti(p){
+    var padre = p.parentNode;
+    if (!padre || !p.textContent.trim()) return;
     var riga = document.createElement("div"), b = document.createElement("button");
     riga.className = "ib-riga"; riga._ib = b; b.className = "ib-btn"; b.type = "button"; b.textContent = "i";
     b.setAttribute("aria-label", "Spiegazione"); b.setAttribute("aria-expanded", "false");
     var prec = p.previousElementSibling;
     padre.insertBefore(riga, p); riga.appendChild(p); p.classList.add("ib-testo");
-    // Se sopra c'è un titolo di sezione, la «i» va accanto al titolo
-    if (prec && prec.classList.contains("field-label")){ prec.classList.add("con-ib"); prec.appendChild(b); riga.classList.add("sotto-titolo"); }
+    // Se sopra c'è un titolo (di sezione, di un riquadro che si apre, della riga con l'orologio) la «i» va accanto al titolo
+    var titolo = null;
+    if (!prec && padre.previousElementSibling && padre.previousElementSibling.tagName === "SUMMARY") prec = padre.previousElementSibling;
+    if (prec && prec.classList.contains("xp-bar") && prec.previousElementSibling && prec.previousElementSibling.classList.contains("row")) prec = prec.previousElementSibling;
+    if (prec && (prec.classList.contains("field-label") || prec.tagName === "SUMMARY")) titolo = prec;
+    else if (prec && prec.classList.contains("row")) titolo = prec.querySelector("b") || prec;
+    if (titolo){ titolo.classList.add("con-ib"); titolo.appendChild(b); riga.classList.add("sotto-titolo"); }
     else riga.insertBefore(b, p);
     b.addEventListener("click", function(e){
-      e.stopPropagation();
+      e.stopPropagation(); e.preventDefault();   // dentro un titolo che si apre, la «i» non lo apre né lo chiude
       var apri = !riga.classList.contains("aperta");
       ibChiudi(null);
       if (apri){ riga.classList.add("aperta"); b.setAttribute("aria-expanded", "true"); ibTempo(p); }
     });
-  });
+  }
   // Un tocco fuori chiude le bolle; anche la «i» delle schermate si richiude da sola
   document.addEventListener("click", function(e){
     var t = e.target;
@@ -12394,7 +12433,7 @@
         return;
       }
       main.innerHTML = "<div class=\"field-label\">Veto · una combo di " + esc(oppNome) + "</div>" +
-        "<p class=\"hint\" style=\"text-align:left\">Scegli una combo di " + esc(oppNome) + " che non potrà usare in questa partita. Anche " + esc(oppNome) + " ne sceglie una tua: lo scoprite insieme. Poi si gioca con 2 combo a testa.</p><div id=\"veto-scelte\"></div>" +
+        "<p class=\"hint spiega\" style=\"text-align:left\">Scegli una combo di " + esc(oppNome) + " che non potrà usare in questa partita. Anche " + esc(oppNome) + " ne sceglie una tua: lo scoprite insieme. Poi si gioca con 2 combo a testa.</p><div id=\"veto-scelte\"></div>" +
         "<button class=\"btn\" id=\"btn-veto\" type=\"button\" disabled>Conferma il veto</button>";
       var vs = $("veto-scelte"), scelta = null;
       opDeckSnap.forEach(function(bey, i){
@@ -12433,8 +12472,8 @@
     if (!myOrders[groupNow]){
       main.innerHTML = vetoBox;
       var oh = document.createElement("div");
-      oh.innerHTML = "<div class=\"field-label\">" + (groupNow > 0 ? "Reshuffle" : "Ordine delle combo") + " · Battle " + (groupNow * K + 1) + "-" + (groupNow * K + K) + " · Metti le combo in ordine segreto</div>" +
-        "<p class=\"hint\" style=\"text-align:left\">Tocca le tue " + K + " combo nell'ordine in cui vuoi lanciarle. L'avversario non vede il tuo ordine.</p>";
+      oh.innerHTML = "<div class=\"field-label\">" + (groupNow > 0 ? "Reshuffle" : "Ordine delle combo") + " · Battle " + (groupNow * K + 1) + "-" + (groupNow * K + K) + " · ordine segreto</div>" +
+        "<p class=\"hint spiega\" style=\"text-align:left\">Tocca le tue " + K + " combo nell'ordine in cui vuoi lanciarle. L'avversario non vede il tuo ordine.</p>";
       main.appendChild(oh);
       var oc = document.createElement("div");
       main.appendChild(oc);
@@ -12458,7 +12497,7 @@
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
       "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboNome(myBeyNow)) + " · " + esc(myBeySt.name) + " (" + PART_TYPE_NAME[myBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
-      "<p class=\"hint\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
+      "<p class=\"hint spiega\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-onl-pronti\" type=\"button\">Lancia la combo</button></div>";
     main.innerHTML = html;
     var myC = PALETTE[onlColorOf(sbUser.id) % PALETTE.length];
@@ -12583,7 +12622,7 @@
     var nome = esc(oppName || "l'avversario");
     var corpo;
     if ((a.partite || 0) < 5){
-      corpo = "<p class=\"hint\" style=\"text-align:left;margin:0\">" + nome + " ha giocato meno di 5 partite: le sue abitudini si vedono da 5 partite in su.</p>";
+      corpo = "<p class=\"hint spiega\" style=\"text-align:left;margin:0\">" + nome + " ha giocato meno di 5 partite: le sue abitudini si vedono da 5 partite in su.</p>";
     } else {
       var tipi = {}, tot = 0, top = null;
       (a.aperture || []).forEach(function(x){ var d = beyStats(x.bey).dom; tipi[d] = (tipi[d] || 0) + x.volte; tot += x.volte; });
@@ -12594,7 +12633,7 @@
         (a.tattica ? riga("Tattica preferita", esc(tattText(a.tattica))) : "") +
         (a.lancio && a.lancio.lanci ? riga("Lancio medio", a.lancio.media + "% · " + a.lancio.perfetti + " perfetti su " + a.lancio.lanci) : "") +
         (a.finale ? riga("Vince più spesso con", esc(finNome({ type: a.finale.tipo }))) : "") +
-        "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">Solo dalle battle già giocate e finite: l'ordine di questa partita resta segreto.</p>";
+        "<p class=\"hint spiega\" style=\"text-align:left;margin:8px 0 0\">Solo dalle battle già giocate e finite: l'ordine di questa partita resta segreto.</p>";
     }
     box.innerHTML = "<summary>Abitudini di " + nome + ((a.partite || 0) >= 5 ? " · ultime " + a.partite + " partite" : "") + "</summary><div class=\"abit-c\">" + corpo + "</div>";
     box.addEventListener("toggle", function(){
@@ -13041,9 +13080,15 @@
     var lancio = !!(mioOrd[g] && suoOrd[g]), fatto = lancio ? !!(iAmA ? d.move_a : d.move_b) : !!mioOrd[g];
     var tot = lancio ? 20 : 30, resto = (Date.parse(d.scade_il) - (Date.now() + lampoScarto)) / 1000;
     var cosa = fatto ? (lancio ? "Aspetto il lancio dell'avversario" : "Aspetto l'ordine dell'avversario") : (lancio ? "Tocca a te: lancia!" : "Scegli l'ordine delle combo");
-    box.innerHTML = "<div class=\"setup-card lampo-tempo" + (resto <= 5 ? " poco" : "") + "\"><div class=\"row\"><b>" + cosa + "</b><b class=\"t\">" + lampoMmSs(resto) + "</b></div>" +
+    // Ogni secondo cambiano solo orologio e barra: la spiegazione dietro la «i» resta com'è (e la sua bolla aperta)
+    var chiave = d.id + "|" + cosa, card = box.querySelector(".lampo-tempo");
+    if (card && card.getAttribute("data-k") === chiave){
+      card.classList.toggle("poco", resto <= 5); card.querySelector(".t").textContent = lampoMmSs(resto);
+      card.querySelector(".xp-fill").style.width = Math.max(0, Math.min(100, Math.round(100 * resto / tot))) + "%";
+    } else
+    box.innerHTML = "<div class=\"setup-card lampo-tempo" + (resto <= 5 ? " poco" : "") + "\" data-k=\"" + esc(chiave) + "\"><div class=\"row\"><b>" + cosa + "</b><b class=\"t\">" + lampoMmSs(resto) + "</b></div>" +
       "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.max(0, Math.min(100, Math.round(100 * resto / tot))) + "%\"></div></div>" +
-      "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">" + (fatto ? "Se il tempo finisce, il server gioca al posto dell'avversario." : "Se il tempo finisce, il server " + (lancio ? "lancia per te al centro" : "sceglie l'ordine per te a caso") + ". Due volte di fila senza giocare: partita persa a tavolino.") + "</p></div>";
+      "<p class=\"hint spiega\" style=\"text-align:left;margin:8px 0 0\">" + (fatto ? "Se il tempo finisce, il server gioca al posto dell'avversario." : "Se il tempo finisce, il server " + (lancio ? "lancia per te al centro" : "sceglie l'ordine per te a caso") + ". Due volte di fila senza giocare: partita persa a tavolino.") + "</p></div>";
     if (resto < -1 && lampoChiesto !== d.id + d.scade_il){
       lampoChiesto = d.id + d.scade_il;
       giocaServer("duello", d.id, { azione: "risolvi" }).then(function(r){
@@ -13088,13 +13133,12 @@
   function reazBolla(chi, faccina){
     var x = REAZ.filter(function(r){ return r[0] === faccina; })[0], d = duelCurrent;
     if (!x || !d || !sbUser) return;
-    // La bolla compare sopra la barra delle reazioni, che resta sempre in vista anche scorrendo
-    var el = document.querySelector("#duel-reazioni .reaz-riga") || document.querySelectorAll("#duel-board .mu")[chi === sbUser.id ? 0 : 1];
-    if (!el) return;
-    var mia = chi === sbUser.id, vecchia = el.querySelector(".reaz-bolla." + (mia ? "mia" : "sua")); if (vecchia) vecchia.remove();
-    var b = document.createElement("span"); b.className = "reaz-bolla " + (mia ? "mia" : "sua");
-    b.innerHTML = (mia ? "" : "<small>" + esc(duelOppOf(d).name) + "</small>") + x[1]; b.setAttribute("aria-hidden", "true");
-    el.appendChild(b); setTimeout(function(){ b.remove(); }, 3000);
+    // La faccina arriva grande, a tutto schermo, con il nome di chi la manda (richiesta di Daniele del 19/12);
+    // non blocca i tocchi e sparisce da sola
+    var mia = chi === sbUser.id, vecchia = document.querySelector(".reaz-grande"); if (vecchia) vecchia.remove();
+    var b = document.createElement("div"); b.className = "reaz-grande reaz-bolla " + (mia ? "mia" : "sua");
+    b.innerHTML = "<span class=\"reaz-faccia\">" + x[1] + "</span><small>" + (mia ? "Tu" : esc(duelOppOf(d).name)) + "</small>"; b.setAttribute("aria-hidden", "true");
+    document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 2200);
   }
   function reazAscolta(id){
     if (reazCanale && sb){ try { sb.removeChannel(reazCanale); } catch(e){} }
@@ -13493,8 +13537,8 @@
     if (!myOrd[dGroup]){
       main.innerHTML = "";
       var doh = document.createElement("div");
-      doh.innerHTML = "<div class=\"field-label\">" + (dGroup > 0 ? "Reshuffle" : "Ordine delle combo") + " · Battle " + (dGroup * 3 + 1) + "-" + (dGroup * 3 + 3) + " · Metti le combo in ordine segreto</div>" +
-        "<p class=\"hint\" style=\"text-align:left\">Tocca le tue 3 combo nell'ordine in cui vuoi lanciarle. L'avversario non vede il tuo ordine.</p>";
+      doh.innerHTML = "<div class=\"field-label\">" + (dGroup > 0 ? "Reshuffle" : "Ordine delle combo") + " · Battle " + (dGroup * 3 + 1) + "-" + (dGroup * 3 + 3) + " · ordine segreto</div>" +
+        "<p class=\"hint spiega\" style=\"text-align:left\">Tocca le tue 3 combo nell'ordine in cui vuoi lanciarle. L'avversario non vede il tuo ordine.</p>";
       main.appendChild(doh);
       var doc2 = document.createElement("div");
       main.appendChild(doc2);
@@ -13518,7 +13562,7 @@
     html += "<div class=\"launch\" style=\"padding-top:6px\">" +
       "<div class=\"over\">Battle " + battleNum + " · La tua combo: " + esc(comboNome(dBeyNow)) + " · " + esc(dBeySt.name) + " (" + PART_TYPE_NAME[dBeySt.dom] + ")</div>" +
       "<h2>Lancia la tua combo!</h2>" +
-      "<p class=\"hint\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
+      "<p class=\"hint spiega\">Scegli la tattica (inclinazione e direzione), poi parte il conto alla rovescia e il cerchio si riempie in " + String(LAUNCH_SECONDS).replace(".", ",") + " secondi accelerando: tocca lo schermo quando è nella zona verde <b style=\"color:var(--green)\">PERFETTO</b>. La qualità del lancio conta per il 40% della tua abilità in battle.</p>" +
       "<button class=\"btn\" id=\"btn-duel-pronti\" type=\"button\">Lancia la combo</button></div>";
     main.innerHTML = html;
     var myC = PALETTE[iAmA ? 0 : 1];
