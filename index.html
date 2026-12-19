@@ -244,17 +244,17 @@
   .sec-head h2 .gold{ color:var(--accent); }
 
   /* ---------- Account (home) ---------- */
-  .acct-head{ display:flex; align-items:center; gap:14px; }
+  .acct-head{ display:flex; align-items:center; gap:12px; }
   .avatar-circle{
-    width:64px; height:64px; flex:0 0 64px; border-radius:50%;
+    width:52px; height:52px; flex:0 0 52px; border-radius:50%;
     background:#000; color:#fff; display:flex; align-items:center; justify-content:center;
     font-size:28px; font-weight:800;
   }
   @media (prefers-color-scheme: dark){ .avatar-circle{ background:#fff; color:#000; } }
-  .acct-name{ font-size:24px; font-weight:800; line-height:1.1; word-break:break-word; }
-  .acct-user{ color:var(--accent); font-weight:700; font-size:17px; margin-top:2px; }
+  .acct-name{ font-size:21px; font-weight:800; line-height:1.1; word-break:break-word; }
+  .acct-user{ color:var(--accent); font-weight:700; font-size:15px; margin-top:1px; }
   /* Distintivo Pioniere: chi ha giocato online nella beta (regalo Cometa Pioniere) */
-  .acct-pioniere{ display:block; font-weight:700; font-size:14px; margin-top:4px; color:var(--muted, #888); }
+  .acct-pioniere{ display:block; font-weight:700; font-size:13px; margin-top:2px; color:var(--muted, #888); }
   .acct-pioniere[hidden]{ display:none; }
   .acct-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 4px; }
   .acct-head.tappable{ cursor:pointer; }
@@ -1437,7 +1437,7 @@
   }
 
   /* ---------- Livello giocatore «XP» ---------- */
-  .xp-block{ margin-top:14px; background:var(--input); border:1px solid var(--line); border-radius:16px; padding:13px 15px; }
+  .xp-block{ margin-top:12px; background:var(--input); border:1px solid var(--line); border-radius:16px; padding:11px 14px; }
   .xp-top{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
   .xp-level{ font-weight:800; font-size:21px; line-height:1.1; }
   .xp-total{ font-weight:800; font-size:15px; color:var(--accent); white-space:nowrap; }
@@ -1445,10 +1445,11 @@
   /* Partita lampo */
   #btn-lampo-riprova[hidden]{ display:none; }
   /* Regola della settimana */
-  .regola-box{ background:linear-gradient(135deg,#FF5A3C,#FF9500); color:#fff; border-radius:22px; padding:16px; margin:0 0 14px; text-align:left; }
+  .regola-box{ background:linear-gradient(135deg,#FF5A3C,#FF9500); color:#fff; border-radius:16px; padding:10px 14px; margin:0 0 14px; text-align:left; }
   .regola-box.notte{ background:linear-gradient(135deg,#3B3B98,#6C5CE7); } .regola-box.muro{ background:linear-gradient(135deg,#4B5563,#8D99AE); }
   .regola-box .rt{ display:inline-block; background:rgba(255,255,255,.25); border-radius:10px; padding:2px 8px; font-weight:700; font-size:12px; margin-bottom:6px; }
-  .regola-box b{ display:block; font-size:20px; } .regola-box p{ margin:4px 0 0; font-size:14px; line-height:1.4; opacity:.95; }
+  .regola-box b{ display:block; font-size:16px; } .regola-box p{ margin:2px 0 0; font-size:13px; line-height:1.35; opacity:.95; }
+  .regola-box .rt{ font-size:11px; margin-bottom:4px; }
   .regola-pill{ display:inline-block; background:#FFF1E6; color:#C2410C; border-radius:12px; padding:4px 10px; font-weight:700; font-size:13px; margin:0 0 10px; }
   body.dark .regola-pill, [data-theme="dark"] .regola-pill{ background:#3A2416; color:#FFB37A; }
   @media (prefers-color-scheme: dark){ .regola-pill{ background:#3A2416; color:#FFB37A; } }
@@ -1495,7 +1496,12 @@
   .interruttore input{ appearance:none; -webkit-appearance:none; flex-shrink:0; width:51px; height:31px; border-radius:16px; background:var(--line); position:relative; cursor:pointer; transition:background .2s; margin:0; }
   .interruttore input::after{ content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.2); transition:left .2s; }
   .interruttore input:checked{ background:#34C759; } .interruttore input:checked::after{ left:22px; }
-  .lampo-home{ margin:-4px 0 16px; } .lampo-home .hint{ margin:8px 0 0; text-align:center; }
+  .lampo-home{ margin:-4px 0 12px; }
+  .lampo-big{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:16px 12px; border-radius:22px;
+    background:linear-gradient(135deg,#FF5A3C,#FF9500); color:#fff; box-shadow:0 6px 18px rgba(255,106,40,.35); }
+  .lampo-big .lb-t{ font-size:24px; font-weight:800; line-height:1.1; } .lampo-big .lb-s{ font-size:13px; font-weight:600; opacity:.92; }
+  .lampo-amico{ display:block; width:100%; background:none; border:0; padding:10px 0 2px; color:var(--muted); font:inherit; font-size:15px; cursor:pointer; text-align:center; }
+  .lampo-amico b{ color:var(--accent); }
   .lampo-attesa{ text-align:center; } .lampo-pulse{ width:96px; height:96px; border-radius:50%; background:#FFE7B3; margin:8px auto 6px; display:flex; align-items:center; justify-content:center; font-size:44px; animation:lampoPulse 1.4s ease-in-out infinite; }
   @keyframes lampoPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
   @media (prefers-reduced-motion: reduce){ .lampo-pulse{ animation:none; } }
@@ -1505,7 +1511,7 @@
   .lampo-tempo .xp-fill{ background:#FF9500; transition:width 1s linear; } .lampo-tempo.poco b.t{ color:var(--red, #FF3B30); }
   .xp-fill{ height:100%; border-radius:6px; background:var(--accent); transition:width .5s ease; }
   .xp-bar.due{ display:flex; } .xp-bar.due .xp-fill{ border-radius:0; } .xp-fill.mese, .xp-mese i{ background:#FF9F0A; }
-  .xp-mese{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; margin-top:10px; padding:8px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .xp-mese{ display:flex; align-items:center; gap:10px; width:100%; min-height:44px; margin-top:8px; padding:6px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
   .xp-mese i{ flex:0 0 12px; height:12px; border-radius:50%; } .xp-mese span:nth-child(2){ flex:1; min-width:0; } .xp-mese b{ font-size:15.5px; } .xp-mese small{ display:block; font-size:13.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
   .pg-riga{ display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--line); } .pg-riga:first-child{ border-top:0; } .pg-riga>span{ flex:1; min-width:0; overflow-wrap:anywhere; } .pg-riga small{ display:block; color:var(--muted); font-size:13.5px; line-height:1.4; } .pg-riga>b{ font-size:18px; white-space:nowrap; }
   .missioni-riga i{ background:var(--accent) !important; }
@@ -1518,7 +1524,7 @@
   @keyframes festa-giu{ from{ transform:translateY(0) rotate(0deg); opacity:1; } to{ transform:translateY(105vh) rotate(300deg); opacity:.2; } }
   @media (prefers-reduced-motion: reduce){ .festa{ display:none; } }
   .punti-fine{ margin-top:12px; } .punti-fine b{ font-size:19px; } .punti-fine p{ margin:6px 0 0; }
-  .xp-sub{ color:var(--muted); font-size:13.5px; font-weight:600; margin-top:7px; line-height:1.4; }
+  .xp-sub{ color:var(--muted); font-size:13.5px; font-weight:600; margin-top:5px; line-height:1.4; }
   .sb-xp{
     display:inline-flex; align-items:center; gap:5px; font-weight:800; font-size:11.5px; line-height:1;
     color:var(--ink); background:var(--input); border:1px solid var(--line);
@@ -1871,18 +1877,19 @@
             <div class="acct-name" id="acct-displayname">Custode</div>
             <div class="acct-user" id="acct-username">@nome</div>
             <div class="acct-pioniere" id="acct-pioniere" hidden>☄️ Pioniere della beta</div>
-            <div class="acct-edit-hint">Tocca per il profilo e le personalizzazioni</div>
           </div>
           <span class="acct-chev" aria-hidden="true">›</span>
         </div>
         <div id="acct-xp"></div>
         <div class="msg" id="acct-deck-msg" role="status"></div>
       </div>
-      <div id="regola-home"></div>
+      <!-- Home compatta (richiesta di Daniele del 19/12): «Gioca ora» in evidenza subito sotto il profilo,
+           sotto «oppure sfida un amico» che apre Sfide › Nuova sfida, poi la regola della settimana in una riga -->
       <div class="lampo-home">
-        <button class="btn" id="btn-lampo" type="button">⚡ Gioca ora</button>
-        <p class="hint">Un avversario in pochi secondi · partita in diretta di 2–3 minuti</p>
+        <button class="btn lampo-big" id="btn-lampo" type="button"><span class="lb-t">⚡ Gioca ora</span><span class="lb-s">Un avversario in pochi secondi · 2–3 minuti</span></button>
+        <button class="lampo-amico" id="btn-home-amico" type="button">oppure <b>sfida un amico</b> ›</button>
       </div>
+      <div id="regola-home"></div>
       <div class="mode-grid" id="home-waiting" style="display:none">
         <div class="mode-card mode-nav">
           <button class="mode-head" id="card-waiting-head" type="button">
@@ -6707,7 +6714,7 @@
   function xpBlockHtml(info, played){
     var c = cieloOra();
     var sub = played > 0
-      ? "Mancano " + info.missing + " XP al Livello " + (info.level + 1) + " · " + played + (played === 1 ? " partita registrata" : " partite registrate")
+      ? "Mancano " + info.missing + " XP al Livello " + (info.level + 1)
       : "Gioca la tua prima sfida online per iniziare a guadagnare XP!";
     var gr = gradoOra();
     return "<div class=\"xp-block\"><div class=\"xp-top\"><span class=\"xp-level\">Livello " + info.level + (gr ? " <span class=\"grado-chip\" title=\"Grado di stagione\">" + gr.icona + " " + gr.nome + "</span>" : "") + "</span>" +
@@ -12872,6 +12879,7 @@
     lampoEsito(await lampoChiama("lampo_entra", { deck: wrapDeck(myDeck) }));
   }
   $("btn-lampo").addEventListener("click", lampoEntra);
+  $("btn-home-amico").addEventListener("click", async function(){ await openDuels(); if (typeof duelFoldApri === "function" && $("screen-online-duels").classList.contains("active")) duelFoldApri("duel-fold-new"); });
   $("btn-lampo-riprova").addEventListener("click", lampoEntra);
   $("btn-lampo-annulla").addEventListener("click", function(){
     lampoFerma(); lampoChiama("lampo_esci"); show("screen-home");

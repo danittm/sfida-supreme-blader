@@ -320,6 +320,11 @@ la riga del cielo «⭐ 16 stelle · Cap. 1 Ardax · 🔥 4» con quanto manca a
 diventa **«Il cielo»**: stelle e capitolo, Fiamma, mappa a capitoli con i premi sulla strada, «Tutti insieme» (Torneo della Prima Luce),
 «Come le hai riaccese». La barra in basso resta a 5 voci (una sesta non sta su iPhone piccolo). Se Daniele approva, sostituisce quanto segue.
 
+**Home compatta** (cantiere 19/12, richiesta di Daniele): profilo più piccolo (cerchio 52 px, nome 21 px, senza «Tocca per il
+profilo»), sotto la barra del Livello solo «Mancano N XP al Livello X». Subito dopo il profilo il pulsante **«⚡ Gioca ora»** grande
+e arancione (sfumatura `#FF5A3C → #FF9500`, ombra), con la riga piccola «Un avversario in pochi secondi · 2–3 minuti» dentro;
+sotto il link «oppure **sfida un amico** ›» che apre Sfide › Nuova sfida. La regola della settimana viene dopo, più bassa (16 px).
+
 **Negozio del cielo** (cantiere 19/12): nel cielo, dopo la mappa, «Negozio del cielo»: frase «Hai ⭐ N da spendere…» e righe con
 immagine tonda, nome, «Skin: cambia solo l'aspetto di …» e a destra il pulsante nero «⭐ prezzo» (grigio e spento se non bastano);
 presa: «È tua» in verde. Conferma con la finestra del sistema prima di spendere.
