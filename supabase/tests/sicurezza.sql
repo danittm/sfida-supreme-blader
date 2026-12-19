@@ -205,6 +205,26 @@ select pg_temp.prova('A vede il totale comune', 'aaaaaaaa-0000-0000-0000-0000000
 insert into esiti (nome, ok) select 'Chi non è entrato NON vede il cielo',
   not has_function_privilege('anon', 'public.cielo_comune()', 'execute') and not has_table_privilege('anon', 'public.cielo', 'select');
 
+-- Partita lampo: la coda la scrive solo il server; ognuno vede solo la sua riga; il duello lampo non si cambia dal browser
+insert into public.coda_lampo (profile_id, deck) values ('bbbbbbbb-0000-0000-0000-000000000002', '{"combos":[]}');
+select pg_temp.prova('B vede la propria riga nella coda lampo', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$select * from public.coda_lampo where profile_id = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 1);
+select pg_temp.prova('A NON vede la riga di B nella coda lampo', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$select * from public.coda_lampo where profile_id = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 0);
+select pg_temp.prova('A NON entra in coda scrivendo la tabella', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$insert into public.coda_lampo (profile_id, deck) values ('aaaaaaaa-0000-0000-0000-000000000001', '{}')$$, 0);
+select pg_temp.prova('A NON toglie B dalla coda', 'aaaaaaaa-0000-0000-0000-000000000001',
+  $$delete from public.coda_lampo$$, 0);
+insert into esiti (nome, ok) select 'Nessun giocatore accoppia da sé (lampo_accoppia)',
+  not has_function_privilege('authenticated', 'public.lampo_accoppia(uuid)', 'execute') and not has_function_privilege('anon', 'public.lampo_accoppia(uuid)', 'execute');
+insert into esiti (nome, ok) select 'Chi non è entrato NON vede la coda lampo', not has_table_privilege('anon', 'public.coda_lampo', 'select');
+select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-0000-0000-0000-000000000002","role":"authenticated"}', true);
+set local role authenticated;
+update public.duels set lampo = true, a_tavolino = true, saltate_b = 9, scade_il = now() where id = '44444444-0000-0000-0000-000000000001';
+reset role;
+insert into esiti (nome, ok) select 'B (che partecipa) NON trasforma il duello in lampo, non lo mette a tavolino, non cambia le scadenze',
+  not lampo and not a_tavolino and saltate_b = 0 and scade_il is null from public.duels where id = '44444444-0000-0000-0000-000000000001';
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

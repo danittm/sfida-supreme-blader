@@ -39,7 +39,8 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
    vincitore e classifica dei tornei li calcolano la funzione e il database; i trigger
    `*_guardia` ignorano questi campi se li scrive il browser. Non rimettere nel sito
    scritture dirette di `battles`, `score_*`, `winner`, `luck_*`, `move_*`, `orders_*`,
-   `wins`, `battle_points`, `buchholz`, `eliminated`.
+   `wins`, `battle_points`, `buchholz`, `eliminated`, `a_tavolino`. Partita lampo: coda (`coda_lampo`), accoppiamento,
+   scadenze (`scade_il`, `saltate_*`) e bot li decide solo `gioca`; il browser legge solo la propria riga di coda.
 10. **Motore di gioco in due copie**: le regole delle battle stanno in `index.html` e, copiate,
    in `supabase/functions/_shared/motore.js` (le usa il server). Se cambi il motore
    (parti, statistiche, `computeDeckBattle`, `scoreLaunch`...) rigenera la copia con
@@ -129,6 +130,8 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-veri.mjs        # sblo
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/attivita.mjs         # avvisi cancellabili o bloccati, statistiche di uso senza nomi, classifica dei pezzi
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/pionieri.mjs        # distintivo Pioniere: chi lo vede, premi_presi resta privato
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/assistenza.mjs      # Assistenza (segnala) e Profilo che si apre tutto chiuso
+node supabase/tests/lampo.mjs              # partita lampo: coda, accoppiamento, tempo scaduto, tavolino, bot e limite
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lampo-locale.mjs   # partita lampo nel sito: Gioca ora, attesa, tempo, bot
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)

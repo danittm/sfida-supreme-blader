@@ -72,7 +72,11 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   combo modificate e non salvate (`TAB_DI` e `tabAggiorna`: una schermata nuova va aggiunta lì).
 - **Scelte in alto di una sezione** (`.subtabs.seg` + `.seg-grid`): pillole che mostrano una sola scheda, già aperta.
   Sfide: Online · Computer · Stesso telefono. Tornei: Aperti · I miei · Inviti. Club: I miei club · Inviti · Scopri (tutti i club, «Chiedi di entrare»).
-- **«Tocca a te»** è la prima scheda in Home e c'è solo se un duello o una partita di torneo aspetta la tua mossa.
+- **«⚡ Gioca ora»** (partita lampo, cantiere 19/12): pulsante nero sotto la scheda del giocatore, con una riga grigia
+  «Un avversario in pochi secondi · partita in diretta di 2–3 minuti». L'attesa è una schermata senza barra (`screen-lampo`):
+  fulmine che pulsa (fermo con «riduci movimento»), conto alla rovescia, le proprie combo, «Annulla»; «Riprova» solo se nessuno è libero.
+  In partita, sotto il tabellone, la scheda del tempo (`#duel-lampo`): cosa tocca fare, secondi che restano in arancione (rossi sotto i 5) e barra.
+ e c'è solo se un duello o una partita di torneo aspetta la tua mossa.
   Il sottotitolo li conta a parte («Da giocare: 1 duello e 2 partite di torneo», richiesta di Daniele del 17/12);
   in Home il conto si rinnova ogni minuto e quando si torna nell'app, perché i turni dei tornei li apre il server.
 - **Prima ciò che aspetta te, poi il resto:** le pagine mostrano in cima ciò che è in attesa, e solo dopo la

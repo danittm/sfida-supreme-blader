@@ -85,6 +85,24 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 - Link WhatsApp: vale per **una persona** e dura **7 giorni**.
 - Sfida a un giocatore già iscritto: in «Richieste aperte» (ex «Sfide inviate») c'è «Avvisalo su WhatsApp» (messaggio con `?apri=sfide`, `sfidaAvvisoWa`); è solo un avviso, la sfida esiste già.
 
+### 5 bis. Partita lampo (nel cantiere dal 19/12, sì di Daniele; non online)
+
+«⚡ Gioca ora» in Home. È un duello normale (`duels.lampo = true`): primo a **4 punti**, stessi XP, stelle, missioni e premi.
+
+| Cosa | Regola |
+|---|---|
+| Coda | tabella `coda_lampo`, una riga a testa; la scrive solo `gioca` (`lampo_entra`, `lampo_stato` ogni 2 s, `lampo_esci`). Chi non si fa vivo da **10 s** non viene accoppiato |
+| Accoppiamento | `lampo_accoppia()` nel database, atomico: chi chiama con chi aspetta da più tempo. Aspettava prima = sfidante |
+| Nessuno libero | dopo **30 s** gioca un bot, ma solo se oggi (ultime 24 ore) il giocatore ha meno di **3 partite con i bot** (le stesse delle sfide ai bot) e mai con un bot con cui ha già un duello aperto. Altrimenti «Nessuno libero ora» |
+| Tempo | **30 s** per l'ordine, **20 s** per ogni lancio, **+12 s** dopo ogni battle per guardarla (`scade_il`, ora del server) |
+| Tempo scaduto | il server gioca per chi manca: ordine a caso, lancio al centro (posizione 50, piatto, dritto). `saltate_a/b` conta le mosse saltate di fila, si azzera quando si gioca |
+| Abbandono | **2 mosse saltate di fila**: persa **a tavolino** (`a_tavolino`: niente XP né stelle per nessuno). Se le saltano tutti e due, perde chi ha meno punti (pari: lo sfidante) |
+| Chi fa scattare il tempo | il sito chiama `risolvi` quando il tempo finisce; se nessuno ha il gioco aperto ci pensa la sveglia dei 5 minuti |
+| Notifiche | nessuna: si gioca in diretta |
+
+Codice: `lampoEntra`, `lampoStato`, `lampoTempo`, `lampoAvanza` in `supabase/functions/gioca/index.ts`; nel sito `lampoEntra` e `lampoTempoDisegna`.
+Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
+
 ## 6. Tornei online
 
 - Da **4 a 32** giocatori; parte con almeno 4 iscritti, da solo al completo o alla data scelta.

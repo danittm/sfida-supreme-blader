@@ -1442,6 +1442,16 @@
   .xp-level{ font-weight:800; font-size:21px; line-height:1.1; }
   .xp-total{ font-weight:800; font-size:15px; color:var(--accent); white-space:nowrap; }
   .xp-bar{ height:12px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:9px; }
+  /* Partita lampo */
+  #btn-lampo-riprova[hidden]{ display:none; }
+  .lampo-home{ margin:-4px 0 16px; } .lampo-home .hint{ margin:8px 0 0; text-align:center; }
+  .lampo-attesa{ text-align:center; } .lampo-pulse{ width:96px; height:96px; border-radius:50%; background:#FFE7B3; margin:8px auto 6px; display:flex; align-items:center; justify-content:center; font-size:44px; animation:lampoPulse 1.4s ease-in-out infinite; }
+  @keyframes lampoPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+  @media (prefers-reduced-motion: reduce){ .lampo-pulse{ animation:none; } }
+  @media (prefers-color-scheme: dark){ .lampo-pulse{ background:#4A3A12; } }
+  .lampo-num{ font-size:44px; font-weight:800; font-variant-numeric:tabular-nums; margin:4px 0; }
+  .lampo-tempo .row{ display:flex; justify-content:space-between; align-items:center; gap:10px; } .lampo-tempo b.t{ color:#FF9500; font-variant-numeric:tabular-nums; }
+  .lampo-tempo .xp-fill{ background:#FF9500; transition:width 1s linear; } .lampo-tempo.poco b.t{ color:var(--red, #FF3B30); }
   .xp-fill{ height:100%; border-radius:6px; background:var(--accent); transition:width .5s ease; }
   .xp-bar.due{ display:flex; } .xp-bar.due .xp-fill{ border-radius:0; } .xp-fill.mese, .xp-mese i{ background:#FF9F0A; }
   .xp-mese{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; margin-top:10px; padding:8px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
@@ -1815,6 +1825,10 @@
         </div>
         <div id="acct-xp"></div>
         <div class="msg" id="acct-deck-msg" role="status"></div>
+      </div>
+      <div class="lampo-home">
+        <button class="btn" id="btn-lampo" type="button">⚡ Gioca ora</button>
+        <p class="hint">Un avversario in pochi secondi · partita in diretta di 2–3 minuti</p>
       </div>
       <div class="mode-grid" id="home-waiting" style="display:none">
         <div class="mode-card mode-nav">
@@ -3093,6 +3107,28 @@
   </section>
 
   <!-- ONLINE: ARENA DEL DUELLO -->
+  <section class="screen" id="screen-lampo">
+    <div class="nav-bar">
+      <button class="nav-btn" type="button" data-nav-back="btn-lampo-annulla"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
+    </div>
+    <div class="sec-head">
+      <div class="over">Partita lampo</div>
+      <div class="sec-title-row"><h2 id="lampo-tit">Cerco un avversario…</h2></div>
+    </div>
+    <div class="setup-card lampo-attesa">
+      <div class="lampo-pulse" aria-hidden="true">⚡</div>
+      <div class="lampo-num" id="lampo-num" aria-live="polite">0:30</div>
+      <p class="hint" id="lampo-spiega">Cerco tra i Custodi online ora. Dopo 30 secondi gioca con te un altro Custode disponibile.</p>
+    </div>
+    <div class="field-label">Le tue combo</div>
+    <div class="setup-card"><p class="hint" style="text-align:left;margin:0" id="lampo-combo"></p></div>
+    <div class="msg" id="lampo-msg" role="status"></div>
+    <div class="setup-actions">
+      <button class="btn" id="btn-lampo-riprova" type="button" hidden>Riprova</button>
+      <button class="btn ghost" id="btn-lampo-annulla" type="button">Annulla</button>
+    </div>
+  </section>
+
   <section class="screen" id="screen-online-duel">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-duel-arena-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
@@ -3109,6 +3145,7 @@
       </div>
     </div>
     <div id="duel-board"></div>
+    <div id="duel-lampo"></div>
     <div class="msg" id="duel-play-msg" role="status"></div>
     <div id="duel-main"></div>
     <div id="duel-history"></div>
@@ -8113,6 +8150,8 @@
   function onlNotifyDuel(duelId, opponentId){
     try {
       if (!sb || !duelId) return;
+      // Partita lampo: si gioca in diretta, niente notifiche
+      if (duelList.some(function(x){ return x.id === duelId && x.lampo; }) || (duelCurrent && duelCurrent.id === duelId && duelCurrent.lampo)) return;
       // Se l'avversario sta guardando questo duello, la push non parte.
       if (opponentId && opponentViewing("duel", duelId, opponentId)) return;
       var p = sb.functions.invoke("notify-turn", { body: { action: "notify_duel", duel_id: duelId } });
@@ -12487,6 +12526,89 @@
   });
 
   /* ---------------- Arena del duello ---------------- */
+  /* ---------------- Partita lampo ----------------
+     Coda, accoppiamento, avversario automatico e tempo per mossa li decide la funzione
+     «gioca»: qui si mostra solo l'attesa e il tempo che resta (ora del server). */
+  var lampoGiro = null, lampoScarto = 0, lampoChiesto = "", lampoOrologio = null;
+  function lampoOra(r){ if (r && r.ora){ var t = Date.parse(r.ora); if (!isNaN(t)) lampoScarto = t - Date.now(); } }
+  function lampoMmSs(sec){ sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+  async function lampoChiama(azione, extra){
+    try {
+      var body = { azione: azione }; for (var k in (extra || {})) body[k] = extra[k];
+      var r = await chiamaFunzione("gioca", body);
+      if (r.error){
+        if (r.error.scaduto) return { error: ACCESSO_SCADUTO };
+        var msg = ""; try { msg = (await r.error.context.json()).error || ""; } catch(e){}
+        return { error: msg || "errore di rete" };
+      }
+      lampoOra(r.data); return r.data || {};
+    } catch(e){ return { error: "errore di rete" }; }
+  }
+  function lampoFerma(){ if (lampoGiro){ clearTimeout(lampoGiro); lampoGiro = null; } }
+  function lampoEsito(r){
+    if (!$("screen-lampo").classList.contains("active")) return;
+    if (r.error){ lampoFerma(); onlMsg("lampo-msg", r.error, false); $("btn-lampo-riprova").hidden = false; return; }
+    if (r.stato === "pronto" && r.duello){ lampoFerma(); openWaitingDuel(r.duello); return; }
+    if (r.stato === "attesa"){
+      $("lampo-num").textContent = lampoMmSs(r.mancano);
+      lampoGiro = setTimeout(async function(){ lampoEsito(await lampoChiama("lampo_stato")); }, 2000);
+      return;
+    }
+    lampoFerma();
+    $("lampo-tit").textContent = "Nessuno libero ora";
+    $("lampo-num").textContent = "–";
+    $("lampo-spiega").textContent = r.limite ? "Oggi hai già giocato 3 partite con gli avversari automatici e ora non c'è nessun altro Custode online. Riprova più tardi o sfida un amico." : "In questo momento non c'è nessun Custode libero. Riprova tra poco.";
+    $("btn-lampo-riprova").hidden = false;
+  }
+  async function lampoEntra(){
+    if (!sb || !sbUser || !sbProfile){ show("screen-home"); return; }
+    if (!sbProfile.username){ showUsernameScreen(false); return; }
+    syncMyDeckFromProfile();
+    if (!deckGate({ over: "Partita lampo", title: "Prima costruisci le tue combo", hint: "Per giocare servono 3 combo salvate, nessuna parte ripetuta. Salvale e poi tocca di nuovo «Gioca ora».", back: function(){ show("screen-home"); } })) return;
+    lampoFerma();
+    $("lampo-tit").textContent = "Cerco un avversario…";
+    $("lampo-num").textContent = "0:30";
+    $("lampo-spiega").textContent = "Cerco tra i Custodi online ora. Dopo 30 secondi gioca con te un altro Custode disponibile.";
+    $("lampo-combo").textContent = deckLabelShort(myDeck);
+    $("btn-lampo-riprova").hidden = true; onlMsg("lampo-msg", "", false);
+    show("screen-lampo");
+    lampoEsito(await lampoChiama("lampo_entra", { deck: wrapDeck(myDeck) }));
+  }
+  $("btn-lampo").addEventListener("click", lampoEntra);
+  $("btn-lampo-riprova").addEventListener("click", lampoEntra);
+  $("btn-lampo-annulla").addEventListener("click", function(){
+    lampoFerma(); lampoChiama("lampo_esci"); show("screen-home");
+  });
+  // In partita: tempo che resta per la mossa che manca. A tempo scaduto si chiede al server,
+  // che gioca al posto di chi manca (ordine a caso, lancio al centro).
+  function lampoTempoDisegna(){
+    var box = $("duel-lampo"), d = duelCurrent;
+    if (!box) return;
+    if (!d || !d.lampo || d.status !== "in_corso" || !d.scade_il || !sbUser){
+      box.innerHTML = ""; if (lampoOrologio){ clearInterval(lampoOrologio); lampoOrologio = null; } return;
+    }
+    if (!lampoOrologio) lampoOrologio = setInterval(function(){
+      if (!$("screen-online-duel").classList.contains("active")){ clearInterval(lampoOrologio); lampoOrologio = null; return; }
+      lampoTempoDisegna();
+    }, 1000);
+    var iAmA = d.challenger_id === sbUser.id, g = Math.floor((d.battles || []).length / 3);
+    var mioOrd = (iAmA ? d.orders_a : d.orders_b) || [], suoOrd = (iAmA ? d.orders_b : d.orders_a) || [];
+    var lancio = !!(mioOrd[g] && suoOrd[g]), fatto = lancio ? !!(iAmA ? d.move_a : d.move_b) : !!mioOrd[g];
+    var tot = lancio ? 20 : 30, resto = (Date.parse(d.scade_il) - (Date.now() + lampoScarto)) / 1000;
+    var cosa = fatto ? (lancio ? "Aspetto il lancio dell'avversario" : "Aspetto l'ordine dell'avversario") : (lancio ? "Tocca a te: lancia!" : "Scegli l'ordine delle combo");
+    box.innerHTML = "<div class=\"setup-card lampo-tempo" + (resto <= 5 ? " poco" : "") + "\"><div class=\"row\"><b>" + cosa + "</b><b class=\"t\">" + lampoMmSs(resto) + "</b></div>" +
+      "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.max(0, Math.min(100, Math.round(100 * resto / tot))) + "%\"></div></div>" +
+      "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">" + (fatto ? "Se il tempo finisce, il server gioca al posto dell'avversario." : "Se il tempo finisce, il server " + (lancio ? "lancia per te al centro" : "sceglie l'ordine per te a caso") + ". Due volte di fila senza giocare: partita persa a tavolino.") + "</p></div>";
+    if (resto < -1 && lampoChiesto !== d.id + d.scade_il){
+      lampoChiesto = d.id + d.scade_il;
+      giocaServer("duello", d.id, { azione: "risolvi" }).then(function(r){
+        if (r && r.battle) duelShowResolved(r, d);
+        else if (r && r.riga){ duelSetRow(r.riga); renderDuel(); }
+        else duelScheduleReload();
+      });
+    }
+  }
+
   function openDuel(duelId){
     duelCurrentId = duelId;
     dLaunching = false; onlMsg("duel-play-msg", "", false);
@@ -12695,6 +12817,7 @@
     var d = duelCurrent;
     ordineInCorso = false;
     duelRenderedKey = statoPartitaKey(d);
+    lampoTempoDisegna();
     var main = $("duel-main");
     $("duel-stats").innerHTML = "";
     if (!d || !sbUser){
@@ -12710,7 +12833,7 @@
     var myBey = iAmA ? d.challenger_bey : d.opponent_bey;
     var myScore = iAmA ? d.score_a : d.score_b;
     var opScore = iAmA ? d.score_b : d.score_a;
-    $("duel-over").textContent = "Duello online · 1 contro 1";
+    $("duel-over").textContent = d.lampo ? "Partita lampo · in diretta" : "Duello online · 1 contro 1";
     $("duel-title").textContent = "Tu contro " + opp.name;
     $("duel-hint").textContent = "Primo a " + (d.target || 4) + " punti. Ordina le combo in segreto (ogni 3 battle c'è il Reshuffle) e lancia: l'avversario non vede il tuo lancio finché non ha lanciato anche lui.";
 

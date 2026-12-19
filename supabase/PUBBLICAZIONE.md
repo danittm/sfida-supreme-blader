@@ -145,5 +145,8 @@ aggiornamento mensile (non prima del 2 febbraio), in quest'ordine e ognuno col s
 1. Database: migrazione `20261227000000_soglie_cielo` (soglie dei premi più alte, scelta del 19/12; cambia solo i valori ancora uguali a quelli di prima). Le missioni non hanno bisogno di altro: si calcolano dalle colonne che `gioca` legge già.
 2. Funzione: `supabase functions deploy gioca` (usa il motore nuovo: senza, il server scriverebbe meno stelle di quelle che mostra il sito).
 3. Sito: unione su `main`.
+Partita lampo (19/12, stesso pacchetto o uscita successiva): nel passo 1 anche `20261227000001_lampo` (colonne nuove di `duels`,
+tabella `coda_lampo` con RLS e `grant` a service_role, `lampo_accoppia`, guardia che ignora anche `a_tavolino`): compatibile con il sito
+già online, che non usa le colonne nuove. Nel passo 2 la stessa `gioca`. Prove: `lampo.mjs`, `lampo-locale.mjs`, `sicurezza.sql`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
 Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.
