@@ -164,5 +164,24 @@ vanno pubblicati subito dopo il database (meglio senza finali di torneo in corso
 Abitudini (19/12): nel passo 1 anche `20261227000006_abitudini` (solo la funzione `abitudini`), dopo `veto`. Nessuna
 funzione da pubblicare; nel passo 3 il sito. Se il sito esce prima del database la scheda semplicemente non compare.
 Prove: `abitudini.mjs`, `abitudini-locale.mjs`, `sicurezza.sql`.
+Prima partita guidata (19/12): `20261227000007_prima_partita` (colonna `premi.benvenuto`, premio `x-prima-scintilla`,
+funzione `premio_benvenuto`) va **dopo** la `gioca` nuova (motore rigenerato: `premiMeritati` salta i premi di benvenuto; con la
+`gioca` di prima i pionieri della beta riceverebbero la skin dalle partite): vedi il riassunto qui sotto. Nel passo 3 il sito con
+`assets/premio-prima-scintilla.jpg`. Prove: `prima-partita.mjs`, `tutorial-locale.mjs`, `sicurezza.sql`.
 Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
 Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.
+
+### Ordine di uscita della Fase 2 (riassunto del 19/12, niente è stato pubblicato)
+
+Tutto con il sì di Daniele, non prima del 5/1, possibilmente senza finali di torneo in corso. Prima la copia di sicurezza (passo 0).
+
+1. **Database, prima parte**, in quest'ordine: `20261227000000_soglie_cielo`, `…01_lampo`, `…02_reazioni`, `…03_club_settimana`,
+   `…04_regole_settimana`, `…05_veto`, `…06_abitudini`. Il sito di prima continua a funzionare, tranne le partite a 7 nate da qui
+   in poi, che aspettano il veto: per questo i passi 2 e 4 vanno fatti subito dopo.
+2. **Funzioni**: `gioca`, `torneo`, `regia` (tutte con il motore rigenerato: `python3 supabase/scripts/estrai_motore.py --check`).
+3. **Database, seconda parte**: `20261227000007_prima_partita`. Va **dopo** `gioca`: la `gioca` di prima darebbe la skin
+   «Prima Scintilla» ai pionieri della beta come se fosse il loro regalo.
+4. **Sito**: unione su `main`, con `assets/regia.js` e `assets/premio-prima-scintilla.jpg`. Pochi minuti dopo il passo 2.
+5. Controllo: le prove in sola lettura e una partita vera per tipo (duello, lampo, torneo con finale a 7) dal telefono.
+
+Il pass estetico (`PROPOSTA-PASS.md`) non esce: è solo una proposta.

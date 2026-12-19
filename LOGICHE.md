@@ -145,6 +145,20 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
   per ogni avversario, poi chiusa (`localStorage ssb_abit_visti`).
 - Prove: `supabase/tests/abitudini.mjs` (server), `abitudini-locale.mjs` (sito), `sicurezza.sql`.
 
+### 5 quinquies. Prima partita guidata (nel cantiere dal 19/12, sì di Daniele; non online)
+
+- La guida «La prima partita» comincia, dopo benvenuto e regole, con una partita **a 3 punti contro il computer** prima
+  dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
+- Computer in **allenamento** (`CPU_DIFF.allenamento`, non si sceglie): lanci deboli, mai perfetti, tipi e tattica a caso, e i suoi
+  punti si fermano a **target − 1**: la partita la chiude sempre il giocatore. Lo dice anche il fumetto.
+- Vittoria: skin **«Prima Scintilla»** (premio `x-prima-scintilla`, Lama Meteora, `premi.benvenuto = true`). Da ospite resta sul
+  telefono (`localStorage ssb_prima_partita = "vinta"`, scheda in Home); con l'account la dà `premio_benvenuto()`, una volta per
+  account (`"presa"`). Il server non può verificare una partita giocata sul telefono: è un regalo di benvenuto, chiunque abbia un
+  account lo può ricevere una volta. Le partite non lo danno mai (`premiMeritati` salta i premi di benvenuto, anche per i pionieri).
+- Poi «Il tuo premio» (Crea l'account / Più tardi), account, Lega, combo e, con l'account, «Gioca online». «Rigioca» dopo la
+  partita guidata è una partita normale a 4.
+- Prove: `supabase/tests/prima-partita.mjs` (server), `tutorial-locale.mjs` (sito), `sicurezza.sql`.
+
 ## 6. Tornei online
 
 - Da **4 a 32** giocatori; parte con almeno 4 iscritti, da solo al completo o alla data scelta.

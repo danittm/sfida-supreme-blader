@@ -82,22 +82,12 @@ try {
     await bottone(page, "Iniziamo");
     ok("poi le regole", await aspettaTitolo(page, "Come si vince"));
     await bottone(page, "Avanti");
-    ok("da ospite: passo account sulle schede Accedi/Crea", await aspettaTitolo(page, "Il tuo account") && await evidenzia(page, "#account-guest .auth-tabs"));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-2-account.png" });
-    await bottone(page, "Gioca senza account");
-    ok("senza account: si salta alla prima partita", await aspettaTitolo(page, "La prima partita"));
-    await sleep(500);
-    ok("evidenziata la voce Sfide della barra, non coperta dal fumetto", await evidenzia(page, "#tab-sfide") && await nonCopre(page, "#tab-sfide"));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-3-rapida.png" });
-    await page.click("#tab-sfide");
-    ok("contro chi giochi? «Computer» già scelto, «Entra» non coperto dal fumetto", await aspettaTitolo(page, "Contro chi giochi?") && await evidenzia(page, "#btn-qm-cpu") && await nonCopre(page, "#btn-qm-cpu"));
-    await page.click("#btn-qm-cpu");
-    ok("ramo computer: «Inizia la sfida» evidenziato", await aspettaTitolo(page, "Pronto?") && await evidenzia(page, "#btn-cpu-start"));
-    await page.click("#btn-cpu-start");
-    ok("combo della partita", await aspettaTitolo(page, "Le combo della partita"));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-4-deck.png" });
-    await page.locator("button", { hasText: "Scegli l'ordine di lancio" }).first().click();
-    ok("ordine segreto, lista evidenziata", await aspettaTitolo(page, "L'ordine segreto") && await evidenzia(page, "#order-list"));
+    ok("prima dell'account la prima partita guidata", await aspettaTitolo(page, "La prima partita") &&
+      (await page.locator("#tut-actions button").allTextContents()).join("|") === "Gioca la prima partita|Salta");
+    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-2-guidata.png" });
+    await bottone(page, "Gioca la prima partita");
+    ok("combo già pronte: subito l'ordine segreto, lista evidenziata", await aspettaTitolo(page, "L'ordine segreto") && await evidenzia(page, "#order-list"));
+    ok("partita a 3 punti contro il computer", await page.evaluate(() => /Prima partita/.test(document.body.innerText)));
     for (let i = 0; i < 3; i++) await page.locator("#screen-order .order-btn:not(.picked)").first().click();
     await page.click("#btn-order-confirm");
     ok("lancio: spiegazione in alto sopra l'anello", await aspettaTitolo(page, "Il lancio"));
@@ -108,13 +98,22 @@ try {
     const visto = { v: false };
     ok("partita contro il computer giocata fino alla fine", await finoAllaFine(page, visto));
     ok("durante lo scontro la guida spiega la battle", visto.v);
-    ok("fine partita: «Sei dentro!»", await aspettaTitolo(page, "Sei dentro!"));
+    const fin = (await page.textContent("#match-end-score")).split("–").map((x) => +x.trim());
+    ok("la vince il giocatore, il computer resta sotto i 3 punti", fin[0] >= 3 && fin[1] <= 2, fin.join("-"));
+    ok("premio: «Il tuo premio» con Crea l'account e Più tardi", await aspettaTitolo(page, "Il tuo premio") &&
+      (await page.locator("#tut-actions button").allTextContents()).join("|") === "Crea l'account|Più tardi");
+    ok("a fine partita la skin «Prima Scintilla»", /Prima Scintilla/.test(await page.textContent("#match-end-premio")));
+    ok("il premio aspetta sul telefono", (await page.evaluate(() => localStorage.getItem("ssb_prima_partita"))) === "vinta");
+    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-4-premio.png" });
+    await bottone(page, "Più tardi");
+    ok("fine partita: «Sei dentro!» con il premio che aspetta", await aspettaTitolo(page, "Sei dentro!") && /premio ti aspetta/.test(await page.textContent("#tut-text")));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-6-fine.png" });
     await bottone(page, "Torna alle guide");
     await sleep(500);
     ok("a fine guida torna alle guide in «Come si gioca»", await page.evaluate(() => document.querySelector(".screen.active").id === "screen-home" && document.getElementById("guide-fold").classList.contains("open")));
     const stato = await page.evaluate(() => JSON.parse(localStorage.getItem("ssb_tutorial")));
     ok("guida completata e salvata", stato && stato.done === true && !(await page.evaluate(() => document.getElementById("tut-layer").classList.contains("show"))));
+    ok("in Home: «La skin Prima Scintilla ti aspetta»", await page.evaluate(() => getComputedStyle(document.getElementById("guest-premio")).display !== "none"));
     await page.reload(); await sleep(2500);
     ok("completata: non si ripropone", (await titolo(page)) === "");
     await page.evaluate(() => { const b = document.getElementById("btn-tutorial-open"); b.closest(".mode-card").querySelector(".mode-head").click(); });
@@ -155,7 +154,14 @@ try {
     await page.goto(SITE);
     await aspettaTitolo(page, "Benvenuto, Custode!", 6000);
     await bottone(page, "Iniziamo"); await bottone(page, "Avanti");
-    await aspettaTitolo(page, "Il tuo account");
+    await aspettaTitolo(page, "La prima partita");
+    await bottone(page, "Gioca la prima partita");
+    ok("con la guida: prima partita giocata", await finoAllaFine(page, { v: false }));
+    ok("vinta: «Crea l'account»", await aspettaTitolo(page, "Il tuo premio"));
+    await bottone(page, "Crea l'account");
+    ok("poi l'account, già su «Crea un account»", await aspettaTitolo(page, "Il tuo account") && await evidenzia(page, "#account-guest .auth-tabs") &&
+      await page.evaluate(() => document.getElementById("auth-tab-register").classList.contains("sel")));
+    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-6b-account.png" });
     const email = "tut" + run + "@test.local";
     await page.click("#auth-tab-register");
     await page.fill("#onl-name", "Tut" + run.slice(-4));
@@ -171,6 +177,8 @@ try {
     await page.fill("#onl-code", code || "");
     await page.click("#btn-onl-verify");
     ok("dopo l'accesso la guida passa al profilo", await aspettaTitolo(page, "Il tuo profilo", 20000) && await evidenzia(page, "#acct-head"));
+    await sleep(1500);
+    ok("con l'account il premio è suo", (await page.evaluate(() => localStorage.getItem("ssb_prima_partita"))) === "presa");
     await page.click("#acct-head");
     ok("Lega: evidenziata la scheda", await aspettaTitolo(page, "Scegli la tua Lega"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-7-lega.png" });
@@ -190,7 +198,7 @@ try {
     await page.click("#btn-deck-random");
     await sleep(500);
     await page.evaluate(() => { const b = [...document.querySelectorAll("#screen-deck button")].find((x) => /^Salva/.test(x.textContent.trim()) && x.getClientRects().length); b && b.click(); });
-    ok("combo salvate: si passa alla prima partita", await aspettaTitolo(page, "La prima partita", 10000));
+    ok("combo salvate: si passa a giocare online", await aspettaTitolo(page, "Gioca online", 10000));
     await page.click("#tab-sfide");
     ok("con l'account, durante la guida, Sfide parte dalla scelta dell'avversario", await aspettaTitolo(page, "Contro chi giochi?"));
     await page.click('#screen-quick-menu [data-seg="qm-card-online"]');

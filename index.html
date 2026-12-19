@@ -1452,6 +1452,11 @@
   .regola-pill{ display:inline-block; background:#FFF1E6; color:#C2410C; border-radius:12px; padding:4px 10px; font-weight:700; font-size:13px; margin:0 0 10px; }
   body.dark .regola-pill, [data-theme="dark"] .regola-pill{ background:#3A2416; color:#FFB37A; }
   @media (prefers-color-scheme: dark){ .regola-pill{ background:#3A2416; color:#FFB37A; } }
+  /* Prima partita guidata: premio */
+  .premio-attesa{ display:flex; gap:14px; align-items:center; text-align:left; }
+  .premio-attesa img{ width:64px; height:64px; border-radius:50%; flex-shrink:0; box-shadow:0 0 0 3px #fff, 0 0 16px #FFD60A; }
+  .premio-attesa small{ display:block; font-weight:700; font-size:12px; text-transform:uppercase; color:var(--muted, #8e8e93); }
+  .premio-attesa b{ font-size:17px; }
   /* Abitudini dell'avversario */
   .abit{ background:var(--panel, #fff); border-radius:20px; padding:12px 16px; margin:0 0 12px; text-align:left; }
   .abit summary{ font-weight:700; font-size:15px; cursor:pointer; min-height:28px; }
@@ -1801,6 +1806,7 @@
 
     <div id="account-guest">
       <div class="setup-card" id="guest-sfida" style="display:none"><b>Un amico ti ha sfidato!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo trovi la sfida.</p></div>
+      <div class="setup-card premio-attesa" id="guest-premio" style="display:none"><img src="assets/premio-prima-scintilla.jpg" alt=""><span><b>La skin «Prima Scintilla» ti aspetta</b><span class="hint" style="display:block;text-align:left;margin:4px 0 0">L'hai vinta nella prima partita. Crea l'account per tenerla: resta su questo telefono finché non lo fai.</span></span></div>
       <div class="setup-card" id="guest-torneo" style="display:none"><b>Ti hanno invitato a un torneo!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo si apre il torneo.</p></div>
       <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Contro il computer e sullo stesso telefono giochi anche senza account: tocca Sfide o Tornei in basso.</p>
     <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
@@ -2548,6 +2554,7 @@
         <div class="stat"><div class="n" id="mstat-perfect-0">0</div><div class="l" id="mstat-perfect-0-l">Lanci perfetti</div></div>
         <div class="stat"><div class="n" id="mstat-perfect-1">0</div><div class="l" id="mstat-perfect-1-l">Lanci perfetti</div></div>
       </div>
+      <div id="match-end-premio" class="setup-card" style="display:none;text-align:left"></div>
       <div id="match-end-stats"></div>
       <button class="btn" id="btn-match-continue" type="button">Continua</button>
       <button class="btn" id="btn-rematch" type="button">Rivincita!</button>
@@ -4314,7 +4321,7 @@
       b.innerHTML = "<span class=\"cc-fig\"><span class=\"cc-art\">" + partLeadHtml(kind, p) + "</span>" + (sel ? "<span class=\"cc-ok\" aria-hidden=\"true\">✓</span>" : "") +
           (chiuso && !sel ? "<span class=\"cc-luc\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>" : "") + "</span>" +
         "<span class=\"cc-n\">" + esc2(nomeBreve(p)) + "</span>" +
-        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
+        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : x.r.benvenuto ? "Prima partita" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
       b.addEventListener("click", function(){
         if (sel) return;
         if (!chiuso){ scegli(p, uso); return; }
@@ -4674,6 +4681,42 @@
     startMatch(0, 1, 4, "Sfida rapida", null);
   });
 
+  /* ---- Prima partita guidata (LOGICHE 5 quinquies) ----
+     Contro il computer in «allenamento», a 3 punti, combo già pronte. Chi vince ha la skin «Prima Scintilla»:
+     da ospite resta su questo telefono (ssb_prima_partita = "vinta"), con l'account la dà premio_benvenuto(). */
+  var guidataProssima = false;
+  function primaPartitaStato(){ try { return localStorage.getItem("ssb_prima_partita") || ""; } catch(e){ return ""; } }
+  function primaPartitaSegna(){ if (primaPartitaStato() !== "presa"){ try { localStorage.setItem("ssb_prima_partita", "vinta"); } catch(e){} } }
+  function avviaPrimaPartita(){
+    ensureAudio();
+    var name = onlSavedName() || "Custode";
+    players = [{ name: name, type: "attacco", color: 0 }, { name: "Computer", type: cpuRandomType(), color: 1 }];
+    T = null; guidataProssima = true;
+    matchOriginScreen = "screen-home";
+    startMatch(0, 1, 3, "Prima partita", null, true);
+  }
+  var primaRiscattoInCorso = false;
+  async function primaPartitaRiscatta(){
+    if (primaPartitaStato() !== "vinta" || !sb || !sbUser || primaRiscattoInCorso) return;
+    primaRiscattoInCorso = true;
+    try {
+      var r = await sb.rpc("premio_benvenuto");
+      if (!r.error && r.data === true){
+        try { localStorage.setItem("ssb_prima_partita", "presa"); } catch(e){}
+        await caricaPremi(true).catch(function(){});
+        var t = $("mp-testo"); if (t) t.textContent = "È tua: la trovi in Premi e la scegli nelle combo, al posto della Lama Meteora.";
+        var gp = $("guest-premio"); if (gp) gp.style.display = "none";
+      }
+    } catch(e){}
+    primaRiscattoInCorso = false;
+  }
+  function primaPartitaAccount(){
+    if (tut.on && tut.steps && tut.steps[tut.i] && tut.steps[tut.i].kind === "premio") tutNext();
+    show("screen-home");
+    var rt = $("auth-tab-register"); if (rt) rt.click();
+    setTimeout(function(){ try { $("account-guest").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }, 120);
+  }
+
   /* ---- Contro il computer ---- */
   var cpuPicker = null, cpuType = "attacco";
   function cpuRandomType(){ return pick(TYPE_KEYS); }
@@ -4727,7 +4770,9 @@
     normale:   { perfect: 0.18, over: 0.30, lo: 42, hi: 92, strat: 0.55,
                  note: "Normale: il computer gioca come sempre — lanci variabili, qualche lancio perfetto e tipo scelto con un po' di strategia." },
     difficile: { perfect: 0.46, over: 0.52, lo: 58, hi: 93, strat: 0.90,
-                 note: "Difficile: il computer lancia preciso molto più spesso e schiera quasi sempre il tipo che contrasta il tuo." }
+                 note: "Difficile: il computer lancia preciso molto più spesso e schiera quasi sempre il tipo che contrasta il tuo." },
+    // Solo nella prima partita guidata: lanci deboli, mai perfetti, tipi a caso; e non può chiudere la partita (vedi showRoundResult)
+    allenamento: { perfect: 0, over: 0.30, lo: 15, hi: 55, strat: 0, note: "" }
   };
   function renderDifficulty(){
     document.querySelectorAll(".diff-btn").forEach(function(b){
@@ -4752,14 +4797,16 @@
   /* Il cervello del computer: strategia con preferenza per il suo tipo,
      lancio con precisione variabile e qualche PERFETTO ogni tanto.
      Entrambi seguono la difficoltà scelta (vedi CPU_DIFF). */
+  // Difficoltà in uso: nella prima partita guidata sempre «allenamento» (non si sceglie, non compare nei pulsanti)
+  function cpuD(){ return match && match.guidata ? CPU_DIFF.allenamento : CPU_DIFF[cpuDifficulty]; }
   function cpuPickStrategy(){
     var mine = sidePlayer(1).type;
-    if (Math.random() < CPU_DIFF[cpuDifficulty].strat) return mine;
+    if (Math.random() < cpuD().strat) return mine;
     var others = TYPE_KEYS.filter(function(k){ return k !== mine; });
     return pick(others);
   }
   function cpuMakeLaunch(myDom, oppDom){
-    var d = CPU_DIFF[cpuDifficulty];
+    var d = cpuD();
     var r = Math.random(), pos;
     if (r < d.perfect) pos = 79 + Math.random() * 12;        // lancio perfetto
     else if (r < d.over) pos = 94.5 + Math.random() * 5.5;   // troppo forte, sbanda
@@ -4775,7 +4822,7 @@
      dell'avversario, con il lato a caso. */
   function cpuTattica(myDom, oppDom){
     var incl = pick(["sx", "piatto", "dx"]);
-    if (cpuDifficulty === "facile" || !myDom) return { incl: incl, dir: pick(["dritto", "rovescio"]) };
+    if (cpuDifficulty === "facile" || (match && match.guidata) || !myDom) return { incl: incl, dir: pick(["dritto", "rovescio"]) };
     if (cpuDifficulty === "normale"){
       return { incl: incl, dir: myDom === "attacco" ? "dritto" : (myDom === "resistenza" ? "rovescio" : pick(["dritto", "rovescio"])) };
     }
@@ -4797,7 +4844,7 @@
      sue combo rimaste. A «Facile» l'ordine è quasi casuale, a
      «Difficile» contrasta quasi sempre. */
   function cpuOrderForGroup(group){
-    var strat = CPU_DIFF[cpuDifficulty].strat;
+    var strat = cpuD().strat;
     var pDeck = sidePlayer(0).deck, pOrder = match.orders[0][group];
     var cDeck = sidePlayer(1).deck;
     if (!pDeck || !cDeck || !pOrder) return randomPerm();
@@ -4981,6 +5028,7 @@
       label: label,
       vsCpu: !!vsCpu,
       prova: provaPremio,
+      guidata: !!(vsCpu && guidataProssima),
       scores: [0,0],
       round: 1,
       choices: {},
@@ -4996,7 +5044,7 @@
       orders: [[], []],
       beys: [null, null]
     };
-    provaPremio = null;
+    provaPremio = null; guidataProssima = false;
     // Nuova partita: niente replay pendente dalla partita prima —
     // il pulsante speaker parte nascosto e il separatore al suo
     // posto, finché la prima battle non finisce.
@@ -5028,6 +5076,12 @@
     }
     // Prova di un premio: le combo sono già pronte e non si salvano da nessuna parte
     if (match.prova){ done(); return; }
+    // Prima partita guidata: combo già pronte (le tue, se ci sono), si va dritti all'ordine
+    if (match.guidata && side === 0){
+      var gd = deckStorageGet("ssb_my_deck");
+      sidePlayer(0).deck = (gd && !validateDeck(gd)) ? gd : randomDeck();
+      done(); return;
+    }
     var p = sidePlayer(side);
     // Primo passo del flusso: «‹ Indietro» torna alla schermata da cui
     // è partita la sfida (impostazioni, sala del torneo, fine match).
@@ -5837,6 +5891,8 @@
       if (!isTie){
         var ws0 = result.winnerSide;
         match.scores[ws0] += result.finish.pts;
+        // Prima partita guidata: il computer arriva al massimo a un punto dalla fine, la chiude sempre il giocatore
+        if (match.guidata && ws0 === 1) match.scores[1] = Math.min(match.scores[1], match.target - 1);
         if (result.finish.type === "xtreme") match.stats.xtreme++;
         renderScoreboard(ws0);
         if (result.finish.pts >= 2){ fanfare(); buzz([60,40,60,40,140]); }
@@ -5952,6 +6008,20 @@
       $("btn-rematch").textContent = "Rivincita!";
       $("btn-match-home").textContent = "Torna alla home";
     }
+    var mp = $("match-end-premio");
+    if (match.guidata && winnerSide === 0){
+      primaPartitaSegna();
+      $("match-end-over").textContent = "Prima partita · hai vinto!";
+      mp.style.display = "";
+      mp.innerHTML = "<div class=\"premio-attesa\"><img src=\"assets/premio-prima-scintilla.jpg\" alt=\"\"><span><small>Il tuo premio</small><b>Skin «Prima Scintilla»</b>" +
+        "<span class=\"hint\" style=\"display:block;text-align:left;margin:2px 0 0\">Solo aspetto, per la Lama Meteora.</span></span></div>" +
+        (tutLogged() ? "<p class=\"hint\" id=\"mp-testo\" style=\"text-align:left\">La aggiungo ai tuoi premi…</p>"
+          : "<p class=\"hint\" style=\"text-align:left\">Crea l'account per tenerla e giocare online: nome, @nome ed email, poi un codice di 6 cifre. Niente password.</p>" +
+            "<button class=\"btn\" id=\"btn-mp-account\" type=\"button\">Crea l'account e tieni il premio</button>");
+      if (tutLogged()) primaPartitaRiscatta();
+      else $("btn-mp-account").addEventListener("click", primaPartitaAccount);
+      $("btn-match-home").textContent = tutLogged() ? "Torna alla home" : "Più tardi";
+    } else { mp.style.display = "none"; mp.innerHTML = ""; }
     show("screen-match-end");
     if (!(match.vsCpu && winnerSide === 1)) festa();
     fanfare();
@@ -5968,7 +6038,9 @@
     if (match.vsCpu){
       provaPremio = match.prova;
       players[match.sides[1]].type = cpuRandomType();
-      startMatch(match.sides[0], match.sides[1], match.target, match.label, null, true);
+      // dopo la prima partita guidata si rigioca una partita normale
+      if (match.guidata) startMatch(match.sides[0], match.sides[1], 4, "Contro il computer", null, true);
+      else startMatch(match.sides[0], match.sides[1], match.target, match.label, null, true);
       return;
     }
     startMatch(match.sides[0], match.sides[1], match.target, match.label, null);
@@ -6572,6 +6644,7 @@
     var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
     return premi.filter(function(p){
       if (p.stato !== "anteprima") return false;
+      if (p.benvenuto) return false;   // il regalo della prima partita guidata lo dà premio_benvenuto(), non le partite
       if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);
@@ -9094,7 +9167,9 @@
     if (g) g.style.display = logged ? "none" : "block";
     if (l) l.style.display = logged ? "block" : "none";
     $("avvisi-btn").style.display = logged ? "" : "none";
+    var gp = $("guest-premio"); if (gp) gp.style.display = !logged && primaPartitaStato() === "vinta" ? "flex" : "none";
     if (!logged){ syncHomeBar(); avvisi = []; avvisiBadge(); avvisiChiudi(); return; }
+    primaPartitaRiscatta();
     rankingsLoaded = false;
     var rankFoldEl = $("rank-fold");
     if (rankFoldEl && rankFoldEl.classList.contains("open")) loadRankings(false);
@@ -9629,6 +9704,7 @@
   }
   function premioRegola(r){
     if (r.stelle){ var c = cieloCapDi(r.stelle); return "si sblocca a " + r.stelle + " stelle" + (c ? ", capitolo " + (c.i + 1) + " " + c.nome : ""); }
+    if (r.benvenuto) return "lo ricevi vincendo la prima partita guidata (Home › Come si gioca › Guide passo passo)";
     return r.punti ? "stelle ancora da decidere" : "lo riceve chi ha giocato online nella beta";
   }
   // Capitolo in cui cade un numero di stelle (il premio a fine capitolo resta in quel capitolo)
@@ -9811,13 +9887,13 @@
     } catch(e){ box.innerHTML = "<p class=\"stats-empty\">Il contatore di tutti non è disponibile, riprova più tardi.</p>"; }
   }
   function premioRigaHtml(r, c, vero, nuovi){
-    var mio = premioMio(r.id), arrivo = r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
+    var mio = premioMio(r.id), arrivo = r.benvenuto ? false : r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
     var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
       : arrivo ? "<small class=\"ok\">" + (r.stelle ? (vero ? "Raggiunto" : "Ci arrivi già") : vero ? "In arrivo" : "È per te") + "</small>"
-      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : "per la beta") + "</small>";
+      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : r.benvenuto ? "vinci la partita guidata" : "per la beta") + "</small>";
     return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
       "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
-      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : "Regalo") + "</b>" + stato + "</span></button>";
+      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : r.benvenuto ? "Prima partita" : "Regalo") + "</b>" + stato + "</span></button>";
   }
   function renderPremi(){
     var c = cieloOra(), vero = stagioneAttiva(), nuovi = premiNuovi();
@@ -14451,9 +14527,33 @@
 
   var TUT_STEPS = [
     { id: "benvenuto", center: true, kind: "welcome", title: "Benvenuto, Custode!",
-      text: "In pochi passi ti porto dentro il gioco: <b>account</b>, <b>Lega</b>, le tue <b>3 combo</b> e la <b>prima partita</b>. Puoi chiudere la guida quando vuoi e riaprirla in Home da <b>«Come si gioca»</b> › <b>«Guide passo passo»</b>." },
+      text: "In pochi passi ti porto dentro il gioco: la <b>prima partita</b> (c'è un premio), poi <b>account</b>, <b>Lega</b> e le tue <b>3 combo</b>. Puoi chiudere la guida quando vuoi e riaprirla in Home da <b>«Come si gioca»</b> › <b>«Guide passo passo»</b>." },
     { id: "regole", center: true, title: "Come si vince",
       text: "Hai <b>3 combo</b>, ognuna è una trottola: <b>Lama + Orbita + Punta</b>. A ogni battle scegli in segreto l'<b>ordine</b> delle combo, poi la <b>tattica</b> e il <b>lancio</b>: tocca quando l'anello è nel verde.<br>Vince chi arriva per primo a <b>4 punti</b>: Ultimo giro 1, Fuori orbita ed Esplosione 2, Big Bang 3." },
+    { id: "guidata", center: true, kind: "guidata",
+      done: function(){ return tut.branch === "cpu" || tutRing() || tutIn(["screen-order", "screen-battle"]); },
+      title: "La prima partita",
+      text: "Una partita a <b>3 punti</b> contro il computer in allenamento: le combo sono già pronte, tu scegli l'<b>ordine</b>, la <b>tattica</b> e il <b>lancio</b>. Il computer non può chiudere la partita, quindi la vinci tu: e c'è un <b>premio</b>." },
+    { id: "ordine", skip: tutCpu, done: function(){ return tutRing() || tutScreen() === "screen-battle"; },
+      target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
+      title: "L'ordine segreto",
+      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>." },
+    { id: "anello", skip: tutCpu, place: "top", passthru: true,
+      done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
+      title: "Il lancio",
+      text: "1. Scegli la <b>tattica</b> con una freccia.<br>2. Dopo il 3-2-1 l'anello si riempie: <b>tocca lo schermo</b> quando è nel <b>verde</b>! Prima è debole, nel rosso la trottola sbanda." },
+    { id: "scontro", skip: tutCpu, place: "top", kind: "ok", done: function(){ return tutScreen() === "screen-match-end"; },
+      title: "Lo scontro",
+      text: function(){ return "Guarda la telecronaca: alla fine vedi il colpo finale e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a " + ((match && match.target) || 4) + " punti."; } },
+    { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
+    { id: "premio", kind: "premio", place: "top",
+      skip: function(){ return tut.branch !== "cpu" || !primaPartitaStato(); },
+      target: function(){ return tutScreen() === "screen-match-end" ? tutFirst(["#match-end-premio"]) : null; },
+      title: "Il tuo premio",
+      text: function(){
+        return tutLogged() ? "Hai vinto la skin <b>«Prima Scintilla»</b>: è già tra i tuoi premi."
+          : "Hai vinto la skin <b>«Prima Scintilla»</b>! Crea l'account per tenerla e giocare online: nome, @nome ed email, poi un codice. Oppure più tardi: resta su questo telefono.";
+      } },
     { id: "account", skip: function(){ return tutLogged() || tut.guest; }, done: tutLogged, kind: "account",
       target: function(){ return tutFirst(["#account-guest .auth-tabs"]); },
       title: "Il tuo account",
@@ -14475,10 +14575,10 @@
     { id: "editor", skip: tutNoAccount, done: function(){ return tutDeckOk() && tutScreen() !== "screen-deck"; },
       title: "Costruisci le combo",
       text: "Ogni combo è <b>Lama + Orbita + Punta</b> e nessuna parte si ripete. Tocca una combo per cambiarne le parti, oppure <b>«Combo casuali»</b> per partire subito. Poi <b>«Salva le combo»</b>." },
-    { id: "rapida", done: function(){ return !tutIn(["screen-home", "screen-profile", "screen-deck"]); },
+    { id: "rapida", skip: tutNoAccount, done: function(){ return !tutIn(["screen-home", "screen-profile", "screen-deck"]); },
       target: function(){ return tutFirst(["#tab-sfide"]); },
-      title: "La prima partita", text: "Tocca <b>Sfide</b> nella barra in basso." },
-    { id: "avversario",
+      title: "Gioca online", text: "Con l'account sfidi gli amici: tocca <b>Sfide</b> nella barra in basso." },
+    { id: "avversario", skip: tutNoAccount,
       done: function(){
         var s = tutScreen();
         if (s === "screen-setup-cpu" || s === "screen-deck" || s === "screen-order" || tutRing()){ tut.branch = "cpu"; return true; }
@@ -14490,24 +14590,6 @@
       target: function(){ return tutScreen() === "screen-quick-menu" ? tutFirst(["#btn-qm-cpu", "#btn-qm-online", "#quick-grid"]) : null; },
       title: "Contro chi giochi?",
       text: "<b>Contro il computer</b> per allenarti (scegli la difficoltà), oppure <b>Online</b> contro un amico con il suo @nome. Scegli in alto, poi tocca <b>«Entra»</b>." },
-    { id: "cpu", skip: tutCpu, done: function(){ return tutIn(["screen-deck", "screen-order", "screen-battle"]) || tutRing(); },
-      target: function(){ return tutFirst(["#btn-cpu-start"]); },
-      title: "Pronto?", text: "Il computer ha già le sue combo. Tocca <b>«Inizia la sfida»</b>." },
-    { id: "deck-partita", skip: tutCpu, done: function(){ return tutIn(["screen-order", "screen-battle"]) || tutRing(); },
-      title: "Le combo della partita",
-      text: "Ecco le combo con cui giochi: puoi cambiarle o usare <b>«Combo casuali»</b>. Quando ti piacciono tocca <b>«Scegli l'ordine di lancio»</b>." },
-    { id: "ordine", skip: tutCpu, done: function(){ return tutRing() || tutScreen() === "screen-battle"; },
-      target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
-      title: "L'ordine segreto",
-      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>." },
-    { id: "anello", skip: tutCpu, place: "top", passthru: true,
-      done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
-      title: "Il lancio",
-      text: "1. Scegli la <b>tattica</b> con una freccia.<br>2. Dopo il 3-2-1 l'anello si riempie: <b>tocca lo schermo</b> quando è nel <b>verde</b>! Prima è debole, nel rosso la trottola sbanda." },
-    { id: "scontro", skip: tutCpu, place: "top", kind: "ok", done: function(){ return tutScreen() === "screen-match-end"; },
-      title: "Lo scontro",
-      text: "Guarda la telecronaca: alla fine vedi il colpo finale e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a 4 punti." },
-    { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
     { id: "amico", skip: tutOnline,
       done: function(){ var m = $("duel-msg"); return !!(m && m.classList.contains("ok") && /Sfida inviata/.test(m.textContent)); },
       target: function(){ return tutScreen() === "screen-online-duels" ? tutFirst(["#duel-opp-username"]) : null; },
@@ -14521,6 +14603,8 @@
       text: function(){
         return tut.branch === "online"
           ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella scheda <b>«Tocca a te»</b>: giocate a turni e ti arriva la notifica quando è il tuo turno. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>, oppure inizia a giocare."
+          : !tutLogged() && primaPartitaStato() === "vinta"
+          ? "Hai giocato la tua prima partita. Il premio ti aspetta su questo telefono: crea l'account in Home quando vuoi. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>."
           : "Hai giocato la tua prima partita. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>. Oppure sfida gli amici, entra in un <b>torneo</b> o in un <b>club</b> dalla barra in basso.";
       } }
   ];
@@ -14658,6 +14742,12 @@
       b.push(["Torna alle guide", "done", true]);
     } else if (st.kind === "account"){
       b.push(["Gioca senza account", "guest"]);
+    } else if (st.kind === "guidata"){
+      b.push(["Gioca la prima partita", "prima", true]);
+      b.push(["Salta", "next"]);
+    } else if (st.kind === "premio"){
+      if (tutLogged()) b.push(["Avanti", "next", true]);
+      else { b.push(["Crea l'account", "account", true]); b.push(["Più tardi", "guest"]); }
     } else if (st.kind === "ok"){
       b.push(["Ok, ho capito", "next", true]);
     } else if (!st.done){
@@ -14738,6 +14828,8 @@
     tone(700, 0.06, "square", 0.04);
     if (a === "next") tutNext();
     else if (a === "guest"){ tut.guest = true; tutNext(); }
+    else if (a === "prima"){ tut.branch = "cpu"; avviaPrimaPartita(); tutNext(); }
+    else if (a === "account") primaPartitaAccount();
     else if (a === "later") tutStop("later");
     else if (a === "never") tutStop("never");
     else if (a === "done") tutStop("done");

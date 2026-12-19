@@ -494,6 +494,7 @@ function premiMeritati(premi, games, beta){
     var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
     return premi.filter(function(p){
       if (p.stato !== "anteprima") return false;
+      if (p.benvenuto) return false;   // il regalo della prima partita guidata lo dà premio_benvenuto(), non le partite
       if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);

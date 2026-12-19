@@ -292,8 +292,8 @@ missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, 
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 6 bis). **Veto** di una combo avversaria nelle finali a 7.
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 7 bis). **Obiettivo settimanale di club** e sfide tra club (punto 6).
 - ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 quater). **Abitudini dell'avversario** prima dell'ordine: da pensare bene, non deve svelare l'ordine segreto.
-- **Prima partita guidata** con vittoria e premio prima dell'email.
-- **Pass estetico e pacchetti di skin** (punto 5): solo aspetto, acquisti con il consenso di un adulto, niente casse a sorpresa.
+- ✅ 19/12 fatta nel cantiere (sì di Daniele, regole in `LOGICHE.md` 5 quinquies). **Prima partita guidata** con vittoria e premio prima dell'email.
+- 📝 19/12 proposta scritta in `PROPOSTA-PASS.md`, da decidere con Daniele. **Pass estetico e pacchetti di skin** (punto 5): solo aspetto, acquisti con il consenso di un adulto, niente casse a sorpresa.
 
 ## Decisioni aperte collegate
 

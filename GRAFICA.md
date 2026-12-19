@@ -83,6 +83,10 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   colori con testo bianco: «REGOLA DELLA SETTIMANA · fino a dom», nome con l'icona e una frase. Arancione per Arena stretta,
   viola per Notte lunga, grigio per Muro. Nella settimana normale non c'è. In partita, sotto il tabellone, una pillola
   arancio chiaro con icona e nome (`#duel-regola`).
+- **Prima partita guidata** (cantiere 19/12): fumetto «La prima partita» con «Gioca la prima partita» e «Salta»; a fine partita,
+  sopra le statistiche, la scheda del premio (immagine tonda con alone oro, «IL TUO PREMIO», «Skin «Prima Scintilla»», frase e
+  «Crea l'account e tieni il premio»); da ospite in Home, sopra le schede Accedi/Crea, la scheda «La skin «Prima Scintilla» ti aspetta».
+  Immagine: `assets/premio-prima-scintilla.jpg` (la Cometa Pioniere ruotata e virata all'oro).
 - **Abitudini dell'avversario** (cantiere 19/12): scheda bianca (scura nel tema scuro) richiudibile sopra il primo ordine,
   titolo «Abitudini di … · ultime N partite», righe con l'etichetta a sinistra e il valore in grassetto a destra, sotto la frase
   grigia «Solo dalle battle già giocate e finite…». Aperta la prima volta per avversario.

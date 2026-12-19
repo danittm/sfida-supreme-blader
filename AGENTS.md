@@ -141,6 +141,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regole-locale.mjs   # regola
 node supabase/tests/veto.mjs               # veto nelle partite a 7: segreto, scoperta insieme, 2 combo, Reshuffle ogni 2
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/veto-locale.mjs   # veto nel sito: scelta, attesa, veti scoperti
 node supabase/tests/abitudini.mjs          # abitudini dell'avversario: solo totali, da 5 partite finite
+node supabase/tests/prima-partita.mjs      # premio della prima partita guidata: una volta per account, mai dalle partite
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/abitudini-locale.mjs   # scheda abitudini sopra l'ordine
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
 python3 supabase/scripts/estrai_motore.py --check

@@ -301,6 +301,18 @@ insert into esiti (nome, ok) select 'Abitudini con i diritti di chi chiede (non 
   not prosecdef from pg_proc where proname = 'abitudini';
 insert into esiti (nome, ok) select 'Abitudini: la partita in corso di B NON conta', (public.abitudini('bbbbbbbb-0000-0000-0000-000000000002')->>'partite')::int = 0;
 
+-- Prima partita guidata: il premio di benvenuto lo dà solo premio_benvenuto() a chi chiede, una volta
+insert into esiti (nome, ok) select 'Chi non è entrato NON chiede il premio di benvenuto',
+  not has_function_privilege('anon', 'public.premio_benvenuto()', 'execute');
+select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","role":"authenticated"}', true) \g /dev/null
+set local role authenticated;
+select public.premio_benvenuto() \g /dev/null
+select public.premio_benvenuto() \g /dev/null
+reset role;
+insert into esiti (nome, ok) select 'A (estraneo) prende il premio di benvenuto solo per sé, una volta',
+  (select count(*) from public.premi_presi p join public.premi x on x.id = p.premio_id where x.benvenuto and p.profile_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 1
+  and (select count(*) from public.premi_presi p join public.premi x on x.id = p.premio_id where x.benvenuto and p.profile_id in ('bbbbbbbb-0000-0000-0000-000000000002', 'cccccccc-0000-0000-0000-000000000003')) = 0;
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;
