@@ -10,7 +10,10 @@ const browser = await chromium.launch();
 let capo;
 const segnati = (p) => p.evaluate(() => { const s = document.getElementById("segna-bot"); if (!s) return 0;
   return [...document.querySelectorAll("#duel-players .mini-avatar")].filter((e) => getComputedStyle(e, "::after").content.includes("🤖")).length; });
-const apriLista = async (p) => { await p.click("#tab-sfide"); await sleep(1200); await p.click("#duel-players-fold .fold-head"); await sleep(2500); };
+const apriLista = async (p) => { await p.click("#tab-sfide"); await sleep(1200);
+  // la lista dei Custodi sta in Nuova sfida › Sfida un giocatore
+  await p.evaluate(() => { const c = [...document.querySelectorAll("#duel-folds .mode-card")].find((x) => !x.hidden && x.querySelector("#ns-giocatore")); if (c && !c.classList.contains("open")) c.querySelector(".mode-head").click(); }); await sleep(500);
+  await p.click("#duel-players-fold .fold-head"); await sleep(2500); };
 try {
   capo = await utente("Regia"); const io = await utente("Gioca");
   await post("amministratori", { id: capo.id });

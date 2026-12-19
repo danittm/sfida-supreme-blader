@@ -136,3 +136,14 @@ Annullamento di "tornei programmati e Regia": il sito si annulla con `git revert
 unione (il sito 2.9 funziona con questo database); la sveglia si ferma con
 `select cron.unschedule('tornei')`. Le tabelle nuove possono restare: senza il sito non fanno nulla.
 Il blocco di una persona o di una funzione si toglie anche a mano da `sospensioni` e `impostazioni`.
+
+## Missioni del giorno e compagnia (prova del 19/12/2026, NON online)
+
+Unito nel `cantiere` il 19/12 (ramo `copilot/improve-game-engagement`): missioni del giorno (stelle, motore), grado di stagione,
+maestria delle Lame, rivali, festa, «Condividi il risultato». **Nessuna migrazione.** Se Daniele lo approva, esce con un
+aggiornamento mensile (non prima del 2 febbraio), in quest'ordine e ognuno col suo sì:
+1. Database: niente da fare (le missioni si calcolano dalle colonne che `gioca` legge già; `cielo` resta com'è).
+2. Funzione: `supabase functions deploy gioca` (usa il motore nuovo: senza, il server scriverebbe meno stelle di quelle che mostra il sito).
+3. Sito: unione su `main`.
+Funzione e sito vanno pubblicati a pochi minuti di distanza: in mezzo, sito e server contano le stelle in modo diverso.
+Prove sul Mac dopo `db reset` (19/12): vedi la riga in `PIANO.md`.

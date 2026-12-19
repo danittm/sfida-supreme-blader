@@ -95,7 +95,10 @@ try {
   await o.click("#btn-sfida-accetta"); await sleep(700); ok("senza combo: prima le combo", await o.isVisible("#screen-deck.active")); await patch("profiles?id=eq." + g.id, { deck: DECK }); await o.reload(); await o.waitForSelector("#btn-sfida-accetta", { timeout: 15000 }); await sleep(800); await o.click("#btn-sfida-accetta"); await o.waitForSelector("#screen-online-duel.active", { timeout: 15000 }); await sleep(1200); await foto(o, "v-duello"); ok("sfida accettata: duello aperto", true);
   // Duello finito
   const ult = (await finita(a, g, new Date().toISOString())).data[0]; await p.reload(); await sleep(2500); await p.locator('[data-tab="sfide"]').click(); await sleep(1500);
-  await p.click("#duel-fold-done .mode-head"); const bott = p.locator("#duel-done .duel-open", { hasText: g.nome }).filter({ hasText: "Duello finito" }).first(); await bott.click(); await sleep(2500); const dp = await p.textContent("#duel-punti").catch(() => ""); ok("fine duello: stelle e XP guadagnati (tetto di oggi già pieno)", /\+0 stelle · \+23 XP/.test(dp) && /6 stelle oggi/.test(dp), dp || ult.id); await foto(p, "v-fine");
+  await p.click("#duel-fold-done .mode-head"); const bott = p.locator("#duel-done .duel-open", { hasText: g.nome }).filter({ hasText: "Duello finito" }).first(); await bott.click(); await sleep(2500); const dp = await p.textContent("#duel-punti").catch(() => ""); // tetto già pieno: 0 stelle dalla partita, ma una missione può ancora darne (si rifà con il motore)
+  const ultS = M.cieloDettaglio(M.gamesOfPlayer((await rest("duels?status=eq.finito&or=(challenger_id.eq." + a.id + ",opponent_id.eq." + a.id + ")")).data, [], a.id, giorni(30))).find((r) => r.g.id === ult.id);
+  const attese = ultS ? ultS.tot : -1;
+  ok("fine duello: stelle e XP guadagnati (tetto di oggi già pieno)", ultS && ultS.tetto && attese === (ultS.missioni || []).length && dp.includes("+" + attese + (attese === 1 ? " stella" : " stelle") + " · +23 XP") && /6 stelle oggi/.test(dp), dp || ult.id); await foto(p, "v-fine");
   ok("nessun errore JavaScript", !errori.length, errori.slice(0, 4));
 } catch (e) { ok("eccezione", false, e.message.slice(0, 600)); } finally { await inizio(inizioPrima); await browser.close(); server.kill(); await rest("amministratori?id=eq." + capo.id, { method: "DELETE" }); }
 fine();

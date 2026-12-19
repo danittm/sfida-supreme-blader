@@ -6521,8 +6521,8 @@
   function cieloRigaHtml(c){
     var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
     return "<button type=\"button\" class=\"xp-mese cielo-riga\" data-premi><i aria-hidden=\"true\"></i><span><b>⭐ " + c.stelle + (c.stelle === 1 ? " stella" : " stelle") +
-      " · " + (cap ? "Cap. " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · 🔥 " + c.fiamma : "") + "</b>" +
-      (pross ? "<small>" + (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ") + (pross.stelle - c.stelle) + " per «" + esc(pross.nome) + "»</small>" : "<small>Guarda il tuo cielo</small>") +
+      " · " + (cap ? "Cap. " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · <span style=\"white-space:nowrap\">🔥 " + c.fiamma + "</span>" : "") + "</b>" +
+      (pross ? "<small>" + (pross.stelle - c.stelle === 1 ? (stagioneAttiva() ? "Ne manca " : "Ne mancherebbe ") : (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ")) + (pross.stelle - c.stelle) + " per «" + esc(pross.nome) + "»</small>" : "<small>Guarda il tuo cielo</small>") +
       "</span><span aria-hidden=\"true\">›</span></button>";
   }
 
@@ -9413,7 +9413,7 @@
       var m = maestriaDi(r.n);
       return "<div class=\"maestria-riga\">" + lamaThumbHtml({ lama: r.l.id }, true) + "<span><b>" + esc(r.l.name) + (m.nome ? " · " + m.nome : "") + "</b>" +
         "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + m.pct + "%\"></div></div>" +
-        "<small>" + r.n + (r.n === 1 ? " battle vinta" : " battle vinte") + (m.prossimo ? " · ne mancano " + m.mancano + " per " + m.prossimo : "") + "</small></span></div>";
+        "<small>" + r.n + (r.n === 1 ? " battle vinta" : " battle vinte") + (m.prossimo ? (m.mancano === 1 ? " · ne manca " : " · ne mancano ") + m.mancano + " per " + m.prossimo : "") + "</small></span></div>";
     }).join("") + "<p class=\"hint\" style=\"text-align:left;margin:10px 0 0\">Contano le battle vinte nelle partite online. È solo un distintivo: la Lama non diventa più forte.</p>";
   }
 
@@ -9697,7 +9697,7 @@
     var mio = premioMio(r.id), arrivo = r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
     var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
       : arrivo ? "<small class=\"ok\">" + (r.stelle ? (vero ? "Raggiunto" : "Ci arrivi già") : vero ? "In arrivo" : "È per te") + "</small>"
-      : "<small>" + (r.stelle && c ? "ne mancano " + (r.stelle - c.stelle) : r.punti ? "in un mese" : "per la beta") + "</small>";
+      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : "per la beta") + "</small>";
     return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
       "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
       "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : "Regalo") + "</b>" + stato + "</span></button>";
@@ -9710,7 +9710,7 @@
       var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
       $("premi-punti").innerHTML = "<div class=\"xp-top\"><span class=\"xp-level\">" + (cap ? "Capitolo " + (c.capitolo + 1) + " · " + cap.nome : "Mappa completa") + "</span><span class=\"xp-total\">⭐ " + c.stelle + "</span></div>" +
         (cap ? "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * c.nelCapitolo / c.serve) + "%\"></div></div><div class=\"xp-sub\">" + c.nelCapitolo + " di " + c.serve + " stelle del capitolo" +
-          (pross ? " · " + (vero ? "ne mancano " : "ne mancherebbero ") + (pross.stelle - c.stelle) + " a «" + esc(pross.nome) + "»" : "") + "</div>"
+          (pross ? " · " + (pross.stelle - c.stelle === 1 ? (vero ? "ne manca " : "ne mancherebbe ") : (vero ? "ne mancano " : "ne mancherebbero ")) + (pross.stelle - c.stelle) + " a «" + esc(pross.nome) + "»" : "") + "</div>"
           : "<div class=\"xp-sub\">Hai riacceso tutte le stelle dei primi capitoli. I prossimi arrivano presto.</div>");
       var fi = c.fiamma ? (c.oggi ? "Accesa oggi: torna domani per +" + c.prossimo + (c.prossimo === 1 ? " stella" : " stelle")
           : c.grazia ? "Ieri hai saltato: oggi vale il giorno di grazia. Gioca per tenerla accesa (+" + c.prossimo + ")"

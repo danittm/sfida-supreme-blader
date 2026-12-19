@@ -64,7 +64,7 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 | Obiettivo comune | `cielo_comune()` = somma delle stelle di tutti (bot esclusi); a **10.000** il Torneo della Prima Luce (lo crea la Regia) |
 
 - Missioni: `missioniGiorno`, `missioniStato` (motore, due copie). Si decidono solo dai risultati (le colonne che il server legge già):
-  il codice di `gioca` non cambia, ma va **ripubblicata** perché usa il motore. Prova: `node supabase/tests/missioni.mjs`.
+  il codice di `gioca` non cambia, ma va **ripubblicata** perché usa il motore. Prova: `node supabase/tests/missioni.mjs`; con partite vere e il sito `supabase/tests/missioni-locale.mjs` (stelle del server = stelle mostrate).
 - Codice: `cieloDettaglio`, `cieloStato`, `premiMeritati` (motore, due copie). Il server (`assegnaPremi` in `gioca`) ricalcola da zero
   a ogni fine partita e scrive il riepilogo `cielo` (stelle, capitolo, fiamma; leggibile solo dal proprietario). Anche i bot hanno stelle, ma nessun premio.
 - Un premio senza stelle segue la regola vecchia (**Punti del mese**: gli stessi punti degli XP del mese in corso, in un mese qualsiasi dalla sua uscita).
