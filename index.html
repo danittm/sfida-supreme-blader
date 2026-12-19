@@ -14842,6 +14842,23 @@
   });
   window.addEventListener("resize", function(){ if (tut.on) tutTick(); });
 
+  /* iPhone (iOS 26): chiusa la tastiera, Safari a volte lascia la pagina «rimpicciolita» e la barra in basso resta
+     a metà schermo (visualViewport.offsetTop resta sopra 0). Un piccolo scorrimento lo rimette a posto. */
+  (function(){
+    var vv = window.visualViewport, t = null;
+    function rimetti(){
+      clearTimeout(t);
+      t = setTimeout(function(){
+        var a = document.activeElement;
+        if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   // tastiera ancora aperta
+        var y = window.scrollY;
+        window.scrollTo(window.scrollX, y + 1); window.scrollTo(window.scrollX, y);
+      }, 120);
+    }
+    document.addEventListener("focusout", function(e){ if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) rimetti(); });
+    if (vv) vv.addEventListener("resize", rimetti);
+  })();
+
   // Proposta automatica ai primi 3 accessi (se non completata o rifiutata)
   setTimeout(function(){
     var s = tutGet();
