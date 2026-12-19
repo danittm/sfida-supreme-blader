@@ -142,6 +142,7 @@ node supabase/tests/veto.mjs               # veto nelle partite a 7: segreto, sc
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/veto-locale.mjs   # veto nel sito: scelta, attesa, veti scoperti
 node supabase/tests/abitudini.mjs          # abitudini dell'avversario: solo totali, da 5 partite finite
 node supabase/tests/prima-partita.mjs      # premio della prima partita guidata: una volta per account, mai dalle partite
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/partita-stat-locale.mjs   # fine partita: statistiche in un pulsante, battle leggibili
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/home-locale.mjs      # Home compatta: Gioca ora in evidenza, sfida un amico
 node supabase/tests/negozio.mjs            # negozio del cielo: saldo, compra solo il server, la mappa non cala
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/negozio-locale.mjs   # negozio nel sito: saldo, conferma, «È tua»

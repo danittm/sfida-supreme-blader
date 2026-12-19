@@ -325,6 +325,13 @@ profilo»), sotto la barra del Livello solo «Mancano N XP al Livello X». Subit
 e arancione (sfumatura `#FF5A3C → #FF9500`, ombra), con la riga piccola «Un avversario in pochi secondi · 2–3 minuti» dentro;
 sotto il link «oppure **sfida un amico** ›» che apre Sfide › Nuova sfida. La regola della settimana viene dopo, più bassa (16 px).
 
+**Fine partita ridisegnata** (cantiere 19/12, richiesta di Daniele): riquadro compatto «🏆 Duello finito · 4 – 2 / Hai vinto tu! /
+una riga», poi Rivincita e stelle/XP. **Tutte le statistiche** (schede delle battle e grafici) stanno in un solo pulsante chiuso
+«📊 Statistiche della partita · N battle». Ogni battle è una scheda grigia con bordo a sinistra verde (vinta) o rosso (persa):
+sopra «Battle N» e l'esito colorato, sotto le due combo con la miniatura, «vs» in mezzo. Vale per duelli e partite di torneo.
+La **barra delle reazioni** resta in fondo allo schermo mentre si scorre (sticky, con ombra); le faccine in arrivo compaiono
+sopra la barra con il nome di chi le manda (le mie a destra).
+
 **Negozio del cielo** (cantiere 19/12): nel cielo, dopo la mappa, «Negozio del cielo»: frase «Hai ⭐ N da spendere…» e righe con
 immagine tonda, nome, «Skin: cambia solo l'aspetto di …» e a destra il pulsante nero «⭐ prezzo» (grigio e spento se non bastano);
 presa: «È tua» in verde. Conferma con la finestra del sistema prima di spendere.

@@ -513,10 +513,10 @@
   .battle-head .over{ font-weight:700; font-size:13px; color:var(--accent); }
   .matchup{ display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; margin-top:10px; }
   .mu{ border:1px solid var(--line); border-radius:16px; padding:10px 8px; background:var(--panel); min-width:0; }
-  .mu .who{ font-weight:800; font-size:19px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .mu .what{ font-weight:700; font-size:14px; margin-top:4px; }
+  .mu .who{ font-weight:800; font-size:18px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mu .what{ font-weight:600; font-size:13px; line-height:1.3; margin-top:4px; }
   .mu .pow{ color:var(--muted); font-size:13px; font-weight:600; margin-top:2px; }
-  .mu-vs{ font-weight:800; font-size:20px; color:var(--accent); }
+  .mu-vs{ font-weight:800; font-size:22px; color:var(--accent); white-space:nowrap; }
   .arena-box{ margin:14px auto 0; max-width:460px; }
   canvas#arena{ width:100%; height:auto; display:block; }
   /* ---------- Telecronaca ---------- */
@@ -561,7 +561,25 @@
   .rr-banner .ko{ font-weight:800; color:var(--accent); font-size:16px; }
   .rr-banner h2{ font-size:clamp(28px,8.5vw,38px); line-height:1.05; margin-top:2px; }
   .rr-banner .pts{ font-weight:700; color:var(--accent); font-size:18px; margin-top:4px; }
-  .rr-banner .quote{ color:var(--ink); font-size:16.5px; line-height:1.45; margin-top:8px; font-style:italic; }
+  .rr-banner .quote{ color:var(--ink); font-size:15px; line-height:1.4; margin-top:6px; }
+  /* Statistiche della partita: un pulsante che si apre, schede delle battle leggibili */
+  .partita-stat{ margin:14px 0 4px; background:var(--panel); border:1px solid var(--line); border-radius:18px; }
+  .partita-stat summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:14px 16px; font-weight:800; font-size:17px; }
+  .partita-stat summary::-webkit-details-marker{ display:none; }
+  .partita-stat summary small{ margin-left:auto; color:var(--muted); font-size:13px; font-weight:600; white-space:nowrap; }
+  .partita-stat summary::after{ content:"›"; color:var(--accent); font-size:24px; line-height:1; transition:transform .2s; }
+  .partita-stat[open] summary::after{ transform:rotate(90deg); }
+  .partita-stat-corpo{ padding:0 12px 12px; }
+  .partita-stat-corpo .stats-panel{ margin-top:12px; box-shadow:none; border:0; padding:4px; }
+  .bt-row{ border-left:4px solid var(--line); background:var(--input, #F2F2F7); border-radius:12px; padding:9px 12px; margin-top:8px; }
+  .bt-row.vinta{ border-left-color:#34C759; } .bt-row.persa{ border-left-color:#FF3B30; }
+  .bt-top{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-size:15px; }
+  .bt-top b{ white-space:nowrap; } .bt-top span{ font-weight:700; text-align:right; font-size:13px; }
+  .bt-row.vinta .bt-top span{ color:#1F9D47; } .bt-row.persa .bt-top span{ color:#D70015; }
+  .bt-combo{ display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:center; margin-top:6px; font-size:14px; line-height:1.25; }
+  .bt-c{ display:flex; align-items:center; gap:6px; min-width:0; } .bt-c:last-child{ flex-direction:row-reverse; text-align:right; }
+  .bt-vs{ color:var(--muted); font-size:12px; font-weight:700; }
+  @media (prefers-color-scheme: dark){ .bt-row.vinta .bt-top span{ color:#30D158; } .bt-row.persa .bt-top span{ color:#FF6961; } }
   .breakdown{ width:100%; border-collapse:collapse; margin:14px 0 4px; font-size:15px; }
   .breakdown th,.breakdown td{ padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
   .breakdown th{ color:var(--muted); font-size:12px; }
@@ -1485,10 +1503,15 @@
   .cs-vs > div{ flex:1; min-width:0; } .cs-vs b{ display:block; font-size:30px; font-weight:800; color:var(--accent); }
   .cs-vs .loro b{ color:#FF9500; } .cs-vs .hint{ margin:0; overflow-wrap:anywhere; }
   /* Reazioni in partita */
+  /* Barra delle reazioni: resta in fondo allo schermo mentre si scorre la partita */
+  #duel-reazioni{ position:sticky; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:5; }
+  #duel-reazioni .reaz-riga{ position:relative; margin:10px 0; padding:8px 10px; box-shadow:0 6px 20px rgba(0,0,0,.16); }
   .reaz-riga{ display:flex; justify-content:space-between; gap:6px; }
   .reaz-riga button{ width:46px; height:46px; border-radius:23px; border:0; background:var(--bg, #F2F2F7); font-size:24px; line-height:1; cursor:pointer; padding:0; }
   .reaz-riga button:disabled{ opacity:.4; }
   #duel-board .mu{ position:relative; }
+  .reaz-bolla small{ display:block; font-size:11px; font-weight:700; color:var(--muted); text-align:center; }
+  #duel-reazioni .reaz-bolla{ top:-52px; right:auto; left:12px; } #duel-reazioni .reaz-bolla.mia{ left:auto; right:12px; }
   .reaz-bolla{ position:absolute; top:-30px; right:-6px; background:var(--card, #fff); border-radius:18px; padding:3px 9px; font-size:26px; box-shadow:0 4px 14px rgba(0,0,0,.18); animation:reazSu 3s ease-out forwards; pointer-events:none; z-index:3; }
   @keyframes reazSu{ 0%{ transform:translateY(8px) scale(.6); opacity:0; } 12%{ transform:none; opacity:1; } 80%{ opacity:1; } 100%{ opacity:0; transform:translateY(-10px); } }
   @media (prefers-reduced-motion: reduce){ .reaz-bolla{ animation:none; } }
@@ -6446,6 +6469,25 @@
     return html;
   }
 
+  /* Statistiche della partita in un solo pulsante (richiesta di Daniele del 19/12): elenco delle battle
+     leggibile (una scheda per battle: esito sopra, combo sotto) e, a partita finita, il pannello con i grafici.
+     Resta aperto o chiuso tra un aggiornamento e l'altro della stessa partita. */
+  var statAperte = {};
+  function partitaStatHtml(id, battles, meId, oppName, pannello){
+    if (!battles || !battles.length) return "";
+    var righe = battles.map(function(b){
+      var hb = battleBeysOf(b), cl = b.winner === null ? "pari" : b.winner === meId ? "vinta" : "persa";
+      var esito = b.winner === null ? "Pareggio" : b.winner === meId ? "Vinta da te" : "Vinta da " + oppName;
+      return "<div class=\"bt-row " + cl + "\"><div class=\"bt-top\"><b>Battle " + b.n + "</b><span>" + esc(esito) + (b.finish ? " · " + esc(finNome(b.finish)) + " +" + b.finish.pts : "") + "</span></div>" +
+        "<div class=\"bt-combo\"><span class=\"bt-c\">" + lamaThumbHtml(hb[0], true) + "<span>" + esc(comboNome(hb[0])) + "</span></span><span class=\"bt-vs\">vs</span>" +
+        "<span class=\"bt-c\">" + lamaThumbHtml(hb[1], true) + "<span>" + esc(comboNome(hb[1])) + "</span></span></div></div>";
+    }).join("");
+    return "<details class=\"partita-stat\" data-stat=\"" + esc(id) + "\"" + (statAperte[id] ? " open" : "") + "><summary><span>📊 Statistiche della partita</span><small>" + battles.length + " battle</small></summary>" +
+      "<div class=\"partita-stat-corpo\">" + righe + (pannello || "") + "</div></details>";
+  }
+  document.addEventListener("toggle", function(e){
+    var t = e.target; if (t && t.classList && t.classList.contains("partita-stat")) statAperte[t.getAttribute("data-stat")] = t.open;
+  }, true);
   /* Pannello «Statistiche del match»: andamento punti + finish.
      entries normalizzate: [{ sA, sB, winnerSide (0/1/null), finish }]. */
   function matchStatsPanelHtml(entries, nameA, nameB, colA, colB, target){
@@ -12140,19 +12182,13 @@
       "<div class=\"mu\" style=\"border-color:" + PALETTE[onlColorOf(oppId) % PALETTE.length].main + "\"><div class=\"who\">" + avatarChipHtml(oppId, oppRow ? oppRow.display_name : "?", true) + " " + esc(oppRow ? oppRow.display_name : "—") + "</div>" +
       "<div class=\"what\">Combo avversaria</div><div class=\"pow\">Il tuo avversario" + esc(legaSuffix(oppBoardDeck)) + "</div></div></div>";
 
-    var hist = $("onl-match-history");
     var battles = m.battles || [];
-    if (battles.length){
-      var hh = "<div class=\"field-label\">Battle giocate</div>";
-      battles.forEach(function(b){
-        var wName = b.winner === null ? "Pareggio" :
-          (b.winner === sbUser.id ? "Vinta da te" : "Vinta da " + (oppRow ? oppRow.display_name : "avversario"));
-        var hb = battleBeysOf(b);
-        hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb[0], true) + esc(comboNome(hb[0])) + " vs " + lamaThumbHtml(hb[1], true) + esc(comboNome(hb[1])) + "</span>" +
-          "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(finNome(b.finish)) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
-      });
-      hist.innerHTML = hh;
-    } else hist.innerHTML = "";
+    var paRow0 = onlPlayerById(m.player_a), pbRow0 = onlPlayerById(m.player_b);
+    $("onl-match-history").innerHTML = partitaStatHtml("m" + m.id, battles, sbUser.id, oppRow ? oppRow.display_name : "avversario", m.status === "finito" ? matchStatsPanelHtml(
+        onlineBattleEntries(m.battles, m.player_a, m.player_b),
+        paRow0 ? paRow0.display_name : "Giocatore A", pbRow0 ? pbRow0.display_name : "Giocatore B",
+        PALETTE[onlColorOf(m.player_a) % PALETTE.length].main, PALETTE[onlColorOf(m.player_b) % PALETTE.length].main,
+        m.target || 4) : "");
 
     if (!m.player_b){
       main.innerHTML = "<div class=\"wait-box\"><div class=\"pulse\">Zzz</div>" +
@@ -12176,17 +12212,9 @@
     if (m.status === "finito"){
       var iWon = m.winner === sbUser.id;
       main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
-        "<div class=\"ko\">Partita finita</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(oppRow ? oppRow.display_name : "l'avversario")) + "</h2>" +
-        "<div class=\"pts\">Punteggio finale " + m.score_a + " – " + m.score_b + "</div>" +
-        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Torna alla sala: quando tutte le partite del turno sono finite, l'app prepara il turno successivo." :
-          "Bella partita! Torna alla sala per seguire il resto del torneo e la classifica.") + "</p></div><div id=\"match-punti\"></div>";
+        "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Partita finita · " + m.score_a + " – " + m.score_b + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(oppRow ? oppRow.display_name : "l'avversario")) + "</h2>" +
+        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Il turno dopo parte quando finiscono tutte le partite." : "Bella partita! Segui il resto del torneo dalla sala.") + "</p></div><div id=\"match-punti\"></div>";
       puntiFinePartita($("match-punti"), m.id);
-      var paRow = onlPlayerById(m.player_a), pbRow = onlPlayerById(m.player_b);
-      $("onl-match-stats").innerHTML = matchStatsPanelHtml(
-        onlineBattleEntries(m.battles, m.player_a, m.player_b),
-        paRow ? paRow.display_name : "Giocatore A", pbRow ? pbRow.display_name : "Giocatore B",
-        PALETTE[onlColorOf(m.player_a) % PALETTE.length].main, PALETTE[onlColorOf(m.player_b) % PALETTE.length].main,
-        m.target || 4);
       return;
     }
 
@@ -12942,16 +12970,18 @@
     var box = $("duel-reazioni"), d = duelCurrent;
     if (!box) return;
     if (!reazAttive() || !sbUser || !reazAperta(d)){ box.innerHTML = ""; return; }
-    box.innerHTML = "<div class=\"field-label\">Reazioni</div><div class=\"setup-card reaz-riga\">" +
+    box.innerHTML = "<div class=\"setup-card reaz-riga\" aria-label=\"Reazioni\">" +
       REAZ.map(function(x){ return "<button type=\"button\" data-reaz=\"" + x[0] + "\" aria-label=\"Manda " + x[1] + "\"" + (Date.now() < reazPausa ? " disabled" : "") + ">" + x[1] + "</button>"; }).join("") + "</div>";
   }
   function reazBolla(chi, faccina){
     var x = REAZ.filter(function(r){ return r[0] === faccina; })[0], d = duelCurrent;
     if (!x || !d || !sbUser) return;
-    var mu = document.querySelectorAll("#duel-board .mu"), el = mu[chi === sbUser.id ? 0 : 1];
+    // La bolla compare sopra la barra delle reazioni, che resta sempre in vista anche scorrendo
+    var el = document.querySelector("#duel-reazioni .reaz-riga") || document.querySelectorAll("#duel-board .mu")[chi === sbUser.id ? 0 : 1];
     if (!el) return;
-    var vecchia = el.querySelector(".reaz-bolla"); if (vecchia) vecchia.remove();
-    var b = document.createElement("span"); b.className = "reaz-bolla"; b.textContent = x[1]; b.setAttribute("aria-hidden", "true");
+    var mia = chi === sbUser.id, vecchia = el.querySelector(".reaz-bolla." + (mia ? "mia" : "sua")); if (vecchia) vecchia.remove();
+    var b = document.createElement("span"); b.className = "reaz-bolla " + (mia ? "mia" : "sua");
+    b.innerHTML = (mia ? "" : "<small>" + esc(duelOppOf(d).name) + "</small>") + x[1]; b.setAttribute("aria-hidden", "true");
     el.appendChild(b); setTimeout(function(){ b.remove(); }, 3000);
   }
   function reazAscolta(id){
@@ -13216,18 +13246,10 @@
       "<div class=\"what\">Combo avversaria</div><div class=\"pow\">@" + esc(opp.username) + esc(legaSuffix(duelBoardDecks[iAmA ? "b" : "a"])) + "</div></div></div>";
 
     var battles = d.battles || [];
-    var hist = $("duel-history");
-    if (battles.length){
-      var hh = "<div class=\"field-label\">Battle giocate</div>";
-      battles.forEach(function(b){
-        var wName = b.winner === null ? "Pareggio" :
-          (b.winner === sbUser.id ? "Vinta da te" : "Vinta da " + opp.name);
-        var hb2 = battleBeysOf(b);
-        hh += "<div class=\"hist-row\"><span>Battle " + b.n + " · " + lamaThumbHtml(hb2[0], true) + esc(comboNome(hb2[0])) + " vs " + lamaThumbHtml(hb2[1], true) + esc(comboNome(hb2[1])) + "</span>" +
-          "<span class=\"hw\">" + esc(wName) + (b.finish ? " · " + esc(finNome(b.finish)) + " (+" + b.finish.pts + ")" : "") + "</span></div>";
-      });
-      hist.innerHTML = hh;
-    } else hist.innerHTML = "";
+    $("duel-history").innerHTML = partitaStatHtml("d" + d.id, battles, sbUser.id, opp.name, d.status === "finito" ? matchStatsPanelHtml(
+        onlineBattleEntries(d.battles, d.challenger_id, d.opponent_id),
+        d.challenger_name || "Sfidante", d.opponent_name || "Avversario",
+        PALETTE[0].main, PALETTE[1].main, d.target || 4) : "");
 
     if (battles.length > duelSeenBattles && !duelAnimBusy){
       var latest = battles[battles.length - 1];
@@ -13246,16 +13268,10 @@
     if (d.status === "finito"){
       var iWon = d.winner === sbUser.id;
       main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
-        "<div class=\"ko\">Duello finito</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(opp.name)) + "</h2>" +
-        "<div class=\"pts\">Punteggio finale " + d.score_a + " – " + d.score_b + "</div>" +
-        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita? Manda una nuova sfida allo stesso avversario: dovrà accettarla." :
-          "Bella partita! Puoi chiedere subito la rivincita: l'avversario dovrà accettare la nuova sfida.") + "</p></div>" +
-        "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:14px\">Rivincita</button><div id=\"duel-punti\"></div>";
+        "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Duello finito · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(opp.name)) + "</h2>" +
+        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita? Dovrà accettarla." : "Bella partita! Chiedi la rivincita: dovrà accettarla.") + "</p></div>" +
+        "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:10px\">Rivincita</button><div id=\"duel-punti\"></div>";
       puntiFinePartita($("duel-punti"), d.id);
-      $("duel-stats").innerHTML = matchStatsPanelHtml(
-        onlineBattleEntries(d.battles, d.challenger_id, d.opponent_id),
-        d.challenger_name || "Sfidante", d.opponent_name || "Avversario",
-        PALETTE[0].main, PALETTE[1].main, d.target || 4);
       var rb = $("btn-duel-rematch");
       rb.addEventListener("click", async function(){
         rb.disabled = true; rb.textContent = "Mando la rivincita…";
