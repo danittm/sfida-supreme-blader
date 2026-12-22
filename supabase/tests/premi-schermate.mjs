@@ -23,8 +23,10 @@ try {
   const t = await p.textContent("#premi-punti"), v = await p.textContent("#premi-lista");
   // Cielo: 2 stelle 40 giorni fa + 2 vittorie oggi (2+2), Fiamma spenta in mezzo = 6 stelle, più le missioni di quei giorni
   // (cambiano con la data: il totale si rifà con il motore sulle stesse partite)
-  const S = M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&challenger_id=eq." + a.id)).data, [], a.id, null));
-  ok("6 stelle dalle partite, più al massimo 6 di missioni", S >= 6 && S <= 12, S);
+  const G = M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&challenger_id=eq." + a.id)).data, [], a.id, null));
+  ok("6 stelle dalle partite, più al massimo 6 di missioni", G >= 6 && G <= 12, G);
+  // Più le stelle delle tappe del Percorso del Custode (dal 23/12: combo salvate, prima partita online…)
+  const S = M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&challenger_id=eq." + a.id)).data, [], a.id, null), M.percorsoStelle(((await rest("percorso?profile_id=eq." + a.id)).data?.[0] || {}).tappe || {}));
   ok("stelle: tutte le partite online, capitolo 1", t.includes("⭐ " + S) && /Capitolo 1 · Ardax/.test(t), t); ok("quanto manca al prossimo premio", t.includes("mancherebbero " + (15 - S) + " a «Supernova Natale»"), t);
   ok("mappa: capitoli in ordine con i premi, poi il regalo della beta", /Capitolo 1.*Supernova Natale.*Vortice.*Capitolo 2.*Titano Galassia.*Capitolo 3.*Nettuno.*Regali.*Cometa Pioniere.*È per te/s.test(v), v); ok("immagini caricate", await p.evaluate(() => [...document.querySelectorAll("#premi-lista img")].every((i) => i.complete && i.naturalWidth > 0))); ok("premi dentro lo schermo", await largo(p));
   await p.locator(".premio-riga", { hasText: "Nettuno" }).click(); await sleep(500); await foto(p, "p-eclissi"); ok("scheda con superpotere e punto debole", /Scudo.*Punto debole/s.test(await p.textContent("#premio-corpo"))); ok("scheda dentro lo schermo", await largo(p));

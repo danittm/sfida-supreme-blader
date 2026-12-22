@@ -34,6 +34,8 @@ export async function utente(n, senzaProfilo = false) {
   if (p.status >= 300) throw new Error(JSON.stringify(p));
   return { id: u.id, nome: p.data[0].display_name, email, tok: await accedi(email) };
 }
+// Account «di prima» del 23/12/2026: per le prove di Tornei e Club, che per i nuovi si aprono dopo 2 e 3 partite (percorso-locale)
+export const comePrima = (...us) => Promise.all(us.map((u) => patch("profiles?id=eq." + u.id, { created_at: "2026-12-20T10:00:00+01:00" })));
 export const DECK = { combos: [{ lama: "squalo", ratchet: "5-70", punta: "rush" }, { lama: "cavaliere", ratchet: "4-60", punta: "needle" }, { lama: "mago", ratchet: "3-60", punta: "ball" }], lega: null };
 let k = 0;
 export const codice = () => ("Z" + (k++).toString(36).padStart(2, "0") + run.slice(-3)).toUpperCase();

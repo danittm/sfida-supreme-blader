@@ -52,12 +52,14 @@ try {
   }
   ok("partita vera finita dal server", d.status === "finito" && d.battles.length > 0, d.status);
 
-  // Stelle: server (cielo) = motore sulle stesse partite
+  // Stelle: server (cielo) = motore sulle stesse partite (+ tappe del percorso)
   await sleep(1500);
   const cielo = (await rest("cielo?profile_id=eq." + v.id)).data[0] || { stelle: -1 };
   const tutte = (await rest("duels?status=eq.finito&or=(challenger_id.eq." + v.id + ",opponent_id.eq." + v.id + ")")).data;
   const stagione = (await rest("stagione?id=eq.1")).data[0].da;
-  const S = M.cieloStelle(M.gamesOfPlayer(tutte, [], v.id, stagione));
+  // più le stelle delle tappe del Percorso del Custode (dal 23/12), che il server somma al cielo
+  const tappe = ((await rest("percorso?profile_id=eq." + v.id)).data?.[0] || {}).tappe || {};
+  const S = M.cieloStelle(M.gamesOfPlayer(tutte, [], v.id, stagione), M.percorsoStelle(tappe));
   console.log("cielo dal server:", JSON.stringify(cielo), "motore:", S);
   ok("il server ha scritto il cielo con le missioni", cielo && cielo.stelle === S, { cielo, S });
 

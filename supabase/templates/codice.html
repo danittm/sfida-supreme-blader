@@ -1,1 +1,14 @@
-<p>Il tuo codice: {{ .Token }}</p>
+<!-- Email del codice di accesso (italiano + inglese). Il codice sta da solo su una riga, subito dopo la parola
+     «codice»/«code»: così iPhone (Safari e Mail) lo propone sopra la tastiera, e su Android si copia con un tocco.
+     Niente altri numeri da 6 cifre in questa email: le prove in locale prendono il primo che trovano.
+     Online lo stesso testo va incollato da Daniele nel pannello di Supabase (Authentication › Emails:
+     «Magic link» e «Confirm signup»), vedi supabase/PUBBLICAZIONE.md. -->
+<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;color:#1a1a2e">
+  <p>Ciao Custode! Il tuo codice di accesso ad Astrospin Universe è:</p>
+  <p style="font-size:32px;font-weight:800;letter-spacing:6px;margin:12px 0">{{ .Token }}</p>
+  <p>Scrivilo nel gioco entro 15 minuti. Non serve cliccare nessun link. Se non hai chiesto tu il codice, ignora questa email.</p>
+  <hr style="border:none;border-top:1px solid #ddd;margin:20px 0">
+  <p>Hi Guardian! Your Astrospin Universe login code is:</p>
+  <p style="font-size:32px;font-weight:800;letter-spacing:6px;margin:12px 0">{{ .Token }}</p>
+  <p>Type it in the game within 15 minutes. No need to click any link. If you didn't ask for a code, ignore this email.</p>
+</div>

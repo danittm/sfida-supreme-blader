@@ -45,6 +45,9 @@ async function registra(browser, nome, user, email, errori) {
   await page.waitForFunction(() => Object.keys(localStorage).some((k) => k.includes("auth-token")), null, { timeout: 15000 });
   await sleep(2500);
   const id = await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.includes("auth-token")); return JSON.parse(localStorage.getItem(k)).user.id; });
+  // Account «di prima» del 23/12: qui si provano le pagine di Tornei e Club, non gli sblocchi graduali dei nuovi (percorso-locale)
+  await rest("profiles?id=eq." + id, { method: "PATCH", body: JSON.stringify({ created_at: "2026-12-20T10:00:00+01:00" }) });
+  await page.reload(); await sleep(2500);
   return { ctx, page, id };
 }
 const attiva = (page) => page.evaluate(() => (document.querySelector(".screen.active") || {}).id);

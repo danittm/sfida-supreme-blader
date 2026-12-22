@@ -229,6 +229,7 @@
   .hint{ color:var(--muted); font-size:15px; line-height:1.45; text-align:center; }
   .audio-row{ display:flex; justify-content:flex-end; margin-top:10px; }
   .app-version{ color:var(--muted); font-size:12px; font-weight:600; text-align:center; margin:18px 0 4px; }
+  .lingua-btn{ background:none; border:1px solid currentColor; border-radius:999px; color:inherit; font:inherit; padding:2px 9px; margin-left:2px; cursor:pointer; }
   /* Schede Accedi / Crea un account nella sezione account da disconnesso */
   .auth-tabs{ display:flex; gap:6px; background:var(--input); border-radius:14px; padding:5px; margin:14px 0 6px; }
   .auth-tab{ flex:1; border:0; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:16px; padding:11px 8px; border-radius:10px; cursor:pointer; min-height:46px; }
@@ -1460,6 +1461,56 @@
   /* Guida passo passo: fondo scuro solo attorno all'elemento evidenziato
      (riquadro «tut-spot»), fumetto con testo e pulsanti. Non blocca i
      tocchi sullo schermo, tranne nei passi centrali (benvenuto, fine). */
+  /* Percorso del Custode, guida dei lanci, sblocchi, «prima di andare via» (22/12) */
+  .pc-ov{ z-index:110; }
+  .pc-card .avvisi-list{ overflow:auto; }
+  .pc-home{ background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:14px 14px 12px; margin:0 0 12px; }
+  .pc-top{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .pc-tit{ font-weight:800; font-size:17px; } .pc-num{ font-weight:700; font-size:13px; color:var(--muted); white-space:nowrap; }
+  .pc-bar{ height:7px; border-radius:99px; background:var(--line); overflow:hidden; margin:8px 0 10px; }
+  .pc-bar i{ display:block; height:100%; background:#F5A800; border-radius:99px; transition:width .4s ease; }
+  .pc-tappa{ width:100%; display:flex; align-items:center; gap:10px; text-align:left; font:inherit; color:inherit; cursor:pointer;
+    background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:10px 12px; margin:0 0 8px; }
+  .pc-tappa.fatta{ opacity:.72; }
+  .pc-ico{ flex:0 0 34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; background:var(--panel); border:1px solid var(--line); }
+  .pc-tappa.fatta .pc-ico{ background:var(--green, #34C759); color:#fff; border-color:transparent; font-weight:800; }
+  .pc-txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .pc-txt b{ font-size:15px; } .pc-txt small{ font-size:12.5px; color:var(--muted); line-height:1.3; }
+  .pc-st{ flex:0 0 auto; font-weight:800; font-size:13px; color:#B07A00; white-space:nowrap; }
+  .pc-premio{ display:flex; align-items:center; gap:10px; font-size:13px; line-height:1.3; }
+  .pc-premio img{ width:38px; height:38px; border-radius:10px; object-fit:cover; flex:0 0 38px; }
+  .pc-premio span{ flex:1 1 auto; }
+  .pc-tutte{ flex:0 0 auto; border:0; background:none; color:var(--accent); font:inherit; font-weight:800; font-size:13px; cursor:pointer; padding:6px 0; }
+  .pc-lista{ display:flex; flex-direction:column; }
+  .pc-frase{ text-align:left; font-size:15px; line-height:1.45; margin:4px 0 12px; }
+  .pc-passi{ text-align:left; margin:0 0 12px; padding-left:20px; font-size:14.5px; line-height:1.45; }
+  .pc-passi li{ margin:0 0 6px; }
+  .pc-card .btn{ margin-top:8px; }
+  .pc-premio-fine{ display:flex; gap:12px; align-items:center; text-align:left; margin:4px 0 10px; }
+  .pc-premio-fine img{ width:84px; height:84px; border-radius:18px; object-fit:cover; flex:0 0 84px; }
+  .lg-frecce{ display:grid; grid-template-columns:repeat(3, 52px); gap:8px; justify-content:center; margin:6px 0 8px; }
+  .lg-frecce span{ height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800;
+    background:var(--bg); border:2px solid var(--line); color:var(--muted); }
+  .lg-frecce .si{ background:rgba(52,199,89,.16); border-color:var(--green, #34C759); color:var(--ink); }
+  .lg-frecce .forse{ background:rgba(255,184,0,.14); border-color:#F5A800; color:var(--ink); }
+  .lg-frecce .no{ opacity:.45; }
+  .lg-legenda{ display:flex; justify-content:center; gap:10px; font-size:12px; font-weight:700; margin:0 0 6px; }
+  .lg-legenda span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; border:2px solid var(--line); }
+  .lg-legenda .si::before{ border-color:var(--green, #34C759); background:rgba(52,199,89,.3); }
+  .lg-legenda .forse::before{ border-color:#F5A800; background:rgba(255,184,0,.3); }
+  .lg-legenda .no::before{ opacity:.45; }
+  .lg-punti{ display:flex; justify-content:center; gap:6px; margin:2px 0 4px; }
+  .lg-punti i{ width:7px; height:7px; border-radius:50%; background:var(--line); } .lg-punti i.on{ background:var(--accent); }
+  .lg-nav{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .lg-nav .btn{ width:auto; flex:0 0 auto; padding-left:22px; padding-right:22px; }
+  .via-riga{ text-align:left; border-top:1px solid var(--line); padding:10px 0 4px; }
+  .via-riga > b{ display:block; font-size:15px; }
+  .ring-tatt .ring-aiuto{ aspect-ratio:auto; min-height:0; border:0; border-radius:10px; background:none; font-size:13.5px; }
+  .ring-aiuto{ grid-column:1 / -1; margin-top:6px; border:0; background:none; color:var(--accent); font:inherit; font-weight:800; font-size:14px; cursor:pointer; padding:6px; }
+  .tab.tab-lock .tab-ico::after{ content:"🔒"; position:absolute; right:-10px; bottom:-4px; font-size:12px; }
+  .tab.tab-lock{ opacity:.7; }
+  .rr-perche{ font-size:13.5px; font-weight:700; color:var(--muted); margin-top:6px; line-height:1.35; }
+  .guest-subito{ margin:0 0 12px; }
   .tut-layer{ position:fixed; inset:0; z-index:120; pointer-events:none; display:none; }
   .tut-layer.show{ display:block; }
   .tut-layer.modal{ background:rgba(8,12,20,.55); pointer-events:auto; }
@@ -1904,6 +1955,7 @@
       <div class="setup-card" id="guest-sfida" style="display:none"><b>Un amico ti ha sfidato!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo trovi la sfida.</p></div>
       <div class="setup-card premio-attesa" id="guest-premio" style="display:none"><img src="assets/premio-prima-scintilla.jpg" alt=""><span><b>La skin «Prima Scintilla» ti aspetta</b><span class="hint" style="display:block;text-align:left;margin:4px 0 0">L'hai vinta nella prima partita. Crea l'account per tenerla: resta su questo telefono finché non lo fai.</span></span></div>
       <div class="setup-card" id="guest-torneo" style="display:none"><b>Ti hanno invitato a un torneo!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo si apre il torneo.</p></div>
+      <button class="btn lampo-big guest-subito" id="btn-guest-subito" type="button"><span class="lb-t">▶ Gioca subito</span><span class="lb-s">Senza registrarti: la prima partita, con un premio</span></button>
       <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Contro il computer e sullo stesso telefono giochi anche senza account: tocca Sfide o Tornei in basso.</p>
     <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
       <button class="auth-tab sel" id="auth-tab-login" type="button" role="tab" aria-selected="true" aria-controls="auth-panel-login">Accedi</button>
@@ -1943,6 +1995,7 @@
         <p class="hint info-gated" style="text-align:left;margin:0">Ti ho mandato un <b>codice di 6 cifre</b> via email. Aprilo, leggilo e scrivilo qui: <b>non serve cliccare il link</b> nell'email.</p>
         <div class="field-label">Il codice di 6 cifre</div>
         <input class="name-input code-input" id="onl-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-label="Codice di accesso di 6 cifre" />
+        <button class="btn ghost small" id="btn-onl-incolla" type="button" hidden style="margin-top:8px">Incolla il codice</button>
       </div>
       <div class="msg" id="onl-code-msg" role="status"></div>
       <div class="setup-actions">
@@ -1973,6 +2026,8 @@
         <button class="btn lampo-big" id="btn-lampo" type="button"><span class="lb-t">⚡ Gioca ora</span><span class="lb-s">Un avversario in pochi secondi · 2–3 minuti</span></button>
         <button class="lampo-amico" id="btn-home-amico" type="button">oppure <b>sfida un amico</b> ›</button>
       </div>
+      <!-- Percorso del Custode (22/12): sotto «Gioca ora», che resta in evidenza come deciso il 19/12 -->
+      <div id="percorso-home"></div>
       <div id="regola-home"></div>
       <div class="mode-grid" id="home-waiting" style="display:none">
         <div class="mode-card mode-nav">
@@ -2077,6 +2132,20 @@
                   <span class="help-link-txt">
                     <span class="hname">Scegliere i pezzi</span>
                     <span class="hdesc">Punti forti, chi batte chi, peso e combo coerenti.</span>
+                  </span>
+                  <span class="hchev" aria-hidden="true">›</span>
+                </button>
+                <button class="help-link" id="btn-guida-lanci" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                  <span class="help-link-txt">
+                    <span class="hname">I lanci</span>
+                    <span class="hdesc">Dritto, rovescio o inclinato: cosa conviene ad Attacco, Difesa e Stamina.</span>
+                  </span>
+                  <span class="hchev" aria-hidden="true">›</span>
+                </button>
+                <button class="help-link" data-guida="giro" data-guida-segno="giro" type="button" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+                  <span class="help-link-txt">
+                    <span class="hname">Il giro del gioco</span>
+                    <span class="hdesc">Dove sono sfide, tornei, club, combo e il cielo.</span>
                   </span>
                   <span class="hchev" aria-hidden="true">›</span>
                 </button>
@@ -2619,6 +2688,7 @@
         <div class="ko" id="rr-ko" style="display:none">Colpo finale</div>
         <h2 id="rr-title">Battle finita!</h2>
         <div class="pts" id="rr-pts"></div>
+        <div class="rr-perche" id="rr-perche"></div>
       </div>
       <button class="btn" id="btn-next" type="button">Prossimo round</button>
       <button class="btn" id="btn-online-battle-continue" type="button" style="display:none">Continua</button>
@@ -3278,8 +3348,8 @@
     </div>
     <div class="setup-card lampo-attesa">
       <div class="lampo-pulse" aria-hidden="true">⚡</div>
-      <div class="lampo-num" id="lampo-num" aria-live="polite">0:30</div>
-      <p class="hint" id="lampo-spiega">Cerco tra i Custodi online ora. Dopo 30 secondi gioca con te un altro Custode disponibile.</p>
+      <div class="lampo-num" id="lampo-num" aria-live="polite">0:15</div>
+      <p class="hint" id="lampo-spiega">Cerco tra i Custodi online ora. Dopo 15 secondi gioca con te un altro Custode disponibile.</p>
     </div>
     <div class="field-label">Le tue combo</div>
     <div class="setup-card"><p class="hint" style="text-align:left;margin:0" id="lampo-combo"></p></div>
@@ -3675,6 +3745,7 @@
       <button type="button" data-incl="piatto" data-dir="rovescio" aria-label="Piatto, rovescio">↓</button>
       <button type="button" data-incl="dx" data-dir="rovescio" aria-label="Inclinato a destra, rovescio">↘</button>
       <div class="ring-tatt-lbl">Rovescio · si allontana</div>
+      <button class="ring-aiuto" id="ring-aiuto" type="button">Quale freccia conviene?</button>
     </div>
     <div class="ring-center" aria-live="polite">
       <div class="ring-num" id="ring-num"></div>
@@ -3684,6 +3755,14 @@
   </div>
   <div class="ring-hint" id="ring-hint"></div>
   <button class="ring-tap" id="ring-tap" type="button" aria-label="Ferma il lancio" disabled></button>
+</div>
+
+<!-- Percorso del Custode, guida dei lanci, sblocchi, «prima di andare via»: vedi «PERCORSO DEL CUSTODE» nello script (pcApri). -->
+<div class="tc-overlay pc-ov" id="pc-ov" aria-hidden="true">
+  <div class="tc-ov-card avvisi-card pc-card" role="dialog" aria-modal="true" aria-labelledby="pc-tit">
+    <div class="avvisi-top"><h3 id="pc-tit"></h3><button class="info-btn" id="pc-x" type="button" aria-label="Chiudi">✕</button></div>
+    <div class="avvisi-list" id="pc-body"></div>
+  </div>
 </div>
 
 <!-- Barra delle sezioni: vedi vaiTab e tabAggiorna nello script. -->
@@ -3707,6 +3786,8 @@
   </div>
 </div>
 
+<script src="assets/lingua-en.js"></script>
+<script src="assets/lingua.js"></script>
 <script src="assets/vendor/supabase-2.120.0.min.js"></script>
 <script>
 (function(){
@@ -3715,10 +3796,15 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.0.1";
+  var APP_VERSION = "4.1";
   (function(){
     var els = document.querySelectorAll(".app-version");
-    for (var i = 0; i < els.length; i++) els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>";
+    var en = window.SSB_LINGUA === "en";
+    for (var i = 0; i < els.length; i++){
+      els[i].innerHTML = "Versione " + APP_VERSION + " · <a href=\"wiki.html#novita\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Novità</a>" +
+        " · <button type=\"button\" class=\"lingua-btn\" translate=\"no\">" + (en ? "🇮🇹 Italiano" : "🇬🇧 English") + "</button>";
+      els[i].querySelector(".lingua-btn").onclick = function(){ if (window.ssbLingua) window.ssbLingua(en ? "it" : "en"); };
+    }
   })();
 
   var TYPES = {
@@ -4420,7 +4506,7 @@
       b.innerHTML = "<span class=\"cc-fig\"><span class=\"cc-art\">" + partLeadHtml(kind, p) + "</span>" + (sel ? "<span class=\"cc-ok\" aria-hidden=\"true\">✓</span>" : "") +
           (chiuso && !sel ? "<span class=\"cc-luc\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>" : "") + "</span>" +
         "<span class=\"cc-n\">" + esc2(nomeBreve(p)) + "</span>" +
-        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : x.r.benvenuto ? "Prima partita" : x.r.prezzo ? "Negozio" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
+        (chiuso ? "<span class=\"cc-tipo\">" + (x.r.stelle ? "⭐ " + x.r.stelle : x.r.punti ? x.r.punti + " punti" : x.r.benvenuto ? (x.r.id === "x-nebulosa-aurora" ? "Percorso" : "Prima partita") : x.r.prezzo ? "Negozio" : "Regalo") + "</span>" : uso >= 0 ? "<span class=\"cc-uso\">È nella " + (uso + 1) + "ª</span>" : "<span class=\"cc-tipo\">" + PART_TYPE_NAME[p.type] + "</span>");
       b.addEventListener("click", function(){
         if (sel) return;
         if (!chiuso){ scegli(p, uso); return; }
@@ -4616,6 +4702,26 @@
   }
   /* Dettaglio della battle a barre sottili (richiesta di Daniele del 19/12): per ogni voce
      (combinazione, lancio, prestazione) due barre, una per giocatore, nei colori dei due lati. */
+  /* Una riga sotto il risultato: cosa ha deciso la battle (feedback di GearDrop del 17/12) */
+  function rrPerche(result){
+    if (!result || result.winnerSide == null || !match || !match.beys) return "";
+    var w = result.winnerSide, l = 1 - w, p = [];
+    try {
+      var bw = beyStats(match.beys[w]).dom, bl = beyStats(match.beys[l]).dom;
+      if (TYPES[bw].beats === bl) p.push("tipo vincente (" + PART_TYPE_NAME[bw] + " batte " + PART_TYPE_NAME[bl] + ")");
+      if (result.cA != null){
+        var c = [result.cA, result.cB];
+        if (c[w] - c[l] >= 5) p.push("combo più forte (" + c[w] + " contro " + c[l] + ")");
+        else if (c[l] - c[w] >= 5) p.push("vinta con la combo più debole");
+      }
+      var lw = match.launches && match.launches[w], ll = match.launches && match.launches[l];
+      if (lw && lw.perfect && !(ll && ll.perfect)) p.push("lancio perfetto");
+      else if (ll && lw && ll.label === "TROPPO FORTE!") p.push("lancio avversario sbandato");
+      var tm = w === 0 ? result.tattModA : result.tattModB;
+      if (tm > 0) p.push("tattica " + legaPctText(tm));
+    } catch(e){}
+    return p.length ? "Perché: " + p.join(" · ") : "Perché: combo vicine, ha deciso lo scontro";
+  }
   function rrBarre(result){
     var chi = [0, 1].map(function(s){
       var st = beyStats(match.beys[s]), note = [];
@@ -4677,6 +4783,10 @@
     tabAggiorna();
     window.scrollTo(0,0);
     if (screenId === "screen-home" && typeof updateAccountView === "function") updateAccountView();
+    if (screenId === "screen-home" && typeof pcDisegna === "function"){
+      pcDisegna(); sbloccoAggiorna();
+      if (viaArmato){ viaArmato = false; setTimeout(viaMostra, 700); }
+    }
   }
 
   function stylePlayerBtn(btn, p){
@@ -5500,6 +5610,8 @@
     pad.classList.add("show");
     ov.classList.add("show");
     ov.setAttribute("aria-hidden", "false");
+    $("ring-aiuto").onclick = function(){ if (stato === "tattica" && seq === ringSeq) lanciGuida(null, function(fino){ if (fino) pcSegna("lanci"); }); };
+    if (opts.online) setTimeout(function(){ if (stato === "tattica" && seq === ringSeq) lanciGuidaPrimaVolta(); }, 350);
     pad.querySelectorAll("button").forEach(function(b){
       b.onclick = function(){
         if (stato !== "tattica" || seq !== ringSeq) return;
@@ -6057,7 +6169,7 @@
           " · Punteggio " + match.scores[0] + " – " + match.scores[1];
       }
 
-      $("breakdown-body").innerHTML = rrBarre(result);
+      $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result);
       $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
         match.launches[0].accuracy, match.launches[1].accuracy,
         sidePlayer(0).name, sidePlayer(1).name);
@@ -6686,6 +6798,9 @@
        Si decidono solo dai risultati (le stesse colonne che legge il server). In ogni terna ce n'è almeno
        una che si fa anche perdendo (posti pari). */
     missioneStelle: 1,
+    /* Percorso del Custode (onboarding a tappe, scelta del 22/12): ogni tappa fatta dà qualche stella, una volta per
+       account, fuori dal tetto del giorno. Stelle e non XP: gli XP misurano la forza e vengono solo dalle partite vere. */
+    percorso: { combo: 2, panoramica: 1, home: 2, notifiche: 2, lanci: 1, partita: 2 },
     missioni: [
       { id: "gioca2", testo: "Gioca 2 partite online", chiave: "gioca", su: 2 },
       { id: "vinci1", testo: "Vinci una partita online", chiave: "vinci", su: 1 },
@@ -6757,14 +6872,20 @@
         return r;
       });
   }
-  function cieloStelle(games){
-    var s = 0;
+  function cieloStelle(games, extra){
+    var s = extra || 0;
     cieloDettaglio(games).forEach(function(r){ s += r.tot; });
     return s;
   }
+  // Stelle delle tappe del percorso (tappe = { combo: "fatta", home: "saltata", ... }): solo quelle fatte
+  function percorsoStelle(tappe){
+    var s = 0;
+    for (var k in CIELO.percorso) if (tappe && tappe[k] === "fatta") s += CIELO.percorso[k];
+    return s;
+  }
   // Riepilogo: stelle, capitolo (0 = il primo; uguale al numero dei capitoli = mappa finita) e Fiamma di oggi
-  function cieloStato(games, oraIso){
-    var d = cieloDettaglio(games), stelle = 0, cap = 0, base = 0, ult = d[d.length - 1], oggi = cieloGiorno(xpDayKey(oraIso || new Date().toISOString()));
+  function cieloStato(games, oraIso, extra){
+    var d = cieloDettaglio(games), stelle = extra || 0, cap = 0, base = 0, ult = d[d.length - 1], oggi = cieloGiorno(xpDayKey(oraIso || new Date().toISOString()));
     d.forEach(function(r){ stelle += r.tot; });
     while (cap < CIELO.capitoli.length && stelle >= base + CIELO.capitoli[cap].stelle){ base += CIELO.capitoli[cap].stelle; cap++; }
     var st = { stelle: stelle, capitolo: cap, nelCapitolo: stelle - base, serve: cap < CIELO.capitoli.length ? CIELO.capitoli[cap].stelle : 0,
@@ -6780,7 +6901,7 @@
   /* Premi meritati. Sulla mappa (premi.stelle): bastano le stelle totali. Senza stelle
      vale la regola vecchia dei Punti del mese (un mese, da quello in cui il premio è nato).
      Il regalo (né stelle né punti) va a chi ha giocato online prima dell'inizio. */
-  function premiMeritati(premi, games, beta){
+  function premiMeritati(premi, games, beta, extra){
     var mesi = {}, stelle = null;
     games.forEach(function(g){ var m = g.day.slice(0, 7); (mesi[m] = mesi[m] || []).push(g); });
     var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
@@ -6788,7 +6909,7 @@
       if (p.stato !== "anteprima") return false;
       if (p.benvenuto) return false;   // il regalo della prima partita guidata lo dà premio_benvenuto(), non le partite
       if (p.prezzo) return false;      // le skin del negozio si prendono spendendo stelle (negozio_compra)
-      if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
+      if (p.stelle){ if (stelle === null) stelle = cieloStelle(games, extra); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);
       return punti.some(function(x){ return x[0] >= nato && x[1] >= p.punti; });
@@ -6886,6 +7007,8 @@
     var info = xpLevelInfo(agg.xp);
     myCareer = { duels: data.duels, matches: data.matches, agg: agg, info: info };
     xpCache[me] = info;
+    if (!pcDati) pcCarica(); else pcAuto();
+    sbloccoAggiorna();
     var hx = $("acct-xp");
     if (hx) hx.innerHTML = xpBlockHtml(info, agg.played);
     renderProfileStats();
@@ -8356,6 +8479,7 @@
       if (sbUser && !tut.on) openDuels(); else openSfide("qm-card-cpu");
       return;
     }
+    if ((t === "tornei" || t === "club") && sbloccoMancano(t) > 0){ sbloccoMostra(t); return; }
     if (t === "tornei"){
       if (!sbUser){ show("screen-tourney-menu"); return; }
       if (!sbProfile || !sbProfile.username){ openOnline("tourney"); return; }
@@ -9116,6 +9240,7 @@
       var err = null;
       try { err = (await sb.from("profiles").update({ deck: wrapDeck(myDeck) }).eq("id", sbUser.id)).error; } catch(e){ err = e; }
       onlMsg("acct-deck-msg", err ? "Non sono riuscito a salvare le combo. Controlla la connessione, poi apri «Combo» e salva di nuovo." : "", !err);
+      if (!err && pcDati && !pcFatta("combo") && myDeck && !validateDeck(myDeck)) pcSegna("combo");
     }
   }
   /* Controllo del deck all'inizio della partita (duelli online,
@@ -9800,7 +9925,7 @@
   function premioMio(id){ return premiMiei.indexOf(id) >= 0; }
   // Il mio cielo, ricalcolato dalle mie partite con le regole del server (solo per mostrarlo)
   function mieiGiochi(){ return gamesOfPlayer(myCareer.duels, myCareer.matches, sbUser.id, xpDa()); }
-  function cieloOra(){ return myCareer && sbUser ? cieloStato(mieiGiochi()) : null; }
+  function cieloOra(){ return myCareer && sbUser ? cieloStato(mieiGiochi(), undefined, pcStelle()) : null; }
 
   /* ---------- Missioni del giorno (le regole sono nel motore: missioniStato) ---------- */
   function missioniOra(){ return myCareer && sbUser ? missioniStato(mieiGiochi()) : null; }
@@ -9979,6 +10104,7 @@
   }
   function premioRegola(r){
     if (r.stelle){ var c = cieloCapDi(r.stelle); return "si sblocca a " + r.stelle + " stelle" + (c ? ", capitolo " + (c.i + 1) + " " + c.nome : ""); }
+    if (r.benvenuto && r.id === "x-nebulosa-aurora") return "lo ricevi finendo il Percorso del Custode in Home (6 tappe)";
     if (r.benvenuto) return "lo ricevi vincendo la prima partita guidata (Home › Come si gioca › Guide passo passo)";
     if (r.prezzo) return "si prende nel negozio del cielo con " + r.prezzo + " stelle (le stelle della mappa non calano)";
     return r.punti ? "stelle ancora da decidere" : "lo riceve chi ha giocato online nella beta";
@@ -10087,7 +10213,7 @@
     if (!myCareer) return;
     var g = mieiGiochi(), x = xpDettaglio(g).filter(function(r){ return r.g.id === id; })[0], s = cieloDettaglio(g).filter(function(r){ return r.g.id === id; })[0];
     if (!x || !s) return;
-    var c = cieloStato(g), nuovi = premiNuovi();
+    var c = cieloStato(g, undefined, pcStelle()), nuovi = premiNuovi();
     var senza = g.filter(function(y){ return y.id !== id; }), lvPrima = xpLevelInfo(Math.max(0, myCareer.agg.xp - x.tot)).level, lv = myCareer.info.level;
     var grPrima = gradoStagione(senza), gr = gradoStagione(g);
     var sali = (lv > lvPrima ? "<p><b>⬆️ Sei salito al Livello " + lv + "!</b></p>" : "") +
@@ -10121,13 +10247,16 @@
   var nomiAvversari = {};
   async function premiPartite(){
     var box = $("premi-come"), l = cieloDettaglio(mieiGiochi()).reverse().slice(0, 30);
-    if (!l.length){ box.innerHTML = "<p class=\"stats-empty\">Ancora nessuna partita online: gioca una sfida o un torneo per riaccendere le prime stelle.</p>"; return; }
+    // Le stelle delle tappe del Percorso del Custode stanno nel totale: una riga anche qui, così i conti tornano
+    var ps = pcStelle(), pf = pcDati ? PC_TAPPE.filter(function(t){ return pcFatta(t.id); }).length : 0;
+    var rigaPc = ps ? "<div class=\"pg-riga pg-percorso\"><span><b>Percorso del Custode</b><small>" + pf + " tappe fatte su " + PC_TAPPE.length + "</small></span><b>+" + ps + " ⭐</b></div>" : "";
+    if (!l.length){ box.innerHTML = rigaPc + "<p class=\"stats-empty\">Ancora nessuna partita online: gioca una sfida o un torneo per riaccendere le prime stelle.</p>"; return; }
     myCareer.duels.forEach(function(d){ nomiAvversari[d.challenger_id] = d.challenger_name; nomiAvversari[d.opponent_id] = d.opponent_name; });
     var chi = l.map(function(x){ return x.g.altro; }).filter(function(id, i, a){ return !nomiAvversari[id] && a.indexOf(id) === i; });
     if (chi.length){ try { ((await sb.from("profiles").select("id, display_name").in("id", chi)).data || []).forEach(function(p){ nomiAvversari[p.id] = p.display_name; }); } catch(e){} }
     box.innerHTML = l.map(function(x){
       return "<div class=\"pg-riga\"><span><b>" + (x.g.won ? "Vinta" : "Persa") + " " + x.g.mine + "–" + x.g.opp + " contro " + esc(nomiAvversari[x.g.altro] || "un giocatore") + "</b><small>" + +x.g.day.slice(8) + " " + MESI[+x.g.day.slice(5, 7) - 1] + " · " + esc(cieloPerche(x)) + "</small></span><b>+" + x.tot + " ⭐</b></div>";
-    }).join("");
+    }).join("") + rigaPc;
   }
   function premioChe(r){
     if (r.tipo === "skin") return "Skin: cambia solo l'aspetto di " + partById("lame", r.base).name;
@@ -10168,10 +10297,10 @@
     var mio = premioMio(r.id), arrivo = r.benvenuto || r.prezzo ? false : r.stelle ? c && c.stelle >= r.stelle : r.punti ? false : !!(myCareer && myCareer.agg.played);
     var stato = mio ? "<small class=\"ok\">" + (nuovi.indexOf(r.id) >= 0 ? "Nuovo: è tuo!" : "È tuo") + "</small>"
       : arrivo ? "<small class=\"ok\">" + (r.stelle ? (vero ? "Raggiunto" : "Ci arrivi già") : vero ? "In arrivo" : "È per te") + "</small>"
-      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : r.benvenuto ? "vinci la partita guidata" : r.prezzo ? "nel negozio" : "per la beta") + "</small>";
+      : "<small>" + (r.stelle && c ? (r.stelle - c.stelle === 1 ? "ne manca " : "ne mancano ") + (r.stelle - c.stelle) : r.punti ? "in un mese" : r.benvenuto ? (r.id === "x-nebulosa-aurora" ? "finisci il percorso" : "vinci la partita guidata") : r.prezzo ? "nel negozio" : "per la beta") + "</small>";
     return "<button class=\"premio-riga\" type=\"button\" data-premio=\"" + esc(r.id) + "\">" + premioFigura(r) +
       "<span class=\"premio-txt\"><b>" + esc(r.nome) + "</b>" + (r.stato === "bozza" ? "<small class=\"bozza\">Bozza: la vedi solo tu</small><br>" : "") + "<small>" + esc(premioChe(r)) + "</small></span>" +
-      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : r.benvenuto ? "Prima partita" : r.prezzo ? "⭐ " + r.prezzo : "Regalo") + "</b>" + stato + "</span></button>";
+      "<span class=\"premio-pt\"><b>" + (r.stelle ? "⭐ " + r.stelle : r.punti ? r.punti + " punti" : r.benvenuto ? (r.id === "x-nebulosa-aurora" ? "Percorso" : "Prima partita") : r.prezzo ? "⭐ " + r.prezzo : "Regalo") + "</b>" + stato + "</span></button>";
   }
   function renderPremi(){
     var c = cieloOra(), vero = stagioneAttiva(), nuovi = premiNuovi();
@@ -10951,7 +11080,7 @@
     onlAuthFlow = flow;
     onlPendingEmail = email;
     $("onl-code-step").style.display = "block";
-    $("onl-code").value = "";
+    $("onl-code").value = ""; codicePrima = "";
     onlMsg("onl-code-msg", "", true);
     onlMsg("onl-auth-msg", doneMsg, true);
     try { $("onl-code").focus(); } catch(e){}
@@ -10997,10 +11126,38 @@
     btn.textContent = "Invia un nuovo codice";
   });
 
+  // Codice dall'email: il riempimento automatico di iPhone (autocomplete="one-time-code") resta com'è.
+  // In più: incollando un testo («Il tuo codice: 123 456») si prendono le 6 cifre (prima maxlength le tagliava),
+  // e quando le 6 cifre arrivano tutte insieme (riempimento automatico o incolla) si entra da soli.
+  function codiceDa(t){ var m = String(t || "").match(/\d[\d\s]{4,9}\d/); var c = m ? m[0].replace(/\s/g, "") : String(t || "").replace(/[^0-9]/g, ""); return c.slice(0, 6); }
+  var codicePrima = "", codiceInCorso = false, codiceUsato = "";
+  $("onl-code").addEventListener("paste", function(e){
+    var t = ""; try { t = (e.clipboardData || window.clipboardData).getData("text"); } catch(x){}
+    if (!t) return;
+    e.preventDefault();
+    this.value = codiceDa(t);
+    this.dispatchEvent(new Event("input"));
+  });
   $("onl-code").addEventListener("input", function(){
     var v = this.value.replace(/[^0-9]/g, "").slice(0, 6);
     if (v !== this.value) this.value = v;
+    var tutte = v.length === 6 && v.length - codicePrima.length > 1;
+    codicePrima = v;
+    if (tutte && !$("btn-onl-verify").disabled) setTimeout(function(){ $("btn-onl-verify").click(); }, 150);
   });
+  // Android: il codice dall'email non si propone da solo come su iPhone; si copia dall'email e qui si incolla con un tocco
+  (function(){
+    var b = $("btn-onl-incolla");
+    if (!b) return;
+    var android = /android/i.test(navigator.userAgent || "");
+    b.hidden = !(android && navigator.clipboard && navigator.clipboard.readText);
+    b.addEventListener("click", async function(){
+      var t = ""; try { t = await navigator.clipboard.readText(); } catch(e){}
+      var c = codiceDa(t);
+      if (c.length !== 6){ onlMsg("onl-code-msg", "Copia prima il codice dall'email (tieni premuto sulle 6 cifre), poi tocca di nuovo «Incolla il codice».", false); return; }
+      codicePrima = ""; $("onl-code").value = c; $("onl-code").dispatchEvent(new Event("input"));
+    });
+  })();
 
   $("btn-onl-verify").addEventListener("click", async function(){
     if (!sb) return;
@@ -11008,6 +11165,9 @@
     var code = ($("onl-code").value || "").replace(/[^0-9]/g, "");
     if (!email){ onlMsg("onl-code-msg", "Scrivi prima la tua email nel riquadro qui sopra e tocca «Inviami il codice di accesso».", false); return; }
     if (code.length !== 6){ onlMsg("onl-code-msg", "Il codice ha 6 cifre: controlla di averle scritte tutte.", false); return; }
+    // Un codice si usa una volta: se è appena entrato (anche da solo, col riempimento automatico) un secondo tocco non lo rimanda
+    if (codiceInCorso || (codiceUsato === email + "|" + code && sbUser)) return;
+    codiceInCorso = true;
     var btn = this;
     btn.disabled = true; btn.textContent = "Controllo il codice…";
     // La centrale tratta le richieste per utenti già registrati come flusso
@@ -11019,12 +11179,13 @@
       res = await sb.auth.verifyOtp({ email: email, token: code, type: otpTypes[ti] });
       if (!res.error) break;
     }
-    btn.disabled = false; btn.textContent = "Entra con il codice";
+    btn.disabled = false; btn.textContent = "Entra con il codice"; codiceInCorso = false;
     if (res.error){
       onlMsg("onl-code-msg", "Questo codice non va bene: forse hai sbagliato una cifra, oppure è scaduto. Controlla bene e riprova, oppure tocca «Invia un nuovo codice».", false);
       return;
     }
     if (res.data && res.data.user) sbUser = res.data.user;
+    codiceUsato = email + "|" + code;
     onlMsg("onl-code-msg", "Codice giusto, sei dentro!", true);
     if (!sbProfile) await ensureSbProfile();
     if (sbProfile) onlGoMenu();
@@ -12336,7 +12497,7 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        $("breakdown-body").innerHTML = rrBarre(result);
+        $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result);
         if (result.cA != null) $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
           match.launches[0].accuracy, match.launches[1].accuracy, sidePlayer(0).name, sidePlayer(1).name);
         else $("rr-explain").textContent = "";
@@ -12569,7 +12730,7 @@
       onlLaunching = true;
       var invio = null;
       runLaunchRing({
-        color: myC.main,
+        color: myC.main, online: true,
         onStop: function(result){
           invio = giocaServer("partita", m.id, { azione: "mossa", pos: result.pos, incl: result.incl, dir: result.dir });
         },
@@ -13106,8 +13267,8 @@
     if (!deckGate({ over: "Partita lampo", title: "Prima costruisci le tue combo", hint: "Per giocare servono 3 combo salvate, nessuna parte ripetuta. Salvale e poi tocca di nuovo «Gioca ora».", back: function(){ show("screen-home"); } })) return;
     lampoFerma();
     $("lampo-tit").textContent = "Cerco un avversario…";
-    $("lampo-num").textContent = "0:30";
-    $("lampo-spiega").textContent = "Cerco tra i Custodi online ora. Dopo 30 secondi gioca con te un altro Custode disponibile.";
+    $("lampo-num").textContent = "0:15";
+    $("lampo-spiega").textContent = "Cerco tra i Custodi online ora. Dopo 15 secondi gioca con te un altro Custode disponibile.";
     $("lampo-combo").textContent = deckLabelShort(myDeck);
     $("btn-lampo-riprova").hidden = true; onlMsg("lampo-msg", "", false);
     show("screen-lampo");
@@ -13380,7 +13541,7 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        $("breakdown-body").innerHTML = rrBarre(result);
+        $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result);
         if (result.cA != null) $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
           match.launches[0].accuracy, match.launches[1].accuracy, sidePlayer(0).name, sidePlayer(1).name);
         else $("rr-explain").textContent = "";
@@ -13469,9 +13630,11 @@
       var iWon = d.winner === sbUser.id;
       main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
         "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Duello finito · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(opp.name)) + "</h2>" +
-        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita? Dovrà accettarla." : "Bella partita! Chiedi la rivincita: dovrà accettarla.") + "</p></div>" +
-        "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:10px\">Rivincita</button><div id=\"duel-punti\"></div>";
+        "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita?" : "Bella partita! Chiedi la rivincita.") + "</p></div>" +
+        "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:10px\">Rivincita</button><div class=\"msg\" id=\"duel-riv-msg\" role=\"status\"></div><div id=\"duel-punti\"></div>";
       puntiFinePartita($("duel-punti"), d.id);
+      viaArmato = true;
+      if (pcDati && !pcFatta("partita")) pcSegna("partita");
       var rb = $("btn-duel-rematch");
       rb.addEventListener("click", async function(){
         rb.disabled = true; rb.textContent = "Mando la rivincita…";
@@ -13482,6 +13645,21 @@
           back: function(){ show("screen-online-duel"); renderDuel(); }
         })){
           rb.disabled = false; rb.textContent = "Rivincita";
+          return;
+        }
+        // Prima chiede al server: contro un avversario automatico la rivincita parte subito
+        // (la crea e la accetta «gioca») e si entra nella partita nuova. Contro una persona
+        // risponde «umano» e si manda la sfida normale, che l'altro deve accettare.
+        var rv = await lampoChiama("rivincita", { id: d.id, deck: wrapDeck(myDeck) });
+        if (rv.stato === "pronto" && rv.duello){
+          tone(660, 0.12, "square", 0.05);
+          duelCurrent = null; duelCurrentId = null;
+          await openWaitingDuel(rv.duello);
+          return;
+        }
+        if (rv.error && rv.error !== "errore di rete"){
+          rb.disabled = false; rb.textContent = "Rivincita";
+          onlMsg("duel-riv-msg", rv.error === ACCESSO_SCADUTO ? "Il tuo accesso è scaduto: esci e rientra con il codice." : rv.error, false);
           return;
         }
         var remPayload = {
@@ -13623,7 +13801,7 @@
       dLaunching = true;
       var invio = null;
       runLaunchRing({
-        color: myC.main,
+        color: myC.main, online: true,
         onStop: function(result){
           invio = giocaServer("duello", d.id, { azione: "mossa", pos: result.pos, incl: result.incl, dir: result.dir });
         },
@@ -14759,6 +14937,316 @@
   });
 
   /* ================================================================
+     PERCORSO DEL CUSTODE (onboarding a tappe, richiesta di Daniele del 22/12/2026)
+     Sei tappe: combo, guida dei lanci, giro del gioco, gioco nella Home, notifiche,
+     prima partita online. Ogni tappa fatta dà qualche stella (CIELO.percorso, 10 in
+     tutto: stelle e non XP); finito il percorso il server dà la skin «Nebulosa Aurora».
+     Lo stato sta sul server (tabella percorso, funzione percorso_segna): così vale
+     anche aprendo il gioco dall'icona in Home, che su iPhone non vede i dati di Safari.
+     Qui anche: guida dei lanci, sblocchi graduali (Tornei dopo 2 partite, Club dopo 3,
+     solo per gli account nuovi) e il riquadro «prima di andare via».
+     ================================================================ */
+  var PC_TAPPE = [
+    { id: "combo", ico: "🧩", nome: "Crea le tue combo", spiega: "Lama + Orbita + Punta: sono le tue trottole." },
+    { id: "lanci", ico: "🎯", nome: "Impara i lanci", spiega: "Dritto, rovescio o inclinato: cosa conviene alla tua combo." },
+    { id: "panoramica", ico: "🧭", nome: "Fai il giro del gioco", spiega: "Dove sono sfide, tornei, club e combo." },
+    { id: "home", ico: "📲", nome: "Metti il gioco nella Home", spiega: "Con l'icona arrivano le notifiche e rientri al volo nelle sfide." },
+    { id: "notifiche", ico: "🔔", nome: "Attiva le notifiche", spiega: "«È il tuo turno!» anche a gioco chiuso." },
+    { id: "partita", ico: "⚡", nome: "Gioca la prima partita vera", spiega: "Contro un Custode: conta per XP, stelle e classifica." }
+  ];
+  // Account nati da qui in poi: sblocchi graduali. Chi c'era prima non perde niente.
+  var PC_DAL = Date.parse("2026-12-23T00:00:00+01:00");
+  var PC_SBLOCCO = { tornei: 2, club: 3 };
+  var pcDati = null, pcProvate = {}, pcInstalla = null;
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); pcInstalla = e; });
+  function pcStelle(){ return pcDati ? percorsoStelle(pcDati.tappe) : 0; }
+  function pcTotStelle(){ var s = 0; for (var k in CIELO.percorso) s += CIELO.percorso[k]; return s; }
+  function pcFatta(id){ return !!(pcDati && pcDati.tappe && pcDati.tappe[id]); }
+  function pcFatte(){ return PC_TAPPE.filter(function(t){ return pcFatta(t.id); }).length; }
+  function pcFinito(){ return !!(pcDati && pcDati.premio_il); }
+  function pcProssima(){ for (var i = 0; i < PC_TAPPE.length; i++) if (!pcFatta(PC_TAPPE[i].id)) return PC_TAPPE[i]; return null; }
+  function pcTelefono(){ return pushIsIOS() || /android/i.test(navigator.userAgent || ""); }
+  async function pcCarica(){
+    if (!sb || !sbUser || !sbProfile){ pcDati = null; pcDisegna(); return; }
+    var me = sbUser.id, r = null;
+    try { r = await sb.from("percorso").select("tappe, premio_il").maybeSingle(); } catch(e){}
+    if (!sbUser || sbUser.id !== me) return;
+    if (!r || r.error){ pcDisegna(); return; } // tabella non ancora online: niente percorso, il gioco resta com'era
+    pcDati = r.data || { tappe: {}, premio_il: null };
+    pcDisegna();
+    pcAuto();
+  }
+  // Tappe che si vedono da sole: combo salvate, gioco aperto dall'icona, notifiche attive, una partita finita
+  async function pcAuto(){
+    if (!pcDati || pcFinito()) return;
+    if (!pcFatta("combo") && tutDeckOk() && sbProfile && sbProfile.deck) await pcSegna("combo", "fatta", true);
+    if (!pcFatta("home") && pushIsStandalone()) await pcSegna("home", "fatta", true);
+    if (!pcFatta("notifiche")){ var on = false; try { on = await pushRefreshState(); } catch(e){} if (on) await pcSegna("notifiche", "fatta", true); }
+    if (!pcFatta("partita") && myCareer && (myCareer.duels || []).length + (myCareer.matches || []).length > 0) await pcSegna("partita", "fatta", true);
+  }
+  async function pcSegna(id, esito, zitto){
+    if (!sb || !sbUser || !pcDati) return false;
+    var k = id + "|" + (esito || "fatta");
+    if (zitto && pcProvate[k]) return false;
+    pcProvate[k] = true;
+    if (pcDati.tappe[id] === "fatta") return true;
+    var r = null;
+    try { r = await sb.rpc("percorso_segna", { p_tappa: id, p_esito: esito || "fatta" }); } catch(e){}
+    if (!r || r.error || !r.data) return false;
+    var prima = pcFinito();
+    pcDati = { tappe: r.data.tappe || {}, premio_il: r.data.premio_il || null };
+    pcDisegna();
+    // Il cielo lo ricalcola il server: le stelle delle tappe entrano nel conto
+    try { chiamaFunzione("gioca", { azione: "premi" }).then(function(){ try { caricaPremi(true); } catch(e){} }); } catch(e){}
+    if (r.data.nuovo_premio && !prima) setTimeout(pcPremio, zitto ? 300 : 900);
+    return true;
+  }
+  function pcTappaHtml(t){
+    var st = pcDati && pcDati.tappe ? pcDati.tappe[t.id] : null, s = CIELO.percorso[t.id];
+    return "<button class=\"pc-tappa" + (st ? " fatta" : "") + "\" type=\"button\" data-pc=\"" + t.id + "\">" +
+      "<span class=\"pc-ico\" aria-hidden=\"true\">" + (st === "fatta" ? "✓" : st === "saltata" ? "–" : t.ico) + "</span>" +
+      "<span class=\"pc-txt\"><b>" + esc(t.nome) + "</b><small>" + esc(st === "saltata" ? "Saltata: puoi farla quando vuoi" : t.spiega) + "</small></span>" +
+      "<span class=\"pc-st\">" + (st === "fatta" ? "+" + s + " ⭐" : "+" + s + " ⭐") + "</span></button>";
+  }
+  function pcDisegna(){
+    var box = $("percorso-home");
+    if (!box) return;
+    if (!pcDati || pcFinito() || !sbProfile){ box.innerHTML = ""; return; }
+    var n = pcFatte(), p = pcProssima();
+    box.innerHTML = "<div class=\"pc-home\">" +
+      "<div class=\"pc-top\"><span class=\"pc-tit\">Il tuo percorso</span><span class=\"pc-num\">" + n + "/" + PC_TAPPE.length + " · ⭐ " + pcStelle() + "/" + pcTotStelle() + "</span></div>" +
+      "<div class=\"pc-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.round(100 * n / PC_TAPPE.length) + "%\"></i></div>" +
+      (p ? pcTappaHtml(p) : "") +
+      "<div class=\"pc-premio\"><img src=\"assets/premio-nebulosa-aurora.jpg\" alt=\"\"><span>Alla fine: la skin <b>«Nebulosa Aurora»</b> in regalo</span>" +
+      "<button class=\"pc-tutte\" id=\"pc-tutte\" type=\"button\">Tutte le tappe ›</button></div></div>";
+    box.querySelectorAll("[data-pc]").forEach(function(b){ b.addEventListener("click", function(){ tone(660, 0.06, "square", 0.04); pcVai(b.getAttribute("data-pc")); }); });
+    $("pc-tutte").addEventListener("click", pcTutte);
+  }
+  /* ---- Riquadro comune (percorso, guida dei lanci, prima di andare via) ---- */
+  var pcChiusura = null;
+  function pcApri(titolo, html, onClose){
+    var ov = $("pc-ov");
+    $("pc-tit").textContent = titolo;
+    $("pc-body").innerHTML = html;
+    $("pc-body").scrollTop = 0;
+    pcChiusura = onClose || null;
+    ov.classList.add("show"); ov.setAttribute("aria-hidden", "false");
+    try { $("pc-x").focus({ preventScroll: true }); } catch(e){}
+  }
+  function pcAperto(){ return $("pc-ov").classList.contains("show"); }
+  function pcChiudi(){
+    var ov = $("pc-ov");
+    if (!pcAperto()) return;
+    ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true");
+    var f = pcChiusura; pcChiusura = null;
+    if (f) try { f(); } catch(e){}
+  }
+  $("pc-x").addEventListener("click", pcChiudi);
+  $("pc-ov").addEventListener("click", function(e){ if (e.target === this) pcChiudi(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && pcAperto()) pcChiudi(); });
+  function pcTutte(){
+    pcApri("Il tuo percorso",
+      "<p class=\"hint\" data-resta style=\"text-align:left;margin:0 0 10px\">Sei tappe per entrare nel gioco. Ognuna ti dà qualche <b>stella</b> (le stelle accendono il cielo e sbloccano i premi); alla fine la skin <b>«Nebulosa Aurora»</b> è tua.</p>" +
+      "<div class=\"pc-lista\">" + PC_TAPPE.map(pcTappaHtml).join("") + "</div>");
+    $("pc-body").querySelectorAll("[data-pc]").forEach(function(b){ b.addEventListener("click", function(){ pcVai(b.getAttribute("data-pc")); }); });
+  }
+  function pcVai(id){
+    if (pcAperto()){ pcChiusura = null; pcChiudi(); }
+    if (id === "combo"){ openMyCombos(); return; }
+    if (id === "lanci"){ lanciGuida(null, function(fino){ if (fino) pcSegna("lanci"); }); return; }
+    if (id === "panoramica"){ show("screen-home"); tutStart(true, "giro"); return; }
+    if (id === "home"){ pcHome(); return; }
+    if (id === "notifiche"){ pcNotifiche(); return; }
+    if (id === "partita"){ lampoEntra(); return; }
+  }
+  function pcHomeIstruzioni(){
+    if (pushIsStandalone()) return "<p class=\"hint\" data-resta style=\"text-align:left\">Fatto: stai già usando il gioco dall'icona.</p>";
+    if (pushIsIOS()) return "<ol class=\"pc-passi\"><li>Tocca <b>Condividi</b> <span aria-hidden=\"true\">(il quadrato con la freccia ↑, in basso o in alto in Safari)</span>.</li>" +
+      "<li>Scorri e tocca <b>«Aggiungi alla schermata Home»</b>, poi <b>«Aggiungi»</b>.</li><li>Apri il gioco <b>dall'icona</b> ed entra con la tua email: la prima volta serve di nuovo il codice.</li></ol>";
+    if (/android/i.test(navigator.userAgent || "")) return (pcInstalla ? "" : "<ol class=\"pc-passi\"><li>Tocca il menu <b>⋮</b> in alto a destra di Chrome.</li><li>Tocca <b>«Aggiungi a schermata Home»</b> o <b>«Installa app»</b>.</li><li>Apri il gioco dall'icona.</li></ol>");
+    return "<p class=\"hint\" data-resta style=\"text-align:left\">Su computer non serve: questa tappa la fai dal telefono, oppure la salti.</p>";
+  }
+  function pcHome(){
+    pcApri("Il gioco nella Home",
+      "<p class=\"pc-frase\">Senza l'icona nella Home ti perdi la parte più bella: le notifiche <b>«È il tuo turno!»</b> e il rientro al volo nelle sfide.</p>" +
+      pcHomeIstruzioni() +
+      (pcInstalla && !pushIsStandalone() ? "<button class=\"btn\" id=\"pc-installa\" type=\"button\">Aggiungi alla Home</button>" : "") +
+      (pushIsStandalone() ? "" : "<button class=\"btn" + (pcInstalla ? " ghost" : "") + "\" id=\"pc-home-fatto\" type=\"button\">L'ho aggiunto ✓</button>") +
+      (!pcTelefono() && !pushIsStandalone() ? "<button class=\"btn ghost small\" id=\"pc-home-salta\" type=\"button\">Sono su un computer: salta</button>" : "") +
+      "<div class=\"msg\" id=\"pc-msg\" role=\"status\"></div>");
+    if (pushIsStandalone()) pcSegna("home");
+    var bi = $("pc-installa");
+    if (bi) bi.addEventListener("click", async function(){
+      var e = pcInstalla; pcInstalla = null;
+      try { e.prompt(); var c = await e.userChoice; if (c && c.outcome === "accepted"){ await pcSegna("home"); pcChiudi(); return; } } catch(x){}
+      onlMsg("pc-msg", "Puoi aggiungerlo anche dal menu ⋮ di Chrome.", true);
+    });
+    var bf = $("pc-home-fatto");
+    if (bf) bf.addEventListener("click", async function(){ bf.disabled = true; await pcSegna("home"); pcChiudi(); });
+    var bs = $("pc-home-salta");
+    if (bs) bs.addEventListener("click", async function(){ bs.disabled = true; await pcSegna("home", "saltata"); pcChiudi(); });
+  }
+  function pcNotifiche(){
+    var ios = pushIsIOS() && !pushIsStandalone();
+    pcApri("Le notifiche",
+      "<p class=\"pc-frase\">Con le notifiche sai subito quando un amico accetta la sfida e quando <b>tocca a te</b>, anche a gioco chiuso.</p>" +
+      (ios ? "<p class=\"hint\" data-resta style=\"text-align:left\">Su iPhone le notifiche arrivano solo con il gioco aperto <b>dall'icona nella Home</b>: fai prima quella tappa, poi aprilo da lì e torna qui.</p>" +
+        "<button class=\"btn\" id=\"pc-vai-home\" type=\"button\">Metti il gioco nella Home</button>"
+        : "<button class=\"btn\" id=\"pc-attiva\" type=\"button\">Attiva le notifiche</button>") +
+      "<p class=\"msg push-msg\" role=\"status\"></p>" +
+      "<button class=\"btn ghost small\" id=\"pc-not-salta\" type=\"button\">Non posso attivarle: salta</button>");
+    var vh = $("pc-vai-home");
+    if (vh) vh.addEventListener("click", function(){ pcChiusura = null; pcChiudi(); pcHome(); });
+    var ba = $("pc-attiva");
+    if (ba) ba.addEventListener("click", async function(){
+      ba.disabled = true;
+      try { await pushActivateInner(); } catch(e){}
+      ba.disabled = false;
+      if (await pushRefreshState()){ await pcSegna("notifiche"); setTimeout(pcChiudi, 900); }
+    });
+    $("pc-not-salta").addEventListener("click", async function(){ this.disabled = true; await pcSegna("notifiche", "saltata"); pcChiudi(); });
+  }
+  function pcPremio(){
+    try { festa(); } catch(e){}
+    try { fanfare(); } catch(e){}
+    pcApri("Percorso finito!",
+      "<div class=\"pc-premio-fine\"><img src=\"assets/premio-nebulosa-aurora.jpg\" alt=\"\"><p><b>La skin «Nebulosa Aurora» è tua.</b><br>Con le tappe hai acceso anche <b>" + pcStelle() + " stelle</b> del cielo.</p></div>" +
+      "<p class=\"hint\" data-resta style=\"text-align:left\">Mettila su una combo da <b>Combo</b>: è solo aspetto, per la Lama Nebulosa. Da qui le stelle le accendi giocando: ogni partita, ogni vittoria e le <b>missioni del giorno</b> ne danno altre, e sbloccano altri premi.</p>" +
+      "<button class=\"btn\" id=\"pc-premio-ok\" type=\"button\">Grande!</button>");
+    $("pc-premio-ok").addEventListener("click", pcChiudi);
+  }
+
+  /* ---- Guida dei lanci (numeri veri del motore: tatticaUrti e tatticaModifier) ----
+     Si apre dalla tappa del percorso, dal «?» sopra le frecce del lancio, da «Come si gioca»
+     e da sola la prima volta che si lancia in una sfida online (non nella partita lampo,
+     dove il tempo corre). */
+  var LANCI_PAGINE = [
+    { tipo: null, tit: "Le frecce del lancio", frecce: {},
+      testo: "Prima del 3-2-1 scegli una freccia. <b>In alto</b> lanci <b>dritto</b>, verso l'avversario; <b>in basso</b> di <b>rovescio</b>, la trottola si allontana. Le frecce <b>di lato</b> la inclinano.<br>Se tu e l'avversario vi inclinate <b>dallo stesso lato</b> vi scontrate di più; <b>da lati opposti</b> vi evitate; con ↑ o ↓ l'inclinazione non conta.<br>L'effetto è piccolo, al massimo <b>±5%</b>: contano di più il tipo della combo (+15% contro il tipo che batte) e il lancio nel verde." },
+    { tipo: "attacco", tit: "Combo d'Attacco", frecce: { "piatto/dritto": "si", "sx/dritto": "forse", "dx/dritto": "forse", "sx/rovescio": "no", "piatto/rovescio": "no", "dx/rovescio": "no" },
+      testo: "Lancia <b>dritto</b>: solo così puoi fare il <b>Big Bang</b> (3 punti). Di rovescio perdi il 2–3%.<br>Inclinata dallo <b>stesso lato</b> dell'avversario: più urti, <b>+3%</b>; dal lato opposto <b>−3%</b>. Se non sai da che parte va, <b>↑</b> non rischia." },
+    { tipo: "difesa", tit: "Combo di Difesa", frecce: { "piatto/rovescio": "si", "sx/rovescio": "si", "dx/rovescio": "si", "piatto/dritto": "forse", "sx/dritto": "forse", "dx/dritto": "forse" },
+      testo: "Lancia di <b>rovescio</b>: se l'avversario arriva dritto, come fanno gli Attacchi, è un <b>contrattacco</b>, <b>+3%</b>. Contro chi lancia anche lui di rovescio perdi il 2%.<br>L'inclinazione conta poco: stesso lato <b>+1%</b>." },
+    { tipo: "resistenza", tit: "Combo di Stamina", frecce: { "piatto/rovescio": "si", "sx/rovescio": "si", "dx/rovescio": "si", "sx/dritto": "forse", "dx/dritto": "forse", "piatto/dritto": "forse" },
+      testo: "Il <b>rovescio</b> ti aiuta sempre: <b>+1%</b> contro chi lancia dritto, <b>+2%</b> contro chi lancia di rovescio.<br>Inclinata dal <b>lato opposto</b> all'avversario lo eviti e giri più a lungo, <b>+3%</b>; dallo stesso lato <b>−3%</b>. Per non rischiare: <b>↓</b>." }
+  ];
+  function lanciFrecceHtml(f){
+    var K = [["sx/dritto", "↖"], ["piatto/dritto", "↑"], ["dx/dritto", "↗"], ["sx/rovescio", "↙"], ["piatto/rovescio", "↓"], ["dx/rovescio", "↘"]];
+    return "<div class=\"lg-frecce\" aria-hidden=\"true\">" + K.map(function(k){ return "<span class=\"" + (f[k[0]] || "") + "\">" + k[1] + "</span>"; }).join("") + "</div>";
+  }
+  var lanciGuidaAperta = false;
+  function lanciGuida(tipo, fine){
+    var i = 0;
+    if (tipo) LANCI_PAGINE.forEach(function(p, k){ if (p.tipo === tipo) i = k; });
+    var arrivato = false;
+    lanciGuidaAperta = true;
+    try { localStorage.setItem("ssb_lanci_visto", "1"); } catch(e){}
+    function pagina(){
+      var p = LANCI_PAGINE[i], ultima = i === LANCI_PAGINE.length - 1;
+      if (ultima) arrivato = true;
+      $("pc-tit").textContent = p.tit;
+      $("pc-body").innerHTML = (p.tipo ? lanciFrecceHtml(p.frecce) + "<p class=\"lg-legenda\"><span class=\"si\">conviene</span> <span class=\"forse\">dipende</span> <span class=\"no\">meglio di no</span></p>" : lanciFrecceHtml({})) +
+        "<p class=\"pc-frase\">" + p.testo + "</p>" +
+        "<div class=\"lg-punti\">" + LANCI_PAGINE.map(function(x, k){ return "<i class=\"" + (k === i ? "on" : "") + "\"></i>"; }).join("") + "</div>" +
+        "<div class=\"lg-nav\">" + (i > 0 ? "<button class=\"btn ghost small\" id=\"lg-ind\" type=\"button\">Indietro</button>" : "<span></span>") +
+        "<button class=\"btn small\" id=\"lg-av\" type=\"button\">" + (ultima ? "Ho capito" : "Avanti") + "</button></div>";
+      if ($("lg-ind")) $("lg-ind").addEventListener("click", function(){ i--; pagina(); });
+      $("lg-av").addEventListener("click", function(){ if (ultima){ pcChiudi(); return; } i++; pagina(); });
+    }
+    pcApri("", "", function(){ lanciGuidaAperta = false; if (fine) fine(arrivato); });
+    pagina();
+  }
+  // Prima volta che si lancia in una sfida online (non lampo, non nella partita guidata): la guida si apre da sola
+  function lanciGuidaPrimaVolta(){
+    var visto = null;
+    try { visto = localStorage.getItem("ssb_lanci_visto"); } catch(e){}
+    if (visto || pcFatta("lanci") || tut.on || !sbUser) return;
+    var d = duelCurrent;
+    if ($("screen-online-duel").classList.contains("active") && d && d.lampo) return;
+    lanciGuida(null, function(fino){ if (fino) pcSegna("lanci"); });
+  }
+
+  /* ---- Sblocchi graduali (sezione 4 del documento del 22/12) ----
+     Solo per gli account nati dal 23/12: Tornei dopo 2 partite online finite, Club dopo 3.
+     Si sbloccano subito anche con un invito ricevuto o il percorso finito. */
+  function sbloccoMancano(sez){
+    if (!sbUser || !sbProfile || !PC_SBLOCCO[sez]) return 0;
+    var nato = Date.parse(sbProfile.created_at || "");
+    if (!nato || nato < PC_DAL || pcFinito()) return 0;
+    if (!myCareer) return 0; // finché non so quante partite ha fatto, non chiudo niente
+    var n = (myCareer.duels || []).length + (myCareer.matches || []).length;
+    var inviti = Number(($(sez === "tornei" ? "bar-count-inviti" : "bar-count-club") || {}).textContent) || 0;
+    if (inviti > 0) return 0;
+    return Math.max(0, PC_SBLOCCO[sez] - n);
+  }
+  function sbloccoAggiorna(){
+    ["tornei", "club"].forEach(function(s){
+      var b = $("tab-" + s); if (!b) return;
+      var m = sbloccoMancano(s);
+      b.classList.toggle("tab-lock", m > 0);
+      if (m > 0) b.setAttribute("aria-label", (s === "tornei" ? "Tornei" : "Club") + ": si apre tra " + m + (m === 1 ? " partita" : " partite"));
+      else b.removeAttribute("aria-label");
+    });
+  }
+  function sbloccoMostra(sez){
+    var m = sbloccoMancano(sez);
+    var cosa = sez === "tornei"
+      ? { t: "I tornei", perche: "Nei tornei sfidi tanti Custodi insieme, turno dopo turno, e il primo vince un premio." }
+      : { t: "I club", perche: "Nel club giochi in squadra con gli amici: obiettivo della settimana e sfide tra club." };
+    pcApri(cosa.t + " si aprono tra " + m + (m === 1 ? " partita" : " partite"),
+      "<p class=\"pc-frase\">" + cosa.perche + "</p>" +
+      "<p class=\"hint\" data-resta style=\"text-align:left\">Prima prendi la mano con qualche partita online: ogni partita conta per XP e stelle. " +
+      (m === 1 ? "Ne manca solo una!" : "Ne mancano " + m + ".") + "</p>" +
+      "<div class=\"pc-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.round(100 * (PC_SBLOCCO[sez] - m) / PC_SBLOCCO[sez]) + "%\"></i></div>" +
+      "<button class=\"btn\" id=\"pc-sb-gioca\" type=\"button\">⚡ Gioca ora</button>");
+    $("pc-sb-gioca").addEventListener("click", function(){ pcChiusura = null; pcChiudi(); lampoEntra(); });
+  }
+
+  /* ---- «Prima di andare via» (sezione 6) ----
+     Quando: tornando alla Home dopo una partita online finita (il momento in cui di solito si esce)
+     e, su computer, quando il mouse lascia la pagina verso l'alto. Al massimo una volta per sessione
+     e una al giorno; mai durante una guida. Se notifiche e Home ci sono già, ricorda solo l'invito. */
+  var viaArmato = false;
+  function viaPuo(){
+    if (!sbUser || !sbProfile || tut.on || pcAperto()) return false;
+    try {
+      if (sessionStorage.getItem("ssb_via")) return false;
+      if (localStorage.getItem("ssb_via_giorno") === xpDayKey(new Date().toISOString())) return false;
+    } catch(e){}
+    return true;
+  }
+  async function viaMostra(){
+    if (!viaPuo()) return;
+    try { sessionStorage.setItem("ssb_via", "1"); localStorage.setItem("ssb_via_giorno", xpDayKey(new Date().toISOString())); } catch(e){}
+    var not = false; try { not = await pushRefreshState(); } catch(e){}
+    var home = pushIsStandalone() || pcFatta("home") || !pcTelefono();
+    pcApri("Aspetta, prima di andare!",
+      "<p class=\"pc-frase\">Invita qualche amico e assicurati di avere le <b>notifiche attivate</b> e il <b>gioco nella Home</b>, così quando accettano potrai sfidarli.</p>" +
+      "<div class=\"via-riga\"><b>1. Sfida un amico su WhatsApp</b><span class=\"hint\" data-resta style=\"display:block;text-align:left;margin:2px 0 6px\">Gli mandi un link: lo apre, entra con la sua email e vi trovate subito in partita. Vale 7 giorni.</span>" +
+      "<button class=\"btn\" id=\"via-invita\" type=\"button\">Prepara la sfida per WhatsApp</button><div id=\"via-link\"></div><div class=\"msg\" id=\"via-msg\" role=\"status\"></div></div>" +
+      (not ? "" : "<div class=\"via-riga\"><b>2. Notifiche</b><button class=\"btn ghost\" id=\"via-not\" type=\"button\">Attiva le notifiche</button></div>") +
+      (home ? "" : "<div class=\"via-riga\"><b>" + (not ? "2" : "3") + ". Gioco nella Home</b><button class=\"btn ghost\" id=\"via-home\" type=\"button\">Come si fa</button></div>") +
+      "<button class=\"btn ghost small\" id=\"via-dopo\" type=\"button\">Più tardi</button>");
+    $("via-invita").addEventListener("click", async function(){
+      var b = this; b.disabled = true; onlMsg("via-msg", "", true);
+      var r = null;
+      try { r = await sb.rpc("sfida_link_crea"); } catch(e){}
+      b.disabled = false;
+      if (!r || r.error){ onlMsg("via-msg", (r && r.error && r.error.code === "P0001" && r.error.message) || "Non sono riuscito a preparare la sfida. Riprova.", false); return; }
+      $("via-link").innerHTML = sfidaLinkPulsanti(r.data);
+      b.style.display = "none";
+    });
+    if ($("via-not")) $("via-not").addEventListener("click", function(){ pcChiusura = null; pcChiudi(); pcNotifiche(); });
+    if ($("via-home")) $("via-home").addEventListener("click", function(){ pcChiusura = null; pcChiudi(); pcHome(); });
+    $("via-dopo").addEventListener("click", pcChiudi);
+  }
+  document.addEventListener("mouseout", function(e){
+    if (e.relatedTarget || e.clientY > 8 || pcTelefono()) return;
+    if (!$("screen-home").classList.contains("active")) return;
+    viaMostra();
+  });
+
+  /* ================================================================
      GUIDA PASSO PASSO (tutorial)
      Accompagna il giocatore sulle schermate vere: benvenuto e regole,
      account, Lega, le 3 combo, prima partita contro il computer (fino
@@ -14850,36 +15338,14 @@
     { id: "editor", skip: tutNoAccount, done: function(){ return tutDeckOk() && tutScreen() !== "screen-deck"; },
       title: "Costruisci le combo",
       text: "Ogni combo è <b>Lama + Orbita + Punta</b> e nessuna parte si ripete. Tocca una combo per cambiarne le parti, oppure <b>«Combo casuali»</b> per partire subito. Poi <b>«Salva le combo»</b>." },
-    { id: "rapida", skip: tutNoAccount, done: function(){ return !tutIn(["screen-home", "screen-profile", "screen-deck"]); },
-      target: function(){ return tutFirst(["#tab-sfide"]); },
-      title: "Gioca online", text: "Con l'account sfidi gli amici: tocca <b>Sfide</b> nella barra in basso." },
-    { id: "avversario", skip: tutNoAccount,
-      done: function(){
-        var s = tutScreen();
-        if (s === "screen-setup-cpu" || s === "screen-deck" || s === "screen-order" || tutRing()){ tut.branch = "cpu"; return true; }
-        if (s === "screen-online-duels" || s === "screen-online-username"){ tut.branch = "online"; return true; }
-        return false;
-      },
-      // Con una scheda aperta si evidenzia il suo «Entra» (il fumetto non
-      // deve coprirlo); a schede chiuse tutto l'elenco
-      target: function(){ return tutScreen() === "screen-quick-menu" ? tutFirst(["#btn-qm-cpu", "#btn-qm-online", "#quick-grid"]) : null; },
-      title: "Contro chi giochi?",
-      text: "<b>Contro il computer</b> per allenarti (scegli la difficoltà), oppure <b>Online</b> contro un amico con il suo @nome. Scegli in alto, poi tocca <b>«Entra»</b>." },
-    { id: "amico", skip: tutOnline,
-      done: function(){ var m = $("duel-msg"); return !!(m && m.classList.contains("ok") && /Sfida inviata/.test(m.textContent)); },
-      target: function(){ return tutScreen() === "screen-online-duels" ? tutFirst(["#duel-opp-username"]) : null; },
-      title: "Sfida un amico",
-      text: function(){
-        return tutLogged()
-          ? "Scrivi l'@nome del tuo amico, <b>toccalo nella lista</b> e poi <b>«Sfida!»</b>. Il tuo @nome è scritto qui sopra: dallo agli amici per farti sfidare."
-          : "Per giocare online serve l'<b>account</b>: torna alla Home e crealo, poi riapri questa guida da «Come si gioca» › «Guide passo passo».";
-      } },
     { id: "fine", center: true, kind: "end", title: "Sei dentro!",
       text: function(){
         return tut.branch === "online"
           ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella scheda <b>«Tocca a te»</b>: giocate a turni e ti arriva la notifica quando è il tuo turno. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>, oppure inizia a giocare."
           : !tutLogged() && primaPartitaStato() === "vinta"
           ? "Hai giocato la tua prima partita. Il premio ti aspetta su questo telefono: crea l'account in Home quando vuoi. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>."
+          : tutLogged() && pcDati && !pcFinito()
+          ? "Account, Lega e combo sono pronti. In Home ora c'è il tuo <b>Percorso del Custode</b>: guida dei lanci, giro del gioco, gioco nella Home, notifiche e la <b>prima partita vera</b>. Ogni tappa dà stelle e alla fine c'è una skin in regalo."
           : "Hai giocato la tua prima partita. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>. Oppure sfida gli amici, entra in un <b>torneo</b> o in un <b>club</b> dalla barra in basso.";
       } }
   ];
@@ -14901,7 +15367,25 @@
   var TUT_PASSO_SALVA = { id: "salva", skip: function(){ return tutScreen() !== "screen-deck"; }, done: function(){ return tutScreen() !== "screen-deck"; },
     target: function(){ return tutFirst(["#btn-deck-save"]); },
     title: "Salva", text: "Quando ti piacciono tocca <b>«Salva le combo»</b>. Con <b>«Combo casuali»</b> le rifai tutte a caso, con <b>«Annulla»</b> lasci tutto com'era." };
+  // Giro del gioco: tappa «panoramica» del Percorso del Custode
+  var TUT_GIRO = [
+    { id: "intro", center: true, kind: "welcome", title: "Il giro del gioco", text: "Ti mostro in un minuto dove sono le cose: sfide, tornei, club e combo." },
+    { id: "lampo", kind: "ok", target: function(){ return tutScreen() === "screen-home" ? tutFirst(["#btn-lampo"]) : null; },
+      title: "⚡ Gioca ora", text: "Il modo più veloce: un avversario in pochi secondi, in diretta. Se nessuno è libero gioca con te un altro Custode. Ogni partita vale XP e stelle." },
+    { id: "sfide", kind: "ok", target: function(){ return tutFirst(["#tab-sfide"]); },
+      title: "Sfide", text: "Sfidi un amico con il suo @nome o con un link su WhatsApp. Qui trovi le sfide ricevute e i duelli in corso: si gioca a turni e ti arriva la notifica." },
+    { id: "tornei", kind: "ok", target: function(){ return tutFirst(["#tab-tornei"]); },
+      title: "Tornei", text: function(){ var m = sbloccoMancano("tornei"); return "Tanti Custodi, turno dopo turno, e un premio per chi vince." + (m ? " <b>Si apre dopo " + PC_SBLOCCO.tornei + " partite online</b>: te ne " + (m === 1 ? "manca 1" : "mancano " + m) + "." : ""); } },
+    { id: "club", kind: "ok", target: function(){ return tutFirst(["#tab-club"]); },
+      title: "Club", text: function(){ var m = sbloccoMancano("club"); return "Una squadra con i tuoi amici: obiettivo della settimana e sfide tra club." + (m ? " <b>Si apre dopo " + PC_SBLOCCO.club + " partite online</b>: te ne " + (m === 1 ? "manca 1" : "mancano " + m) + "." : ""); } },
+    { id: "combo", kind: "ok", target: function(){ return tutFirst(["#tab-combo"]); },
+      title: "Combo", text: "Le tue 3 trottole: le cambi quando vuoi, anche prima di ogni sfida." },
+    { id: "cielo", kind: "ok", target: function(){ return tutScreen() === "screen-home" ? tutFirst(["#card-premi-head"]) : null; },
+      title: "Il cielo", text: "Le stelle che accendi giocando: avanzi sulla mappa e sblocchi i premi. Gli XP invece dicono quanto sei forte." },
+    { id: "fine", center: true, kind: "end", title: "Fatto!", text: "Ora sai dove sono le cose. Torno al tuo percorso." }
+  ];
   var TUT_GUIDE = {
+    giro: { nome: "Il giro del gioco", steps: TUT_GIRO },
     prima: { nome: "La prima partita", steps: TUT_STEPS },
     combo: { nome: "Le tue combo", steps: [
       { id: "intro", center: true, kind: "welcome", title: "Le tue combo",
@@ -14976,10 +15460,18 @@
     if (mode === "done"){ s.fatte = s.fatte || {}; s.fatte[tut.guida] = 1; }
     tutSet(s);
     tutSegni();
-    var finita = mode === "done" && tut.on;
+    var finita = mode === "done" && tut.on, guida = tut.guida;
     tut.on = false;
     if (tut.timer){ clearInterval(tut.timer); tut.timer = null; }
     $("tut-layer").classList.remove("show", "modal");
+    if (finita && guida === "giro") pcSegna("panoramica");
+    // Con il percorso ancora da finire si torna in Home, sul percorso
+    if (finita && (guida === "giro" || (guida === "prima" && tutLogged() && pcDati && !pcFinito()))){
+      if (deckEdit) deckEdit = null;
+      show("screen-home");
+      var ph = $("percorso-home"); if (ph && ph.scrollIntoView) ph.scrollIntoView({ block: "center" });
+      return;
+    }
     if (finita) tutAlleGuide();
   }
   /* Fine di una guida: si torna in Home › «Come si gioca» con le guide aperte,
@@ -15014,7 +15506,7 @@
       b.push(["Più tardi", "later"]);
       if (!tut.manual) b.push(["Non mostrarla più", "never"]);
     } else if (st.kind === "end"){
-      b.push(["Torna alle guide", "done", true]);
+      b.push([tut.guida === "giro" || (tut.guida === "prima" && tutLogged() && pcDati && !pcFinito()) ? "Vai al percorso" : "Torna alle guide", "done", true]);
     } else if (st.kind === "account"){
       b.push(["Gioca senza account", "guest"]);
     } else if (st.kind === "guidata"){
@@ -15112,6 +15604,15 @@
   $("tut-close").addEventListener("click", function(){ tutStop("later"); });
   $("btn-tutorial-open").addEventListener("click", function(){ tutStart(true); });
   tutSegni();
+  // Ospite (feedback di GearDrop): «Gioca subito» in vista, senza registrarsi → prima partita guidata
+  $("btn-guest-subito").addEventListener("click", function(){
+    tone(660, 0.08, "square", 0.04);
+    if (primaPartitaStato()){ openSfide("qm-card-cpu"); return; }
+    tutStart(true);
+    tut.steps.forEach(function(x, i){ if (x.id === "guidata") tut.i = i; });
+    tut.branch = "cpu"; avviaPrimaPartita(); tutNext();
+  });
+  $("btn-guida-lanci").addEventListener("click", function(){ lanciGuida(null, function(fino){ if (fino) pcSegna("lanci"); }); });
   document.querySelectorAll("[data-guida]").forEach(function(b){
     b.addEventListener("click", function(){ tutStart(true, b.getAttribute("data-guida")); });
   });

@@ -2,7 +2,7 @@
 // Uso: PW_DIR=… node supabase/tests/barra-sezioni.mjs   (foto in $FOTO, se indicata)
 import { spawn } from "child_process";
 import { createRequire } from "module";
-import { ok, fine, sleep, post, patch, rest, utente, codice, iscrivi, apriSito, DECK } from "./aiuto.mjs";
+import { ok, fine, sleep, post, patch, rest, utente, codice, iscrivi, apriSito, DECK, comePrima } from "./aiuto.mjs";
 const { chromium } = createRequire(process.env.PW_DIR + "/")("playwright");
 const URL_ = "http://127.0.0.1:8772/index.html", errori = [];
 const srv = spawn("python3", ["-m", "http.server", "8772", "--bind", "127.0.0.1"], { stdio: "ignore" }); await sleep(900);
@@ -17,7 +17,7 @@ const foto = async (p, n) => { if (process.env.FOTO) { await sleep(900); await p
 const browser = await chromium.launch();
 const t = [];
 try {
-  const a = await utente("Barra"), b = await utente("Altro"); await patch("profiles?id=eq." + a.id, { deck: DECK });
+  const a = await utente("Barra"), b = await utente("Altro"); await patch("profiles?id=eq." + a.id, { deck: DECK }); await comePrima(a, b);
   const torneo = async (nome, aperto) => { const r = (await post("tournaments", { name: nome, code: codice(), organizer: b.id, max_players: 8, aperto }, b.tok)).data[0]; t.push(r); return r; };
   await torneo("Torneo di Natale", true);
   const inv = await torneo("Coppa dei cugini", false);

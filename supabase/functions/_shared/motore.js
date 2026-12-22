@@ -62,6 +62,9 @@ var CIELO = {
        Si decidono solo dai risultati (le stesse colonne che legge il server). In ogni terna ce n'è almeno
        una che si fa anche perdendo (posti pari). */
     missioneStelle: 1,
+    /* Percorso del Custode (onboarding a tappe, scelta del 22/12): ogni tappa fatta dà qualche stella, una volta per
+       account, fuori dal tetto del giorno. Stelle e non XP: gli XP misurano la forza e vengono solo dalle partite vere. */
+    percorso: { combo: 2, panoramica: 1, home: 2, notifiche: 2, lanci: 1, partita: 2 },
     missioni: [
       { id: "gioca2", testo: "Gioca 2 partite online", chiave: "gioca", su: 2 },
       { id: "vinci1", testo: "Vinci una partita online", chiave: "vinci", su: 1 },
@@ -470,14 +473,20 @@ function cieloDettaglio(games){
       });
   }
 
-function cieloStelle(games){
-    var s = 0;
+function cieloStelle(games, extra){
+    var s = extra || 0;
     cieloDettaglio(games).forEach(function(r){ s += r.tot; });
     return s;
   }
 
-function cieloStato(games, oraIso){
-    var d = cieloDettaglio(games), stelle = 0, cap = 0, base = 0, ult = d[d.length - 1], oggi = cieloGiorno(xpDayKey(oraIso || new Date().toISOString()));
+function percorsoStelle(tappe){
+    var s = 0;
+    for (var k in CIELO.percorso) if (tappe && tappe[k] === "fatta") s += CIELO.percorso[k];
+    return s;
+  }
+
+function cieloStato(games, oraIso, extra){
+    var d = cieloDettaglio(games), stelle = extra || 0, cap = 0, base = 0, ult = d[d.length - 1], oggi = cieloGiorno(xpDayKey(oraIso || new Date().toISOString()));
     d.forEach(function(r){ stelle += r.tot; });
     while (cap < CIELO.capitoli.length && stelle >= base + CIELO.capitoli[cap].stelle){ base += CIELO.capitoli[cap].stelle; cap++; }
     var st = { stelle: stelle, capitolo: cap, nelCapitolo: stelle - base, serve: cap < CIELO.capitoli.length ? CIELO.capitoli[cap].stelle : 0,
@@ -491,7 +500,7 @@ function cieloStato(games, oraIso){
     return st;
   }
 
-function premiMeritati(premi, games, beta){
+function premiMeritati(premi, games, beta, extra){
     var mesi = {}, stelle = null;
     games.forEach(function(g){ var m = g.day.slice(0, 7); (mesi[m] = mesi[m] || []).push(g); });
     var punti = Object.keys(mesi).map(function(m){ return [m, xpFromGames(mesi[m]).xp]; });
@@ -499,7 +508,7 @@ function premiMeritati(premi, games, beta){
       if (p.stato !== "anteprima") return false;
       if (p.benvenuto) return false;   // il regalo della prima partita guidata lo dà premio_benvenuto(), non le partite
       if (p.prezzo) return false;      // le skin del negozio si prendono spendendo stelle (negozio_compra)
-      if (p.stelle){ if (stelle === null) stelle = cieloStelle(games); return stelle >= p.stelle; }
+      if (p.stelle){ if (stelle === null) stelle = cieloStelle(games, extra); return stelle >= p.stelle; }
       if (!p.punti) return beta;
       var nato = xpDayKey(p.creato_il).slice(0, 7);
       return punti.some(function(x){ return x[0] >= nato && x[1] >= p.punti; });
@@ -534,4 +543,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi, deckDopoVeto };
+export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, percorsoStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi, deckDopoVeto };

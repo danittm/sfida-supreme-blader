@@ -38,6 +38,17 @@ await R("annulla", { id: r.data.annulla }); ok("annulla: torna il nome di prima"
 ok("non si annulla due volte", (await R("annulla", { id: r.data.annulla })).status === 409);
 const xp = async () => (await rest("xp_correzioni?profile_id=eq." + a.id, {}, b.tok)).data[0]?.xp ?? 0;
 r = await R("xp", { id: a.id, xp: 30 }); ok("XP +30, lo vedono tutti", (await xp()) === 30); await R("annulla", { id: r.data.annulla }); ok("annulla XP", (await xp()) === 0);
+// Titolo di beta tester: regalo della beta e «Pioniere della beta», si annulla; il regalo di benvenuto NON fa pionieri
+const pionieri = async () => ((await post("rpc/pionieri", {}, b.tok)).data || []).map((x) => typeof x === "string" ? x : x.pionieri);
+ok("prima: Carla non è pioniera", !(await pionieri()).includes(c.id));
+await post("rpc/premio_benvenuto", {}, c.tok);
+await post("premi_presi", { profile_id: c.id, premio_id: "x-supernova-ghiaccio" }).catch(() => {});
+ok("il regalo di benvenuto e una skin del negozio NON fanno pionieri", !(await pionieri()).includes(c.id));
+r = await R("beta_tester", { id: c.id, motivo: "tester" });
+ok("titolo di beta tester: pioniera e segnata nei dati", r.status === 200 && (await pionieri()).includes(c.id) && (await R("dati")).data.giocatori.find((g) => g.id === c.id)?.beta === true, r);
+await R("annulla", { id: r.data.annulla }); ok("annulla il titolo di beta tester", !(await pionieri()).includes(c.id));
+ok("un giocatore non si dà il regalo della beta", (await post("premi_presi", { profile_id: c.id, premio_id: "x-cometa-pioniere" }, c.tok)).status >= 400);
+ok("un giocatore non chiama la regia per il titolo", (await funzione("regia", { azione: "beta_tester", id: c.id }, c.tok)).status === 403);
 ok("un giocatore non si dà XP", (await post("xp_correzioni", { profile_id: a.id, xp: 999 }, a.tok)).status >= 400);
 const duello = (x, y, extra = {}) => post("duels", { challenger_id: x.id, opponent_id: y.id, challenger_name: x.nome, opponent_name: y.nome, challenger_username: "x", opponent_username: "y", deck_a: DECK, ...extra }, x.tok);
 r = await R("sospendi", { id: a.id, giorni: 7, motivo: "prova" });

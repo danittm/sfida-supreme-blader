@@ -10,7 +10,9 @@ const FOTO = process.argv[2], BASE = "http://127.0.0.1:8769/", ORA = Date.now(),
 const inizioPrima = (await rest("stagione?id=eq.1")).data[0].da, inizio = (d) => patch("stagione?id=eq.1", { da: d });
 const rpc = (n, b, tok) => rest("rpc/" + n, { method: "POST", body: JSON.stringify(b) }, tok), premi = (u) => funzione("gioca", { azione: "premi" }, u.tok);
 // Stelle attese: le missioni del giorno cambiano con la data, quindi il totale si rifà con il motore sulle stesse partite
-const stelleDi = async (u, da) => M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&or=(challenger_id.eq." + u.id + ",opponent_id.eq." + u.id + ")")).data, [], u.id, da));
+// Stelle delle partite più quelle delle tappe del Percorso (dal 23/12)
+const tappeDi = async (u) => ((await rest("percorso?profile_id=eq." + u.id)).data?.[0] || {}).tappe || {};
+const stelleDi = async (u, da) => M.cieloStelle(M.gamesOfPlayer((await rest("duels?status=eq.finito&or=(challenger_id.eq." + u.id + ",opponent_id.eq." + u.id + ")")).data, [], u.id, da), M.percorsoStelle(await tappeDi(u)));
 const [a, b, c, capo, g] = [await utente("Ada"), await utente("Bruno"), await utente("Ciro"), await utente("Capo"), await utente("Gina")];
 for (const u of [a, b, c, capo]) await patch("profiles?id=eq." + u.id, { deck: DECK });
 await post("amministratori", { id: capo.id });
@@ -76,7 +78,7 @@ try {
   S = await stelleDi(a, giorni(30));
   const home = await testo("#acct-xp"); ok("XP contati solo dall'inizio", /161 XP/.test(home) && home.includes("⭐ " + S + " stelle · Cap. 1 Ardax · 🔥 4"), home); ok("Home: prossimo premio", home.includes("Ne mancano " + (45 - S) + " per «Vortice»"), home); await foto(p, "v-home");
   await p.click("#acct-xp [data-premi]"); await sleep(1800); ok("Premi: quelli miei segnati", /È tuo|è tuo!/.test(await testo("#premi-lista")) && /STAGIONE 1/.test(await testo("#premi-tag")) && /Fiamma: 4 giorni di fila/.test(await testo("#cielo-fiamma")) && /Prima Luce/.test(await testo("#cielo-comune")));
-  const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => parseInt(x.textContent))); ok("«Come le hai riaccese» torna con il totale", come.reduce((x, y) => x + y, 0) === S && come.length === 7, come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
+  const come = await p.evaluate(() => [...document.querySelectorAll("#premi-come .pg-riga>b")].map((x) => parseInt(x.textContent))); ok("«Come le hai riaccese» torna con il totale", come.reduce((x, y) => x + y, 0) === S && come.length === 7 + (M.percorsoStelle(await tappeDi(a)) > 0 ? 1 : 0), come); ok("con il nome dell'avversario", (await testo("#premi-come")).includes(b.nome)); await foto(p, "v-premi");
   await p.evaluate(() => document.getElementById("premi-come").scrollIntoView()); await foto(p, "v-come"); ok("Premi dentro lo schermo", await largo(p));
   // Combo
   await p.evaluate(() => document.getElementById("btn-premi-back").click()); await p.locator('[data-tab="combo"]').click(); await sleep(700); await foto(p, "v-combo0"); ok("Combo: tre schede chiuse", await p.locator(".cc-testa").count() === 3 && await p.locator(".cc-corpo").count() === 0);
@@ -84,7 +86,7 @@ try {
   ok("premi: miei usabili, gli altri chiusi in fondo", await p.evaluate(() => { const m = [...document.querySelectorAll(".cc-min")], i = m.findIndex((x) => x.classList.contains("chiuso")), q = m.findIndex((x) => x.dataset.pezzo === "lame:x-supernova-natale"); return i > 0 && q >= 0 && q < i && m.slice(i).every((x) => x.classList.contains("chiuso")); }));
   await p.locator('.cc-min.chiuso[data-pezzo="lame:x-prima-scintilla"]').click(); ok("premio della prima partita: dice come si riceve", /prima partita guidata/.test(await testo(".cc-nota")) && !await p.locator(".cc-prova").count());
   await p.locator('.cc-min.chiuso[data-pezzo="lame:x-titano-ametista"]').click(); ok("skin del negozio: dice quante stelle costa", /negozio del cielo con 35 stelle/.test(await testo(".cc-nota")) && !await p.locator(".cc-prova").count());
-  await p.locator('.cc-min.chiuso:not([data-pezzo="lame:x-prima-scintilla"]):not([data-pezzo="lame:x-titano-ametista"]):not([data-pezzo="lame:x-supernova-ghiaccio"]):not([data-pezzo="lame:x-cometa-rubino"])').first().click(); ok("premio chiuso: dice come si sblocca e non si può usare", /si sblocca a \d+ stelle/.test(await testo(".cc-nota")) && !await p.locator(".cc-prova").count()); await foto(p, "v-combo1");
+  await p.locator('.cc-min.chiuso:not([data-pezzo="lame:x-prima-scintilla"]):not([data-pezzo="lame:x-titano-ametista"]):not([data-pezzo="lame:x-supernova-ghiaccio"]):not([data-pezzo="lame:x-cometa-rubino"]):not([data-pezzo="lame:x-nebulosa-aurora"])').first().click(); ok("premio chiuso: dice come si sblocca e non si può usare", /si sblocca a \d+ stelle/.test(await testo(".cc-nota")) && !await p.locator(".cc-prova").count()); await foto(p, "v-combo1");
   await p.locator('[data-pezzo="lame:x-supernova-natale"]').click(); ok("skin scelta", /sel/.test(await p.getAttribute('[data-pezzo="lame:x-supernova-natale"]', "class"))); await p.locator(".cc-min:has(.cc-uso)").first().click(); ok("pezzo di un'altra combo: scambio", /Scambio fatto/.test(await testo(".cc-nota")) && !await p.locator(".ov-combo.fix").count()); await foto(p, "v-combo2"); ok("Combo dentro lo schermo", await largo(p));
   await p.click("#btn-deck-save"); await sleep(1200); ok("combo con il premio salvata", JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck).includes("x-supernova-natale"));
   // Fine partita: punti guadagnati

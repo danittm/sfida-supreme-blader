@@ -80,6 +80,9 @@ async function dati() {
   // Segnalazioni dell'Assistenza: dopo un anno si cancellano (lo dice l'informativa)
   await q(admin.from("segnalazioni").delete().lt("creata_il", new Date(Date.now() - 365 * 864e5).toISOString()));
   const segnalazioni = await q(admin.from("segnalazioni").select("id, profile_id, tipo, testo, versione, dispositivo, creata_il, risolta_il").order("creata_il", { ascending: false }).limit(100));
+  // Chi ha il regalo della beta (titolo di beta tester dato dalla regia o regalo dei primi tester)
+  const idBeta = premi.filter((x: R) => x.punti == null && x.stelle == null && x.prezzo == null && !x.benvenuto).map((x: R) => x.id);
+  const conBeta = new Set(idBeta.length ? (await tutte(() => admin.from("premi_presi").select("profile_id, premio_id").in("premio_id", idBeta).order("profile_id").order("premio_id"))).map((r: R) => r.profile_id) : []);
   const da = stagione && new Date(stagione.da) <= new Date() ? stagione.da : null, dal = Object.fromEntries(corr.map((c: R) => [c.profile_id, c.dal]));
   const finD = duelli.filter((d: R) => d.status === "finito"), finM = partite.filter((m: R) => m.status === "finito");
   const g = giocatori.map((p: R) => {
@@ -87,7 +90,7 @@ async function dati() {
     const xp = Math.max(0, agg.xp + (da && new Date(dal[p.id] ?? 0) < new Date(da) ? 0 : p.xp_corr));
     const deck = unwrapDeck(p.deck) as R;
     return { ...p, deck: deck ? Array.from(deck).map((c: R) => c?.lama ?? null) : [], lega: validLega(deck?.lega) ? deck.lega : null,
-      pronto: !!deck && !validateDeck(deck), xp, livello: xpLevelInfo(xp).level, giocate: agg.played, vinte: agg.won };
+      pronto: !!deck && !validateDeck(deck), xp, livello: xpLevelInfo(xp).level, giocate: agg.played, vinte: agg.won, beta: conBeta.has(p.id) };
   });
   const scheda = (r: R, tipo: string, a: string, b: string) => ({ id: r.id, tipo, a, b, sa: r.score_a, sb: r.score_b, target: r.target, stato: r.status,
     vince: r.winner, tavolino: r.a_tavolino, segno: ultimoSegno(r), creata: r.created_at, tocca: tocca(r, a, b), torneo: r.tournament_id ?? null, fase: r.phase ?? null, round: r.round ?? null,
@@ -203,6 +206,19 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
     const vecchia = c && st && new Date(st.da) <= new Date() && new Date(c.dal) < new Date(st.da), prima = c && !vecchia ? c.xp : 0;
     await q(admin.from("xp_correzioni").upsert({ profile_id: p.id, xp: prima + n, dal: new Date().toISOString() }));
     return { testo: `XP di ${p.display_name}: ${n > 0 ? "+" : ""}${n}${motivoDi(b)}`, annulla: { azione: "xp", id: p.id, xp: -n } };
+  },
+  // Titolo di beta tester (richiesta di Daniele del 22/12 per @gengischad): è il regalo della beta (premio senza punti né stelle,
+  // non di benvenuto e non del negozio), che accende «☄️ Pioniere della beta» sotto il nome (vedi pionieri()). Si toglie e si annulla.
+  async beta_tester(b) {
+    const p = await profilo(b.id);
+    if (await q(admin.from("bot").select("profile_id").eq("profile_id", p.id).maybeSingle())) no("I Custodi automatici non sono beta tester.");
+    const pr = await q(admin.from("premi").select("id, nome").is("punti", null).is("stelle", null).is("prezzo", null).eq("benvenuto", false).order("creato_il").limit(1).maybeSingle()) ?? no("Tra i premi non c'è il regalo della beta.");
+    if (b.togli) {
+      await q(admin.from("premi_presi").delete().eq("profile_id", p.id).eq("premio_id", pr.id));
+      return { testo: `Titolo di beta tester tolto a ${p.display_name}${motivoDi(b)}`, annulla: { azione: "beta_tester", id: p.id } };
+    }
+    await q(admin.from("premi_presi").upsert({ profile_id: p.id, premio_id: pr.id }, { onConflict: "profile_id,premio_id", ignoreDuplicates: true }));
+    return { testo: `${p.display_name} è beta tester: «☄️ Pioniere della beta» e la skin «${pr.nome}»${motivoDi(b)}`, annulla: { azione: "beta_tester", id: p.id, togli: true } };
   },
   async sospendi(b) {
     const p = await profilo(b.id), giorni = Math.trunc(Number(b.giorni));

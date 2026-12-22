@@ -48,8 +48,8 @@ try {
     window.__t.campioni = [];
     new MutationObserver(() => { if (window.__t.via && !window.__t.fine) window.__t.campioni.push([performance.now() - window.__t.via, parseFloat(fill.getAttribute("stroke-dasharray")) / C * 100]); }).observe(fill, { attributes: true });
   });
-  const scelta = await page.evaluate(() => ({ pad: document.getElementById("ring-tatt").classList.contains("show"), bottoni: document.querySelectorAll("#ring-tatt button").length, num: document.getElementById("ring-num").textContent, tap: document.getElementById("ring-tap").disabled, hint: document.getElementById("ring-hint").textContent }));
-  ok("dopo «Gioca» si sceglie la tattica (6 frecce), niente conto", scelta.pad && scelta.bottoni === 6 && scelta.num === "" && scelta.tap && /scegli il lancio/i.test(scelta.hint), JSON.stringify(scelta));
+  const scelta = await page.evaluate(() => ({ pad: document.getElementById("ring-tatt").classList.contains("show"), bottoni: document.querySelectorAll("#ring-tatt button:not(.ring-aiuto)").length, aiuto: !!document.querySelector("#ring-tatt .ring-aiuto"), num: document.getElementById("ring-num").textContent, tap: document.getElementById("ring-tap").disabled, hint: document.getElementById("ring-hint").textContent }));
+  ok("dopo «Gioca» si sceglie la tattica (6 frecce e «Quale freccia conviene?»), niente conto", scelta.pad && scelta.bottoni === 6 && scelta.aiuto && scelta.num === "" && scelta.tap && /scegli il lancio/i.test(scelta.hint), JSON.stringify(scelta));
   await sleep(400); await page.screenshot({ path: "/tmp/sb-e2e/anello-tattica.png" });
   await page.click('#ring-tatt button[data-incl="dx"][data-dir="rovescio"]');
   await page.waitForFunction(() => document.getElementById("ring-num").textContent === "3", null, { timeout: 2000 });

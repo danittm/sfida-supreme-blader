@@ -157,13 +157,24 @@ python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/rivincita-bot-locale.mjs   # rivincita contro un bot: parte subito (anche da lampo), 403/409, contro persone resta la sfida
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/percorso-locale.mjs   # Percorso del Custode: tappe, controlli del server, stelle, premio, sblocchi, prima di andare via
 ```
+Dopo `supabase db reset --local` fai anche `supabase stop && supabase start`: con la CLI 3.6 il reset fa perdere i modelli
+delle email (arriva «Your sign-in link» senza codice e falliscono le prove con l'accesso via email).
 Una funzione nuova in `supabase/functions/` la copia locale la vede solo dopo
 `supabase stop && supabase start`; una modificata dopo `docker restart supabase_edge_runtime_SupremeBlader`.
 Per una regola o tabella nuova aggiungi casi a `supabase/tests/sicurezza.sql`:
 almeno uno "estraneo NON può" e uno "chi partecipa può".
 
-## Stato attuale (14/12/2026)
+## Stato attuale (23/12/2026)
+
+Online dalla notte tra il 22 e il 23/12 la **4.1**: tutta la Fase 2 (lampo, reazioni, club della settimana, regole della settimana,
+veto, abitudini, prima partita guidata, negozio, più Custodi) più Percorso del Custode, sblocchi per i nuovi, rivincita contro i bot,
+guida dei lanci, «prima di andare via» e inglese in prova. Dettagli e passi a mano rimasti a Daniele in `supabase/PUBBLICAZIONE.md`
+(«Uscita della 4.1»). La migrazione `20261222000004_via_eta_comune` non è applicata online. Il dominio astrospin.it si sposta il 30/12.
+
+### Stato del 14/12/2026
 
 La correzione di sicurezza è completamente online (parti A e B del database, funzione
 `notify-turn`, sito). Online anche: canali in tempo reale privati, partite decise dal

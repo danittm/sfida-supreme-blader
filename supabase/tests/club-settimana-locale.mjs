@@ -3,11 +3,12 @@
 // Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/club-settimana-locale.mjs [cartella foto]
 import { createRequire } from "module";
 import { spawn } from "child_process";
-import { ok, fine, rest, post, utente, sleep, apriSito, DECK } from "./aiuto.mjs";
+import { ok, fine, rest, post, utente, sleep, apriSito, DECK, comePrima } from "./aiuto.mjs";
 const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url)("playwright");
 const FOTO = process.argv[2], SITO = "http://127.0.0.1:8783/index.html";
 const foto = (p, n) => FOTO ? p.screenshot({ path: FOTO + "/" + n + ".png" }) : null;
 const [ana, bru, cri, est] = [await utente("Ana"), await utente("Bru"), await utente("Cri"), await utente("Est")];
+await comePrima(ana, bru, cri, est);
 const n1 = "Orbite " + ana.id.slice(0, 4), n2 = "Stelle " + cri.id.slice(0, 4);
 const c1 = (await post("clubs", { name: n1, owner_id: ana.id })).data[0], c2 = (await post("clubs", { name: n2, owner_id: cri.id })).data[0];
 await post("club_members", [{ club_id: c1.id, profile_id: ana.id, role: "owner" }, { club_id: c1.id, profile_id: bru.id, role: "member" }, { club_id: c2.id, profile_id: cri.id, role: "owner" }]);

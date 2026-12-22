@@ -104,6 +104,11 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 - **Distintivo Pioniere** (4.0B.5, chiesto da Daniele il 17/12 per i primi tester): chi ha un premio senza Punti del mese (il regalo
   della beta) **oppure** ha finito almeno una partita online prima di `stagione.da` (non a tavolino; bot esclusi) ha «☄️ Pioniere della beta» sotto il nome in Home e Profilo e un alone dorato sull'immagine ovunque.
   Chi è pioniere lo dice la funzione `pionieri()` (solo gli id; `premi_presi` resta privato). Si vede da subito (migrazione `…24000001_pionieri_subito`).
+  Dal 23/12 (migrazione `…28000001_pionieri_benvenuto`) il «regalo della beta» è il premio senza punti, senza stelle, **senza prezzo e
+  non di benvenuto**: Prima Scintilla, Nebulosa Aurora e le skin del negozio non fanno pionieri.
+- **Titolo di beta tester** (chiesto da Daniele il 22/12 per @gengischad): dalla Regia, scheda del giocatore › «Dai il titolo di beta
+  tester» (azione `beta_tester` della funzione `regia`, serve il secondo codice). Dà il regalo della beta (Cometa Pioniere) e quindi
+  «☄️ Pioniere della beta»; si toglie con lo stesso pulsante o con «Annulla» nel registro. I bot no.
 - Il server decide gli sblocchi (`assegnaPremi` in `gioca`); i bot non ricevono premi.
 
 ### 4 bis. Negozio del cielo (nel cantiere dal 19/12, scelta di Daniele «vendere con le stelle»; non online)
@@ -124,6 +129,11 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 
 - Sfida per @nome, nome o dalla lista dei Custodi; l'altro accetta o rifiuta.
 - A turni, con notifica «È il tuo turno!»; rivincita con un tocco.
+- **Rivincita contro un bot** (dal 23/12): la chiede il sito alla funzione `gioca` (`azione: "rivincita"`) e la partita parte subito,
+  già accettata (`in_corso`, combo del bot scelte dal server). Se la partita finita era lampo resta lampo (tempi lampo); altrimenti vale
+  il limite di 10 sfide dirette ai bot in 24 ore. Se c'è già un duello in corso tra i due si rientra in quello. Solo chi ha giocato
+  e solo a partita finita. Contro una persona resta la sfida da accettare. Prima la rivincita a un bot restava «in attesa» (il bot
+  accetta le sfide dirette solo al giro della sveglia). Prova: `rivincita-bot-locale.mjs`.
 - Link WhatsApp: vale per **una persona** e dura **7 giorni**.
 - Sfida a un giocatore già iscritto: in «Richieste aperte» (ex «Sfide inviate») c'è «Avvisalo su WhatsApp» (messaggio con `?apri=sfide`, `sfidaAvvisoWa`); è solo un avviso, la sfida esiste già.
 
@@ -135,7 +145,7 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 |---|---|
 | Coda | tabella `coda_lampo`, una riga a testa; la scrive solo `gioca` (`lampo_entra`, `lampo_stato` ogni 2 s, `lampo_esci`). Chi non si fa vivo da **10 s** non viene accoppiato |
 | Accoppiamento | `lampo_accoppia()` nel database, atomico: chi chiama con chi aspetta da più tempo. Aspettava prima = sfidante |
-| Nessuno libero | dopo **30 s** gioca un bot, **senza limite al giorno** (dal 19/12, scelta di Daniele: si gioca sempre; oltre il tetto del giorno niente stelle né XP), mai con un bot con cui ha già un duello aperto. Solo se tutti i 12 sono già in partita con lui: «Nessuno libero ora» |
+| Nessuno libero | dopo **15 s** (30 fino al 22/12) gioca un bot, **senza limite al giorno** (dal 19/12, scelta di Daniele: si gioca sempre; oltre il tetto del giorno niente stelle né XP), mai con un bot con cui ha già un duello aperto. Solo se tutti i 12 sono già in partita con lui: «Nessuno libero ora» |
 | Tempo | **30 s** per l'ordine, **20 s** per ogni lancio, **+30 s** dopo ogni battle per guardarla (dal 19/12: la telecronaca rallenta l'azione, prima 12 s) (`scade_il`, ora del server) |
 | Tempo scaduto | il server gioca per chi manca: ordine a caso, lancio al centro (posizione 50, piatto, dritto). `saltate_a/b` conta le mosse saltate di fila, si azzera quando si gioca |
 | Abbandono | **2 mosse saltate di fila**: persa **a tavolino** (`a_tavolino`: niente XP né stelle per nessuno). Se le saltano tutti e due, perde chi ha meno punti (pari: lo sfidante) |
@@ -177,6 +187,39 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 - Poi «Il tuo premio» (Crea l'account / Più tardi), account, Lega, combo e, con l'account, «Gioca online». «Rigioca» dopo la
   partita guidata è una partita normale a 4.
 - Prove: `supabase/tests/prima-partita.mjs` (server), `tutorial-locale.mjs` (sito), `sicurezza.sql`.
+
+### 5 sexies. Percorso del Custode, sblocchi e «prima di andare via» (dal 23/12, via libera di Daniele del 22/12; logiche decise da Claude)
+
+- **Percorso** (tabella `percorso`, una riga per account; scrive solo `percorso_segna(tappa, esito)`): 6 tappe con le loro stelle
+  (`CIELO.percorso`): combo 2, lanci 1, panoramica 1, home 2, notifiche 2, partita 2 = **10 ⭐**, una volta per account.
+  **Stelle e non XP**: gli XP misurano la forza e vengono solo dalle partite vere. Le stelle delle tappe si sommano a quelle delle
+  partite in `cieloStato(…, extra)` / `premiMeritati(…, extra)` (`percorsoStelle`), nel server (`assegnaPremi`) e nel sito
+  (`pcStelle()`); valgono solo dopo `stagione.da`, come le altre. Non contano per il tetto di 6 stelle al giorno delle partite.
+- Il server controlla le tappe che può vedere: **combo** (3 combo complete nel profilo) e **partita** (un duello finito, non a
+  tavolino). Home, notifiche, panoramica e lanci li segna il telefono: valgono poche stelle. Si saltano solo **home** e **notifiche**
+  (computer, telefono senza notifiche); saltata = niente stelle ma conta per finire. Una tappa fatta non torna saltata.
+- Finito (tutte e 6) → skin **Nebulosa Aurora** (`x-nebulosa-aurora`, Lama Nebulosa, `benvenuto = true`, esclusa da
+  `premio_benvenuto()`), una volta (`percorso.premio_il`).
+- **Sblocchi graduali**: solo per account creati dal **23/12/2026 00:00** ora italiana (`PC_DAL`). Tornei dopo **2** partite online
+  finite, Club dopo **3** (`PC_SBLOCCO`); sulle voci della barra un lucchetto e «si sblocca tra N partite». Aperti subito con un invito
+  ricevuto (torneo o club) o con il percorso finito. La partita contro il computer resta in Sfide. Nessun account esistente perde niente.
+  È un blocco del sito, non del server (non serve: non protegge dati, guida soltanto).
+- **Guida dei lanci** (`lanciGuida`): 4 pagine con i numeri di `tatticaModifier`; la tappa vale arrivando all'ultima. Parte da sola al
+  primo lancio online non lampo (`ssb_lanci_visto`).
+- **Prima di andare via** (`viaMostra`): tornando in Home dopo una partita online finita, o su computer col mouse che esce in alto;
+  al massimo **una volta per sessione e una al giorno** (`ssb_via`, `ssb_via_giorno`). Invito su WhatsApp (link di sfida),
+  notifiche e Home, con le tappe del percorso segnate quando si fanno.
+- **Perché della battle** (`rrPerche`): tipo vincente, combo più forte (scarto ≥ 5), lancio perfetto, tattica.
+- **Gioca subito** (ospite): la prima partita guidata dalla Home, senza account.
+- Prove: `percorso-locale.mjs` (40 casi), `sicurezza.sql`.
+
+### 5 septies. Lingua inglese (in prova dal 23/12)
+
+- `assets/lingua.js` + `assets/lingua-en.js`: in italiano non fanno nulla. Con `ssb_lingua = "en"` (pulsante in fondo a Home e
+  Profilo, o `?lang=en` nel link) traducono i testi mentre compaiono (dizionario di ~1.850 frasi, pezzi di frase e poche regole con
+  i numeri), anche sul canvas e nelle finestre di conferma. Senza scelta resta l'italiano.
+- Restano in italiano: nomi di Lame, Punte e Orbite, testi scritti dai giocatori, wiki, guida veloce, email, notifiche, telecronaca
+  generata. Le frasi composte nuove vanno aggiunte al dizionario quando si cambiano i testi.
 
 ## 6. Tornei online
 

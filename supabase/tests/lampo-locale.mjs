@@ -1,5 +1,5 @@
 // Partita lampo nel sito, SOLO copia locale: «⚡ Gioca ora» in Home, attesa, accoppiamento con un'altra
-// persona, tempo per la mossa, avversario automatico dopo 30 secondi. Foto a 375 px se si passa una cartella.
+// persona, tempo per la mossa, avversario automatico dopo 15 secondi. Foto a 375 px se si passa una cartella.
 // Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lampo-locale.mjs [cartella foto]
 import { createRequire } from "module";
 import { spawn } from "child_process";
@@ -18,7 +18,7 @@ try {
   ok("Home: pulsante «⚡ Gioca ora»", await p.isVisible("#btn-lampo"));
   await p.locator("#btn-lampo").scrollIntoViewIfNeeded(); await foto(p, "l1-home");
   await p.click("#btn-lampo"); await p.waitForSelector("#screen-lampo.active", { timeout: 8000 }); await sleep(2500);
-  const att = await p.textContent("#lampo-num"); ok("attesa con il conto alla rovescia", /^0:(2\d|30)$/.test(att), att);
+  const att = await p.textContent("#lampo-num"); ok("attesa con il conto alla rovescia", /^0:1\d$/.test(att), att);
   ok("in attesa niente «Riprova»", !(await p.isVisible("#btn-lampo-riprova")));
   ok("le mie combo nell'attesa", (await p.textContent("#lampo-combo")).length > 10);
   await foto(p, "l2-attesa");
@@ -45,7 +45,7 @@ try {
   await q.waitForSelector("#screen-online-duel.active", { timeout: 10000 }); await sleep(1500);
   const bot = (await rest("bot?attivo=eq.true")).data.map((x) => x.profile_id);
   const dq = (await rest("duels?lampo=eq.true&challenger_id=eq." + c.id)).data[0];
-  ok("dopo 30 secondi un avversario automatico", dq && bot.includes(dq.opponent_id));
+  ok("dopo 15 secondi un avversario automatico", dq && bot.includes(dq.opponent_id));
   await q.emulateMedia({ colorScheme: "dark" }); await sleep(1200); await foto(q, "l5-bot-scuro");
   // Annulla: si esce dalla coda
   await q.evaluate(() => document.getElementById("btn-duel-arena-back").click()); await sleep(500);

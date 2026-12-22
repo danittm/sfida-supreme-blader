@@ -1,5 +1,5 @@
 // Partita lampo SOLO sulla copia locale: coda, accoppiamento, tempo scaduto, persa a tavolino,
-// avversario automatico dopo 30 secondi, senza limite al giorno (oltre il tetto niente stelle né XP). Niente browser.
+// avversario automatico dopo 15 secondi, senza limite al giorno (oltre il tetto niente stelle né XP). Niente browser.
 // Uso: node supabase/tests/lampo.mjs
 import { ok, fine, rest, post, patch, funzione, utente, sleep, DECK, API, ANON } from "./aiuto.mjs";
 
@@ -14,7 +14,7 @@ const bot = (await rest("bot?attivo=eq.true")).data.map((x) => x.profile_id);
 let r = await L(a, "lampo_entra", { deck: { combos: [{ lama: "squalo" }] } });
 ok("combo non valide: rifiutato", r.status === 400, r);
 r = await L(a, "lampo_entra", { deck: DECK });
-ok("da solo: in attesa, mancano circa 30 secondi", r.data?.stato === "attesa" && r.data.mancano > 25 && r.data.mancano <= 30 && !!r.data.ora, r);
+ok("da solo: in attesa, mancano circa 15 secondi", r.data?.stato === "attesa" && r.data.mancano > 10 && r.data.mancano <= 15 && !!r.data.ora, r);
 ok("in coda: vede la sua riga", (await rest("coda_lampo", {}, a.tok)).data?.length === 1);
 r = await L(b, "lampo_entra", { deck: DECK });
 ok("il secondo trova subito il primo", r.data?.stato === "pronto" && !!r.data.duello, r);
@@ -64,11 +64,11 @@ d = await riga(d2); ok("ordine saltato: il server lo sceglie per Max", d.saltate
 await G(b, d2, "mossa", { pos: 70 });
 d = await riga(d2); ok("Max torna a giocare: conto azzerato", d.saltate_b === 0, d.saltate_b);
 
-// 5. Nessuno libero: avversario automatico dopo 30 secondi, anche dopo tante partite nello stesso giorno
+// 5. Nessuno libero: avversario automatico dopo 15 secondi, anche dopo tante partite nello stesso giorno
 r = await L(e, "lampo_entra", { deck: DECK }); ok("Ugo in attesa", r.data?.stato === "attesa", r);
 await patch("coda_lampo?profile_id=eq." + e.id, { entrata: fa(31) });
 r = await L(e, "lampo_stato");
-ok("dopo 30 secondi: un avversario automatico", r.data?.stato === "pronto" && r.data.bot === true, r);
+ok("dopo 15 secondi: un avversario automatico", r.data?.stato === "pronto" && r.data.bot === true, r);
 d = await riga(r.data.duello);
 ok("duello lampo con un bot, che ha già scelto l'ordine", d.lampo && bot.includes(d.opponent_id) && (d.orders_b || [])[0] === true, d);
 for (let i = 0; i < 12; i++) await post("duels", { challenger_id: f.id, opponent_id: bot[i % bot.length], challenger_name: f.nome, opponent_name: "b", challenger_username: "z", opponent_username: "b", deck_a: DECK, deck_b: DECK, status: "finito", winner: f.id, score_a: 4, score_b: 0, target: 4, created_at: fa(3600) });

@@ -198,12 +198,12 @@ try {
     await page.click("#btn-deck-random");
     await sleep(500);
     await page.evaluate(() => { const b = [...document.querySelectorAll("#screen-deck button")].find((x) => /^Salva/.test(x.textContent.trim()) && x.getClientRects().length); b && b.click(); });
-    ok("combo salvate: si passa a giocare online", await aspettaTitolo(page, "Gioca online", 10000));
-    await page.click("#tab-sfide");
-    ok("con l'account, durante la guida, Sfide parte dalla scelta dell'avversario", await aspettaTitolo(page, "Contro chi giochi?"));
-    await page.click('#screen-quick-menu [data-seg="qm-card-online"]');
-    ok("ramo online: sfida un amico, campo @nome evidenziato", await aspettaTitolo(page, "Sfida un amico") && await evidenzia(page, "#duel-opp-username"));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-9-amico.png" });
+    // Dal 23/12 la guida finisce qui e passa il testimone al Percorso del Custode (Home)
+    ok("combo salvate: «Sei dentro!» e rimando al Percorso", await aspettaTitolo(page, "Sei dentro!", 10000) && /percorso/i.test(await page.textContent("#tut-layer")));
+    await page.evaluate(() => { const b = [...document.querySelectorAll("#tut-layer button")].find((x) => /Vai al percorso|Torna alle guide/.test(x.textContent)); b && b.click(); });
+    await sleep(800);
+    ok("in Home c'è il Percorso con la tappa combo fatta", await page.isVisible("#percorso-home") && /Il tuo percorso/.test(await page.textContent("#percorso-home")) && /[1-6]\/6/.test(await page.textContent("#percorso-home")));
+    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-9-percorso.png" });
     await ctx.close();
   }
   ok("nessun errore JavaScript", errori.filter((e) => !/favicon|Failed to load resource/i.test(e)).length === 0, errori.join(" | ").slice(0, 600));

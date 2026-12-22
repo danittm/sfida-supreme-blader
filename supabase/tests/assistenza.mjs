@@ -22,7 +22,7 @@ try {
   ok("rientrando nel Profilo le schede sono di nuovo chiuse", await p.evaluate(() => document.querySelectorAll("#profile-sections > .mode-card.open").length === 0));
   await p.click("#btn-profile-assistenza"); await sleep(400);
   ok("il pulsante Assistenza apre il riquadro", await p.evaluate(() => document.getElementById("ass-ov").classList.contains("show")));
-  ok("il riquadro dice versione e dispositivo allegati", /versione del gioco \(4\.0/.test(await p.textContent("#ass-nota")));
+  ok("il riquadro dice versione e dispositivo allegati", /versione del gioco \(4\.[0-9]/.test(await p.textContent("#ass-nota")));
   await p.click("#ass-manda"); await sleep(300);
   ok("senza scegliere il tipo non parte", /Scegli di che cosa/.test(await p.textContent("#ass-msg")));
   await p.click('[data-ass="gioco"]');
@@ -31,7 +31,7 @@ try {
   await p.click("#ass-manda"); await sleep(1500);
   ok("messaggio arrivato", /Grazie/.test(await p.textContent("#ass-msg")), await p.textContent("#ass-msg"));
   const r = (await rest("segnalazioni?profile_id=eq." + gio.id)).data;
-  ok("salvato con tipo, testo, versione e dispositivo", r.length === 1 && r[0].tipo === "gioco" && r[0].testo.includes("<b>a volte</b>") && /^4\.0/.test(r[0].versione) && /dal browser/.test(r[0].dispositivo), r);
+  ok("salvato con tipo, testo, versione e dispositivo", r.length === 1 && r[0].tipo === "gioco" && r[0].testo.includes("<b>a volte</b>") && /^4\.\d/.test(r[0].versione) && /dal browser/.test(r[0].dispositivo), r);
   const mio = await rest("segnalazioni", {}, gio.tok);
   ok("il giocatore non rilegge i messaggi dalla tabella", mio.status >= 400 || (Array.isArray(mio.data) && mio.data.length === 0), mio);
   await p.click("#ass-x"); await sleep(300);

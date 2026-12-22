@@ -11,7 +11,7 @@ insert into auth.users (id, email, aud, role) values
   ('cccccccc-0000-0000-0000-000000000003','c@test.local','authenticated','authenticated');
 insert into public.profiles (id, display_name, username) values
   ('aaaaaaaa-0000-0000-0000-000000000001','Attaccante','att'),
-  ('bbbbbbbb-0000-0000-0000-000000000002','Bea','bea'),
+  ('bbbbbbbb-0000-0000-0000-000000000002','Bianca','bianca'),
   ('cccccccc-0000-0000-0000-000000000003','Ciro','ciro');
 -- Dati privati di B (prima della correzione stanno in profiles, dopo in profiles_private)
 do $$ begin
@@ -25,12 +25,12 @@ insert into public.tournaments (id, code, name, organizer, status) values
   ('11111111-0000-0000-0000-000000000001','T1','Torneo B','bbbbbbbb-0000-0000-0000-000000000002','svizzera'),
   ('11111111-0000-0000-0000-000000000002','T2','Torneo aperto','bbbbbbbb-0000-0000-0000-000000000002','iscrizione');
 insert into public.tournament_players (id, tournament_id, profile_id, display_name) values
-  ('22222222-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','Bea'),
+  ('22222222-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','Bianca'),
   ('22222222-0000-0000-0000-000000000002','11111111-0000-0000-0000-000000000001','cccccccc-0000-0000-0000-000000000003','Ciro');
 insert into public.matches (id, tournament_id, player_a, player_b) values
   ('33333333-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003');
 insert into public.duels (id, challenger_id, opponent_id, challenger_name, opponent_name, challenger_username, opponent_username, status) values
-  ('44444444-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003','Bea','Ciro','bea','ciro','in_corso');
+  ('44444444-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','cccccccc-0000-0000-0000-000000000003','Bianca','Ciro','bianca','ciro','in_corso');
 insert into public.clubs (id, name, owner_id) values
   ('55555555-0000-0000-0000-000000000001','Club B','bbbbbbbb-0000-0000-0000-000000000002');
 insert into public.club_members (club_id, profile_id, role) values
@@ -112,13 +112,13 @@ select pg_temp.prova('C fa avanzare il suo torneo', 'cccccccc-0000-0000-0000-000
 select pg_temp.prova('A si iscrive a un torneo aperto', 'aaaaaaaa-0000-0000-0000-000000000001',
   $$insert into public.tournament_players (tournament_id, profile_id, display_name) values ('11111111-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001','Att')$$, 1);
 select pg_temp.prova('A sfida B a suo nome', 'aaaaaaaa-0000-0000-0000-000000000001',
-  $$insert into public.duels (challenger_id, opponent_id, challenger_name, opponent_name, challenger_username, opponent_username) values ('aaaaaaaa-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','Att','Bea','att','bea')$$, 1);
+  $$insert into public.duels (challenger_id, opponent_id, challenger_name, opponent_name, challenger_username, opponent_username) values ('aaaaaaaa-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','Att','Bianca','att','bianca')$$, 1);
 select pg_temp.prova('C legge l''invito ricevuto', 'cccccccc-0000-0000-0000-000000000003',
   $$select * from public.tournament_invites where invitee_id='cccccccc-0000-0000-0000-000000000003'$$, 1);
 select pg_temp.prova('C accetta l''invito ricevuto', 'cccccccc-0000-0000-0000-000000000003',
   $$update public.tournament_invites set status='accepted' where id='66666666-0000-0000-0000-000000000001'$$, 1);
 select pg_temp.prova('B rinomina il suo club', 'bbbbbbbb-0000-0000-0000-000000000002',
-  $$update public.clubs set name='Club Bea' where id='55555555-0000-0000-0000-000000000001'$$, 1);
+  $$update public.clubs set name='Club Bianca' where id='55555555-0000-0000-0000-000000000001'$$, 1);
 select pg_temp.prova('B invita A nel suo club', 'bbbbbbbb-0000-0000-0000-000000000002',
   $$insert into public.club_invites (club_id, from_profile, to_profile) values ('55555555-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001')$$, 1);
 -- invito vero creato dal proprietario (le prove sono annullate, questo no)
@@ -322,6 +322,25 @@ select pg_temp.prova('B NON si scrive spese a mano', 'bbbbbbbb-0000-0000-0000-00
 select pg_temp.prova('B NON si cancella le spese', 'bbbbbbbb-0000-0000-0000-000000000002', $$delete from public.spese_stelle$$, 0);
 insert into esiti (nome, ok) select 'Chi non è entrato NON compra nel negozio',
   not has_function_privilege('anon', 'public.negozio_compra(text)', 'execute') and not has_function_privilege('anon', 'public.stelle_da_spendere()', 'execute');
+
+-- Percorso del Custode: ognuno legge solo il suo, scrive solo percorso_segna (che controlla combo e partita)
+insert into public.percorso (profile_id, tappe) values ('bbbbbbbb-0000-0000-0000-000000000002', '{"panoramica":"fatta"}');
+select pg_temp.prova('A (estraneo) NON legge il percorso di B', 'aaaaaaaa-0000-0000-0000-000000000001', $$select * from public.percorso$$, 0);
+select pg_temp.prova('B legge il suo percorso', 'bbbbbbbb-0000-0000-0000-000000000002', $$select * from public.percorso$$, 1);
+select pg_temp.prova('B NON si scrive le tappe a mano', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$update public.percorso set tappe = '{"combo":"fatta","panoramica":"fatta","home":"fatta","notifiche":"fatta","lanci":"fatta","partita":"fatta"}'$$, 0);
+select pg_temp.prova('B NON si inserisce un percorso a mano', 'bbbbbbbb-0000-0000-0000-000000000002',
+  $$insert into public.percorso (profile_id) values ('cccccccc-0000-0000-0000-000000000003')$$, 0);
+insert into esiti (nome, ok) select 'Chi non è entrato NON tocca il percorso',
+  not has_function_privilege('anon', 'public.percorso_segna(text,text)', 'execute')
+  and not has_table_privilege('anon', 'public.percorso', 'select') and has_function_privilege('authenticated', 'public.percorso_segna(text,text)', 'execute');
+select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-0000-0000-000000000003","role":"authenticated"}', true) \g /dev/null
+set local role authenticated;
+select public.percorso_segna('lanci') \g /dev/null
+reset role;
+insert into esiti (nome, ok) select 'C segna una tappa solo per sé (percorso_segna)',
+  (select tappe->>'lanci' from public.percorso where profile_id = 'cccccccc-0000-0000-0000-000000000003') = 'fatta'
+  and (select tappe->>'lanci' from public.percorso where profile_id = 'bbbbbbbb-0000-0000-0000-000000000002') is null;
 
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;

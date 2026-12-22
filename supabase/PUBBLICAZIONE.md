@@ -186,3 +186,22 @@ Tutto con il sì di Daniele, non prima del 5/1, possibilmente senza finali di to
 5. Controllo: le prove in sola lettura e una partita vera per tipo (duello, lampo, torneo con finale a 7) dal telefono.
 
 Il pass estetico (`PROPOSTA-PASS.md`) non esce: è solo una proposta.
+
+### Uscita della 4.1 (notte tra il 22 e il 23/12, via libera di Daniele del 22/12 alle 20:21)
+
+Daniele ha chiesto di pubblicare tutto stanotte, quindi la regola «non prima del 5/1» qui sopra è superata. `stagione.da` online resta
+il 5/1/2027: stelle, negozio e premi del percorso contano da quel giorno. Ordine seguito:
+
+0. Copia di sicurezza in `~/SupremeBlader-backup` (schema e dati in sola lettura).
+1. Migrazioni `20261227000000` … `…06_abitudini` (la `20261222000004_via_eta_comune` resta fuori: non è mai stata applicata online e
+   si decide a parte).
+2. Funzioni `gioca`, `torneo` e `regia` (queste due con `--no-verify-jwt`), con il motore rigenerato.
+3. Migrazioni `…07_prima_partita`, `…08_negozio_stelle`, `…09_piu_custodi`, `20261228000000_percorso`, `20261228000001_pionieri_benvenuto`.
+4. Sito: `cantiere` su `main` (con `assets/lingua.js`, `assets/lingua-en.js`, `assets/premio-nebulosa-aurora.jpg`).
+5. Controlli in sola lettura.
+
+**Da fare a mano da Daniele** (servono il pannello o il secondo codice, che Claude non ha):
+- Email del codice in due lingue con il codice su una riga da solo: copia il contenuto di `supabase/templates/codice.html` (senza
+  il commento iniziale) nel pannello di Supabase › Authentication › Emails, nei modelli «Magic link» e «Confirm signup». Non usare
+  `supabase config push`: riscriverebbe anche altre impostazioni dell'accesso.
+- Titolo di beta tester a @gengischad: Regia › Giocatori › gengischad › «Dai il titolo di beta tester».

@@ -22,7 +22,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import {
-  PARTS, beyStats, applicaValori, caricaPezziExtra, cieloStato, computeDeckBattle, deckDopoVeto, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  PARTS, beyStats, applicaValori, caricaPezziExtra, cieloStato, percorsoStelle, computeDeckBattle, deckDopoVeto, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -203,16 +203,18 @@ async function assegnaPremi(chi: string) {
   if (error) throw new Error(error.message);
   const presi = bot ? [] : (gia ?? []).map((x: any) => x.premio_id);
   if (!st || new Date(st.da) > new Date()) return { presi, nuovi: [] };
-  const [premi, duelli, partite] = await Promise.all([leggiPremi(),
-    tutteLePartite("duels", "challenger_id", "opponent_id", chi), tutteLePartite("matches", "player_a", "player_b", chi)]);
+  const [premi, duelli, partite, { data: perc }] = await Promise.all([leggiPremi(),
+    tutteLePartite("duels", "challenger_id", "opponent_id", chi), tutteLePartite("matches", "player_a", "player_b", chi),
+    admin.from("percorso").select("tappe").eq("profile_id", chi).maybeSingle()]);
   const valide = gamesOfPlayer(duelli, partite, chi, st.da), tutte = gamesOfPlayer(duelli, partite, chi, null);
+  const extra = bot ? 0 : percorsoStelle(perc?.tappe ?? {}); // stelle delle tappe del Percorso del Custode
   // Riaccendi il cielo: riepilogo ricalcolato da zero (si può ripetere senza danni). Anche i bot,
   // così sembrano giocatori normali; ma i bot non prendono premi.
-  const cielo = cieloStato(valide, new Date().toISOString());
+  const cielo = cieloStato(valide, new Date().toISOString(), extra);
   const rc = await admin.from("cielo").upsert({ profile_id: chi, stelle: cielo.stelle, capitolo: cielo.capitolo, fiamma: cielo.fiamma, aggiornato_il: new Date().toISOString() });
   if (rc.error) console.error("cielo", rc.error.message);
   if (bot) return { presi: [], nuovi: [] };
-  const nuovi = premiMeritati(premi, valide, tutte.length > valide.length).filter((id: string) => !presi.includes(id));
+  const nuovi = premiMeritati(premi, valide, tutte.length > valide.length, extra).filter((id: string) => !presi.includes(id));
   if (nuovi.length) {
     const r = await admin.from("premi_presi").upsert(nuovi.map((premio_id: string) => ({ profile_id: chi, premio_id })), { onConflict: "profile_id,premio_id", ignoreDuplicates: true });
     if (r.error) throw new Error(r.error.message);
@@ -489,11 +491,11 @@ async function botSveglia(forza = false, subito = false) {
 
 // ---------------- Partita lampo ----------------
 // «Gioca ora»: coda (tabella coda_lampo, solo il server scrive), accoppiamento atomico nel database
-// (lampo_accoppia), dopo 30 secondi un avversario automatico (senza limite al giorno).
+// (lampo_accoppia), dopo 15 secondi un avversario automatico (senza limite al giorno; 30 fino al 22/12, Daniele: «troppi»).
 // In partita: 30 s per l'ordine, 20 s per ogni lancio (più il tempo per guardare la battle).
 // Se il tempo finisce il server gioca al posto di chi manca: ordine a caso, lancio al centro.
 // Due mosse saltate di fila: partita persa a tavolino (niente XP né stelle per nessuno).
-const LAMPO_ATTESA = 30, LAMPO_ORDINE = 30, LAMPO_LANCIO = 20, LAMPO_VISTA = 30; // secondi (la battle si guarda con la telecronaca che rallenta l'azione: circa 25 s)
+const LAMPO_ATTESA = 15, LAMPO_ORDINE = 30, LAMPO_LANCIO = 20, LAMPO_VISTA = 30; // secondi (la battle si guarda con la telecronaca che rallenta l'azione: circa 25 s)
 const tra = (sec: number) => new Date(Date.now() + sec * 1000).toISOString();
 async function lampoDuelloAperto(io: string) {
   const { data } = await admin.from("duels").select("id").eq("lampo", true).eq("status", "in_corso")
@@ -551,6 +553,52 @@ async function lampoStato(io: string): Promise<Record<string, unknown>> {
   if (e2 || !nuovo?.length) throw new Error(e2?.message ?? "duello lampo non creato");
   await botProva(nuovo[0].id, false);
   return { stato: "pronto", duello: nuovo[0].id, bot: true };
+}
+// Rivincita (segnalazione di Daniele del 22/12: contro un bot «non partiva»). Contro un avversario automatico
+// la rivincita la crea e la accetta subito il server, e chi la chiede entra direttamente nella partita nuova:
+// prima diventava una sfida «in attesa» che il bot accettava solo alla sveglia (nel cantiere mai).
+// Dopo una partita lampo la rivincita è un'altra partita lampo (senza limite al giorno); dopo una sfida diretta
+// è una sfida diretta, nel limite di BOT_GIORNO al giorno. Contro una persona risponde «umano»: il sito manda
+// la sfida normale, che l'altro deve accettare.
+async function rivincita(io: string, id: unknown, deck: unknown) {
+  if (typeof id !== "string") throw new Errore(400, "id mancante");
+  const r = await leggiRiga("duello", id);
+  if (!r || (r.challenger_id !== io && r.opponent_id !== io)) throw new Errore(403, "non autorizzato");
+  if (r.status !== "finito") throw new Errore(409, "la partita non è ancora finita");
+  const altro = r.challenger_id === io ? r.opponent_id : r.challenger_id;
+  const leghe = await botLeghe();
+  if (!leghe.has(altro)) return { stato: "umano" };
+  caricaPezziExtra(await leggiPremi()); // una skin conta come la sua Lama anche nei controlli
+  const d = unwrapDeck(deck);
+  if (!d || validateDeck(d)) throw new Errore(400, "Prima prepara le tue 3 combo.");
+  await controllaPremi(io, deck);
+  for (const cosa of ["gioca", "duelli"]) {
+    const { data: perche, error } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: cosa });
+    if (error) throw new Error(error.message);
+    if (perche) throw new Errore(423, perche);
+  }
+  // Una sola partita alla volta con lo stesso bot: se c'è già (doppio tocco), si entra in quella
+  const { data: aperta } = await admin.from("duels").select("id, lampo").eq("status", "in_corso")
+    .or(`and(challenger_id.eq.${io},opponent_id.eq.${altro}),and(challenger_id.eq.${altro},opponent_id.eq.${io})`).limit(1);
+  if (aperta && aperta[0]) return { stato: "pronto", duello: aperta[0].id, lampo: !!aperta[0].lampo };
+  const lampo = !!r.lampo;
+  if (!lampo) {
+    const { data: giocate } = await tuttePagine((da) => admin.from("duels").select("id").eq("challenger_id", io).in("opponent_id", [...leghe.keys()])
+      .in("status", ["in_corso", "finito"]).gte("created_at", new Date(Date.now() - 86400000).toISOString()).range(da, da + 999));
+    if (giocate.length >= BOT_GIORNO) throw new Errore(429, "Per oggi hai già giocato tante sfide dirette con i Custodi automatici: con «⚡ Gioca ora» puoi continuare quando vuoi.");
+  }
+  const botDk = botDeck(leghe.get(altro)!);
+  const { data: pp } = await admin.from("profiles").select("id, display_name, username").in("id", [io, altro]);
+  const p = (pp ?? []).find((x: any) => x.id === io), q = (pp ?? []).find((x: any) => x.id === altro);
+  const { data: nuovo, error } = await admin.from("duels").insert({
+    challenger_id: io, opponent_id: altro, challenger_name: p?.display_name ?? "Custode", opponent_name: q?.display_name ?? "Custode",
+    challenger_username: p?.username ?? "", opponent_username: q?.username ?? "", deck_a: deck, deck_b: botDk,
+    challenger_bey: beyStats(d[0]).dom, opponent_bey: beyStats(botDk.combos[0]).dom, luck_a: randomLuck(), luck_b: randomLuck(),
+    status: "in_corso", target: 4, ...(lampo ? { lampo: true, scade_il: tra(LAMPO_ORDINE) } : {}),
+  }).select("id");
+  if (error || !nuovo?.length) throw new Error(error?.message ?? "rivincita non creata");
+  await botProva(nuovo[0].id, false);
+  return { stato: "pronto", duello: nuovo[0].id, lampo };
 }
 // Fase della partita: quante battle e se gli ordini del gruppo ci sono già
 function lampoFase(r: any) {
@@ -654,6 +702,7 @@ Deno.serve(async (req) => {
     if (body.azione === "premi") return risposta(await assegnaPremi(io));
     if (body.azione === "lampo_entra") return risposta({ ...(await lampoEntra(io, body.deck)), ora: new Date().toISOString() });
     if (body.azione === "lampo_stato") return risposta({ ...(await lampoStato(io)), ora: new Date().toISOString() });
+    if (body.azione === "rivincita") return risposta({ ...(await rivincita(io, body.id, body.deck)), ora: new Date().toISOString() });
     if (body.azione === "lampo_esci") { await admin.from("coda_lampo").delete().eq("profile_id", io).is("duello_id", null); return risposta({ stato: "fuori", ora: new Date().toISOString() }); }
     const tipo = body.tipo as Tipo;
     if (tipo !== "duello" && tipo !== "partita") throw new Errore(400, "tipo non valido");

@@ -128,6 +128,17 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   complete» (regole, punti dei colpi finali, chi batte chi). Sotto, sempre visibili, i link
   «Guida veloce» (`inizia.html`), «Wiki completa» (`wiki.html`) e «Assistenza».
 
+### Home dal 23/12/2026 (4.1)
+
+- Sotto «⚡ Gioca ora» il riquadro **Percorso del Custode** (solo con l'account e finché non è finito): titolo, barra delle tappe,
+  la prossima tappa con le sue stelle e «Tutte le tappe ›». Si apre in un foglio (`#pc-ov`, sopra la barra) con le 6 tappe; quelle
+  saltabili hanno «Salta». Oro esplicito `#F5A800` / `#B07A00` (la variabile `--gold` qui risulta blu).
+- Da ospite, sotto «Accedi / Crea un account», il pulsante **«▶ Gioca subito»** con la riga «Senza registrarti: la prima partita, con un premio».
+- Barra in basso per i nuovi: Tornei e Club con lucchetto (`tab-lock`), toccandoli si legge «si sblocca tra N partite».
+- Nel lancio, sotto le 6 frecce, il pulsante a pillola **«Quale freccia conviene?»** (`.ring-aiuto`) apre la guida dei lanci.
+- Nel riquadro del risultato della battle una riga **«Perché: …»** (`.rr-perche`) sotto le barre.
+- In fondo a Home e Profilo, accanto a versione e Novità, la pillola **«🇬🇧 English» / «🇮🇹 Italiano»** (`.lingua-btn`).
+
 ## Profilo
 
 Il Profilo è una pila di schede impilate, stessa logica della Home, con riepilogo vivo da chiuse:
