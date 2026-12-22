@@ -1754,7 +1754,7 @@ window.SSB_EN = {
 "… Appena lancia, qui vedrai lo scontro. La pagina si aggiorna da sola.": "… As soon as they launch, you'll see the clash here. The page updates by itself.",
 "→ fase svizzera di": "→ Swiss stage of",
 "⏳ Iscrizioni fino a": "⏳ Registration until",
-"▶ Gioca subito": "▶ Play now",
+"▶ Gioca subito": "▶ Try it now",
 "☄️ Pioniere della beta": "☄️ Beta pioneer",
 "⚔️ Ho giocato": "⚔️ I played",
 "⚔️ Ti sfido su Astrospin Universe! Vince chi arriva prima a 4 punti. Accetta qui:": "⚔️ I challenge you on Astrospin Universe! First to 4 points wins. Accept here:",
