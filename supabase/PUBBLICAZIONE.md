@@ -201,7 +201,7 @@ il 5/1/2027: stelle, negozio e premi del percorso contano da quel giorno. Ordine
 5. Controlli in sola lettura.
 
 **Esito del 23/12 mattina (Daniele):** partite vere dal telefono (duello, lampo, torneo) provate, tutto ok; email del codice in due
-lingue archiviata (scelta di Daniele); titolo di beta tester a @gengischad **non dato**, voce eliminata
+lingue: modelli «Magic link» e «Confirm signup» aggiornati nel pannello e provati da telefono; titolo di beta tester a @gengischad **non dato**, voce eliminata
 su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
 
 **Da fare a mano da Daniele** (servono il pannello o il secondo codice, che Claude non ha; stato sopra):

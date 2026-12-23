@@ -10,7 +10,8 @@ Supabase. Controllo automatico: `bash strumenti/controlla-dominio.sh [dns|sito]`
   rientrano con email + codice. Account e progressi sono su Supabase: non si perde nulla.
 - Icona sulla Home e notifiche vanno rifatte sul nuovo indirizzo. La vecchia icona continua ad aprirsi (il vecchio
   indirizzo rimanda al nuovo) ma esce dall'app e apre il browser.
-- Chi gioca **senza account** perde le combo salvate solo nel telefono.
+- Chi gioca **senza account** («Gioca subito», dalla 4.1) perde i progressi salvati solo nel telefono; tutti ritrovano
+  da rifare piccole scelte locali (lingua, guide già viste).
 - La Regia chiede di nuovo il codice TOTP sul nuovo indirizzo.
 
 ## Stato del DNS al 17/12 (letto da Claude)
@@ -27,19 +28,25 @@ Supabase. Controllo automatico: `bash strumenti/controlla-dominio.sh [dns|sito]`
 
 TTL 900 secondi: le modifiche si vedono in 15-60 minuti.
 
-## Prima del 30/12 (nessun effetto sui tester)
+## Prima del 30/12: FATTO il 23/12, non rifare
 
-1. **Verifica del dominio su GitHub** (Daniele, 5 min, entro il 20/12): GitHub → foto profilo → Settings → Pages →
-   Add a domain → astrospin.it; aggiungere su Register.it il record TXT che GitHub mostra; Verify. Impedisce che
-   qualcun altro usi il dominio su GitHub e permette di cambiare il DNS prima del repository senza rischi.
-2. **Supabase, solo aggiunte** (Daniele, 2 min): Authentication → URL Configuration → Redirect URLs: aggiungere
-   `https://astrospin.it/**` e `https://www.astrospin.it/**`. **Lasciare** gli indirizzi github.io. Site URL si cambia il 30/12.
-3. **4.0B.6 «preparazione trasloco»** (solo sito, nessuna differenza visibile): link di tornei/sfide e testo WhatsApp
-   della Regia seguono l'indirizzo su cui gira il gioco (`sitoBase()`); `sw.js` apre le notifiche sempre sul proprio
-   indirizzo e riconosce la finestra del gioco anche su astrospin.it. Prove sul Mac (notifiche-locale, e2e,
-   salva-combo), poi online verso il 22/12 col sì di Daniele: una settimana di uso vero prima del trasloco.
-4. **Funzioni** (`_shared/notifiche.ts` `SITO`, `notify-turn`): indirizzo astrospin.it preparato nel cantiere,
-   pubblicato solo la mattina del 31/12 (serve il Mac). Fino ad allora i link github.io funzionano lo stesso.
+1. ✅ **Dominio verificato su GitHub** (account danittm, impostazioni Pages dell'**account**, non del repository). Su Register.it
+   è stato aggiunto solo il record TXT `_github-pages-challenge-danittm.astrospin.it` = `06fbee3d035b98436f88ba72b48aec`
+   (TTL 3600), visto anche nel DNS pubblico il 23/12. **Questo TXT non si cancella mai, nemmeno tornando indietro.**
+   Nessun dominio personalizzato nel repository fino al 30/12.
+2. ✅ **Supabase, Redirect URLs**: 4 in totale, già verificati: `https://astrospin.it/**`, `https://www.astrospin.it/**`,
+   `danittm.github.io/sfida-supreme-blader/` e lo spazio Muse. Non riaggiungerli il 30/12.
+   **Site URL** oggi è ancora l'indirizzo dello spazio Muse, di proposito; si cambia solo il 30/12 sera.
+   Effetto oggi per i giocatori: nessuno. L'email del codice (`supabase/templates/codice.html`) contiene solo `{{ .Token }}`,
+   nessun link; il gioco manda come rientro l'indirizzo della pagina (`onlRedirectUrl`), e il Site URL servirebbe solo per
+   link nelle email, che non ci sono. Quindi non conviene cambiarlo prima.
+3. ✅ **Preparazione nel gioco**, online dalla 4.0 (18/12): i link di tornei, sfide, «Condividi il risultato» e il testo
+   WhatsApp della Regia seguono l'indirizzo su cui gira il gioco (`sitoBase()` in `index.html`, `waT` in `regia.js`);
+   `sw.js` apre le notifiche sempre sul proprio indirizzo e riconosce la finestra del gioco anche su astrospin.it.
+   Ricontrollato sul codice della 4.1 (23/12): restano su github.io solo `og:image` (si cambia nel commit del trasloco) e le
+   funzioni (punto 4).
+4. **Funzioni** (`_shared/notifiche.ts` `SITO`, `notify-turn`): indirizzo astrospin.it da pubblicare la mattina del 31/12
+   (serve il Mac). Fino ad allora i link github.io funzionano lo stesso.
 5. **Repository privato: NON il 30/12.** Con l'account gratuito GitHub Pages si spegne se il repository diventa
    privato. Se serve privato: GitHub Pro (stesso DNS, nessun trasloco in più), dopo il lancio.
 
@@ -52,7 +59,8 @@ TTL 900 secondi: le modifiche si vedono in 15-60 minuti.
    - CNAME www → `danittm.github.io.`;
    - se attivo, spegnere l'eventuale «redirect/inoltro web» o hosting Register.it sul dominio;
    - non toccare MX, TXT, `_domainkey`, `_dmarc`.
-3. Supabase → URL Configuration → Site URL = `https://astrospin.it` (gli altri indirizzi restano).
+3. Supabase → URL Configuration → Site URL = `https://astrospin.it` (oggi è lo spazio Muse). Redirect URLs già a posto:
+   non toccarli.
 4. Scrivere «fatto» nel thread: da lì lavora Claude.
 
 ## Notte 30-31/12 (Claude, con l'autorizzazione già data)
@@ -94,5 +102,6 @@ TTL 900 secondi: le modifiche si vedono in 15-60 minuti.
 ## Annullare
 
 - Prima dell'annuncio: togliere `CNAME` da `main` (git revert), rimettere A @ 195.110.124.133 e CNAME www → astrospin.it
-  dallo screenshot. Il gioco torna su github.io; nessun dato perso.
+  dallo screenshot. Il gioco torna su github.io; nessun dato perso. **Il TXT `_github-pages-challenge-danittm` resta.**
+  Il Site URL può restare `https://astrospin.it` (le email non hanno link) o tornare allo spazio Muse: indifferente.
 - Dopo l'annuncio: non tornare indietro salvo gioco irraggiungibile; correggere in avanti.
