@@ -1,5 +1,7 @@
 # Trasloco su astrospin.it — anticipato al 23 dicembre 2026
 
+**FATTO il 23/12: online alle 7:04 (4.1.2), Enforce HTTPS alle 7:18. Restano funzioni e annuncio.**
+
 **23/12 alle 6:32 Daniele ha chiesto di anticipare il trasloco ad oggi** («se è tutto pronto lo fai e lo testi»): prima del
 Torneo di Natale (25/12), non in mezzo. Gli orari qui sotto («sera del 30/12», «notte», «mattina del 31/12») valgono come
 fasi: DNS → controllo → `CNAME` su `main` → certificato → Enforce HTTPS → funzioni → annuncio. Paracadute: se dopo 2 ore

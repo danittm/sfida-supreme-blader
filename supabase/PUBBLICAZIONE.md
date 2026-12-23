@@ -222,5 +222,7 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
   email e TXT intatti) e Site URL di Supabase = https://astrospin.it. Controllo di Claude da Google e Cloudflare: tutto OK.
 - **7:04: 4.1.2 su `main` e `cantiere`** (commit 62c46e0: file `CNAME`, link, Novità). Certificato https già valido alle 7:05.
 - Controlli in sola lettura (`strumenti/controlla-dominio.sh`, Playwright senza login su gioco, Wiki, guida, Regia, vetrina): nessun errore;
-  il vecchio indirizzo rimanda al nuovo. Da fare: «Enforce HTTPS» su GitHub, funzioni con `SITO` nuovo (dal Mac), annuncio ai tester.
+  il vecchio indirizzo rimanda al nuovo.
+- 7:18: «Enforce HTTPS» attivo (Muse per Daniele). 7:20 controllo completo 19 OK su 19: http e vecchio link finiscono su https.
+  Da fare: funzioni con `SITO` nuovo (dal Mac), annuncio ai tester, link su Instagram e WhatsApp.
 - Tornare indietro: `git revert 62c46e0` su `main` (solo il trasloco); il TXT `_github-pages-challenge-danittm` non si tocca mai.
