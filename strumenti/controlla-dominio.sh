@@ -31,7 +31,7 @@ if [ "$FASE" != "dns" ]; then
     c=$(curl -s --max-time 20 -o /dev/null -w "%{http_code}" "https://astrospin.it/$f"); [ "$c" = 200 ] && ok "$f" || no "$f -> $c"
   done
   curl -s --max-time 20 https://astrospin.it/sw.js | grep -q suQuestoSito && ok "sw.js nuovo (notifiche sul sito giusto)" || no "sw.js vecchio"
-  C=$(curl -s --max-time 20 https://astrospin.it/CNAME); [ "$C" = "astrospin.it" ] && ok "file CNAME" || no "file CNAME = '$C'"
+  # il file CNAME non viene servito da GitHub Pages: si controlla solo nel repository
 fi
 echo "Totale: $OK OK, $NO NO"
 [ "$NO" = 0 ]

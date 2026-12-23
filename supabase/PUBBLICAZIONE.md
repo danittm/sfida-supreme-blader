@@ -215,3 +215,12 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
   il commento iniziale) nel pannello di Supabase › Authentication › Emails, nei modelli «Magic link» e «Confirm signup». Non usare
   `supabase config push`: riscriverebbe anche altre impostazioni dell'accesso.
 - Titolo di beta tester a @gengischad: Regia › Giocatori › gengischad › «Dai il titolo di beta tester».
+
+### Trasloco su astrospin.it (23/12/2026, anticipato su richiesta di Daniele delle 6:32)
+
+- 6:40-7:03: Muse (per Daniele) cambia la zona DNS su Register.it (A @ → 4 indirizzi GitHub, tolto 195.110.124.133; www → danittm.github.io;
+  email e TXT intatti) e Site URL di Supabase = https://astrospin.it. Controllo di Claude da Google e Cloudflare: tutto OK.
+- **7:04: 4.1.2 su `main` e `cantiere`** (commit 62c46e0: file `CNAME`, link, Novità). Certificato https già valido alle 7:05.
+- Controlli in sola lettura (`strumenti/controlla-dominio.sh`, Playwright senza login su gioco, Wiki, guida, Regia, vetrina): nessun errore;
+  il vecchio indirizzo rimanda al nuovo. Da fare: «Enforce HTTPS» su GitHub, funzioni con `SITO` nuovo (dal Mac), annuncio ai tester.
+- Tornare indietro: `git revert 62c46e0` su `main` (solo il trasloco); il TXT `_github-pages-challenge-danittm` non si tocca mai.
