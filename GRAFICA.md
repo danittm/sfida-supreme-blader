@@ -199,7 +199,7 @@ Non toglierle da una delle due.
   Sotto, la scheda «Sullo stesso telefono». Chi non ha l'account vede la scelta online / stesso telefono.
 - «Tornei aperti» e la pagina del link (`?torneo=CODICE`) usano la stessa scheda (`torneoScheda`): nome, posti liberi,
   date, «Iscriviti» e sotto «Manda su WhatsApp» e «Copia il link» affiancati (`condividiHtml`, anche nella sala).
-- L'anteprima del link nelle chat è `assets/anteprima-link.jpg` (1200×630, scritte al centro).
+- L'anteprima del link nelle chat è `assets/anteprima-nome.jpg` (1200×630, scritte al centro; dal 23/12/2026 col nome grafico, si rifà con `strumenti/icona.mjs`). Se cambia l'immagine va cambiato anche il nome del file: WhatsApp ricorda quella vecchia.
 - Dentro «I miei», parte «In corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
   torneo, con lo stesso stile visivo; ogni sotto-tab ha la sua sala d'attesa/iscritti e le
   sue azioni.
@@ -404,11 +404,12 @@ presa: «È tua» in verde. Conferma con la finestra del sistema prima di spende
   Nessun carattere esterno. Due righe: `assets/nome-astrospin.svg`; una riga: `assets/nome-astrospin-riga.svg`, nella testata della Home al
   posto della scritta blu con l'icona. Si rifanno, splash compreso, con `node strumenti/nome.mjs`: non si modificano a mano.
 
-## Icona sulla Home (dal 16/12/2026)
-La Lama **Titano** (pianeta con gli anelli) in un cerchio su fondo spaziale, con la scritta **ASTROSPIN** in basso.
-Scelta di Daniele del 15/12 tra le Lame e le skin del gioco (scartati l'immagine natalizia e un disegno con due pianeti).
-Si rifà con `node strumenti/icona.mjs` (scrive un'immagine 1024×1024), poi si riduce a `assets/icona-180.png` (iPhone),
-`assets/icona-192.png` e `assets/icona-512.png` (Android, `manifest.webmanifest`). Nome sotto l'icona: «Astrospin».
+## Icona sulla Home (dal 23/12/2026)
+Come lo splash: nome grafico **ASTRO / SPIN** grande davanti alla Lama **Titano**, su fondo spaziale (scelta di Daniele del 23/12; scartata
+la Lama intera col nome piccolo sotto). Prima, dal 16/12, c'era la Lama intera con «ASTROSPIN» in bianco.
+Si rifà con `node strumenti/icona.mjs`: scrive `assets/icona-180.png` (iPhone), `icona-192.png` e `icona-512.png` (Android,
+`manifest.webmanifest`) e l'anteprima dei link. Nome sotto l'icona: «Astrospin». Chi ha già il gioco nella Home può vedere la vecchia
+finché non lo toglie e lo rimette.
 
 ## Regia, pagina «Oggi» (dal 16/12/2026)
 
