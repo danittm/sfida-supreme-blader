@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
     if (!caller) return Response.json({ error: "login richiesto" }, { status: 401, headers: corsHeaders });
     const vietato = () => Response.json({ error: "non autorizzato" }, { status: 403, headers: corsHeaders });
         if (body.action === "notify_invite" && body.invite_id) {
-      webpush.setVapidDetails("https://danittm.github.io/sfida-supreme-blader/", vapid.public_key, vapid.private_key);
+      webpush.setVapidDetails("https://astrospin.it/", vapid.public_key, vapid.private_key);
       const inviteId = body.invite_id as string;
       const { data: inv } = await admin.from("tournament_invites").select("*").eq("id", inviteId).maybeSingle();
       if (inv && inv.inviter_id !== caller) return vietato();
@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       }
       const title = "Sei stato invitato a un torneo!";
       const bodyText = inviterName + ' ti invita al torneo "' + t.name + '" su Astrospin Universe!';
-      const payload = JSON.stringify({ title, body: bodyText, url: "https://danittm.github.io/sfida-supreme-blader/?apri=tornei", tag: "invito-" + inviteId });
+      const payload = JSON.stringify({ title, body: bodyText, url: "https://astrospin.it/?apri=tornei", tag: "invito-" + inviteId });
       let sent = 0;
       for (const sub of subs) {
         try {
@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
       return Response.json({ sent, recipients: sent > 0 ? [inv.invitee_id] : [] }, { headers: corsHeaders });
     }
     if (body.action === "notify_club_invite" && body.invite_id) {
-      webpush.setVapidDetails("https://danittm.github.io/sfida-supreme-blader/", vapid.public_key, vapid.private_key);
+      webpush.setVapidDetails("https://astrospin.it/", vapid.public_key, vapid.private_key);
       const clubInviteId = body.invite_id as string;
       const { data: clubInvite } = await admin.from("club_invites").select("*").eq("id", clubInviteId).maybeSingle();
       if (!clubInvite) return Response.json({ ok: false, error: "Invito non trovato" }, { status: 404, headers: corsHeaders });
@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
       if (!clubSubs || clubSubs.length === 0) return Response.json({ ok: true, sent: 0, message: "Nessuna sottoscrizione push per il destinatario" }, { headers: corsHeaders });
       const clubTitle = "Sei stato invitato in un club!";
       const clubBodyText = inviterName + " ti invita nel club " + (club?.name ?? "un club");
-      const clubPayload = JSON.stringify({ title: clubTitle, body: clubBodyText, url: "https://danittm.github.io/sfida-supreme-blader/?apri=club", tag: "club-invite-" + clubInviteId });
+      const clubPayload = JSON.stringify({ title: clubTitle, body: clubBodyText, url: "https://astrospin.it/?apri=club", tag: "club-invite-" + clubInviteId });
       let clubSent = 0;
       for (const sub of clubSubs) {
         try {
@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true, sent: clubSent }, { headers: corsHeaders });
     }
     if (body.action === "notify" && body.tournament_id) {
-      webpush.setVapidDetails("https://danittm.github.io/sfida-supreme-blader/", vapid.public_key, vapid.private_key);
+      webpush.setVapidDetails("https://astrospin.it/", vapid.public_key, vapid.private_key);
       const tid = body.tournament_id as string;
       const { data: t } = await admin.from("tournaments").select("*").eq("id", tid).single();
       if (!t) return Response.json({ sent: 0 }, { headers: corsHeaders });
@@ -151,7 +151,7 @@ Deno.serve(async (req) => {
           const payload = JSON.stringify({
             title: "È il tuo turno!",
             body: `${t.name}: tocca a te contro ${nameOf(s.opp)}. Apri il gioco e fai la tua mossa.`,
-            url: `https://danittm.github.io/sfida-supreme-blader/?apri=partita&t=${encodeURIComponent(tid)}&id=${encodeURIComponent(m.id)}`,
+            url: `https://astrospin.it/?apri=partita&t=${encodeURIComponent(tid)}&id=${encodeURIComponent(m.id)}`,
             tag: `turno-${m.id}-${battleN}`,
           });
           let delivered = false;
@@ -173,7 +173,7 @@ Deno.serve(async (req) => {
                                                                               return Response.json({ sent }, { headers: corsHeaders });
                                                                                     }
                                                                                         if (body.action === "notify_duel" && body.duel_id) {
-                                                                                              webpush.setVapidDetails("https://danittm.github.io/sfida-supreme-blader/", vapid.public_key, vapid.private_key);
+                                                                                              webpush.setVapidDetails("https://astrospin.it/", vapid.public_key, vapid.private_key);
                                                                                                     const did = body.duel_id as string;
                                                                                                           const { data: d } = await admin.from("duels").select("*").eq("id", did).maybeSingle();
                                                                                                                 if (!d) return Response.json({ sent: 0, recipients: [] }, { headers: corsHeaders });
@@ -207,7 +207,7 @@ Deno.serve(async (req) => {
                                                                                                                                                                                                                                                                                                                             const payload = JSON.stringify({
                                                                                                                                                                                                                                                                                                                                       title: tgt.title,
                                                                                                                                                                                                                                                                                                                                                 body: tgt.body,
-                                                                                                                                                                                                                                                                                                                                                          url: tgt.kind === "challenge" ? "https://danittm.github.io/sfida-supreme-blader/?apri=sfide" : `https://danittm.github.io/sfida-supreme-blader/?apri=duello&id=${encodeURIComponent(did)}`,
+                                                                                                                                                                                                                                                                                                                                                          url: tgt.kind === "challenge" ? "https://astrospin.it/?apri=sfide" : `https://astrospin.it/?apri=duello&id=${encodeURIComponent(did)}`,
                                                                                                                                                                                                                                                                                                                                                                     tag: `duello-${did}-${battle}-${tgt.kind}`,
                                                                                                                                                                                                                                                                                                                                                                             });
                                                                                                                                                                                                                                                                                                                                                                                     let delivered = false;

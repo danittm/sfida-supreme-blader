@@ -18,7 +18,7 @@ Gioco e colpi finali (deciso il 14/12/2026, al posto di nomi troppo vicini a un 
   Solo le Leghe: trottole e combo restano di tipo Attacco, Difesa o Stamina. Nel gioco una riga per popolo, la storia intera in Wiki e vetrina.
 - **Colpi finali**, con il tipo salvato nelle partite che non cambia: `spin` Ultimo giro (1 punto), `over` Fuori orbita (2),
   `burst` Esplosione (2), `xtreme` Big Bang (3). Il nome si ricava sempre dal tipo (`finNome`), mai da quello salvato.
-- Indirizzo, repository e cartella restano `sfida-supreme-blader` fino al passaggio a astrospin.it.
+- Indirizzo: https://astrospin.it/ dal 23/12/2026. Repository e cartella restano `sfida-supreme-blader`.
 
 Scale, dal più piccolo al più grande:
 - **Attacco:** Meteora, Cometa, Nova, Supernova, Pulsar, Quasar
