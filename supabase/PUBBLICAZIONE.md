@@ -224,5 +224,7 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
 - Controlli in sola lettura (`strumenti/controlla-dominio.sh`, Playwright senza login su gioco, Wiki, guida, Regia, vetrina): nessun errore;
   il vecchio indirizzo rimanda al nuovo.
 - 7:18: «Enforce HTTPS» attivo (Muse per Daniele). 7:20 controllo completo 19 OK su 19: http e vecchio link finiscono su https.
-  Da fare: funzioni con `SITO` nuovo (dal Mac), annuncio ai tester, link su Instagram e WhatsApp.
+- 7:21: funzioni con `SITO` = https://astrospin.it/ pubblicate dal Mac (sì di Daniele delle 7:20), dal commit a6692d0, nessuna migrazione:
+  notify-turn 10, gioca 12, torneo 5, regia 10. Tornare indietro: ripubblicarle dal commit 6ed3b93.
+  Da fare: annuncio ai tester, link su Instagram e WhatsApp (Muse).
 - Tornare indietro: `git revert 62c46e0` su `main` (solo il trasloco); il TXT `_github-pages-challenge-danittm` non si tocca mai.
