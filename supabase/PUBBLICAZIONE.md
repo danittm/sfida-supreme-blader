@@ -226,5 +226,9 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
 - 7:18: «Enforce HTTPS» attivo (Muse per Daniele). 7:20 controllo completo 19 OK su 19: http e vecchio link finiscono su https.
 - 7:21: funzioni con `SITO` = https://astrospin.it/ pubblicate dal Mac (sì di Daniele delle 7:20), dal commit a6692d0, nessuna migrazione:
   notify-turn 10, gioca 12, torneo 5, regia 10. Tornare indietro: ripubblicarle dal commit 6ed3b93.
-  Da fare: annuncio ai tester, link su Instagram e WhatsApp (Muse).
+- 7:24: Daniele approva il testo dell'annuncio ai tester (Bacheca Regia, Bacheca WhatsApp, storia Instagram), lo pubblica lui:
+  «Da oggi Astrospin ha casa sua: astrospin.it 🪐 Apri il gioco dal nuovo indirizzo e rientra con la tua email e il codice: account e
+  progressi ci sono tutti. Poi riaggiungilo alla schermata Home, cancella la vecchia icona e riattiva le notifiche. Il 5 gennaio lancio
+  ufficiale e Torneo di Lancio per i beta tester.» Link su Instagram, WhatsApp e itch.io (`?lang=en`): Muse.
+- Cuscinetto: pulizia delle notifiche doppie (iscrizioni push di prima delle 7:04 per chi ne ha una nuova) dal 3/1, col sì di Daniele.
 - Tornare indietro: `git revert 62c46e0` su `main` (solo il trasloco); il TXT `_github-pages-challenge-danittm` non si tocca mai.
