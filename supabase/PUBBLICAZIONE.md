@@ -187,6 +187,11 @@ Tutto con il sì di Daniele, non prima del 5/1, possibilmente senza finali di to
 
 Il pass estetico (`PROPOSTA-PASS.md`) non esce: è solo una proposta.
 
+### 4.1.1, splash e nome grafico (23/12/2026, sì di Daniele alle 6:34)
+
+Solo sito: nessuna migrazione, nessuna funzione. Commit a sé, prima del trasloco del dominio (che esce dopo, come 4.1.2).
+Prova: `splash-locale.mjs` 24/0. Per tornare indietro basta un `git revert` del commit della 4.1.1.
+
 ### Uscita della 4.1 (notte tra il 22 e il 23/12, via libera di Daniele del 22/12 alle 20:21)
 
 Daniele ha chiesto di pubblicare tutto stanotte, quindi la regola «non prima del 5/1» qui sopra è superata. `stagione.da` online resta

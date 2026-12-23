@@ -29,7 +29,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - **Un solo pulsante nero per schermata**, quello principale. «Manda su WhatsApp», «Copia il link» e «Attiva
   notifiche» (fuori dal Profilo) sono grigi.
 - **Scritta blu sopra il titolo:** sempre «Sezione · dettaglio» (es. «Sfide · primo a 4 punti», «Tornei · da 4 a 32
-  giocatori», «Combo»). La Home tiene il logo con «Astrospin Universe».
+  giocatori», «Combo»). La Home tiene il nome grafico del gioco.
 - Il proprio @nome si mostra in Sfide › Nuova sfida › Sfida un giocatore (e nel Profilo), non in cima a Sfide o Tornei.
 - Niente «Aggiorna» dove la pagina si aggiorna da sola (Sfide, Club).
 - Schede dei tornei aperti corte (`torneoRighe`): posti e chi può entrare in una riga, poi chi organizza, inizio,
@@ -391,6 +391,18 @@ presa: «È tua» in verde. Conferma con la finestra del sistema prima di spende
   corso in **ambra `#FF9F0A`** (colore non usato dalle Leghe). Se nel mese si è saliti di livello è tutta ambra.
 - Sotto la barra una riga con i Punti del mese e quanto manca al prossimo premio: un tocco apre Premi.
 - L'ambra vuol dire sempre «questo mese»: anche in Premi e a fine partita.
+
+## Splash all'ingresso e nome grafico (4.1.1, 23/12/2026)
+
+- **Splash** (`#splash`, versione B scelta da Daniele tra due mockup; scartata la A, Lama sopra e nome sotto): fondo blu notte con stelle,
+  Lama **Titano** gigante che gira e si accende, onda d'oro, poi ASTRO e SPIN entrano con un colpo, ali d'oro e UNIVERSE.
+- Intero (2,9 s) alla prima apertura del giorno (`ssb_splash` sul dispositivo), corto (1,1 s) dopo. Un tocco lo salta e non preme ciò che
+  sta sotto. Con «riduci movimento» immagine ferma per 0,8 s. Intanto il gioco carica: non aggiunge attese.
+- **Mai** a chi arriva da un link di sfida o torneo o da una notifica (`?sfida`, `?torneo`, `?apri`). Nelle prove automatiche è spento;
+  `?splash=1` lo mostra sempre.
+- **Nome grafico**: lettere disegnate su misura (piastre smussate, metallo chiaro, bordo oro) col pianeta ad anelli del logo nella «O».
+  Nessun carattere esterno. Due righe: `assets/nome-astrospin.svg`; una riga: `assets/nome-astrospin-riga.svg`, nella testata della Home al
+  posto della scritta blu con l'icona. Si rifanno, splash compreso, con `node strumenti/nome.mjs`: non si modificano a mano.
 
 ## Icona sulla Home (dal 16/12/2026)
 La Lama **Titano** (pianeta con gli anelli) in un cerchio su fondo spaziale, con la scritta **ASTROSPIN** in basso.
