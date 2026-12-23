@@ -111,7 +111,7 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
   «☄️ Pioniere della beta»; si toglie con lo stesso pulsante o con «Annulla» nel registro. I bot no.
 - Il server decide gli sblocchi (`assegnaPremi` in `gioca`); i bot non ricevono premi.
 
-### 4 bis. Negozio del cielo (nel cantiere dal 19/12, scelta di Daniele «vendere con le stelle»; non online)
+### 4 bis. Negozio del cielo (scelta di Daniele del 19/12 «vendere con le stelle»; online con la 4.1 del 23/12, acquisti dal 5/1)
 
 - Skin con `premi.prezzo` (stelle). Oggi: Supernova Ghiaccio 25, Titano Ametista 35, Cometa Rubino 50 (immagini virate dalle skin
   di prima). Un premio è o della mappa (stelle), o del mese (punti), o di benvenuto, o del negozio: mai due cose insieme.

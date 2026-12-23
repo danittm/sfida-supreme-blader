@@ -200,7 +200,11 @@ il 5/1/2027: stelle, negozio e premi del percorso contano da quel giorno. Ordine
 4. Sito: `cantiere` su `main` (con `assets/lingua.js`, `assets/lingua-en.js`, `assets/premio-nebulosa-aurora.jpg`).
 5. Controlli in sola lettura.
 
-**Da fare a mano da Daniele** (servono il pannello o il secondo codice, che Claude non ha):
+**Esito del 23/12 mattina (Daniele):** partite vere dal telefono (duello, lampo, torneo) provate, tutto ok; email del codice in due
+lingue archiviata (scelta di Daniele); titolo di beta tester a @gengischad **non dato**, voce eliminata
+su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
+
+**Da fare a mano da Daniele** (servono il pannello o il secondo codice, che Claude non ha; stato sopra):
 - Email del codice in due lingue con il codice su una riga da solo: copia il contenuto di `supabase/templates/codice.html` (senza
   il commento iniziale) nel pannello di Supabase › Authentication › Emails, nei modelli «Magic link» e «Confirm signup». Non usare
   `supabase config push`: riscriverebbe anche altre impostazioni dell'accesso.
