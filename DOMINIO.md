@@ -1,4 +1,9 @@
-# Trasloco su astrospin.it — 30/31 dicembre 2026
+# Trasloco su astrospin.it — anticipato al 23 dicembre 2026
+
+**23/12 alle 6:32 Daniele ha chiesto di anticipare il trasloco ad oggi** («se è tutto pronto lo fai e lo testi»): prima del
+Torneo di Natale (25/12), non in mezzo. Gli orari qui sotto («sera del 30/12», «notte», «mattina del 31/12») valgono come
+fasi: DNS → controllo → `CNAME` su `main` → certificato → Enforce HTTPS → funzioni → annuncio. Paracadute: se dopo 2 ore
+dal `CNAME` https://astrospin.it non apre il gioco con certificato valido, si annulla il commit su `main`.
 
 Decisione di Daniele (17/12/2026): nessun cambio visibile prima; trasloco la sera del 30/12, annuncio ai tester
 la mattina del 31/12, cuscinetto 3-4/1, lancio 5/1/2027 già su astrospin.it. Il gioco resta su GitHub Pages +
