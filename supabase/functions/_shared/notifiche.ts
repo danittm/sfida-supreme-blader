@@ -2,7 +2,7 @@
 // Le chiavi stanno in push_config (le crea "notify-turn" la prima volta).
 import webpush from "https://esm.sh/web-push@3.6.7";
 
-export const SITO = "https://danittm.github.io/sfida-supreme-blader/";
+export const SITO = "https://astrospin.it/";
 export type Avviso = { title: string; body: string; url: string; tag: string };
 
 // Restituisce chi ha ricevuto la notifica su almeno un dispositivo.

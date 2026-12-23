@@ -1,7 +1,8 @@
 # Astrospin Universe (ex Sfida Supreme Blader): istruzioni per chi modifica il progetto (AI o persona)
 
 Gioco web statico (`index.html`, `wiki.html`, `inizia.html`, `sw.js`) pubblicato con
-GitHub Pages da `main` su https://danittm.github.io/sfida-supreme-blader/.
+GitHub Pages da `main` su https://astrospin.it/ (file `CNAME`; dal 23/12/2026. Il vecchio
+https://danittm.github.io/sfida-supreme-blader/ rimanda lì; procedura e ritorno indietro in `DOMINIO.md`).
 La parte online usa Supabase (progetto `mhurjgrusecpkpdvlfvt`): accesso con email + codice
 a 6 cifre (nessuna password), tabelle per profili, duelli, tornei, club, notifiche push.
 
