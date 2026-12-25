@@ -233,7 +233,18 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
 - Cuscinetto: pulizia delle notifiche doppie (iscrizioni push di prima delle 7:04 per chi ne ha una nuova) dal 3/1, col sì di Daniele.
 - Tornare indietro: `git revert 62c46e0` su `main` (solo il trasloco); il TXT `_github-pages-challenge-danittm` non si tocca mai.
 
-### Chi gioca senza account in Regia, 4.1.3 (25/12/2026, NON online: serve il sì di Daniele)
+### Chi gioca senza account in Regia, 4.1.3 (online dal 25/12/2026 alle 15:59, sì di Daniele delle 15:51)
 Ordine: backup; `20261222000004_via_eta_comune` spostata fuori; `supabase db push` (solo `20261229000000_ospiti`); funzione `regia`
 (`--no-verify-jwt`); sito su `main`. La funzione va **dopo** la migrazione: senza la tabella la Regia non si apre.
 Tornare indietro: ripubblicare `regia` e il sito di prima; la tabella può restare.
+
+**Esito del 25/12:**
+- Prove sul Mac, senza reset del database locale: sicurezza 103/0, regia 95/0, ospiti 19/0, attivita 26/0, gioca 30/0, motore allineato.
+- 15:54-15:57: backup `2026-12-25_pre-ospiti_*` (schema e dati).
+- 15:57: dry-run con la sola `20261229000000_ospiti`, poi migrazione applicata (`20261222000004_via_eta_comune` tenuta fuori e rimessa a posto).
+- 15:58: funzione `regia` versione 11; subito dopo il sito, commit 48ec84e su `cantiere` e `main`. 15:59: astrospin.it risponde 4.1.3.
+- Controlli online: `regia` senza login → 401; `uso_ospiti` rifiutata ad `anon` (401), RLS attiva, `service_role` legge; `ospite_segna`
+  vuota con la chiave `anon` → 204 e nessuna riga aggiunta; index, Regia, Wiki e informativa identici a `main`.
+- Non provato: la pagina «Oggi» online con l'accesso vero (serve il codice di Daniele).
+- Con la CLI 3.6 i comandi verso il database online vogliono `--remote`, altrimenti lavorano sulla copia locale; i due `db dump` vanno
+  fatti uno dopo l'altro (insieme si annullano la password temporanea).
