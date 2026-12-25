@@ -305,6 +305,18 @@ con `segnala()` (al massimo 5 in 24 ore; versione e dispositivo li allega il gio
 `segnalazioni` la legge solo la funzione `regia`. In Regia: avviso in «Oggi» e lista in Avvisi › Segnalazioni; «Risolta» si annulla.
 Dopo 365 giorni si cancellano (all'apertura della Regia); eliminando l'account spariscono subito.
 
+### Chi gioca senza account (25/12/2026, richiesta di Daniele)
+
+La Regia («Oggi» › «Senza account», 7 o 30 giorni) mostra quanti dispositivi entrano, giocano e poi non si registrano, e quante partite fanno.
+
+- Il server tiene solo somme per giorno (`uso_ospiti`, scritte da `ospite_segna()`): nessun codice, niente sul dispositivo. Il telefono
+  ricorda in `ssb_ospite` se ha già contato visita, prima partita e iscrizione.
+- **Entrato** = primo tocco senza account, una volta per dispositivo. **Ha giocato** = ha iniziato una partita (computer o stesso telefono;
+  le prove dei premi no). **Registrato** = account nato dopo la prima visita. Chi aveva già un account ed era solo uscito si toglie dal conto.
+- Persone contate nel giorno della prima visita, partite nel giorno in cui si giocano. Limiti: 20 partite per invio, 5000 al giorno per voce.
+- Sono dispositivi, non persone: Safari e icona sulla Home contano separati, e cancellare i dati del browser fa ripartire il conto.
+- Si comincia dal giorno della pubblicazione: di prima non c'è nulla.
+
 ## 9 bis. In prova nel cantiere (19/12, ramo `copilot/improve-game-engagement`, non deciso)
 
 Solo aspetto, calcolato nel sito dalle partite finite (come gli XP); niente database, niente forza, niente premi.

@@ -3889,7 +3889,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.1.2";
+  var APP_VERSION = "4.1.3";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -5372,6 +5372,7 @@
       orders: [[], []],
       beys: [null, null]
     };
+    match.ospite = !match.prova && ospPartita();
     provaPremio = null; guidataProssima = false;
     // Nuova partita: niente replay pendente dalla partita prima —
     // il pulsante speaker parte nascosto e il separatore al suo
@@ -6300,6 +6301,7 @@
   });
 
   function showMatchEnd(){
+    if (match.ospite){ match.ospite = false; ospSegna("finite"); }
     var winnerSide = match.scores[0] >= match.target ? 0 : 1;
     var w = sidePlayer(winnerSide), l = sidePlayer(1 - winnerSide);
     var nameEl = $("match-end-name");
@@ -9030,6 +9032,7 @@
           var fixed = await assignProvisionalUsername(sbProfile);
           if (fixed) sbProfile = fixed;
         }
+        ospAccount();
         await loadSbPrivate();
         regiaCarica(true);
         return sbProfile;
@@ -9073,6 +9076,7 @@
         }
       }
     } catch(e){}
+    ospAccount();
     await loadSbPrivate();
     regiaCarica(true);
     return sbProfile;
@@ -9298,6 +9302,60 @@
     } else { att.quando = att.tocco = Date.now(); }
   });
   setInterval(function(){ attConta(); if (Date.now() - att.inviato > 60000) attInvia(); }, 5000);
+  /* ---------------- Ospiti: quanti giocano senza account ----------------
+     La Regia vede solo somme per giorno. Al server non arriva nessun codice: è questo telefono a ricordare
+     (ssb_ospite) il giorno della prima visita (dal), se ha già giocato, com'è finita (esito) e che cosa resta da mandare (da). */
+  var osp = { pronto: false, invio: false };
+  function ospLeggi(){ try { return JSON.parse(localStorage.getItem("ssb_ospite") || "null"); } catch(e){ return null; } }
+  function ospScrivi(s){ try { localStorage.setItem("ssb_ospite", JSON.stringify(s)); return true; } catch(e){ return false; } }
+  function ospSegna(voce){
+    var s = ospLeggi();
+    if (!s || !s.dal) return;
+    s.da = s.da || {}; s.da[voce] = Math.min(20, (s.da[voce] || 0) + 1);
+    if (ospScrivi(s)) ospInvia();
+  }
+  // Prima visita senza account: conta al primo tocco, così restano fuori i programmi che aprono la pagina da soli
+  function ospEntra(){
+    if (!osp.pronto || sbUser) return false;
+    var s = ospLeggi();
+    if (s) return !s.esito;
+    if (!ospScrivi({ dal: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }), quando: Date.now(), da: {} })) return false;
+    ospSegna("entrati");
+    return true;
+  }
+  function ospPartita(){
+    if (!ospEntra()) return false;
+    var s = ospLeggi();
+    if (!s.giocato){ s.giocato = true; ospScrivi(s); ospSegna("giocato"); }
+    ospSegna("iniziate");
+    return true;
+  }
+  // Entrato con un account: se è nato dopo la prima visita si è registrato, altrimenti era già un giocatore
+  function ospAccount(){
+    if (!sbUser || !sbProfile) return;
+    var s = ospLeggi();
+    if (s && s.esito) return;
+    if (!s){ ospScrivi({ esito: "account" }); return; }
+    var nuovo = new Date(sbUser.created_at).getTime() >= s.quando - 300000; // 5 minuti: l'orologio del telefono può sbagliare
+    s.esito = nuovo ? "iscritti" : "rientrati";
+    if (ospScrivi(s)) ospSegna(s.esito + (s.giocato ? "_dopo" : "_prima"));
+  }
+  async function ospInvia(){
+    var s = ospLeggi(), k, r = null, da;
+    if (!sb || !s || !s.dal || osp.invio) return;
+    da = s.da || {};
+    if (!Object.keys(da).length) return;
+    osp.invio = true;
+    try { r = await sb.rpc("ospite_segna", { p_dal: s.dal, p_voci: da }); } catch(e){}
+    osp.invio = false;
+    if (!r || r.error) return; // resta da mandare: si riprova al prossimo segnale o alla prossima apertura
+    s = ospLeggi(); if (!s) return;
+    s.da = s.da || {};
+    for (k in da){ s.da[k] = (s.da[k] || 0) - da[k]; if (s.da[k] <= 0) delete s.da[k]; }
+    if (ospScrivi(s)) ospInvia(); // quello che è successo intanto
+  }
+  ["pointerdown", "keydown"].forEach(function(n){ document.addEventListener(n, ospEntra, { passive: true, capture: true }); });
+  setTimeout(ospInvia, 4000);
   // Ultimi valori conosciuti, anche senza rete
   try { applicaValori(JSON.parse(localStorage.getItem("ssb_valori") || "{}")); } catch(e){}
 
@@ -11297,6 +11355,7 @@
   if (sb){
     sb.auth.getSession().then(function(res){
       var s = res && res.data ? res.data.session : null;
+      osp.pronto = true;
       if (s){ sbUser = s.user; ensureSbProfile().then(function(){ updateAccountView(); }); }
     }).catch(function(){});
     sb.auth.onAuthStateChange(function(event, session){

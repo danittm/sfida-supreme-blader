@@ -417,3 +417,5 @@ finché non lo toglie e lo rimette.
   con un pallino verde, poi iscritti, attivi in 7 giorni, partite oggi.
 - «Online ora» = telefoni con il gioco aperto e in uso negli ultimi 3 minuti, solo giocatori con account
   (`uso_ora`, funzione `regia_online`). Si aggiorna entrando o con «Aggiorna».
+- **Senza account** (25/12/2026), sopra «Partite online finite»: scelta «7 giorni / 30 giorni», due riquadri («Giocano e non si
+  registrano», «Partite iniziate») e sotto l'elenco dei passaggi (entrati, hanno giocato, poi registrati). Dati da `uso_ospiti`.

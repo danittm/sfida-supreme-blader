@@ -232,3 +232,8 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
   ufficiale e Torneo di Lancio per i beta tester.» Link su Instagram, WhatsApp e itch.io (`?lang=en`): Muse.
 - Cuscinetto: pulizia delle notifiche doppie (iscrizioni push di prima delle 7:04 per chi ne ha una nuova) dal 3/1, col sì di Daniele.
 - Tornare indietro: `git revert 62c46e0` su `main` (solo il trasloco); il TXT `_github-pages-challenge-danittm` non si tocca mai.
+
+### Chi gioca senza account in Regia, 4.1.3 (25/12/2026, NON online: serve il sì di Daniele)
+Ordine: backup; `20261222000004_via_eta_comune` spostata fuori; `supabase db push` (solo `20261229000000_ospiti`); funzione `regia`
+(`--no-verify-jwt`); sito su `main`. La funzione va **dopo** la migrazione: senza la tabella la Regia non si apre.
+Tornare indietro: ripubblicare `regia` e il sito di prima; la tabella può restare.

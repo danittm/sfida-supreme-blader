@@ -26,7 +26,8 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
 2. **Dati personali** (fascia d'età, provincia, e qualsiasi dato nuovo sulla persona; mai età esatta né comune) vanno in
    `profiles_private`, leggibile solo dal proprietario. In `profiles` solo ciò che tutti
    possono vedere (nome, @nome, avatar, deck). I giocatori possono essere bambini.
-3. **Il ruolo `anon` non ha permessi** sulle tabelle. Nessun permesso TRUNCATE a nessuno.
+3. **Il ruolo `anon` non ha permessi** sulle tabelle. Nessun permesso TRUNCATE a nessuno. L'unica cosa che `anon` può scrivere
+   passa da `ospite_segna()`: aggiunge a somme per giorno (`uso_ospiti`), con limiti, senza leggere nulla e senza dati sulla persona.
 4. **Nessun segreto nel repository**: solo la chiave pubblica `anon` va in `index.html`.
    La chiave `service_role` e le chiavi private delle notifiche restano su Supabase.
 5. **Testo degli utenti** (nomi, @nomi, nomi di club e tornei) va sempre passato per
@@ -129,6 +130,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/regia-schermate.mjs   # dopo
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-schermate.mjs   # dopo un db reset
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/premi-veri.mjs        # sblocchi, XP da data, link di sfida, Combo
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/attivita.mjs         # avvisi cancellabili o bloccati, statistiche di uso senza nomi, classifica dei pezzi
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/ospiti.mjs          # chi gioca senza account: solo somme, una volta per dispositivo
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/pionieri.mjs        # distintivo Pioniere: chi lo vede, premi_presi resta privato
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/assistenza.mjs      # Assistenza (segnala) e Profilo che si apre tutto chiuso
 node supabase/tests/lampo.mjs              # partita lampo: coda, accoppiamento, tempo scaduto, tavolino, bot e limite

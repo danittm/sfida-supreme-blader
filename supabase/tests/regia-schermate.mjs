@@ -31,6 +31,12 @@ try {
   ok("entra e vede Oggi", /guardare/.test(await p.textContent(".hero"))); await foto(p, "r1-oggi");
   const vai = async (t) => { await p.click(`nav [data-i=${t}]`); ok(`${t}: dentro lo schermo`, await largo(p)); await foto(p, "r-" + t); };
   const fatto = async () => { await p.waitForFunction(() => document.getElementById("toast").style.display === "flex" && !document.getElementById("d").open, null, { timeout: 10000 }); const t = await p.textContent("#toast"); return t; };
+  // Chi gioca senza account: numeri degli ultimi 7 o 30 giorni
+  const og = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }), pr = new Date(Date.now() - 20 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+  await rest("uso_ospiti?giorno=not.is.null", { method: "DELETE" });
+  await post("uso_ospiti", [[og, "entrati", 12], [og, "giocato", 9], [og, "iscritti_dopo", 3], [og, "iscritti_prima", 1], [og, "rientrati_dopo", 1], [og, "rientrati_prima", 1], [og, "iniziate", 21], [og, "finite", 15], [pr, "entrati", 5], [pr, "giocato", 4], [pr, "iniziate", 6]].map(([giorno, voce, n]) => ({ giorno, voce, n })));
+  await p.click("[data-a=ricarica]"); await sleep(1500); let sa = await p.textContent("#v"); ok("senza account, 7 giorni: 5 giocano e non si registrano, 21 partite", /non si registrano5Partite iniziate21/.test(sa) && /Entrati senza account10Hanno giocato8/.test(sa), sa.slice(0, 900));
+  await p.click('[data-k=osp][data-i="30 giorni"]'); sa = await p.textContent("#v"); ok("senza account, 30 giorni: 9 e 27", /non si registrano9Partite iniziate27/.test(sa)); ok("ospiti dentro lo schermo", await largo(p)); await p.evaluate(() => document.querySelector("[data-k=osp]").scrollIntoView({ block: "center" })); await foto(p, "r-ospiti");
   await vai("gioc"); ok("i nomi non diventano codice", await p.evaluate(() => ![...document.querySelectorAll("#pl b b")].length));
   await p.fill("#q", b.nome); await p.click("#pl .row"); await foto(p, "r-scheda"); ok("scheda dentro lo schermo", await largo(p));
   await p.click("[data-a=priv]"); await p.waitForFunction(() => /@test/.test(document.getElementById("pv").textContent)); ok("dati protetti su richiesta", true);
