@@ -274,3 +274,10 @@ Fatto dal Mac con `supabase config push` (CLI 3.6.0) con dichiarate SOLO quelle 
 impostazioni confrontate prima e dopo sono uguali. Copia dei testi vecchi: `~/SupremeBlader-backup/2026-12-30_pre-email-codice.json`
 (oggetti vecchi: «Il tuo codice di accesso» e «Benvenuto in Astrospin Universe: il tuo codice»). Tornare indietro: ripubblicare quei 4 valori.
 Da provare da Daniele sull'iPhone.
+
+### Codice dall'email su iPhone, 4.1.7 (sì di Daniele del 30/12/2026, 20:13)
+Causa trovata con Daniele: il gioco selezionava da solo la casella del codice; su iPhone così la tastiera non si apre e il codice proposto
+(che compare sopra la tastiera, anche da Gmail con iOS 26 e notifiche attive) non si vede. Toccando la casella funziona (provato da Daniele).
+Ora sul telefono (`pointer: coarse`) niente focus automatico. Solo sito, tornare indietro: `git revert`.
+**Esito del 30/12:** prove locali `guide-locale` 31/0, `accesso-locale` 23/0. Database e funzioni invariati.
+
