@@ -3892,7 +3892,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.1.5";
+  var APP_VERSION = "4.1.6";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -11438,6 +11438,7 @@
       if (r.error){
         if (r.error.scaduto) return { error: ACCESSO_PERSO_TESTO };
         if (r.error.rifiutato) return { error: "Il server non ha riconosciuto il tuo accesso: riprova tra un momento." };
+        if (r.error.rete) return { error: "Connessione assente: riprova." };
         var msg = "";
         try { msg = (await r.error.context.json()).error || ""; } catch(e){}
         return { error: msg || "Connessione assente: riprova." };
@@ -11926,7 +11927,13 @@
     if (r.error && r.error.context && r.error.context.status === 401){
       var rin = null;
       try { rin = await sb.auth.refreshSession(); } catch(e){}
-      if (!rin || rin.error || !rin.data || !rin.data.session){ accessoPerso(); return { error: { scaduto: true } }; }
+      if (!rin || rin.error || !rin.data || !rin.data.session){
+        // Rete assente o server lento (succede su iPhone appena si riapre
+        // l'app): l'accesso non è perso, non si esce.
+        var re = rin && rin.error;
+        if (re && (re.name === "AuthRetryableFetchError" || !re.status || re.status >= 500)) return { error: { rete: true } };
+        accessoPerso(); return { error: { scaduto: true } };
+      }
       r = await sb.functions.invoke(nome, { body: body });
       if (r.error && r.error.context && r.error.context.status === 401) return { error: { rifiutato: true } };
     }
@@ -11940,6 +11947,7 @@
       if (r.error){
         if (r.error.scaduto) return { error: ACCESSO_SCADUTO };
         if (r.error.rifiutato) return { error: ACCESSO_NON_RICONOSCIUTO };
+        if (r.error.rete) return { error: "errore di rete" };
         var msg = "";
         try { msg = (await r.error.context.json()).error || ""; } catch(e){}
         return { error: msg || "errore di rete" };

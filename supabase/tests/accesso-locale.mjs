@@ -9,7 +9,9 @@
 //     questo dispositivo, dice di rientrare e prepara l'accesso con l'email;
 //  B. rinnovo riuscito ma il server dice ancora di no: messaggio
 //     «non ha riconosciuto», si resta dentro;
-//  C. rinnovo riuscito e il server accetta: l'ordine si salva senza errori.
+//  C. rinnovo riuscito e il server accetta: l'ordine si salva senza errori;
+//  D. rete assente proprio durante il rinnovo (iPhone appena riaperto): NON
+//     si esce, si dice di riprovare.
 import { createRequire } from "module";
 const require = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url);
 const { chromium } = require("playwright");
@@ -47,6 +49,7 @@ async function caso(browser, nome, rinnovo, secondaRisposta) {
     if (p === "/auth/v1/user") return json(200, USER);
     if (p === "/auth/v1/token") {
       chiamate.refresh++;
+      if (rinnovo === "rete" && chiamate.gioca > 0) return route.abort("internetdisconnected");
       return rinnovo ? json(200, sessione(10 + chiamate.refresh)) : json(400, { code: "refresh_token_already_used", error_code: "refresh_token_already_used", msg: "Invalid Refresh Token: Already Used" });
     }
     if (p === "/auth/v1/logout") { chiamate.logout++; return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*" } }); }
@@ -71,7 +74,9 @@ async function caso(browser, nome, rinnovo, secondaRisposta) {
   if (!aperto) { await ctx.close(); return; }
   for (let i = 0; i < 3; i++) await page.locator(".order-btn").nth(i).click();
   await page.locator("#screen-online-duel .btn", { hasText: "Conferma l'ordine" }).click();
-  await sleep(2500);
+  // con la rete assente supabase-js riprova il rinnovo per qualche secondo
+  await page.waitForFunction(() => (document.getElementById("duel-play-msg").textContent || "").length > 0, null, { timeout: 30000 }).catch(() => {});
+  await sleep(1500);
   const msg = (await page.textContent("#duel-play-msg").catch(() => "")) || "";
   const stato = await page.evaluate(() => ({ token: localStorage.getItem("sb-127-auth-token"), email: document.getElementById("onl-email-login").value,
     ospite: getComputedStyle(document.getElementById("account-guest")).display !== "none" }));
@@ -88,6 +93,10 @@ async function caso(browser, nome, rinnovo, secondaRisposta) {
     ok("B: ritentato dopo il rinnovo", chiamate.gioca === 2 && chiamate.refresh >= 1, JSON.stringify(chiamate));
     ok("B: messaggio «non ha riconosciuto», riprova", /non ha riconosciuto il tuo accesso/.test(msg) && /riprova/.test(msg), msg);
     ok("B: si resta dentro", !!stato.token && chiamate.logout === 0);
+  } else if (nome.startsWith("D")) {
+    ok("D: rinnovo provato", chiamate.refresh >= 1, JSON.stringify(chiamate));
+    ok("D: messaggio di rete, non di accesso", /errore di rete/.test(msg) && !/entra di nuovo/.test(msg), msg);
+    ok("D: si resta dentro (accesso non tolto)", !!stato.token && chiamate.logout === 0, JSON.stringify(chiamate));
   } else {
     ok("C: ritentato dopo il rinnovo", chiamate.gioca === 2 && chiamate.refresh >= 1, JSON.stringify(chiamate));
     ok("C: nessun messaggio d'errore", msg.trim() === "", msg);
@@ -102,6 +111,7 @@ try {
   await caso(browser, "A (accesso chiuso)", false, 401);
   await caso(browser, "B (rinnovo ok, ancora no)", true, 401);
   await caso(browser, "C (rinnovo ok, salvato)", true, 200);
+  await caso(browser, "D (rete assente durante il rinnovo)", "rete", 401);
 } finally { await browser.close(); }
 console.log(`\n${pass} passate, ${fail} fallite`);
 process.exit(fail ? 1 : 0);
