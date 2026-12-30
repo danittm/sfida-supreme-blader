@@ -284,8 +284,8 @@
 
       // Solo in locale: email con il codice a 6 cifre, come online.
       "template": {
-        "magic_link": { "subject": "Codice di accesso", "content_path": "./supabase/templates/codice.html" },
-        "confirmation": { "subject": "Codice di accesso", "content_path": "./supabase/templates/codice.html" }
+        "magic_link": { "subject": "{{ .Token }} è il tuo codice Astrospin · your code", "content_path": "./supabase/templates/codice.html" },
+        "confirmation": { "subject": "{{ .Token }} è il tuo codice Astrospin · your code", "content_path": "./supabase/templates/codice.html" }
       },
 
       // Uncomment to customize email template
