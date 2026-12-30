@@ -179,7 +179,8 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 - La guida «La prima partita» ha una sola schermata, «Benvenuto in Astrospin!» (▶ Gioca / Ho già un account / Più tardi; con
   l'account «Salta la partita»; dal 30/12), poi una partita **a 3 punti contro il computer** prima dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
 - Computer in **allenamento** (`CPU_DIFF.allenamento`, non si sceglie): lanci deboli, mai perfetti, tipi e tattica a caso, e i suoi
-  punti si fermano a **target − 1**: la partita la chiude sempre il giocatore. Lo dice anche il fumetto.
+  punti si fermano a **target − 1**: la partita la chiude sempre il giocatore. Dal 30/12 (4.1.5) non si tagliano più i punti di una
+  battle vinta: la battle che gli darebbe la partita non la vince (`battlePrima` la ricalcola prima di mostrarla).
 - Vittoria: skin **«Prima Scintilla»** (premio `x-prima-scintilla`, Lama Meteora, `premi.benvenuto = true`). Da ospite resta sul
   telefono (`localStorage ssb_prima_partita = "vinta"`, scheda in Home); con l'account la dà `premio_benvenuto()`, una volta per
   account (`"presa"`). Il server non può verificare una partita giocata sul telefono: è un regalo di benvenuto, chiunque abbia un
