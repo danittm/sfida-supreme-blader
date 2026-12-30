@@ -1149,7 +1149,7 @@ window.SSB_EN = {
 "Qui trovi le partite già iniziate che aspettano la tua mossa, duelli e partite di torneo: toccane una per entrarci subito e giocare.": "Here you find the matches already started that are waiting for your move, duels and tournament matches: tap one to jump in and play.",
 "Qui vedi i": "Here you see the",
 "Qui vedi i valori del pezzo scelto e i suoi": "Here you see the values of the chosen part and its",
-"REGOLA DELLA SETTIMANA · fino a dom": "RULE OF THE WEEK · until Sun",
+"REGOLA · fino a dom": "RULE · until Sun",
 "Racconta che cosa è successo o che idea hai": "Tell us what happened or what idea you have",
 "Raggiunto": "Reached",
 "Reazioni con le faccine": "Emoji reactions",

@@ -281,10 +281,11 @@ Causa trovata con Daniele: il gioco selezionava da solo la casella del codice; s
 Ora sul telefono (`pointer: coarse`) niente focus automatico. Solo sito, tornare indietro: `git revert`.
 **Esito del 30/12:** prove locali `guide-locale` 31/0, `accesso-locale` 23/0. Database e funzioni invariati.
 
-### Ogni pagina in una schermata, 4.1.8 (NON online, in attesa del sì di Daniele)
+### Ogni pagina in una schermata, 4.1.8 (sì di Daniele del 30/12/2026, 21:03)
 Richiesta di Daniele del 30/12 (iPhone 12). Solo sito: `index.html`, `assets/lingua-en.js`, `wiki.html`, `inizia.html`. Nessuna migrazione, nessuna
-funzione. `20261222000004_via_eta_comune.sql` resta fuori. Tornare indietro: `git revert`.
-**Prove nel cloud:** `una-schermata` 36/0 (nuova), `tutorial-locale` 40/0, `guide-locale` 31/0, `accesso-locale` 23/0, `ospiti` 22/0, `barra-sezioni` 44/0,
-`tornei-aperti` 37/0, `attivita` 26/0 e altre verdi.
-**Da far girare sul Mac prima di pubblicare** (nel cloud le funzioni non partono, stessi rossi anche con la 4.1.7): `e2e-locale`, `missioni-locale`,
-`negozio-locale`, `percorso-locale`, `tornei-schermate`, `premi-schermate`, `premi-veri`, `club-richieste`, `lancio-compatto-locale`, `lampo-locale`, `torneo-locale`, `rivincita-bot-locale`.
+funzione. `20261222000004_via_eta_comune.sql` resta fuori. Tornare indietro: `git revert` dei commit della 4.1.8.
+**Prove sul Mac (caratteri Apple, funzioni locali):** `una-schermata` 37/0 (nuova), `club-richieste` 22/0 (prova aggiornata: account «di prima»), `e2e-locale` 48/0,
+`missioni-locale` 16/0, `percorso-locale` 40/0, `premi-veri` 57/0, `premi-schermate` 31/0, `tornei-schermate` 15/0, `negozio-locale` 8/0, `lampo-locale` 13/0,
+`torneo-locale` 8/0, `rivincita-bot-locale` 20/0, `reazioni-locale` 13/0, `veto-locale` 9/0, `cronaca-locale` 14/0, `tutorial-locale` 40/0, `barra-sezioni` 44/0.
+Nel cloud anche `accesso-locale` 23/0, `guide-locale` 31/0, `ospiti` 22/0, `tornei-aperti` 37/0. Dopo le prove sul Mac è stata accorciata solo l'etichetta
+della regola della settimana («REGOLA · fino a dom»), riprovata nel cloud.

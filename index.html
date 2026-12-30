@@ -13712,7 +13712,7 @@
       try { var r = await sb.rpc("regola_settimana"); if (r && !r.error){ regolaOra = regolaDi(r.data); regolaLetta = Date.now(); } } catch(e){}
     }
     var rg = REGOLE[regolaDi(regolaOra)];
-    box.innerHTML = rg.tipo ? "<div class=\"regola-box " + regolaOra + "\"><span class=\"rt\">REGOLA DELLA SETTIMANA · fino a dom</span><div class=\"row\"><b>" + rg.icona + " " + esc(rg.nome) + "</b></div><p class=\"hint spiega\">" + esc(rg.testo) + "</p></div>" : "";
+    box.innerHTML = rg.tipo ? "<div class=\"regola-box " + regolaOra + "\"><span class=\"rt\">REGOLA · fino a dom</span><div class=\"row\"><b>" + rg.icona + " " + esc(rg.nome) + "</b></div><p class=\"hint spiega\">" + esc(rg.testo) + "</p></div>" : "";
   }
 
   /* ---------------- Reazioni in partita ----------------
