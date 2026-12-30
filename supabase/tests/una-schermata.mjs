@@ -41,6 +41,8 @@ async function dentro() {
   const p = await apriSito(browser, SITO, a, errori); await misura(p); await sleep(1500);
   const seg = (s, id) => p.click(`#${s} [data-seg="${id}"]`);
   await intera(p, "Home con una partita da giocare");
+  // I caratteri dell'iPhone sono più larghi di quelli del container: con lettere allargate non deve comunque scorrere
+  await p.addStyleTag({ content: "#screen-home *{ letter-spacing:.25px !important; }" }).then(async (s) => { await intera(p, "Home con caratteri più larghi"); await s.evaluate((e) => e.remove()); });
   await p.click("#acct-head"); await intera(p, "Profilo");
   for (let i = 0; i < 7; i++) { const h = p.locator("#profile-sections .mode-head").nth(i), t = await h.locator(".mname").textContent(); await h.click(); await intera(p, "Profilo › " + t); await h.click(); }
   ok("Profilo: chiudendo una scheda tornano tutte", (await p.locator("#profile-sections > .mode-card:visible").count()) === 7);

@@ -1987,14 +1987,14 @@
   #screen-home .xp-mese b{ font-size:13.5px; line-height:1.25; display:block; }
   #screen-home .pc-home{ padding:7px 12px 9px; margin:0 0 8px; border-radius:18px; } #screen-home .pc-top{ align-items:center; }
   #screen-home .pc-tit{ font-size:15.5px; flex:1; } #screen-home .pc-bar{ margin:3px 0 6px; height:5px; } #screen-home .pc-tappa{ padding:6px 10px; margin:0; } #screen-home .pc-txt small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #screen-home .pc-tutte{ padding:4px 0; }
-  #screen-home .regola-box{ position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; padding:7px 12px; margin:0 0 8px; }
-  #screen-home .regola-box b{ font-size:15px; display:inline-flex; align-items:center; } #screen-home .regola-box .rt{ order:2; margin:0 0 0 auto; }
+  #screen-home .regola-box{ position:relative; display:flex; align-items:center; gap:0 8px; padding:7px 12px; margin:0 0 8px; }
+  #screen-home .regola-box .row{ flex:none; } #screen-home .regola-box b{ font-size:15px; display:inline-flex; align-items:center; white-space:nowrap; } #screen-home .regola-box .rt{ order:2; margin:0 0 0 auto; min-width:0; font-size:10px; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #screen-home .regola-box .ib-riga{ position:absolute; left:0; right:0; bottom:0; }
   /* Il cielo, Statistiche, Classifiche e Come si gioca: riquadri affiancati finché sono chiusi */
   #home-sections:not(:has(> .mode-card.open)){ flex-direction:row; gap:6px; }
   #home-sections:not(:has(> .mode-card.open)) > .mode-card{ flex:1 1 0; min-width:0; margin:0; border-radius:18px; }
-  #home-sections:not(:has(> .mode-card.open)) .mode-head{ flex-direction:column; gap:3px; padding:8px 4px; }
-  #home-sections:not(:has(> .mode-card.open)) .mname{ font-size:12px; text-align:center; letter-spacing:-.01em; }
+  #home-sections:not(:has(> .mode-card.open)) .mode-head{ flex-direction:column; gap:3px; padding:8px 2px; }
+  #home-sections:not(:has(> .mode-card.open)) .mname{ font-size:11.5px; text-align:center; letter-spacing:-.02em; white-space:nowrap; }
   #home-sections:not(:has(> .mode-card.open)) .mess, #home-sections:not(:has(> .mode-card.open)) .mode-chev{ display:none; }
   #home-sections > .nuovo::after{ content:""; position:absolute; top:8px; right:10px; width:10px; height:10px; border-radius:50%; background:#D70015; }
   /* Sfide */

@@ -4,7 +4,7 @@
 // Uso: PW_DIR=… node supabase/tests/club-richieste.mjs   (foto in $FOTO, se indicata)
 import { spawn } from "child_process";
 import { createRequire } from "module";
-import { ok, fine, sleep, post, patch, rest, utente, apriSito, DECK, run } from "./aiuto.mjs";
+import { ok, fine, sleep, post, patch, rest, utente, apriSito, DECK, run, comePrima } from "./aiuto.mjs";
 const { chromium } = createRequire(process.env.PW_DIR + "/")("playwright");
 const URL_ = "http://127.0.0.1:8776/index.html", errori = [];
 const srv = spawn("python3", ["-m", "http.server", "8776", "--bind", "127.0.0.1"], { stdio: "ignore" }); await sleep(900);
@@ -14,6 +14,7 @@ const browser = await chromium.launch();
 const club = [];
 try {
   const capo = await utente("Capo"), ospite = await utente("Ospite"), terzo = await utente("Terzo");
+  await comePrima(capo, ospite, terzo); // Club aperti: dal 23/12 i nuovi li sbloccano giocando
   await patch("profiles?id=eq." + ospite.id, { deck: DECK });
   const c = (await post("clubs", { name: "Club Prova " + capo.nome, owner_id: capo.id }, capo.tok)).data[0]; club.push(c);
   await post("club_members", { club_id: c.id, profile_id: capo.id, role: "owner" }, capo.tok);
