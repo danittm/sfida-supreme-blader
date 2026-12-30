@@ -19,7 +19,7 @@ try {
   await patch("stagione?id=eq.1", { da: new Date(Date.now() - 6 * 864e5).toISOString() });
   const p = await apriSito(browser, SITO, u, errori); await sleep(1500);
   p.on("dialog", (d) => d.accept());
-  await p.click("#acct-xp [data-premi]"); await p.waitForSelector("#negozio .negozio-riga", { timeout: 10000 }).catch(() => {}); await sleep(1500);
+  await p.click("#acct-xp [data-premi]"); await p.click('[data-cielo="negozio"]'); await p.waitForSelector("#negozio .negozio-riga", { timeout: 10000 }).catch(() => {}); await sleep(1500);
   let box = await p.textContent("#negozio");
   const S = (await rest("cielo?profile_id=eq." + u.id)).data[0]?.stelle;
   ok("stelle vere tra 25 e 49", S >= 25 && S < 50, S);

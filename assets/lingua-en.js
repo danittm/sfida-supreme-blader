@@ -1,5 +1,17 @@
 /* Dizionario inglese del gioco (vedi assets/lingua.js). Frasi italiane -> inglesi; nomi di Lame e Punte restano in italiano. */
 window.SSB_EN = {
+": ti mando un codice e ritrovi tutto com'era.": ": I'll send you a code and you'll find everything as it was.",
+"Cambia email": "Change email",
+"Modifica le combo": "Edit combos",
+"Mappa": "Map",
+"Oggi": "Today",
+"Le mie stelle": "My stars",
+"Facile: lanci deboli, perfetta per imparare.": "Easy: weak launches, perfect for learning.",
+"Normale: lanci variabili e un po' di strategia.": "Normal: varied launches and a bit of strategy.",
+"Difficile: lanci precisi, quasi sempre il tipo che ti contrasta.": "Hard: precise launches, almost always the type that counters yours.",
+"Gioca una sfida online per guadagnare XP!": "Play an online challenge to earn XP!",
+"Cosa vedere del cielo": "What to see of the sky",
+"Contro il computer giochi con il tuo deck, le 3 combo salvate in «Le mie combo». Il computer genera le sue 3 combo a caso e lancia da solo: perfetto per allenarti.": "Against the computer you play with your deck, the 3 combos saved in «My combos». The computer builds its 3 combos at random and launches by itself: perfect for practice.",
 "! Crea l'account per tenerla e giocare online: nome, @nome ed email, poi un codice. Oppure più tardi: resta su questo telefono.": "! Create the account to keep it and play online: name, @name and email, then a code. Or later: it stays on this phone.",
 "! La trova nelle sue «Sfide ricevute».": "! They'll find it in their «Received challenges».",
 "! Prima è debole, nel rosso la trottola sbanda.": "! Too early is weak, in the red the top wobbles.",

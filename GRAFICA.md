@@ -35,6 +35,25 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - Schede dei tornei aperti corte (`torneoRighe`): posti e chi può entrare in una riga, poi chi organizza, inizio,
   chiusura iscrizioni.
 
+## Una schermata per pagina (dalla 4.1.8, richiesta di Daniele del 30/12)
+
+- **Misura di riferimento:** iPhone 12 con il gioco aperto dall'icona, cioè 390×797 punti sotto la barra di stato, più 34 in
+  basso. La parte principale di ogni pagina deve starci senza scorrere. Prova: `supabase/tests/una-schermata.mjs`.
+- **Possono scorrere solo** gli elenchi che crescono (duelli, tornei, membri, classifiche, storia delle stelle) e la mappa
+  del cielo, purché in cima si veda già la parte principale. In Safari, con le sue barre, alcune pagine scorrono di poco.
+- **Per far entrare le cose, in quest'ordine:** togliere spazi vuoti, togliere i doppioni (secondo «Indietro»), mettere le spiegazioni
+  dietro la «i», affiancare due pulsanti brevi, dividere la pagina in pillole. Mai testo più piccolo di quello delle righe grigie.
+- **Una scheda aperta alla volta, da sola** (`.una-aperta`): in Profilo, pagina del club e Nuova sfida, aprendo una scheda le altre si
+  nascondono; il titolo della scheda la richiude.
+- **Accesso un passo alla volta** (`codicePasso`): dopo l'invio resta solo il passo del codice, con l'email scritta, «Entra con il
+  codice» e sotto, affiancati, «Cambia email» e «Invia un nuovo codice». Sul telefono la casella non si seleziona da sola
+  (4.1.7): con la tastiera aperta casella e pulsante restano in vista.
+- **Home:** logo e pulsanti in alto sulla stessa riga; Il cielo, Statistiche, Classifiche e Come si gioca sono 4 riquadri affiancati;
+  la spiegazione della regola della settimana sta dietro la «i». Pallino rosso su «Il cielo» quando c'è un premio nuovo.
+- **Il cielo in 4 pillole:** Oggi · Mappa · Negozio · Le mie stelle (`data-cielo`). «Tutti insieme» sta sotto la Mappa.
+- **Combo:** mentre si sceglie un pezzo restano in vista solo la combo aperta e «Salva».
+- Le regole CSS stanno in fondo allo stile, sotto `.compatta`: una schermata nuova con la barra in basso deve avere quella classe.
+
 ## Colori e identità visiva
 
 - **Colori Lega definitivi:** Attacco = rosso, Difesa = verde, Stamina = blu. Non invertirli mai.

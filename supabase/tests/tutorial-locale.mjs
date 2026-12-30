@@ -182,7 +182,7 @@ try {
     ok("aperta la scheda, evidenziate le 3 Leghe", await evidenzia(page, "#profile-lega"));
     await page.click('#profile-lega [data-plega="difesa"]');
     ok("scelta la Lega: torna alla Home", await aspettaTitolo(page, "Torna alla Home"));
-    await page.click("#btn-profile-back");
+    await page.click('[data-nav-back="btn-profile-back"]');
     ok("in Home: «Le mie combo»", await aspettaTitolo(page, "Le tue 3 combo"));
     await sleep(400);
     ok("evidenziata la voce Combo della barra", await evidenzia(page, "#tab-combo") && await nonCopre(page, "#tab-combo"));

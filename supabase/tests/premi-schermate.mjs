@@ -14,12 +14,12 @@ const server = spawn("python3", ["-m", "http.server", "8768", "--bind", "127.0.0
 const browser = await chromium.launch(), errori = [];
 const foto = async (p, n) => { if (FOTO) await p.screenshot({ path: `${FOTO}/${n}.png` }); }, largo = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 const schermo = (p) => p.evaluate(() => document.querySelector(".screen.active").id), aspetta = (p, id) => p.waitForFunction((x) => document.querySelector(".screen.active").id === x, id, { timeout: 15000 });
-async function apri(p, nome) { await p.evaluate(() => document.getElementById("card-premi-head").click()); await p.locator(".premio-riga", { hasText: nome }).click(); await aspetta(p, "screen-premio"); }
+async function apri(p, nome) { await p.evaluate(() => document.getElementById("card-premi-head").click()); await p.click('[data-cielo="mappa"]'); await p.locator(".premio-riga", { hasText: nome }).click(); await aspetta(p, "screen-premio"); }
 async function ordina(p) { await p.waitForSelector("#screen-order.active .order-btn", { timeout: 15000 }); for (let i = 0; i < 3; i++) await p.locator("#screen-order .order-btn:not(.picked)").first().click(); }
 async function lancia(p) { await p.waitForSelector("#ring-overlay.show", { timeout: 15000 }); await p.click('#ring-tatt button[data-incl="piatto"][data-dir="dritto"]'); await p.waitForSelector("#ring-tap:not([disabled])", { timeout: 8000 }); await sleep(1100); await p.mouse.click(40, 780); await aspetta(p, "screen-battle"); }
 try {
   const p = await apriSito(browser, BASE + "index.html", a, errori), salvate = JSON.stringify((await rest("profiles?id=eq." + a.id)).data[0].deck), locali = () => p.evaluate(() => JSON.stringify([localStorage.ssb_my_deck, localStorage.ssb_deck_slot0])), prima = await locali();
-  await p.locator("#card-premi-head").scrollIntoViewIfNeeded(); await foto(p, "p-home"); await p.click("#card-premi-head"); await p.locator(".premio-riga").first().waitFor(); await sleep(1200); await foto(p, "p-premi");
+  await p.locator("#card-premi-head").scrollIntoViewIfNeeded(); await foto(p, "p-home"); await p.click("#card-premi-head"); await p.click('[data-cielo="mappa"]'); await p.locator(".premio-riga").first().waitFor(); await sleep(1200); await foto(p, "p-premi");
   const t = await p.textContent("#premi-punti"), v = await p.textContent("#premi-lista");
   // Cielo: 2 stelle 40 giorni fa + 2 vittorie oggi (2+2), Fiamma spenta in mezzo = 6 stelle, più le missioni di quei giorni
   // (cambiano con la data: il totale si rifà con il motore sulle stesse partite)

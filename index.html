@@ -1917,6 +1917,135 @@
   @keyframes sp-su{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
   /* Nome grafico nella testata della Home */
   .nome-gioco{ width:236px; max-width:66vw; height:auto; display:block; margin:-6px 0 2px -4px; }
+  /* ---------- Una schermata per pagina (30/12, richiesta di Daniele, misure iPhone 12) ----------
+     Le pagine con la barra in basso (.compatta) stanno, da chiuse, tra la barra di stato e la barra delle sezioni:
+     testata bassa, schede chiuse più basse, spiegazioni dietro la «i», pulsanti secondari affiancati.
+     Prova: supabase/tests/una-schermata.mjs. */
+  .compatta [hidden]{ display:none !important; }
+  .solo-lettori{ position:absolute !important; width:1px; height:1px; margin:-1px !important; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .due-btn{ display:flex; gap:8px; margin-top:10px; }
+  .due-btn > .btn{ flex:1 1 0; min-width:0; margin:0; padding-left:8px; padding-right:8px; font-size:15.5px; line-height:1.15; }
+  .due-btn > .btn[hidden]{ display:none; }
+  body.has-tabs .wrap{ padding-top:8px; padding-bottom:68px; }
+  .compatta .sec-head{ padding:6px 2px 2px; }
+  .compatta .sec-head h2{ font-size:28px; margin-top:1px; }
+  .compatta .sec-title-row{ align-items:center; }
+  .compatta .sec-title-row .info-btn, .compatta .sec-title-row .plus-btn{ width:40px; height:40px; margin-top:0; }
+  .compatta .nav-bar{ padding:0; }
+  .compatta .setup-card{ padding:14px; margin:8px 0; border-radius:20px; }
+  .compatta .setup-actions{ margin-top:10px; }
+  .compatta .btn{ min-height:50px; padding:11px 16px; font-size:18px; }
+  .compatta .btn.ghost, .compatta .btn.small{ min-height:46px; padding:9px 12px; font-size:16px; }
+  .compatta .btn + .btn{ margin-top:8px; }
+  .compatta .due-btn > .btn, .compatta .duel-actions > .btn{ margin-top:0; }
+  .compatta .field-label{ margin:10px 0 6px; }
+  .compatta .name-input, .compatta .duel-sel{ min-height:46px; padding-top:9px; padding-bottom:9px; }
+  .compatta .msg{ margin:8px 0; padding:9px 12px; font-size:14.5px; line-height:1.4; }
+  .compatta .subtabs.seg{ margin:8px 0; }
+  .compatta .format-info{ margin:8px 0; padding:9px 12px; font-size:14px; line-height:1.4; }
+  /* Schede impilate: ancora un po' sovrapposte, ma basse */
+  .compatta .mode-grid{ margin:8px 0; }
+  .compatta .mode-card + .mode-card, .compatta .duel-folds .mode-card:not([hidden]) ~ .mode-card:not([hidden]){ margin-top:-8px; }
+  .compatta .mode-card.open + .mode-card, .compatta .duel-folds .mode-card.open:not([hidden]) + .mode-card:not([hidden]){ margin-top:6px; }
+  .compatta .mode-grid.seg-grid > .mode-card{ margin:0; }
+  .compatta .mode-head{ padding:9px 16px 15px; gap:12px; }
+  .compatta .mode-card:last-child > .mode-head{ padding-bottom:9px; }
+  .compatta .mode-card.open > .mode-head{ padding-bottom:9px; }
+  .compatta .mode-card .micon svg{ width:28px; height:28px; }
+  .compatta .mode-card .mname{ font-size:17.5px; }
+  .compatta .mode-card .mess{ font-size:12.5px; line-height:1.25; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .compatta .mode-body{ padding:0 14px 16px; }
+  .compatta .mode-grid.seg-grid > .mode-card > .mode-body{ padding:14px; }
+  .compatta .mode-grid.seg-grid > #tcard-open > .mode-body, .compatta .mode-grid.seg-grid > #tcard-invites > .mode-body,
+  .compatta .mode-grid.seg-grid > #ccard-invites > .mode-body, .compatta .mode-grid.seg-grid > #ccard-scopri > .mode-body{ padding:0; }
+  .compatta .mode-enter{ margin-top:12px; }
+  /* Aperta una scheda si vede solo quella: toccando di nuovo il titolo tornano le altre */
+  .una-aperta:has(> .mode-card.open) > .mode-card:not(.open), #duel-folds:has(> #duel-fold-new.open) > .mode-card:not(.open), #duel-folds:has(> #duel-fold-new.open) ~ .push-box{ display:none !important; }
+  .una-aperta > .mode-card.open{ margin-top:0 !important; }
+  /* Mentre si crea un club l'elenco sparisce: con molti club il modulo finirebbe sotto, fuori vista */
+  #screen-clubs:has(#club-create-card:not([style*="none"]) #club-create-collapsed[style*="none"]) #clubs-grid{ display:none; }
+  #screen-profile:has(#profile-sections > .open) > .setup-actions, #screen-profile:has(#profile-sections > .open) > .app-version{ display:none; }
+  /* Home */
+  #screen-home .nome-gioco{ width:210px; margin:0 auto 0 -4px; }
+  #screen-home .guest-subito, #screen-home .lampo-big{ padding:8px 12px; min-height:54px; border-radius:18px; }
+  #screen-home .lampo-big .lb-t{ font-size:21px; }
+  #screen-home .guest-subito{ margin:8px 0; }
+  #screen-home .auth-tabs{ margin:8px 0 4px; }
+  #screen-home .auth-tab{ min-height:44px; padding:8px; }
+  #auth-panel-login > .hint, #auth-panel-register > .hint{ margin:8px 2px; font-size:14.5px; line-height:1.35; }
+  .con-codice > :not(#onl-auth-msg):not(#onl-code-step){ display:none !important; }
+  .codice-a{ font-weight:700; font-size:14.5px; overflow-wrap:anywhere; margin:-2px 0 8px; }
+  #screen-home .code-input{ min-height:56px; }
+  #screen-home .audio-row{ align-items:center; justify-content:space-between; gap:8px; margin-top:6px; }
+  #screen-home .app-version{ margin:0; }
+  #screen-home .lampo-home{ margin:0 0 8px; } #screen-home .lampo-amico{ padding:7px 0 1px; font-size:14.5px; }
+  #screen-home .avatar-circle{ flex:0 0 44px; width:44px; height:44px; font-size:20px; }
+  #screen-home .xp-block{ margin-top:8px; padding:8px 12px 4px; display:grid; grid-template-columns:1fr 1fr; column-gap:10px; }
+  #screen-home .xp-block > :not(.xp-mese){ grid-column:1 / -1; }
+  #screen-home .xp-level{ font-size:17px; } #screen-home .xp-bar{ height:8px; margin-top:5px; } #screen-home .xp-sub{ font-size:12.5px; margin-top:3px; }
+  #screen-home .xp-mese{ margin-top:4px; padding:4px 0; gap:4px; } #screen-home .xp-mese i, #screen-home .xp-mese small{ display:none; }
+  #screen-home .xp-mese b{ font-size:13.5px; line-height:1.25; display:block; }
+  #screen-home .pc-home{ padding:7px 12px 9px; margin:0 0 8px; border-radius:18px; } #screen-home .pc-top{ align-items:center; }
+  #screen-home .pc-tit{ font-size:15.5px; flex:1; } #screen-home .pc-bar{ margin:3px 0 6px; height:5px; } #screen-home .pc-tappa{ padding:6px 10px; margin:0; } #screen-home .pc-txt small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #screen-home .pc-tutte{ padding:4px 0; }
+  #screen-home .regola-box{ position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; padding:7px 12px; margin:0 0 8px; }
+  #screen-home .regola-box b{ font-size:15px; display:inline-flex; align-items:center; } #screen-home .regola-box .rt{ order:2; margin:0 0 0 auto; }
+  #screen-home .regola-box .ib-riga{ position:absolute; left:0; right:0; bottom:0; }
+  /* Il cielo, Statistiche, Classifiche e Come si gioca: riquadri affiancati finché sono chiusi */
+  #home-sections:not(:has(> .mode-card.open)){ flex-direction:row; gap:6px; }
+  #home-sections:not(:has(> .mode-card.open)) > .mode-card{ flex:1 1 0; min-width:0; margin:0; border-radius:18px; }
+  #home-sections:not(:has(> .mode-card.open)) .mode-head{ flex-direction:column; gap:3px; padding:8px 4px; }
+  #home-sections:not(:has(> .mode-card.open)) .mname{ font-size:12px; text-align:center; letter-spacing:-.01em; }
+  #home-sections:not(:has(> .mode-card.open)) .mess, #home-sections:not(:has(> .mode-card.open)) .mode-chev{ display:none; }
+  #home-sections > .nuovo::after{ content:""; position:absolute; top:8px; right:10px; width:10px; height:10px; border-radius:50%; background:#D70015; }
+  /* Sfide */
+  .compatta #qm-card-cpu .mdesc, .compatta #qm-card-online .mdesc{ display:none; }
+  .compatta #qm-card-cpu .field-label{ margin-top:0; }
+  .compatta .diff-note{ margin:7px 0 0; font-size:13.5px; line-height:1.35; }
+  .compatta .deck-box{ position:relative; margin-top:10px; padding:10px 12px; }
+  .compatta .deck-box .deck-link{ position:absolute; top:0; right:12px; margin:0; font-size:14px; }
+  .compatta .deck-box .deck-list li{ display:flex; align-items:baseline; gap:8px; } .compatta .deck-box .deck-combo-name{ flex:0 0 auto; }
+  .compatta .deck-box .deck-combo-parts, .compatta .deck-box .deck-todo{ flex:1; min-width:0; margin:0; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12.5px; }
+  .compatta .ns-scelte{ gap:6px; margin-bottom:8px; } .compatta .ns-scelta{ padding:5px 12px; }
+  .compatta .ns-t{ font-size:15px; } .compatta .ns-s{ font-size:12px; margin-top:0; }
+  #duel-received .setup-card{ box-shadow:none; border:1px solid var(--line); margin:0 0 8px; }
+  #ns-giocatore #duel-deck-state{ margin:0; font-size:13.5px; line-height:1.35; } #ns-giocatore .field-label:has(+ #duel-deck-state){ display:none; }
+  /* Tornei e notifiche: una riga sola */
+  .compatta > .push-box{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:8px 0; }
+  .compatta > .push-box[hidden]{ display:none; }
+  .compatta > .push-box > .field-label{ flex:1; margin:0; } .compatta > .push-box > .btn{ width:auto; flex:0 0 auto; }
+  .compatta > .push-box > .push-state{ display:none; } .compatta > .push-box > .msg{ flex:1 0 100%; }
+  .compatta .prow .psub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #screen-online-create > .setup-card, #onl-dates{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:8px 10px; align-items:center; grid-auto-flow:row dense; }
+  #screen-online-create #onl-who-wrap{ display:contents; } #onl-dates{ grid-column:1 / -1; }
+  #screen-online-create .setup-card .field-label{ grid-column:1; margin:0; }
+  #screen-online-create .setup-card input:not([type=checkbox]), #screen-online-create .setup-card select{ grid-column:2; width:100%; min-width:0; margin:0; }
+  #screen-online-create .setup-card .hint, #screen-online-create .setup-card .ib-riga{ grid-column:1 / -1; margin:0 !important; }
+  /* Combo */
+  #screen-deck .lega-head{ padding:9px 14px; margin:6px 0; } #screen-deck button.lega-head .lh-sub{ display:none; }
+  #screen-deck .ov-combo.cc{ margin:8px 0; } #screen-deck .cc-testa{ padding:9px 12px; }
+  #screen-deck .cc-img{ flex-basis:58px; height:58px; border-radius:15px; } #screen-deck .cc-nome{ font-size:19px; }
+  #screen-deck #deck-beys:has(.cc-corpo) .cc:not(:has(.cc-corpo)) .cc-testa{ padding:6px 12px; } #screen-deck #deck-beys:has(.cc-corpo) .cc:not(:has(.cc-corpo)) .cc-img{ flex-basis:40px; height:40px; border-radius:11px; }
+  #screen-deck #deck-beys:has(.cc-corpo) .cc:not(:has(.cc-corpo)) .cc-nome{ flex:1 1 0; font-size:17px; }
+  #screen-deck .cc-corpo{ padding-bottom:12px; } #screen-deck .mode-hint{ display:none; } #screen-deck .deck-summary{ margin:6px 2px 0; font-size:13.5px; }
+  #screen-deck .setup-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } #screen-deck .setup-actions .btn{ margin:0; }
+  #screen-deck #btn-deck-save{ grid-column:1 / -1; }
+  /* Il cielo */
+  
+  .compatta .premi-tag{ margin:0; }
+  .compatta .cielo-fiamma small{ font-size:13px; line-height:1.3; } .compatta .cielo-fiamma .fi{ font-size:28px; }
+  .compatta .cielo-stelle .xp-level{ font-size:18px; }
+  #cielo-missioni .pg-riga{ padding:6px 0; min-height:0; } #cielo-missioni .pg-riga b{ font-size:14.5px; line-height:1.25; } #cielo-missioni .pg-riga small{ font-size:12.5px; }
+  .compatta .condividi{ margin:8px 0 0; gap:8px; } .compatta .condividi .btn{ font-size:14.5px; padding:8px 6px; }
+  .compatta .condividi .btn, .compatta .duel-actions .btn{ margin:0; } #ns-giocatore .duel-actions .btn{ font-size:15px; padding:8px 6px; }
+  .compatta .due-btn > .btn{ font-size:14.5px; padding:8px 4px; letter-spacing:-.01em; }
+  #home-modes:not(:has(> *)){ display:none; }
+  #duel-fold-new.open{ margin-top:0 !important; }
+  .compatta #onl-active-tabs:not(:has(> :nth-child(2))){ display:none; }
+  /* Mentre si sceglie un pezzo restano solo la combo aperta e «Salva» (il «−» o il pezzo toccato di nuovo chiudono) */
+  #screen-deck:has(.cc-riga) #deck-lega, #screen-deck:has(.cc-riga) .cc:not(:has(.cc-corpo)), #screen-deck:has(.cc-riga) #deck-summary,
+  #screen-deck:has(.cc-riga) #btn-deck-random, #screen-deck:has(.cc-riga) #btn-deck-cancel{ display:none; }
+  #screen-home #account-logged > .setup-card{ padding:10px 12px; margin:6px 0 8px; } #screen-home .audio-btn{ min-height:34px; padding:6px 12px; }
+  #screen-home .acct-user, #screen-home .acct-pioniere:not([hidden]){ display:inline; margin-right:8px; } #screen-home .acct-pioniere{ font-size:12px; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -2031,11 +2160,11 @@
   </div>
 
   <!-- HOME: IL MIO ACCOUNT -->
-  <section class="screen active" id="screen-home">
+  <section class="screen compatta active" id="screen-home">
     <div class="sec-head">
-      <div class="over"><img class="nome-gioco" src="assets/nome-astrospin-riga.svg" alt="Astrospin Universe" width="236" height="40"></div>
       <div class="sec-title-row">
-        <h2>Home</h2>
+        <img class="nome-gioco" src="assets/nome-astrospin-riga.svg" alt="Astrospin Universe" width="236" height="40">
+        <h2 class="solo-lettori">Home</h2>
         <button class="info-btn avvisi-btn" id="avvisi-btn" type="button" aria-haspopup="dialog" aria-label="Avvisi" style="display:none">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>
           <span class="avvisi-n" id="avvisi-n" style="display:none"></span>
@@ -2044,6 +2173,7 @@
       </div>
       <div class="info-panel" id="info-home">
         <p class="hint">Dalla barra in basso entri con un tocco in Sfide, Tornei, Club e Combo: il numero rosso dice quante cose ti aspettano. Qui in Home trovi il tuo profilo, i premi, le statistiche e le classifiche.</p>
+        <p class="hint" id="info-home-ospite">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Contro il computer e sullo stesso telefono giochi anche senza account: tocca Sfide o Tornei in basso.</p>
       </div>
     </div>
 
@@ -2052,13 +2182,12 @@
       <div class="setup-card" id="guest-torneo" style="display:none"><b>Ti hanno invitato a un torneo!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo si apre il torneo.</p></div>
       <button class="btn lampo-big guest-subito" id="btn-guest-subito" type="button"><span class="lb-t" id="guest-subito-t">▶ Gioca subito</span><span class="lb-s" id="guest-subito-s">Senza registrarti: la prima partita, con un premio</span></button>
       <div class="setup-card" id="guest-premio" style="display:none"><div class="premio-attesa"><img src="assets/premio-prima-scintilla.jpg" alt=""><span><small>Il tuo premio è ancora qui</small><b>Skin «Prima Scintilla»</b></span></div><button class="btn" id="btn-guest-premio" type="button">Tieni il premio</button></div>
-      <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Contro il computer e sullo stesso telefono giochi anche senza account: tocca Sfide o Tornei in basso.</p>
     <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
       <button class="auth-tab sel" id="auth-tab-login" type="button" role="tab" aria-selected="true" aria-controls="auth-panel-login">Accedi</button>
       <button class="auth-tab" id="auth-tab-register" type="button" role="tab" aria-selected="false" aria-controls="auth-panel-register">Crea un account</button>
     </div>
     <div id="auth-panel-login" role="tabpanel" aria-labelledby="auth-tab-login">
-      <p class="hint" data-resta style="text-align:left">Hai già un account? Scrivi <b>solo la tua email</b>: ti mando il codice e ritrovi il tuo profilo com'era — nome, @nome, combo e Lega — senza riscrivere niente.</p>
+      <p class="hint" data-resta style="text-align:left">Hai già un account? Scrivi <b>solo la tua email</b>: ti mando un codice e ritrovi tutto com'era.</p>
       <div class="setup-card">
         <div class="field-label" style="margin-top:0">La tua email</div>
         <input class="name-input" id="onl-email-login" type="email" placeholder="nome@esempio.it" aria-label="La tua email" autocomplete="email" />
@@ -2080,20 +2209,21 @@
       </div>
     </div>
     <div class="msg" id="onl-auth-msg" role="status"></div>
-    <div class="setup-actions">
-      <button class="btn ghost" id="btn-onl-auth-back" type="button">Indietro</button>
-    </div>
     <div id="onl-code-step" style="display:none">
       <div class="setup-card">
+        <div class="field-label" style="margin-top:0">Il codice di 6 cifre</div>
         <p class="hint info-gated" style="text-align:left;margin:0">Ti ho mandato un <b>codice di 6 cifre</b> via email. Aprilo, leggilo e scrivilo qui: <b>non serve cliccare il link</b> nell'email.</p>
-        <div class="field-label">Il codice di 6 cifre</div>
+        <div class="codice-a" id="onl-code-a" translate="no"></div>
         <input class="name-input code-input" id="onl-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-label="Codice di accesso di 6 cifre" />
         <button class="btn ghost small" id="btn-onl-incolla" type="button" hidden style="margin-top:8px">Incolla il codice</button>
       </div>
       <div class="msg" id="onl-code-msg" role="status"></div>
       <div class="setup-actions">
         <button class="btn" id="btn-onl-verify" type="button">Entra con il codice</button>
-        <button class="btn ghost" id="btn-onl-resend" type="button">Invia un nuovo codice</button>
+        <div class="due-btn">
+          <button class="btn ghost" id="btn-onl-auth-back" type="button">Cambia email</button>
+          <button class="btn ghost" id="btn-onl-resend" type="button">Invia un nuovo codice</button>
+        </div>
       </div>
     </div>
     </div>
@@ -2135,7 +2265,7 @@
           </button>
         </div>
       </div>
-      <div class="mode-grid" id="home-sections">
+      <div class="mode-grid una-aperta" id="home-sections">
         <div class="mode-card mode-nav">
           <button class="mode-head" id="card-premi-head" type="button" aria-label="Il cielo: stelle, Fiamma e premi">
             <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4.500-.6-4.500-2.400C7.500 3.500 8.300 3 9.200 3 11 3 12 5 12 7zM12 7c2 0 4.500-.6 4.500-2.400C16.500 3.500 15.700 3 14.800 3 13 3 12 5 12 7z"/></svg></span>
@@ -2304,12 +2434,12 @@
 
     <div class="audio-row">
       <button class="audio-btn" id="btn-audio" type="button" aria-pressed="true">Audio: ON</button>
+      <p class="app-version"></p>
     </div>
-    <p class="app-version"></p>
   </section>
 
   <!-- PROFILO: PERSONALIZZAZIONI DELL'ACCOUNT -->
-  <section class="screen" id="screen-profile">
+  <section class="screen compatta" id="screen-profile">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-profile-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -2325,7 +2455,7 @@
         <p class="hint">Ogni sezione ha il suo titolo sempre visibile: toccala per aprirla e richiuderla.</p>
       </div>
     </div>
-    <div class="mode-grid" id="profile-sections">
+    <div class="mode-grid una-aperta" id="profile-sections">
     <div class="mode-card">
       <button class="mode-head" type="button" aria-expanded="false">
         <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></span>
@@ -2463,16 +2593,16 @@
       </div>
     </div>
     </div>
-    <button class="btn ghost ass-apri" id="btn-profile-assistenza" type="button" style="margin-top:14px">Assistenza</button>
-    <div class="setup-actions">
+    <div class="setup-actions due-btn">
+      <button class="btn ghost ass-apri" id="btn-profile-assistenza" type="button">Assistenza</button>
       <button class="btn ghost" id="btn-account-logout" type="button">Esci</button>
-      <button class="btn ghost" id="btn-profile-back" type="button">Indietro</button>
+      <button class="btn ghost" id="btn-profile-back" type="button" hidden>Indietro</button>
     </div>
     <p class="app-version"></p>
   </section>
 
   <!-- SFIDA RAPIDA: SCELTA -->
-  <section class="screen" id="screen-quick-menu">
+  <section class="screen compatta" id="screen-quick-menu">
     <div class="sec-head">
       <div class="over">Sfide · primo a 4 punti</div>
       <div class="sec-title-row">
@@ -2481,6 +2611,7 @@
       </div>
       <div class="info-panel" id="info-quick-menu">
         <p class="hint">Scegli come giocare: online contro un amico, contro il computer oppure in due sullo stesso telefono.</p>
+        <p class="hint">Contro il computer giochi con il tuo deck, le 3 combo salvate in «Le mie combo». Il computer genera le sue 3 combo a caso e lancia da solo: perfetto per allenarti.</p>
       </div>
     </div>
     <div class="subtabs seg" data-seg-grid="quick-grid" role="group" aria-label="Come vuoi giocare">
@@ -2556,7 +2687,7 @@
   </section>
 
   <!-- TORNEO: SCELTA -->
-  <section class="screen" id="screen-tourney-menu">
+  <section class="screen compatta" id="screen-tourney-menu">
     <div class="sec-head">
       <div class="over">Tornei · da 4 a 32 giocatori</div>
       <div class="sec-title-row">
@@ -2600,7 +2731,7 @@
   </section>
 
   <!-- SETUP SFIDA RAPIDA -->
-  <section class="screen" id="screen-setup-quick">
+  <section class="screen compatta" id="screen-setup-quick">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-quick-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -2618,12 +2749,12 @@
     <div id="quick-players"></div>
     <div class="setup-actions">
       <button class="btn" id="btn-quick-start" type="button">Inizia la sfida</button>
-      <button class="btn ghost" id="btn-quick-back" type="button">Indietro</button>
+      <button class="btn ghost" id="btn-quick-back" type="button" hidden>Indietro</button>
     </div>
   </section>
 
   <!-- SETUP CONTRO IL COMPUTER -->
-  <section class="screen" id="screen-setup-cpu">
+  <section class="screen compatta" id="screen-setup-cpu">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-cpu-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -2666,7 +2797,7 @@
   </section>
 
   <!-- SETUP TORNEO -->
-  <section class="screen" id="screen-setup-tourney">
+  <section class="screen compatta" id="screen-setup-tourney">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-tourney-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -2686,7 +2817,7 @@
     <div class="format-info" id="tourney-format"></div>
     <div class="setup-actions">
       <button class="btn" id="btn-tourney-start" type="button">Inizia il torneo</button>
-      <button class="btn ghost" id="btn-tourney-back" type="button">Indietro</button>
+      <button class="btn ghost" id="btn-tourney-back" type="button" hidden>Indietro</button>
     </div>
   </section>
 
@@ -2862,7 +2993,7 @@
   </section>
 
   <!-- ONLINE: SCEGLI IL NOME UTENTE -->
-  <section class="screen" id="screen-online-username">
+  <section class="screen compatta" id="screen-online-username">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-onl-username-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -2890,7 +3021,7 @@
   </section>
 
   <!-- ONLINE: MENU -->
-  <section class="screen" id="screen-online-menu">
+  <section class="screen compatta" id="screen-online-menu">
     <div class="sec-head">
       <div class="over">Tornei · da 4 a 32 giocatori<span id="onl-menu-name" hidden>Custode</span></div>
       <div class="sec-title-row">
@@ -2953,8 +3084,10 @@
             <div class="field-label">Tutti i miei tornei</div>
           </div>
           <div id="onl-mine-list-card"><p class="hint" style="text-align:left">Carico i tuoi tornei…</p></div>
-          <button class="btn ghost small" id="btn-onl-join-go" type="button" style="margin-top:12px">Entra con un codice</button>
-          <button class="btn ghost small" id="btn-onl-mine-go" type="button" style="margin-top:10px">Aggiorna l'elenco</button>
+          <div class="due-btn">
+            <button class="btn ghost small" id="btn-onl-join-go" type="button">Entra con un codice</button>
+            <button class="btn ghost small" id="btn-onl-mine-go" type="button">Aggiorna l'elenco</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2977,13 +3110,13 @@
       <p class="push-state">Notifiche non attive su questo dispositivo.</p>
       <div class="msg push-msg" role="status"></div>
     </div>
-    <div class="setup-actions">
+    <div class="setup-actions" hidden>
       <button class="btn ghost" id="btn-onl-logout" type="button">Esci dall'account</button>
     </div>
   </section>
 
   <!-- ONLINE: CREA TORNEO -->
-  <section class="screen" id="screen-online-create">
+  <section class="screen compatta" id="screen-online-create">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-onl-create-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home-click="btn-onl-create-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3002,8 +3135,8 @@
       <div class="field-label" style="margin-top:0">Nome del torneo</div>
       <input class="name-input" id="onl-tourney-name" type="text" maxlength="30" placeholder="Esempio: Coppa del Sabato" aria-label="Nome del torneo" />
       <div class="field-label">Numero massimo di giocatori</div>
-      <select class="duel-sel" id="onl-max-players" aria-label="Numero massimo di giocatori"><option value="4">4 giocatori</option><option value="5">5 giocatori</option><option value="6">6 giocatori</option><option value="7">7 giocatori</option><option value="8" selected>8 giocatori</option><option value="9">9 giocatori</option><option value="10">10 giocatori</option><option value="11">11 giocatori</option><option value="12">12 giocatori</option><option value="13">13 giocatori</option><option value="14">14 giocatori</option><option value="15">15 giocatori</option><option value="16">16 giocatori</option><option value="17">17 giocatori</option><option value="18">18 giocatori</option><option value="19">19 giocatori</option><option value="20">20 giocatori</option><option value="21">21 giocatori</option><option value="22">22 giocatori</option><option value="23">23 giocatori</option><option value="24">24 giocatori</option><option value="25">25 giocatori</option><option value="26">26 giocatori</option><option value="27">27 giocatori</option><option value="28">28 giocatori</option><option value="29">29 giocatori</option><option value="30">30 giocatori</option><option value="31">31 giocatori</option><option value="32">32 giocatori</option></select>
       <p class="hint info-gated" style="text-align:left;margin-top:8px">Senza una data, quando gli iscritti raggiungono questo numero il torneo parte da solo. Con meno giocatori lo fai partire tu dalla sala (servono almeno 4).</p>
+      <select class="duel-sel" id="onl-max-players" aria-label="Numero massimo di giocatori"><option value="4">4 giocatori</option><option value="5">5 giocatori</option><option value="6">6 giocatori</option><option value="7">7 giocatori</option><option value="8" selected>8 giocatori</option><option value="9">9 giocatori</option><option value="10">10 giocatori</option><option value="11">11 giocatori</option><option value="12">12 giocatori</option><option value="13">13 giocatori</option><option value="14">14 giocatori</option><option value="15">15 giocatori</option><option value="16">16 giocatori</option><option value="17">17 giocatori</option><option value="18">18 giocatori</option><option value="19">19 giocatori</option><option value="20">20 giocatori</option><option value="21">21 giocatori</option><option value="22">22 giocatori</option><option value="23">23 giocatori</option><option value="24">24 giocatori</option><option value="25">25 giocatori</option><option value="26">26 giocatori</option><option value="27">27 giocatori</option><option value="28">28 giocatori</option><option value="29">29 giocatori</option><option value="30">30 giocatori</option><option value="31">31 giocatori</option><option value="32">32 giocatori</option></select>
       <div id="onl-who-wrap">
         <div class="field-label">Chi può partecipare</div>
         <select class="duel-sel" id="onl-who" aria-label="Chi può partecipare"></select>
@@ -3019,8 +3152,8 @@
         <p class="hint" style="text-align:left;margin-top:8px">Alla data scelta il torneo parte da solo, se ci sono almeno 4 iscritti. Non serve tenere aperto il gioco.</p>
       </div>
       <div class="field-label">Tempo per ogni turno</div>
-      <select class="duel-sel" id="onl-turn" aria-label="Tempo per ogni turno"><option value="">Nessun limite</option><option value="24">1 giorno</option><option value="48">2 giorni</option><option value="72">3 giorni</option></select>
       <p class="hint" style="text-align:left;margin-top:8px">Con un limite, chi non gioca in tempo perde a tavolino: così nessuno blocca il torneo.</p>
+      <select class="duel-sel" id="onl-turn" aria-label="Tempo per ogni turno"><option value="">Nessun limite</option><option value="24">1 giorno</option><option value="48">2 giorni</option><option value="72">3 giorni</option></select>
       <label class="hint" id="onl-inviteall-wrap" style="display:none;text-align:left;margin-top:12px"><input id="onl-inviteall" type="checkbox" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px;accent-color:var(--accent)" />Invita subito tutti i membri del club</label>
       <div class="field-label">Le tue combo</div>
       <p class="hint info-gated" style="text-align:left">Nel torneo giochi con le combo salvate nel tuo account: le confermi all'iscrizione e puoi cambiarle dalla sala finché il torneo non parte.</p>
@@ -3028,12 +3161,12 @@
     <div class="msg" id="onl-create-msg" role="status"></div>
     <div class="setup-actions">
       <button class="btn" id="btn-onl-create" type="button">Crea il torneo</button>
-      <button class="btn ghost" id="btn-onl-create-back" type="button">Indietro</button>
+      <button class="btn ghost" id="btn-onl-create-back" type="button" hidden>Indietro</button>
     </div>
   </section>
 
   <!-- ONLINE: TORNEO APERTO DA UN LINK CONDIVISO -->
-  <section class="screen" id="screen-online-link">
+  <section class="screen compatta" id="screen-online-link">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-onl-link-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3045,7 +3178,7 @@
   </section>
 
   <!-- ONLINE: ENTRA CON CODICE -->
-  <section class="screen" id="screen-online-join">
+  <section class="screen compatta" id="screen-online-join">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-onl-join-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home-click="btn-onl-join-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3096,7 +3229,7 @@
   </section>
 
   <!-- ONLINE: SALA DEL TORNEO -->
-  <section class="screen" id="screen-online-room">
+  <section class="screen compatta" id="screen-online-room">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-onl-room-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home-click="btn-onl-room-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3189,7 +3322,7 @@
   </section>
 
   <!-- ONLINE: CLASSIFICA -->
-  <section class="screen" id="screen-online-standings">
+  <section class="screen compatta" id="screen-online-standings">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-onl-standings-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home-click="btn-onl-standings-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3242,7 +3375,7 @@
   </section>
 
   <!-- ONLINE: DUELLO 1 CONTRO 1 -->
-  <section class="screen" id="screen-online-duels">
+  <section class="screen compatta" id="screen-online-duels">
     <div class="sec-head">
       <div class="over">Sfide · online, 1 contro 1</div>
       <div class="sec-title-row">
@@ -3306,8 +3439,8 @@
               </div>
               <div class="field-label">Le tue combo</div>
               <p class="hint" style="text-align:left" id="duel-deck-state">Per sfidare servono 3 combo salvate, nessuna parte ripetuta.</p>
-              <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Costruisci o modifica le combo</button>
               <div class="duel-actions">
+                <button class="btn ghost small" id="btn-duel-edit-deck" type="button">Modifica le combo</button>
                 <button class="btn small" id="btn-duel-challenge" type="button">Sfida!</button>
               </div>
               <div class="msg" id="duel-msg" role="status"></div>
@@ -3371,7 +3504,7 @@
   </section>
 
   <!-- HOME: PARTITE IN ATTESA (ELENCO DI SCELTA) -->
-  <section class="screen" id="screen-waiting">
+  <section class="screen compatta" id="screen-waiting">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-waiting-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3397,30 +3530,44 @@
   </section>
 
   <!-- IL CIELO (ex Premi): Stelle, capitoli, Fiamma, obiettivo comune -->
-  <section class="screen" id="screen-premi">
+  <section class="screen compatta" id="screen-premi">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-premi-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
     </div>
-    <div class="sec-head"><div class="over">Home</div><div class="sec-title-row"><h2>Il cielo</h2></div></div>
-    <div class="premi-hero cielo-hero"><span class="premi-tag" id="premi-tag">ANTEPRIMA</span><b id="premi-tit">Riaccendi il cielo</b>
-      <p id="premi-spiega">Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa e sblocchi i premi.</p></div>
+    <div class="sec-head"><div class="over">Home</div><div class="sec-title-row"><h2>Il cielo</h2><span class="premi-tag" id="premi-tag">ANTEPRIMA</span>
+      <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-premi" aria-label="Spiegazione di questa sezione">i</button></div>
+      <div class="info-panel" id="info-premi"><p class="hint" id="premi-spiega">Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa e sblocchi i premi.</p></div></div>
+    <div class="subtabs seg" id="cielo-scelte" role="group" aria-label="Cosa vedere del cielo">
+      <button class="subtab sel" type="button" data-cielo="oggi" aria-pressed="true">Oggi</button>
+      <button class="subtab" type="button" data-cielo="mappa" aria-pressed="false">Mappa</button>
+      <button class="subtab" type="button" data-cielo="negozio" id="cielo-tab-negozio" aria-pressed="false">Negozio</button>
+      <button class="subtab" type="button" data-cielo="storia" aria-pressed="false">Le mie stelle</button>
+    </div>
+    <div data-cielo-parte="oggi">
     <div class="setup-card cielo-stelle" id="premi-punti"></div>
     <div class="setup-card" id="cielo-fiamma"></div>
     <div class="field-label" id="cielo-missioni-tit">Missioni di oggi</div>
     <div class="setup-card" id="cielo-missioni" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le missioni.</p></div>
+    </div>
+    <div data-cielo-parte="mappa" hidden>
     <div class="field-label">La mappa</div>
     <div class="setup-card" id="premi-lista" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Carico la mappa…</p></div>
-    <div class="field-label" id="negozio-tit">Negozio del cielo</div>
-    <div class="setup-card" id="negozio" style="padding-top:6px;padding-bottom:6px"></div>
     <div class="field-label">Tutti insieme</div>
     <div class="setup-card cielo-comune" id="cielo-comune"><p class="stats-empty">Carico…</p></div>
+    </div>
+    <div data-cielo-parte="negozio" hidden>
+    <div class="field-label" id="negozio-tit">Negozio del cielo</div>
+    <div class="setup-card" id="negozio" style="padding-top:6px;padding-bottom:6px"></div>
+    </div>
+    <div data-cielo-parte="storia" hidden>
     <div class="field-label">Come le hai riaccese</div>
     <p class="hint" style="text-align:left;margin-top:0">Ogni partita online: <b>1 stella</b> per aver giocato e <b>1</b> se vinci. Con la stessa persona contano le prime 3 partite del giorno, in tutto al massimo 6 stelle al giorno. La <b>Fiamma</b> aggiunge stelle nei giorni di fila. Ogni <b>missione del giorno</b> vale 1 stella in più. Le partite contro il computer o sullo stesso telefono non contano. Gli <b>XP</b> restano a parte: dicono quanto sei forte.</p>
     <div class="setup-card" id="premi-come" style="padding-top:6px;padding-bottom:6px"><p class="stats-empty">Accedi per vedere le tue partite.</p></div>
-    <button class="btn ghost" id="btn-premi-back" type="button">Torna alla home</button>
+    </div>
+    <button class="btn ghost" id="btn-premi-back" type="button" hidden>Torna alla home</button>
   </section>
-  <section class="screen" id="screen-premio">
+  <section class="screen compatta" id="screen-premio">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-premio-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3486,7 +3633,7 @@
   </section>
 
   <!-- CLUB: ELENCO E INVITI -->
-  <section class="screen" id="screen-clubs">
+  <section class="screen compatta" id="screen-clubs">
     <div class="sec-head">
       <div class="over">Club · Leghe tra amici</div>
       <div class="sec-title-row">
@@ -3587,7 +3734,7 @@
   </section>
 
   <!-- CLUB: PAGINA DEL CLUB -->
-  <section class="screen" id="screen-club">
+  <section class="screen compatta" id="screen-club">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back="btn-club-back"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home-click="btn-club-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3600,7 +3747,7 @@
       </div>
     </div>
     <div id="club-settimana"></div>
-    <div class="mode-grid" id="club-grid">
+    <div class="mode-grid una-aperta" id="club-grid">
       <div class="mode-card">
         <button class="mode-head" type="button" aria-expanded="false">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.2 3.4-5 6.5-5s5.6 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M18.5 15.3c1.7.8 2.7 2.3 3.1 4.7"/></svg></span>
@@ -3713,14 +3860,14 @@
         </div>
       </div>
     </div>
-    <div class="setup-actions">
+    <div class="setup-actions" hidden>
       <button class="btn ghost" id="btn-club-refresh" type="button">Aggiorna</button>
       <button class="btn ghost" id="btn-club-back" type="button">Torna ai miei club</button>
     </div>
   </section>
 
   <!-- COMBO: COSTRUISCI LE 3 COMBO -->
-  <section class="screen" id="screen-deck">
+  <section class="screen compatta" id="screen-deck">
     <div class="nav-bar">
       <button class="nav-btn" type="button" data-nav-back-fn="deckBack"><span class="nav-arr" aria-hidden="true">‹</span> Indietro</button>
       <button class="nav-btn" type="button" data-nav-home-click="btn-deck-cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</button>
@@ -3892,7 +4039,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.1.7";
+  var APP_VERSION = "4.1.8";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -5108,11 +5255,11 @@
   var cpuDifficulty = "normale";
   var CPU_DIFF = {
     facile:    { perfect: 0.05, over: 0.24, lo: 26, hi: 78, strat: 0.10,
-                 note: "Facile: il computer lancia debole e sbanda spesso, e schiera i tipi quasi a caso. Perfetta per imparare." },
+                 note: "Facile: lanci deboli, perfetta per imparare." },
     normale:   { perfect: 0.18, over: 0.30, lo: 42, hi: 92, strat: 0.55,
-                 note: "Normale: il computer gioca come sempre — lanci variabili, qualche lancio perfetto e tipo scelto con un po' di strategia." },
+                 note: "Normale: lanci variabili e un po' di strategia." },
     difficile: { perfect: 0.46, over: 0.52, lo: 58, hi: 93, strat: 0.90,
-                 note: "Difficile: il computer lancia preciso molto più spesso e schiera quasi sempre il tipo che contrasta il tuo." },
+                 note: "Difficile: lanci precisi, quasi sempre il tipo che ti contrasta." },
     // Solo nella prima partita guidata: lanci deboli, mai perfetti, tipi a caso; e non può chiudere la partita (vedi battlePrima)
     allenamento: { perfect: 0, over: 0.30, lo: 15, hi: 55, strat: 0, note: "" }
   };
@@ -5218,7 +5365,6 @@
     document.querySelectorAll("#quick-grid [data-deck-box]").forEach(function(box){
       var deck = unwrapDeck(myDeck);
       var html = "<div class=\"deck-head\">Il tuo deck</div>";
-      html += "<div class=\"deck-title\">Giochi con il tuo deck: le 3 combo salvate in «Le mie combo»</div>";
       html += "<ul class=\"deck-list\">";
       for (var i = 0; i < 3; i++){
         var b = (deck && deck.length === 3) ? deck[i] : null;
@@ -7094,7 +7240,7 @@
     var c = cieloOra();
     var sub = played > 0
       ? "Mancano " + info.missing + " XP al Livello " + (info.level + 1)
-      : "Gioca la tua prima sfida online per iniziare a guadagnare XP!";
+      : "Gioca una sfida online per guadagnare XP!";
     var gr = gradoOra();
     return "<div class=\"xp-block\"><div class=\"xp-top\"><span class=\"xp-level\">Livello " + info.level + (gr ? " <span class=\"grado-chip\" title=\"Grado di stagione\">" + gr.icona + " " + gr.nome + "</span>" : "") + "</span>" +
       "<span class=\"xp-total\">" + info.xp + " XP</span></div>" +
@@ -8643,6 +8789,7 @@
   document.querySelectorAll("[data-seg-grid] [data-seg]").forEach(function(b){
     b.addEventListener("click", function(){
       var id = b.getAttribute("data-seg");
+      if (b.parentNode.getAttribute("data-seg-grid") === "clubs-grid"){ clubCreateOpen = false; $("club-create-card").style.display = "none"; $("btn-club-plus").setAttribute("aria-expanded", "false"); }
       if (b.parentNode.getAttribute("data-seg-grid") === "quick-grid") openSfide(id); else openModeCard(id);
     });
   });
@@ -9747,6 +9894,11 @@
     if (g) g.style.display = logged ? "none" : "block";
     if (l) l.style.display = logged ? "block" : "none";
     $("avvisi-btn").style.display = logged ? "" : "none";
+    $("info-home-ospite").style.display = logged ? "none" : "";
+    // Con l'account «Come si gioca» sta in fila con Il cielo, Statistiche e Classifiche
+    var regole = $("home-card-regole"), casa = $(logged ? "home-sections" : "home-modes");
+    if (regole.parentNode !== casa) casa.appendChild(regole);
+    if (logged && $("account-guest").classList.contains("con-codice")) codicePasso(false);
     var gp = $("guest-premio"); if (gp) gp.style.display = !logged && primaPartitaStato() === "vinta" ? "block" : "none";
     if (!logged && primaPartitaStato()){
       $("guest-subito-t").textContent = "▶ Nuova partita";
@@ -10030,7 +10182,7 @@
           " · Giocatori iscritti: " + entry.count + " / " + cap + "</div>" +
           (tourneyInfoHtml(t) ? "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">" + tourneyInfoHtml(t) + "</p>" : "") +
           "<div class=\"field-label\">Le tue combo</div>" +
-          "<p class=\"hint\" style=\"text-align:left;margin:0\">Accettando entri con le tue combo salvate: " + esc(deckLabelShort(myDeck)) + ".</p>";
+          "<p class=\"hint spiega\" style=\"text-align:left;margin:0\">Accettando entri con le tue combo salvate: " + esc(deckLabelShort(myDeck)) + ".</p>";
         var acts = document.createElement("div");
         acts.className = "duel-actions";
         var acc = document.createElement("button");
@@ -10398,8 +10550,8 @@
     $("premi-mess").textContent = n.length ? (n.length === 1 ? "Hai sbloccato «" + premioNome(n[0]) + "»!" : "Hai sbloccato " + n.length + " premi!")
       : c ? "⭐ " + c.stelle + " · " + (cap ? "Capitolo " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · 🔥 " + c.fiamma : "")
       : "Riaccendi le stelle e sblocca i premi";
+    $("card-premi-head").parentNode.classList.toggle("nuovo", n.length > 0);
     $("premi-tag").textContent = vero ? "STAGIONE 1" : "ANTEPRIMA";
-    $("premi-tit").textContent = "Riaccendi il cielo";
     $("premi-spiega").textContent = vero
       ? "Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa, capitolo dopo capitolo, e i premi che incontri sono tuoi per sempre."
       : "Il Grande Silenzio ha spento le stelle. Dal 5 gennaio ogni partita online ne riaccende qualcuna e i premi sulla mappa si sbloccano davvero. Ora vedi quante ne avresti.";
@@ -10468,8 +10620,15 @@
     return u ? "<img class=\"premio-img" + (grande ? " grande" : "") + "\" src=\"" + esc(u) + "\" alt=\"\">"
       : "<span class=\"premio-img" + (grande ? " grande" : "") + "\" aria-hidden=\"true\">" + esc(r.icona || "✨") + "</span>";
   }
+  // Il cielo in quattro parti, una per schermata: Oggi · Mappa · Negozio · Le mie stelle
+  function cieloParte(q){
+    document.querySelectorAll("[data-cielo-parte]").forEach(function(x){ x.hidden = x.getAttribute("data-cielo-parte") !== q; });
+    document.querySelectorAll("[data-cielo]").forEach(function(b){ var on = b.getAttribute("data-cielo") === q; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  }
+  document.querySelectorAll("[data-cielo]").forEach(function(b){ b.addEventListener("click", function(){ cieloParte(b.getAttribute("data-cielo")); window.scrollTo(0, 0); }); });
   async function openPremi(){
     show("screen-premi");
+    cieloParte("oggi");
     renderPremi();
     if (!sb || !sbUser) return;
     cieloComune();
@@ -10548,6 +10707,7 @@
   function renderNegozio(vero){
     var box = $("negozio"), roba = premi.filter(function(r){ return r.prezzo && r.stato !== "bozza"; }).sort(function(a, b){ return a.prezzo - b.prezzo; });
     if (!box) return;
+    $("cielo-tab-negozio").style.display = roba.length ? "" : "none";
     if (!roba.length){ box.style.display = "none"; $("negozio-tit").style.display = "none"; return; }
     box.style.display = ""; $("negozio-tit").style.display = "";
     var saldo = negozioSaldo;
@@ -11223,7 +11383,14 @@
   }
   $("btn-qm-online").addEventListener("click", function(){ openOnline("duels"); });
   $("btn-tm-online").addEventListener("click", function(){ openOnline("tourney"); });
-  $("btn-onl-auth-back").addEventListener("click", function(){ show("screen-home"); });
+  // Un passo alla volta: mandato il codice si vede solo la casella del codice (tutto in una schermata).
+  // «Cambia email» torna indietro; anche uscire, entrare o passare alla registrazione chiude il passo.
+  function codicePasso(si){
+    $("onl-code-step").style.display = si ? "block" : "none";
+    $("account-guest").classList.toggle("con-codice", !!si);
+    $("onl-code-a").textContent = si ? onlPendingEmail || "" : "";
+  }
+  $("btn-onl-auth-back").addEventListener("click", function(){ codicePasso(false); onlMsg("onl-auth-msg", "", true); show("screen-home"); });
 
   /* Schede «Accedi» / «Crea un account»: due strade distinte.
      Accedi chiede SOLO l'email e non crea mai un account per sbaglio;
@@ -11241,6 +11408,7 @@
   $("auth-tab-register").addEventListener("click", function(){ setAuthPanel("register"); });
   // Porta alla registrazione con l'email già scritta, pronta da completare.
   function goToRegister(email){
+    codicePasso(false);
     setAuthPanel("register");
     if (email) $("onl-email").value = email;
     var nm = $("onl-name");
@@ -11281,7 +11449,7 @@
     if (isReg) ospUna("codice");
     onlAuthFlow = flow;
     onlPendingEmail = email;
-    $("onl-code-step").style.display = "block";
+    codicePasso(true);
     $("onl-code").value = ""; codicePrima = "";
     onlMsg("onl-code-msg", "", true);
     onlMsg("onl-auth-msg", doneMsg, true);
@@ -13219,7 +13387,7 @@
     var banner = $("duel-my-username");
     if (sbProfile && sbProfile.username){
       banner.style.display = "block";
-      banner.textContent = "Il tuo @nome è @" + sbProfile.username + ": dallo agli amici per farti sfidare.";
+      banner.textContent = "Il tuo @nome è @" + sbProfile.username;
     } else banner.style.display = "none";
     if (!sbUser) return;
     var me = sbUser.id;
@@ -13238,7 +13406,7 @@
         "<div style=\"font-weight:800;font-size:25px;line-height:1;text-transform:uppercase\">" + avatarChipHtml(d.challenger_id, d.challenger_name) + " " + esc(d.challenger_name) + "</div>" +
         "<div style=\"font-size:13.5px;color:var(--muted);font-weight:700;margin-top:4px\">@" + esc(d.challenger_username) + " · combo: " + esc(deckLabelShort(d.deck_a)) + " · ti ha sfidato!</div>" +
         "<div class=\"field-label\">Le tue combo</div>" +
-        "<p class=\"hint\" style=\"text-align:left;margin:0\">Accettando giochi con le tue combo salvate: " + esc(deckLabelShort(myDeck)) + ". Per questo duello puoi anche cambiarlo prima di accettare, dal pulsante «Costruisci o modifica le combo» qui sopra.</p>";
+        "<p class=\"hint spiega\" style=\"text-align:left;margin:0\">Accettando giochi con le tue combo salvate: " + esc(deckLabelShort(myDeck)) + ". Per questo duello puoi anche cambiarlo prima di accettare, da «Nuova sfida» › «Modifica le combo».</p>";
       var acts = document.createElement("div");
       acts.className = "duel-actions";
       var acc = document.createElement("button");
@@ -13543,7 +13711,7 @@
       try { var r = await sb.rpc("regola_settimana"); if (r && !r.error){ regolaOra = regolaDi(r.data); regolaLetta = Date.now(); } } catch(e){}
     }
     var rg = REGOLE[regolaDi(regolaOra)];
-    box.innerHTML = rg.tipo ? "<div class=\"regola-box " + regolaOra + "\"><span class=\"rt\">REGOLA DELLA SETTIMANA · fino a dom</span><b>" + rg.icona + " " + esc(rg.nome) + "</b><p>" + esc(rg.testo) + "</p></div>" : "";
+    box.innerHTML = rg.tipo ? "<div class=\"regola-box " + regolaOra + "\"><span class=\"rt\">REGOLA DELLA SETTIMANA · fino a dom</span><div class=\"row\"><b>" + rg.icona + " " + esc(rg.nome) + "</b></div><p class=\"hint spiega\">" + esc(rg.testo) + "</p></div>" : "";
   }
 
   /* ---------------- Reazioni in partita ----------------
@@ -14756,15 +14924,15 @@
       return "<span class=\"cs-chip\">" + (sbUser && m.id === sbUser.id ? "Tu" : esc(m.nome || "Custode")) + " " + m.vittorie + "</span>"; }).join("");
     var altri = s.membri.filter(function(m){ return m.vittorie > 0; }).length - 4;
     if (altri > 0) chips += "<span class=\"cs-chip\">+" + altri + (altri === 1 ? " altro" : " altri") + "</span>";
-    var h = "<div class=\"field-label\">Obiettivo della settimana · solo per i membri</div><div class=\"setup-card\" id=\"cs-obiettivo\">" +
+    var h = "<div class=\"field-label\">Obiettivo della settimana · solo per i membri</div>" + (s.raggiunto ? "" : "<p class=\"hint spiega\" style=\"text-align:left;margin:0\">Ogni vittoria online di un membro conta (non quelle a tavolino). Se il club arriva a " + s.traguardo + ", chi ha dato almeno una vittoria riceve il nastro «Club in orbita» della settimana.</p>") + "<div class=\"setup-card\" id=\"cs-obiettivo\">" +
       "<div style=\"display:flex;justify-content:space-between;align-items:baseline;gap:8px\"><span class=\"cs-num\">" + (s.raggiunto ? "🏅 " : "🎯 ") + s.vittorie + " vittorie su " + s.traguardo + "</span><span class=\"hint\" style=\"margin:0;white-space:nowrap\">fino a dom</span></div>" +
       "<div class=\"cs-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"" + s.traguardo + "\" aria-valuenow=\"" + s.vittorie + "\"><i style=\"width:" + pct + "%\"></i></div>" +
-      "<p class=\"hint\" style=\"text-align:left;margin:0\">" + (s.raggiunto
-        ? "Ce l'avete fatta! Chi ha dato almeno una vittoria ha il nastro <b>«Club in orbita»</b> di questa settimana" + (io && io.vittorie > 0 ? ": anche tu." : ". Vinci una partita online per averlo anche tu.")
-        : "Ogni vittoria online di un membro conta (non quelle a tavolino). Se il club arriva a " + s.traguardo + ", chi ha dato almeno una vittoria riceve il nastro «Club in orbita» della settimana.") + "</p>" +
+      (s.raggiunto
+        ? "<p class=\"hint\" style=\"text-align:left;margin:0\">Ce l'avete fatta! Chi ha dato almeno una vittoria ha il nastro <b>«Club in orbita»</b> di questa settimana" + (io && io.vittorie > 0 ? ": anche tu." : ". Vinci una partita online per averlo anche tu.") + "</p>" : "") +
       (chips ? "<div>" + chips + "</div>" : "") + "</div>";
     var sf = s.sfida, oraLimite = Date.parse(s.inizio) + 3 * 864e5;
-    h += "<div class=\"field-label\">Sfida tra club</div><div class=\"setup-card\" id=\"cs-sfida\">";
+    var puoSfidare = !(sf && (sf.stato === "accettata" || (sf.stato === "proposta" && Date.now() < oraLimite))) && s.proprietario && s.si_puo_sfidare;
+    h += "<div class=\"field-label\">Sfida tra club</div>" + (puoSfidare ? "<p class=\"hint spiega\" style=\"text-align:left;margin:0\">Sfida un altro club per questa settimana: vince chi fa più vittorie online, al massimo 5 a testa. Si lancia da lunedì a mercoledì; si vedono solo i numeri.</p>" : "") + "<div class=\"setup-card\" id=\"cs-sfida\">";
     if (sf && (sf.stato === "accettata")){
       h += "<div class=\"cs-vs\"><div><p class=\"hint\">Noi</p><b>" + sf.noi + "</b></div><div class=\"hint\" style=\"flex:0 0 auto\">contro</div><div class=\"loro\"><p class=\"hint\">" + esc(sf.avversario) + "</p><b>" + sf.loro + "</b></div></div>" +
         "<p class=\"hint\" style=\"text-align:left;margin:8px 0 0\">Vittorie online della settimana, al massimo 5 a testa. Finisce domenica alle 23:59.</p>";
@@ -14776,9 +14944,8 @@
           (s.proprietario ? "" : " Decide il proprietario, entro mercoledì.") + "</p>";
         if (s.proprietario) h += "<div class=\"duel-actions\"><button class=\"btn small\" type=\"button\" data-cs-rispondi=\"si\">Accetta</button><button class=\"btn ghost small\" type=\"button\" data-cs-rispondi=\"no\">Rifiuta</button></div>";
       }
-    } else if (s.proprietario && s.si_puo_sfidare){
-      h += "<p class=\"hint\" style=\"text-align:left;margin:0 0 10px\">Sfida un altro club per questa settimana: vince chi fa più vittorie online, al massimo 5 a testa. Si lancia da lunedì a mercoledì; si vedono solo i numeri.</p>" +
-        "<button class=\"btn small\" type=\"button\" id=\"cs-apri-lista\">Sfida un club</button><div id=\"cs-lista\"></div>";
+    } else if (puoSfidare){
+      h += "<button class=\"btn small\" type=\"button\" id=\"cs-apri-lista\">Sfida un club</button><div id=\"cs-lista\"></div>";
     } else {
       h += "<p class=\"hint\" style=\"text-align:left;margin:0\">" + (s.si_puo_sfidare
         ? "Nessuna sfida questa settimana. Il proprietario può sfidare un altro club fino a mercoledì."
@@ -15229,11 +15396,9 @@
     if (!pcDati || pcFinito() || !sbProfile){ box.innerHTML = ""; return; }
     var n = pcFatte(), p = pcProssima();
     box.innerHTML = "<div class=\"pc-home\">" +
-      "<div class=\"pc-top\"><span class=\"pc-tit\">Il tuo percorso</span><span class=\"pc-num\">" + n + "/" + PC_TAPPE.length + " · ⭐ " + pcStelle() + "/" + pcTotStelle() + "</span></div>" +
+      "<div class=\"pc-top\"><span class=\"pc-tit\">Il tuo percorso</span><span class=\"pc-num\">" + n + "/" + PC_TAPPE.length + " · ⭐ " + pcStelle() + "/" + pcTotStelle() + "</span><button class=\"pc-tutte\" id=\"pc-tutte\" type=\"button\">Tutte le tappe ›</button></div>" +
       "<div class=\"pc-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.round(100 * n / PC_TAPPE.length) + "%\"></i></div>" +
-      (p ? pcTappaHtml(p) : "") +
-      "<div class=\"pc-premio\"><img src=\"assets/premio-nebulosa-aurora.jpg\" alt=\"\"><span>Alla fine: la skin <b>«Nebulosa Aurora»</b> in regalo</span>" +
-      "<button class=\"pc-tutte\" id=\"pc-tutte\" type=\"button\">Tutte le tappe ›</button></div></div>";
+      (p ? pcTappaHtml(p) : "") + "</div>";
     box.querySelectorAll("[data-pc]").forEach(function(b){ b.addEventListener("click", function(){ tone(660, 0.06, "square", 0.04); pcVai(b.getAttribute("data-pc")); }); });
     $("pc-tutte").addEventListener("click", pcTutte);
   }
@@ -15537,7 +15702,7 @@
       title: "Scegli la tua Lega",
       text: "Tre popoli: <b style=\"color:var(--red)\">Ardax</b> (Attacco), <b style=\"color:var(--green)\">Petrax</b> (Difesa) o <b style=\"color:var(--blue, #007AFF)\">Eonax</b> (Stamina). La Lega colora l'app e dà un piccolo bonus alle combo del suo tipo. Apri la scheda e scegline una." },
     { id: "home", skip: tutNoAccount, done: function(){ return tutScreen() === "screen-home"; },
-      target: function(){ return tutFirst(["#btn-profile-back"]); },
+      target: function(){ return tutFirst(['[data-nav-back="btn-profile-back"]']); },
       title: "Torna alla Home", text: "Perfetto! Ora torna alla <b>Home</b>." },
     { id: "combo", skip: tutNoAccount, done: function(){ return tutDeckOk() || tutScreen() === "screen-deck"; },
       target: function(){ return tutFirst(["#tab-combo"]); },
@@ -15566,7 +15731,7 @@
       target: function(){ return tutFirst(["#tab-combo"]); },
       title: "Apri le combo", text: "Tocca <b>Combo</b> nella barra in basso." },
     { id: "apri-una", done: tutDeckAperta,
-      target: function(){ return tutDeckOpen() ? tutFirst([".cc-testa"]) : null; },
+      target: function(){ return tutDeckOpen() ? tutFirst(["#deck-beys"]) : null; },
       title: "Apri una combo", text: "Tocca una combo per aprirla: dentro ci sono i suoi tre pezzi." }
   ];
   var TUT_PASSO_SALVA = { id: "salva", skip: function(){ return tutScreen() !== "screen-deck"; }, done: function(){ return tutScreen() !== "screen-deck"; },

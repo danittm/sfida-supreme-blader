@@ -281,3 +281,10 @@ Causa trovata con Daniele: il gioco selezionava da solo la casella del codice; s
 Ora sul telefono (`pointer: coarse`) niente focus automatico. Solo sito, tornare indietro: `git revert`.
 **Esito del 30/12:** prove locali `guide-locale` 31/0, `accesso-locale` 23/0. Database e funzioni invariati.
 
+### Ogni pagina in una schermata, 4.1.8 (NON online, in attesa del sì di Daniele)
+Richiesta di Daniele del 30/12 (iPhone 12). Solo sito: `index.html`, `assets/lingua-en.js`, `wiki.html`, `inizia.html`. Nessuna migrazione, nessuna
+funzione. `20261222000004_via_eta_comune.sql` resta fuori. Tornare indietro: `git revert`.
+**Prove nel cloud:** `una-schermata` 36/0 (nuova), `tutorial-locale` 40/0, `guide-locale` 31/0, `accesso-locale` 23/0, `ospiti` 22/0, `barra-sezioni` 44/0,
+`tornei-aperti` 37/0, `attivita` 26/0 e altre verdi.
+**Da far girare sul Mac prima di pubblicare** (nel cloud le funzioni non partono, stessi rossi anche con la 4.1.7): `e2e-locale`, `missioni-locale`,
+`negozio-locale`, `percorso-locale`, `tornei-schermate`, `premi-schermate`, `premi-veri`, `club-richieste`, `lancio-compatto-locale`, `lampo-locale`, `torneo-locale`, `rivincita-bot-locale`.

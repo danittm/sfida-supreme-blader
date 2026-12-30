@@ -17,7 +17,7 @@ try {
   // apro una scheda, esco e rientro: di nuovo tutto chiuso
   await p.click("#profile-sections > .mode-card:first-child > .mode-head");
   ok("toccando «Dati del giocatore» si apre", await p.evaluate(() => document.querySelector("#profile-sections > .mode-card:first-child").classList.contains("open")));
-  await p.click("#btn-profile-back"); await sleep(500);
+  await p.click('[data-nav-back="btn-profile-back"]'); await sleep(500);
   await p.evaluate(() => document.getElementById("acct-displayname").click()); await sleep(800);
   ok("rientrando nel Profilo le schede sono di nuovo chiuse", await p.evaluate(() => document.querySelectorAll("#profile-sections > .mode-card.open").length === 0));
   await p.click("#btn-profile-assistenza"); await sleep(400);

@@ -108,7 +108,7 @@ try {
   await p.locator("#profile-stats .fold-head", { hasText: "Grado di stagione" }).scrollIntoViewIfNeeded(); await foto(p, "06-statistiche-grado");
   await p.locator("#profile-stats .fold-head", { hasText: "Rivali" }).scrollIntoViewIfNeeded(); await foto(p, "07-statistiche-maestria-rivali");
   ok("Statistiche dentro lo schermo", await p.evaluate(() => document.documentElement.scrollWidth <= 375));
-  await p.click("#btn-profile-back"); await sleep(600);
+  await p.click('[data-nav-back="btn-profile-back"]'); await sleep(600);
 
   // Classifiche
   await p.click("#rank-fold-head"); await sleep(1500); await p.locator("#rank-fold").scrollIntoViewIfNeeded(); await foto(p, "08-classifiche");
@@ -125,7 +125,7 @@ try {
     for (const t of ["Grado di stagione", "Rivali"]) await q.locator("#profile-stats .fold-head", { hasText: t }).click();
     await q.locator("#profile-stats .fold-head", { hasText: "Grado di stagione" }).scrollIntoViewIfNeeded(); await foto(q, "11-statistiche-" + nome);
     // una partita vera in più con la pagina aperta, poi la fine del duello
-    await q.click("#btn-profile-back"); await sleep(500);
+    await q.click('[data-nav-back="btn-profile-back"]'); await sleep(500);
     const d2 = await gioca(); await sleep(1500);
     await q.evaluate(() => document.getElementById("tab-sfide").click()); await sleep(1500);
     await q.click("#duel-fold-done .mode-head"); await sleep(400);

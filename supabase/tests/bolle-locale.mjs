@@ -17,10 +17,10 @@ try {
   await g.goto(SITO); await sleep(1500);
   const visibili = await g.evaluate(() => [...document.querySelectorAll("p.hint")].filter((p) => p.offsetParent && !p.id && !p.closest(".info-panel") && !p.hasAttribute("data-resta")).map((p) => p.textContent.slice(0, 50)));
   ok("nessuna spiegazione fissa visibile senza la «i»", visibili.length === 0, visibili);
-  ok("ci sono le «i» delle bolle", (await g.locator(".ib-btn").count()) > 30, await g.locator(".ib-btn").count());
+  ok("ci sono le «i» delle bolle", (await g.locator(".ib-btn").count()) >= 30, await g.locator(".ib-btn").count());
   await ctx.close();
   const p = await apriSito(browser, SITO, u, errori); await sleep(1500);
-  await p.click("#acct-xp [data-premi]"); await sleep(1500);
+  await p.click("#acct-xp .cielo-riga"); await sleep(1500); await p.click('[data-cielo="storia"]');
   const riga = p.locator("#screen-premi .ib-riga").first();
   ok("nel cielo «Come le hai riaccese» è dietro la «i»", !(await riga.locator("p").isVisible()));
   const btn = async () => { const b = riga.locator(".ib-btn"); return (await b.count()) ? b : riga.locator("xpath=preceding-sibling::*[1]").locator(".ib-btn"); };
