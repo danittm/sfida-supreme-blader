@@ -176,16 +176,18 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 
 ### 5 quinquies. Prima partita guidata (nel cantiere dal 19/12, sì di Daniele; non online)
 
-- La guida «La prima partita» comincia, dopo benvenuto e regole, con una partita **a 3 punti contro il computer** prima
-  dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
+- La guida «La prima partita» ha una sola schermata, «Benvenuto in Astrospin!» (▶ Gioca / Ho già un account / Più tardi; con
+  l'account «Salta la partita»; dal 30/12), poi una partita **a 3 punti contro il computer** prima dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
 - Computer in **allenamento** (`CPU_DIFF.allenamento`, non si sceglie): lanci deboli, mai perfetti, tipi e tattica a caso, e i suoi
   punti si fermano a **target − 1**: la partita la chiude sempre il giocatore. Lo dice anche il fumetto.
 - Vittoria: skin **«Prima Scintilla»** (premio `x-prima-scintilla`, Lama Meteora, `premi.benvenuto = true`). Da ospite resta sul
   telefono (`localStorage ssb_prima_partita = "vinta"`, scheda in Home); con l'account la dà `premio_benvenuto()`, una volta per
   account (`"presa"`). Il server non può verificare una partita giocata sul telefono: è un regalo di benvenuto, chiunque abbia un
   account lo può ricevere una volta. Le partite non lo danno mai (`premiMeritati` salta i premi di benvenuto, anche per i pionieri).
-- Poi «Il tuo premio» (Crea l'account / Più tardi), account, Lega, combo e, con l'account, «Gioca online». «Rigioca» dopo la
-  partita guidata è una partita normale a 4.
+- Senza account, a fine partita c'è solo il riquadro del premio («Tieni il premio») con «Rigioca subito» sotto: nessun fumetto. La guida
+  aspetta in silenzio (passo `account`, nascosto) e, entrati con l'account, riprende da profilo, Lega e combo.
+- Chi ha già giocato la prima partita non riceve più la proposta automatica della guida. «Rigioca» è una partita a 4.
+- Registrazione: solo nome ed email; il @nome nasce provvisorio dal nome e si sceglie dal Profilo.
 - Prove: `supabase/tests/prima-partita.mjs` (server), `tutorial-locale.mjs` (sito), `sicurezza.sql`.
 
 ### 5 sexies. Percorso del Custode, sblocchi e «prima di andare via» (dal 23/12, via libera di Daniele del 22/12; logiche decise da Claude)
@@ -210,7 +212,9 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
   al massimo **una volta per sessione e una al giorno** (`ssb_via`, `ssb_via_giorno`). Invito su WhatsApp (link di sfida),
   notifiche e Home, con le tappe del percorso segnate quando si fanno.
 - **Perché della battle** (`rrPerche`): tipo vincente, combo più forte (scarto ≥ 5), lancio perfetto, tattica.
-- **Gioca subito** (ospite): la prima partita guidata dalla Home, senza account.
+- **Gioca subito** (ospite): la prima partita guidata dalla Home, senza account. Dopo la prima diventa «▶ Nuova partita»: subito
+  contro il computer facile, a 4 punti, combo già pronte (`match.veloce`), come «Rigioca subito» a fine partita. Con l'account
+  «Rigioca» passa dalle combo, come prima.
 - Prove: `percorso-locale.mjs` (40 casi), `sicurezza.sql`.
 
 ### 5 septies. Lingua inglese (in prova dal 23/12)
@@ -313,6 +317,8 @@ La Regia («Oggi» › «Senza account», 7 o 30 giorni) mostra quanti dispositi
   ricorda in `ssb_ospite` se ha già contato visita, prima partita e iscrizione.
 - **Entrato** = primo tocco senza account, una volta per dispositivo. **Ha giocato** = ha iniziato una partita (computer o stesso telefono;
   le prove dei premi no). **Registrato** = account nato dopo la prima visita. Chi aveva già un account ed era solo uscito si toglie dal conto.
+- Dal 30/12 (4.1.4) anche dove ci si ferma, una volta per dispositivo: **premio** (tocca «Tieni il premio»), **codice** (chiede il codice
+  per registrarsi), **tornato** (riapre e tocca il gioco in un altro giorno, ancora senza account).
 - Persone contate nel giorno della prima visita, partite nel giorno in cui si giocano. Limiti: 20 partite per invio, 5000 al giorno per voce.
 - Sono dispositivi, non persone: Safari e icona sulla Home contano separati, e cancellare i dati del browser fa ripartire il conto.
 - Si comincia dal giorno della pubblicazione: di prima non c'è nulla.

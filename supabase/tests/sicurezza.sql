@@ -349,12 +349,12 @@ insert into esiti (nome, ok) select 'Ospiti: nessuno legge o scrive la tabella d
 delete from public.uso_ospiti;
 select set_config('request.jwt.claims', '{"role":"anon"}', true) \g /dev/null
 set local role anon;
-select public.ospite_segna((now() at time zone 'Europe/Rome')::date - 3, '{"entrati": 1, "giocato": 9, "iniziate": 2, "finite": 500, "inventata": 4, "iscritti_dopo": -3, "rientrati_dopo": "ciao"}') \g /dev/null
+select public.ospite_segna((now() at time zone 'Europe/Rome')::date - 3, '{"entrati": 1, "giocato": 9, "iniziate": 2, "finite": 500, "inventata": 4, "iscritti_dopo": -3, "rientrati_dopo": "ciao", "premio": 7, "codice": 1, "tornato": 1}') \g /dev/null
 select public.ospite_segna('2020-01-01', '{"entrati": 1}'), public.ospite_segna('2099-01-01', '{"entrati": 1}'), public.ospite_segna(null, '[1]') \g /dev/null
 reset role;
 insert into esiti (nome, ok) select 'Ospiti: le somme vanno nel giorno giusto, con i limiti',
   (select string_agg(((now() at time zone 'Europe/Rome')::date - giorno) || ' ' || voce || ' ' || n, ', ' order by giorno, voce) from public.uso_ospiti)
-  = '90 entrati 1, 3 entrati 1, 3 giocato 1, 0 entrati 1, 0 finite 20, 0 iniziate 2';
+  = '90 entrati 1, 3 codice 1, 3 entrati 1, 3 giocato 1, 3 premio 1, 3 tornato 1, 0 entrati 1, 0 finite 20, 0 iniziate 2';
 
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;

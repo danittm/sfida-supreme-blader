@@ -248,3 +248,7 @@ Tornare indietro: ripubblicare `regia` e il sito di prima; la tabella può resta
 - Non provato: la pagina «Oggi» online con l'accesso vero (serve il codice di Daniele).
 - Con la CLI 3.6 i comandi verso il database online vogliono `--remote`, altrimenti lavorano sulla copia locale; i due `db dump` vanno
   fatti uno dopo l'altro (insieme si annullano la password temporanea).
+
+### Chi prova senza account, 4.1.4 (sì di Daniele del 30/12/2026, 17:08 «fai tutto direttamente» e 17:09 «online»)
+Ordine: backup; `20261222000004_via_eta_comune` spostata fuori; `supabase db push` (solo `20261230000000_ospiti_passi`, compatibile con il
+sito di prima); sito su `main`. Nessuna funzione da ripubblicare. Tornare indietro: `git revert` del commit del sito; la migrazione può restare.

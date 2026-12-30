@@ -39,10 +39,10 @@ try {
   await page.addInitScript(() => { if (!localStorage.getItem("ssb_tutorial")) localStorage.setItem("ssb_tutorial", JSON.stringify({ opens: 1 })); });
   await page.goto(SITE); await sleep(2500);
   // la prima guida si propone da sola (secondo accesso): la chiudo con «Più tardi»
-  if (await aspetta(page, "Benvenuto, Custode!", 2500)) await bottone(page, "Più tardi");
+  if (await aspetta(page, "Benvenuto in Astrospin!", 2500)) await bottone(page, "Più tardi");
 
   // ---------- Le tue combo ----------
-  ok("in Guide passo passo ci sono tre guide", (await page.locator("#guide-fold .help-link").count()) === 3);
+  ok("in Guide passo passo ci sono cinque guide", (await page.locator("#guide-fold .help-link").count()) === 5);
   await apriGuida(page, "combo");
   ok("«Le tue combo»: benvenuto senza «Non mostrarla più»", await aspetta(page, "Le tue combo") &&
     (await page.locator("#tut-actions button").allTextContents()).join("|") === "Iniziamo|Più tardi");

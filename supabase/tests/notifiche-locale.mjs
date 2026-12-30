@@ -31,7 +31,7 @@ async function registra(browser, nome, user, email, errori) {
   await page.evaluate(({ nome, user, email }) => {
     document.getElementById("auth-tab-register").click();
     document.getElementById("onl-name").value = nome;
-    document.getElementById("onl-username").value = user;
+    // il @nome nasce dal nome da giocatore: qui è lo stesso di `user`
     document.getElementById("onl-email").value = email;
     document.getElementById("btn-onl-register").click();
   }, { nome, user, email });
@@ -66,8 +66,8 @@ await sleep(1000);
 const browser = await chromium.launch();
 const errori = [];
 try {
-  const A = await registra(browser, "NotA" + run.slice(-4), "nota" + run, "nota" + run + "@test.local", errori);
-  const B = await registra(browser, "NotB" + run.slice(-4), "notb" + run, "notb" + run + "@test.local", errori);
+  const A = await registra(browser, "nota" + run, "nota" + run, "nota" + run + "@test.local", errori);
+  const B = await registra(browser, "notb" + run, "notb" + run, "notb" + run + "@test.local", errori);
   // B sfida A (dati finti, con la chiave di servizio solo in locale)
   const duel = (await rest("duels", { method: "POST", body: JSON.stringify({ challenger_id: B.id, opponent_id: A.id, challenger_name: "NotB", opponent_name: "NotA",
     challenger_username: "notb" + run, opponent_username: "nota" + run, deck_a: DECK, target: 4 }) }))[0];

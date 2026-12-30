@@ -1511,6 +1511,9 @@
   .tab.tab-lock{ opacity:.7; }
   .rr-perche{ font-size:13.5px; font-weight:700; color:var(--muted); margin-top:6px; line-height:1.35; }
   .guest-subito{ margin:0 0 12px; }
+  .btn.rigioca-ospite{ background:linear-gradient(135deg,#FF5A3C,#FF9500); color:#fff; box-shadow:0 6px 18px rgba(255,106,40,.35); }
+  #guest-premio .btn, #match-end-premio .btn{ margin-top:12px; }
+  #match-end-dettagli summary::after{ margin-left:auto; }
   .tut-layer{ position:fixed; inset:0; z-index:120; pointer-events:none; display:none; }
   .tut-layer.show{ display:block; }
   .tut-layer.modal{ background:rgba(8,12,20,.55); pointer-events:auto; }
@@ -2046,9 +2049,9 @@
 
     <div id="account-guest">
       <div class="setup-card" id="guest-sfida" style="display:none"><b>Un amico ti ha sfidato!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo trovi la sfida.</p></div>
-      <div class="setup-card premio-attesa" id="guest-premio" style="display:none"><img src="assets/premio-prima-scintilla.jpg" alt=""><span><b>La skin «Prima Scintilla» ti aspetta</b><span class="hint" style="display:block;text-align:left;margin:4px 0 0">L'hai vinta nella prima partita. Crea l'account per tenerla: resta su questo telefono finché non lo fai.</span></span></div>
       <div class="setup-card" id="guest-torneo" style="display:none"><b>Ti hanno invitato a un torneo!</b><p class="hint" style="text-align:left;margin:6px 0 0">Entra con la tua email. Se è la prima volta tocca «Crea un account». Subito dopo si apre il torneo.</p></div>
-      <button class="btn lampo-big guest-subito" id="btn-guest-subito" type="button"><span class="lb-t">▶ Gioca subito</span><span class="lb-s">Senza registrarti: la prima partita, con un premio</span></button>
+      <button class="btn lampo-big guest-subito" id="btn-guest-subito" type="button"><span class="lb-t" id="guest-subito-t">▶ Gioca subito</span><span class="lb-s" id="guest-subito-s">Senza registrarti: la prima partita, con un premio</span></button>
+      <div class="setup-card" id="guest-premio" style="display:none"><div class="premio-attesa"><img src="assets/premio-prima-scintilla.jpg" alt=""><span><small>Il tuo premio è ancora qui</small><b>Skin «Prima Scintilla»</b></span></div><button class="btn" id="btn-guest-premio" type="button">Tieni il premio</button></div>
       <p class="hint info-gated" style="text-align:left">Accedi con la tua email per giocare online: sfidare gli amici con il loro @nome e partecipare ai tornei a distanza. Contro il computer e sullo stesso telefono giochi anche senza account: tocca Sfide o Tornei in basso.</p>
     <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
       <button class="auth-tab sel" id="auth-tab-login" type="button" role="tab" aria-selected="true" aria-controls="auth-panel-login">Accedi</button>
@@ -2065,13 +2068,10 @@
       </div>
     </div>
     <div id="auth-panel-register" role="tabpanel" aria-labelledby="auth-tab-register" style="display:none">
-      <p class="hint" data-resta style="text-align:left">Prima volta qui? Crea il tuo profilo: scrivi il tuo nome da giocatore e la tua email, ti mando il codice e il tuo account nasce.</p>
+      <p class="hint" data-resta style="text-align:left">Bastano <b>nome da giocatore ed email</b>: ti mando un codice di 6 cifre, niente password.</p>
       <div class="setup-card">
         <div class="field-label" style="margin-top:0">Il tuo nome da giocatore</div>
         <input class="name-input" id="onl-name" type="text" maxlength="18" placeholder="Esempio: FulmineBlu" aria-label="Il tuo nome da giocatore" autocomplete="nickname" />
-        <div class="field-label">Il tuo nome utente (unico)</div>
-        <input class="name-input" id="onl-username" type="text" maxlength="24" placeholder="@fulmine10" aria-label="Il tuo nome utente unico" autocomplete="username" autocapitalize="none" />
-        <p class="hint info-gated" style="text-align:left;margin-top:8px">È il tuo nome unico per farti sfidare, per esempio <b>@fulmine10</b>. Solo lettere, numeri e _, da 3 a 20 caratteri. Se non lo scrivi, ne avrai uno <b>provvisorio</b> ricavato dal tuo nome da giocatore, che potrai sostituire dal Profilo.</p>
         <div class="field-label">La tua email</div>
         <input class="name-input" id="onl-email" type="email" placeholder="nome@esempio.it" aria-label="La tua email" autocomplete="email" />
       </div>
@@ -2808,17 +2808,20 @@
       <h2 id="match-end-name">Vincitore</h2>
       <p class="champ-sub" id="match-end-sub"></p>
       <div class="final-score" id="match-end-score">4 – 2</div>
-      <div class="final-stats">
+      <div id="match-end-premio" class="setup-card" style="display:none;text-align:left"></div>
+      <button class="btn" id="btn-match-continue" type="button">Continua</button>
+      <button class="btn" id="btn-rematch" type="button">Rivincita!</button>
+      <button class="btn ghost" id="btn-match-home" type="button">Torna alla home</button>
+      <details class="partita-stat" id="match-end-dettagli" style="text-align:left"><summary><span>📊 Statistiche della partita</span></summary>
+      <div class="partita-stat-corpo">
+      <div class="final-stats" id="match-end-numeri">
         <div class="stat"><div class="n" id="mstat-rounds">0</div><div class="l">Battle giocate</div></div>
         <div class="stat"><div class="n" id="mstat-xtreme">0</div><div class="l">Big Bang</div></div>
         <div class="stat"><div class="n" id="mstat-perfect-0">0</div><div class="l" id="mstat-perfect-0-l">Lanci perfetti</div></div>
         <div class="stat"><div class="n" id="mstat-perfect-1">0</div><div class="l" id="mstat-perfect-1-l">Lanci perfetti</div></div>
       </div>
-      <div id="match-end-premio" class="setup-card" style="display:none;text-align:left"></div>
       <div id="match-end-stats"></div>
-      <button class="btn" id="btn-match-continue" type="button">Continua</button>
-      <button class="btn" id="btn-rematch" type="button">Rivincita!</button>
-      <button class="btn" id="btn-match-home" type="button">Torna alla home</button>
+      </div></details>
     </div>
   </section>
 
@@ -3889,7 +3892,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.1.3";
+  var APP_VERSION = "4.1.4";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -5012,7 +5015,7 @@
   /* ---- Prima partita guidata (LOGICHE 5 quinquies) ----
      Contro il computer in «allenamento», a 3 punti, combo già pronte. Chi vince ha la skin «Prima Scintilla»:
      da ospite resta su questo telefono (ssb_prima_partita = "vinta"), con l'account la dà premio_benvenuto(). */
-  var guidataProssima = false;
+  var guidataProssima = false, veloceProssima = false; // veloce: ospite che rigioca, combo già pronte e computer facile
   function primaPartitaStato(){ try { return localStorage.getItem("ssb_prima_partita") || ""; } catch(e){ return ""; } }
   function primaPartitaSegna(){ if (primaPartitaStato() !== "presa"){ try { localStorage.setItem("ssb_prima_partita", "vinta"); } catch(e){} } }
   function avviaPrimaPartita(){
@@ -5022,6 +5025,14 @@
     T = null; guidataProssima = true;
     matchOriginScreen = "screen-home";
     startMatch(0, 1, 3, "Prima partita", null, true);
+  }
+  // Senza account, dopo la prima: un'altra partita con un tocco solo
+  function avviaVeloce(){
+    ensureAudio();
+    players = [{ name: onlSavedName() || "Custode", type: "attacco", color: 0 }, { name: "Computer", type: cpuRandomType(), color: 1 }];
+    T = null; veloceProssima = true;
+    matchOriginScreen = "screen-home";
+    startMatch(0, 1, 4, "Contro il computer", null, true);
   }
   var primaRiscattoInCorso = false;
   async function primaPartitaRiscatta(){
@@ -5038,12 +5049,15 @@
     } catch(e){}
     primaRiscattoInCorso = false;
   }
+  // «Tieni il premio»: alla registrazione, con il campo del nome già pronto e niente davanti
   function primaPartitaAccount(){
-    if (tut.on && tut.steps && tut.steps[tut.i] && tut.steps[tut.i].kind === "premio") tutNext();
+    ospUna("premio");
     show("screen-home");
-    var rt = $("auth-tab-register"); if (rt) rt.click();
-    setTimeout(function(){ try { $("account-guest").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }, 120);
+    setAuthPanel("register");
+    if (!$("onl-name").value) $("onl-name").value = onlSavedName();
+    setTimeout(function(){ try { $("account-guest").querySelector(".auth-tabs").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }, 120);
   }
+  $("btn-guest-premio").addEventListener("click", function(){ tone(660, 0.08, "square", 0.04); primaPartitaAccount(); });
 
   /* ---- Contro il computer ---- */
   var cpuPicker = null, cpuType = "attacco";
@@ -5126,7 +5140,7 @@
      lancio con precisione variabile e qualche PERFETTO ogni tanto.
      Entrambi seguono la difficoltà scelta (vedi CPU_DIFF). */
   // Difficoltà in uso: nella prima partita guidata sempre «allenamento» (non si sceglie, non compare nei pulsanti)
-  function cpuD(){ return match && match.guidata ? CPU_DIFF.allenamento : CPU_DIFF[cpuDifficulty]; }
+  function cpuD(){ return match && match.guidata ? CPU_DIFF.allenamento : match && match.veloce ? CPU_DIFF.facile : CPU_DIFF[cpuDifficulty]; }
   function cpuPickStrategy(){
     var mine = sidePlayer(1).type;
     if (Math.random() < cpuD().strat) return mine;
@@ -5357,6 +5371,7 @@
       vsCpu: !!vsCpu,
       prova: provaPremio,
       guidata: !!(vsCpu && guidataProssima),
+      veloce: !!(vsCpu && veloceProssima),
       scores: [0,0],
       round: 1,
       choices: {},
@@ -5373,7 +5388,7 @@
       beys: [null, null]
     };
     match.ospite = !match.prova && ospPartita();
-    provaPremio = null; guidataProssima = false;
+    provaPremio = null; guidataProssima = false; veloceProssima = false;
     // Nuova partita: niente replay pendente dalla partita prima —
     // il pulsante speaker parte nascosto e il separatore al suo
     // posto, finché la prima battle non finisce.
@@ -5406,9 +5421,9 @@
     // Prova di un premio: le combo sono già pronte e non si salvano da nessuna parte
     if (match.prova){ done(); return; }
     // Prima partita guidata: combo già pronte (le tue, se ci sono), si va dritti all'ordine
-    if (match.guidata && side === 0){
-      var gd = deckStorageGet("ssb_my_deck");
-      sidePlayer(0).deck = (gd && !validateDeck(gd)) ? gd : randomDeck();
+    if ((match.guidata || match.veloce) && side === 0){
+      var gd = deckStorageGet("ssb_my_deck"), pd = match.veloce && sidePlayer(0).deck;
+      sidePlayer(0).deck = (gd && !validateDeck(gd)) ? gd : (pd && !validateDeck(pd)) ? pd : randomDeck();
       done(); return;
     }
     var p = sidePlayer(side);
@@ -6325,6 +6340,7 @@
       sidePlayer(0).name, sidePlayer(1).name,
       pal(sidePlayer(0)).main, pal(sidePlayer(1)).main, match.target);
     var inTourney = !!match.onEnd;
+    $("match-end-dettagli").open = false;
     $("btn-match-continue").style.display = inTourney ? "block" : "none";
     $("btn-rematch").style.display = inTourney ? "none" : "block";
     $("btn-match-home").style.display = inTourney ? "none" : "block";
@@ -6335,19 +6351,25 @@
       $("btn-rematch").textContent = "Rivincita!";
       $("btn-match-home").textContent = "Torna alla home";
     }
-    var mp = $("match-end-premio");
-    if (match.guidata && winnerSide === 0){
-      primaPartitaSegna();
-      $("match-end-over").textContent = "Prima partita · hai vinto!";
+    /* Chi gioca senza account (30/12/2026): un solo riquadro con il premio, «Rigioca» subito sotto, niente guida davanti.
+       Il pulsante arancione resta uno solo e quello nero è «Tieni il premio». */
+    var mp = $("match-end-premio"), attesa = !tutLogged() && match.vsCpu && !match.prova;
+    if (match.guidata && winnerSide === 0) primaPartitaSegna();
+    attesa = attesa && primaPartitaStato() === "vinta";
+    if (match.vsCpu && !match.prova && winnerSide === 0 && !tutLogged()) nameEl.textContent = "Hai vinto!";
+    $("match-end-sub").style.display = match.guidata || attesa ? "none" : "";
+    $("btn-rematch").classList.toggle("rigioca-ospite", attesa);
+    if (attesa) $("btn-rematch").textContent = "▶ Rigioca subito";
+    if ((match.guidata && winnerSide === 0) || attesa){
+      $("match-end-over").textContent = match.guidata ? "Prima partita" : match.label;
       mp.style.display = "";
       mp.innerHTML = "<div class=\"premio-attesa\"><img src=\"assets/premio-prima-scintilla.jpg\" alt=\"\"><span><small>Il tuo premio</small><b>Skin «Prima Scintilla»</b>" +
         "<span class=\"hint\" style=\"display:block;text-align:left;margin:2px 0 0\">Solo aspetto, per la Lama Meteora.</span></span></div>" +
         (tutLogged() ? "<p class=\"hint\" id=\"mp-testo\" style=\"text-align:left\">La aggiungo ai tuoi premi…</p>"
-          : "<p class=\"hint\" style=\"text-align:left\">Crea l'account per tenerla e giocare online: nome, @nome ed email, poi un codice di 6 cifre. Niente password.</p>" +
-            "<button class=\"btn\" id=\"btn-mp-account\" type=\"button\">Crea l'account e tieni il premio</button>");
+          : "<button class=\"btn\" id=\"btn-mp-account\" type=\"button\">Tieni il premio</button>" +
+            "<p class=\"hint\" style=\"margin:8px 0 0\">Bastano nome ed email. Niente password.</p>");
       if (tutLogged()) primaPartitaRiscatta();
       else $("btn-mp-account").addEventListener("click", primaPartitaAccount);
-      $("btn-match-home").textContent = tutLogged() ? "Torna alla home" : "Più tardi";
     } else { mp.style.display = "none"; mp.innerHTML = ""; }
     show("screen-match-end");
     if (!(match.vsCpu && winnerSide === 1)) festa();
@@ -6366,6 +6388,8 @@
       provaPremio = match.prova;
       players[match.sides[1]].type = cpuRandomType();
       // dopo la prima partita guidata si rigioca una partita normale
+      // (senza account le combo restano pronte: si gioca subito, senza passare dall'editor)
+      if ((match.guidata || match.veloce) && !tutLogged()) veloceProssima = true;
       if (match.guidata) startMatch(match.sides[0], match.sides[1], 4, "Contro il computer", null, true);
       else startMatch(match.sides[0], match.sides[1], match.target, match.label, null, true);
       return;
@@ -9314,12 +9338,22 @@
     s.da = s.da || {}; s.da[voce] = Math.min(20, (s.da[voce] || 0) + 1);
     if (ospScrivi(s)) ospInvia();
   }
+  function ospOggi(){ return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }); }
+  // Dove si ferma chi prova: ognuna una volta sola per dispositivo.
+  // premio = ha toccato «Tieni il premio», codice = ha chiesto il codice per registrarsi, tornato = ha riaperto in un altro giorno
+  function ospUna(voce){
+    var s = ospLeggi();
+    if (!s || !s.dal || s.esito || (s.fatte && s.fatte[voce])) return;
+    s.fatte = s.fatte || {}; s.fatte[voce] = 1;
+    if (ospScrivi(s)) ospSegna(voce);
+  }
   // Prima visita senza account: conta al primo tocco, così restano fuori i programmi che aprono la pagina da soli
   function ospEntra(){
     if (!osp.pronto || sbUser) return false;
     var s = ospLeggi();
+    if (s && !s.esito && s.dal && s.dal !== ospOggi()) ospUna("tornato");
     if (s) return !s.esito;
-    if (!ospScrivi({ dal: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }), quando: Date.now(), da: {} })) return false;
+    if (!ospScrivi({ dal: ospOggi(), quando: Date.now(), da: {} })) return false;
     ospSegna("entrati");
     return true;
   }
@@ -9701,7 +9735,11 @@
     if (g) g.style.display = logged ? "none" : "block";
     if (l) l.style.display = logged ? "block" : "none";
     $("avvisi-btn").style.display = logged ? "" : "none";
-    var gp = $("guest-premio"); if (gp) gp.style.display = !logged && primaPartitaStato() === "vinta" ? "flex" : "none";
+    var gp = $("guest-premio"); if (gp) gp.style.display = !logged && primaPartitaStato() === "vinta" ? "block" : "none";
+    if (!logged && primaPartitaStato()){
+      $("guest-subito-t").textContent = "▶ Nuova partita";
+      $("guest-subito-s").textContent = "Contro il computer, senza registrarti";
+    }
     if (!logged){ syncHomeBar(); avvisi = []; avvisiBadge(); avvisiChiudi(); return; }
     primaPartitaRiscatta();
     rankingsLoaded = false;
@@ -11228,6 +11266,7 @@
       onlMsg("onl-auth-msg", "Non sono riuscito a inviare il codice: " + res.error.message, false);
       return false;
     }
+    if (isReg) ospUna("codice");
     onlAuthFlow = flow;
     onlPendingEmail = email;
     $("onl-code-step").style.display = "block";
@@ -11357,6 +11396,7 @@
       var s = res && res.data ? res.data.session : null;
       osp.pronto = true;
       if (s){ sbUser = s.user; ensureSbProfile().then(function(){ updateAccountView(); }); }
+      else updateAccountView(); // senza account: premio in attesa e «Nuova partita» anche riaprendo il gioco
     }).catch(function(){});
     sb.auth.onAuthStateChange(function(event, session){
       if (session && session.user){
@@ -15435,24 +15475,21 @@
   function tutRing(){ var o = $("ring-overlay"); return !!(o && o.classList.contains("show")); }
   function tutIn(list){ return list.indexOf(tutScreen()) >= 0; }
 
-  var tut = { on: false, i: 0, timer: null, key: "", branch: null, guest: false, manual: false, guida: "prima", steps: null, entered: -1, snap: null };
+  var tut = { on: false, i: 0, timer: null, key: "", branch: null, manual: false, guida: "prima", steps: null, entered: -1, snap: null };
   function tutCpu(){ return tut.branch !== "cpu"; }      // skip: non è il ramo computer
   function tutOnline(){ return tut.branch !== "online"; } // skip: non è il ramo online
   function tutNoAccount(){ return !tutLogged(); }
 
   var TUT_STEPS = [
-    { id: "benvenuto", center: true, kind: "welcome", title: "Benvenuto, Custode!",
-      text: "In pochi passi ti porto dentro il gioco: la <b>prima partita</b> (c'è un premio), poi <b>account</b>, <b>Lega</b> e le tue <b>3 combo</b>. Puoi chiudere la guida quando vuoi e riaprirla in Home da <b>«Come si gioca»</b> › <b>«Guide passo passo»</b>." },
-    { id: "regole", center: true, title: "Come si vince",
-      text: "Hai <b>3 combo</b>, ognuna è una trottola: <b>Lama + Orbita + Punta</b>. A ogni battle scegli in segreto l'<b>ordine</b> delle combo, poi la <b>tattica</b> e il <b>lancio</b>: tocca quando l'anello è nel verde.<br>Vince chi arriva per primo a <b>4 punti</b>: Ultimo giro 1, Fuori orbita ed Esplosione 2, Big Bang 3." },
+    // Una sola schermata, poi si gioca (30/12/2026): le regole si spiegano durante la partita
     { id: "guidata", center: true, kind: "guidata",
       done: function(){ return tut.branch === "cpu" || tutRing() || tutIn(["screen-order", "screen-battle"]); },
-      title: "La prima partita",
-      text: "Una partita a <b>3 punti</b> contro il computer in allenamento: le combo sono già pronte, tu scegli l'<b>ordine</b>, la <b>tattica</b> e il <b>lancio</b>. Il computer non può chiudere la partita, quindi la vinci tu: e c'è un <b>premio</b>." },
+      title: "Benvenuto in Astrospin!",
+      text: "La tua <b>prima partita</b> dura un minuto o due: le trottole sono già pronte e ti guido io. La vinci tu, e c'è un <b>premio</b>." },
     { id: "ordine", skip: tutCpu, done: function(){ return tutRing() || tutScreen() === "screen-battle"; },
       target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
       title: "L'ordine segreto",
-      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>." },
+      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>.<br>Vince chi arriva per primo a <b>3 punti</b>." },
     { id: "anello", skip: tutCpu, place: "top", passthru: true,
       done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
       title: "Il lancio",
@@ -15462,17 +15499,12 @@
       text: function(){ return "Guarda la telecronaca: alla fine vedi il colpo finale e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a " + ((match && match.target) || 4) + " punti."; } },
     { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
     { id: "premio", kind: "premio", place: "top",
-      skip: function(){ return tut.branch !== "cpu" || !primaPartitaStato(); },
+      skip: function(){ return tut.branch !== "cpu" || !primaPartitaStato() || !tutLogged(); }, // senza account basta il riquadro della pagina
       target: function(){ return tutScreen() === "screen-match-end" ? tutFirst(["#match-end-premio"]) : null; },
       title: "Il tuo premio",
-      text: function(){
-        return tutLogged() ? "Hai vinto la skin <b>«Prima Scintilla»</b>: è già tra i tuoi premi."
-          : "Hai vinto la skin <b>«Prima Scintilla»</b>! Crea l'account per tenerla e giocare online: nome, @nome ed email, poi un codice. Oppure più tardi: resta su questo telefono.";
-      } },
-    { id: "account", skip: function(){ return tutLogged() || tut.guest; }, done: tutLogged, kind: "account",
-      target: function(){ return tutFirst(["#account-guest .auth-tabs"]); },
-      title: "Il tuo account",
-      text: "Tocca <b>«Crea un account»</b>: nome da giocatore, @nome ed email. Ti arriva un <b>codice di 6 cifre</b>, niente password. Serve per giocare online e salvare combo e progressi." },
+      text: "Hai vinto la skin <b>«Prima Scintilla»</b>: è già tra i tuoi premi." },
+    // Aspetta in silenzio: un fumetto qui coprirebbe il campo del nome. Entrato con l'account, la guida riprende dal profilo
+    { id: "account", skip: tutLogged, done: tutLogged, hidden: true },
     { id: "profilo", skip: function(){ return tutNoAccount() || !!accountLega(); },
       done: function(){ return tutScreen() === "screen-profile"; },
       target: function(){ return tutFirst(["#acct-head"]); },
@@ -15494,8 +15526,6 @@
       text: function(){
         return tut.branch === "online"
           ? "Sfida inviata! Quando il tuo amico accetta, la partita compare in Home nella scheda <b>«Tocca a te»</b>: giocate a turni e ti arriva la notifica quando è il tuo turno. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>, oppure inizia a giocare."
-          : !tutLogged() && primaPartitaStato() === "vinta"
-          ? "Hai giocato la tua prima partita. Il premio ti aspetta su questo telefono: crea l'account in Home quando vuoi. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>."
           : tutLogged() && pcDati && !pcFinito()
           ? "Account, Lega e combo sono pronti. In Home ora c'è il tuo <b>Percorso del Custode</b>: guida dei lanci, giro del gioco, gioco nella Home, notifiche e la <b>prima partita vera</b>. Ogni tappa dà stelle e alla fine c'è una skin in regalo."
           : "Hai giocato la tua prima partita. Ti riporto alle guide: la prossima è <b>«Le tue combo»</b>. Oppure sfida gli amici, entra in un <b>torneo</b> o in un <b>club</b> dalla barra in basso.";
@@ -15597,7 +15627,7 @@
     guida = TUT_GUIDE[guida] ? guida : "prima";
     if (manual && tutScreen() !== "screen-home") show("screen-home");
     tut.guida = guida; tut.steps = TUT_GUIDE[guida].steps; tut.entered = -1; tut.snap = null;
-    tut.on = true; tut.i = 0; tut.key = ""; tut.branch = null; tut.guest = false; tut.manual = !!manual;
+    tut.on = true; tut.i = 0; tut.key = ""; tut.branch = null; tut.manual = !!manual;
     $("tut-layer").classList.add("show");
     tutTick();
     if (!tut.timer) tut.timer = setInterval(tutTick, 250);
@@ -15659,14 +15689,11 @@
       if (!tut.manual) b.push(["Non mostrarla più", "never"]);
     } else if (st.kind === "end"){
       b.push([tut.guida === "giro" || (tut.guida === "prima" && tutLogged() && pcDati && !pcFinito()) ? "Vai al percorso" : "Torna alle guide", "done", true]);
-    } else if (st.kind === "account"){
-      b.push(["Gioca senza account", "guest"]);
     } else if (st.kind === "guidata"){
-      b.push(["Gioca la prima partita", "prima", true]);
-      b.push(["Salta", "next"]);
-    } else if (st.kind === "premio"){
-      if (tutLogged()) b.push(["Avanti", "next", true]);
-      else { b.push(["Crea l'account", "account", true]); b.push(["Più tardi", "guest"]); }
+      b.push(["▶ Gioca", "prima", true]);
+      if (tutLogged()) b.push(["Salta la partita", "next"]);
+      else b.push(["Ho già un account", "accedi"]);
+      b.push(["Più tardi", "later"]);
     } else if (st.kind === "ok"){
       b.push(["Ok, ho capito", "next", true]);
     } else if (!st.done){
@@ -15746,9 +15773,11 @@
     var a = b.getAttribute("data-tut");
     tone(700, 0.06, "square", 0.04);
     if (a === "next") tutNext();
-    else if (a === "guest"){ tut.guest = true; tutNext(); }
     else if (a === "prima"){ tut.branch = "cpu"; avviaPrimaPartita(); tutNext(); }
-    else if (a === "account") primaPartitaAccount();
+    else if (a === "accedi"){
+      tutStop("later"); setAuthPanel("login");
+      try { $("onl-email-login").focus(); } catch(e){}
+    }
     else if (a === "later") tutStop("later");
     else if (a === "never") tutStop("never");
     else if (a === "done") tutStop("done");
@@ -15759,7 +15788,7 @@
   // Ospite (feedback di GearDrop): «Gioca subito» in vista, senza registrarsi → prima partita guidata
   $("btn-guest-subito").addEventListener("click", function(){
     tone(660, 0.08, "square", 0.04);
-    if (primaPartitaStato()){ openSfide("qm-card-cpu"); return; }
+    if (primaPartitaStato()){ avviaVeloce(); return; }
     tutStart(true);
     tut.steps.forEach(function(x, i){ if (x.id === "guidata") tut.i = i; });
     tut.branch = "cpu"; avviaPrimaPartita(); tutNext();
@@ -15790,7 +15819,7 @@
   // Proposta automatica ai primi 3 accessi (se non completata o rifiutata)
   setTimeout(function(){
     var s = tutGet();
-    if (s.done || s.never || (s.opens || 0) >= TUT_AUTO_MAX) return;
+    if (primaPartitaStato() || s.done || s.never || (s.opens || 0) >= TUT_AUTO_MAX) return;
     if (notificaIniziale) return; // aperto da una notifica: niente guida sopra
     if (tutScreen() !== "screen-home" || tutRing()) return;
     s.opens = (s.opens || 0) + 1;

@@ -1,7 +1,6 @@
 // Prova della guida passo passo (tutorial) SOLO sulla copia locale.
-// A) da ospite: benvenuto → regole → «Gioca senza account» → prima partita
-//    contro il computer fino alla fine; B) proposta automatica ai primi 3
-//    accessi, «Non mostrarla più», riapertura da «Come si gioca»;
+// A) da ospite: benvenuto → prima partita contro il computer fino alla fine → premio,
+//    rigioca, ritorno; B) proposta automatica ai primi 3 accessi, «Ho già un account»;
 // C) con account (Supabase locale, email da Mailpit): Lega, combo, sfida online.
 // Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tutorial-locale.mjs
 import { createRequire } from "module";
@@ -30,6 +29,10 @@ const nonCopre = (page, sel) => page.evaluate((sel) => {
   const a = document.getElementById("tut-box").getBoundingClientRect(), b = document.querySelector(sel).getBoundingClientRect();
   return a.bottom <= b.top || a.top >= b.bottom;
 }, sel);
+const BENV = "Benvenuto in Astrospin!";
+const pulsanti = async (page) => (await page.locator("#tut-actions button").allTextContents()).join("|");
+// Visibile, dentro lo schermo (sopra la barra in basso) e non coperto da altro?
+const vedi = (page, sel) => page.evaluate((sel) => { const e = document.querySelector(sel); if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top >= 0 && r.bottom <= innerHeight && (h === e || e.contains(h)); }, sel);
 const scr = (page) => page.evaluate(() => (document.querySelector(".screen.active") || {}).id);
 
 async function nuovaPagina(browser, errori, nome) {
@@ -76,16 +79,10 @@ try {
   {
     const { ctx, page } = await nuovaPagina(browser, errori, "ospite");
     await page.goto(SITE);
-    ok("primo accesso: la guida si apre da sola sul benvenuto", await aspettaTitolo(page, "Benvenuto, Custode!", 6000));
-    ok("benvenuto: Iniziamo, Più tardi, Non mostrarla più", (await page.locator("#tut-actions button").allTextContents()).join("|") === "Iniziamo|Più tardi|Non mostrarla più");
+    ok("primo accesso: la guida si apre da sola sul benvenuto", await aspettaTitolo(page, BENV, 6000));
+    ok("una sola schermata: Gioca, Ho già un account, Più tardi", await pulsanti(page) === "▶ Gioca|Ho già un account|Più tardi", await pulsanti(page));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-1-benvenuto.png" });
-    await bottone(page, "Iniziamo");
-    ok("poi le regole", await aspettaTitolo(page, "Come si vince"));
-    await bottone(page, "Avanti");
-    ok("prima dell'account la prima partita guidata", await aspettaTitolo(page, "La prima partita") &&
-      (await page.locator("#tut-actions button").allTextContents()).join("|") === "Gioca la prima partita|Salta");
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-2-guidata.png" });
-    await bottone(page, "Gioca la prima partita");
+    await bottone(page, "Gioca");
     ok("combo già pronte: subito l'ordine segreto, lista evidenziata", await aspettaTitolo(page, "L'ordine segreto") && await evidenzia(page, "#order-list"));
     ok("partita a 3 punti contro il computer", await page.evaluate(() => /Prima partita/.test(document.body.innerText)));
     for (let i = 0; i < 3; i++) await page.locator("#screen-order .order-btn:not(.picked)").first().click();
@@ -100,30 +97,28 @@ try {
     ok("durante lo scontro la guida spiega la battle", visto.v);
     const fin = (await page.textContent("#match-end-score")).split("–").map((x) => +x.trim());
     ok("la vince il giocatore, il computer resta sotto i 3 punti", fin[0] >= 3 && fin[1] <= 2, fin.join("-"));
-    ok("premio: «Il tuo premio» con Crea l'account e Più tardi", await aspettaTitolo(page, "Il tuo premio") &&
-      (await page.locator("#tut-actions button").allTextContents()).join("|") === "Crea l'account|Più tardi");
-    ok("a fine partita la skin «Prima Scintilla»", /Prima Scintilla/.test(await page.textContent("#match-end-premio")));
-    ok("il premio aspetta sul telefono", (await page.evaluate(() => localStorage.getItem("ssb_prima_partita"))) === "vinta");
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-4-premio.png" });
-    await bottone(page, "Più tardi");
-    ok("fine partita: «Sei dentro!» con il premio che aspetta", await aspettaTitolo(page, "Sei dentro!") && /premio ti aspetta/.test(await page.textContent("#tut-text")));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-6-fine.png" });
-    await bottone(page, "Torna alle guide");
-    await sleep(500);
-    ok("a fine guida torna alle guide in «Come si gioca»", await page.evaluate(() => document.querySelector(".screen.active").id === "screen-home" && document.getElementById("guide-fold").classList.contains("open")));
-    const stato = await page.evaluate(() => JSON.parse(localStorage.getItem("ssb_tutorial")));
-    ok("guida completata e salvata", stato && stato.done === true && !(await page.evaluate(() => document.getElementById("tut-layer").classList.contains("show"))));
-    ok("in Home: «La skin Prima Scintilla ti aspetta»", await page.evaluate(() => getComputedStyle(document.getElementById("guest-premio")).display !== "none"));
-    await page.reload(); await sleep(2500);
-    ok("completata: non si ripropone", (await titolo(page)) === "");
+    ok("a fine partita la skin «Prima Scintilla»", /Prima Scintilla/.test(await page.textContent("#match-end-premio")));
+    ok("nessun fumetto della guida davanti", (await titolo(page)) === "");
+    ok("«Tieni il premio» e «Rigioca subito» in vista senza scorrere", await vedi(page, "#btn-mp-account") && await vedi(page, "#btn-rematch"));
+    ok("statistiche chiuse, in un pulsante", await page.evaluate(() => !document.getElementById("match-end-dettagli").open));
+    ok("il premio aspetta sul telefono", (await page.evaluate(() => localStorage.getItem("ssb_prima_partita"))) === "vinta");
+    await page.click("#btn-rematch"); await sleep(600);
+    ok("«Rigioca subito»: si va dritti all'ordine, combo già pronte", (await scr(page)) === "screen-order" && (await titolo(page)) === "", await scr(page));
+    await page.reload(); await sleep(6000);
+    ok("riaprendo: il premio è ancora in Home, con «Nuova partita»", await vedi(page, "#btn-guest-premio") && /Nuova partita/.test(await page.textContent("#btn-guest-subito")));
+    await page.screenshot({ path: "/tmp/sb-e2e/tut-6-ritorno.png" });
+    await page.click("#btn-guest-subito"); await sleep(600);
+    ok("«Nuova partita»: si gioca con un tocco", (await scr(page)) === "screen-order", await scr(page));
+    await page.reload(); await sleep(4000);
+    ok("già giocata: non si ripropone", (await titolo(page)) === "");
     await page.evaluate(() => { const b = document.getElementById("btn-tutorial-open"); b.closest(".mode-card").querySelector(".mode-head").click(); });
     await sleep(300);
     ok("in «Come si gioca» guide e regole sono chiuse", await page.evaluate(() => !document.getElementById("guide-fold").classList.contains("open") && !document.getElementById("regole-fold").classList.contains("open") && !document.getElementById("btn-tutorial-open").getClientRects().length));
     await page.click("#guide-fold .fold-head");
     await sleep(300);
     await page.click("#btn-tutorial-open");
-    ok("si riapre da «Come si gioca» (senza «Non mostrarla più»)", await aspettaTitolo(page, "Benvenuto, Custode!") &&
-      (await page.locator("#tut-actions button").allTextContents()).join("|") === "Iniziamo|Più tardi");
+    ok("si riapre da «Come si gioca»", await aspettaTitolo(page, BENV));
     await page.click("#tut-close");
     ok("× chiude la guida", (await titolo(page)) === "");
     await ctx.close();
@@ -135,16 +130,15 @@ try {
     let volte = 0;
     for (let i = 0; i < 4; i++) {
       await page.goto(SITE);
-      if (await aspettaTitolo(page, "Benvenuto, Custode!", 3500)) { volte++; await bottone(page, "Più tardi"); }
+      if (await aspettaTitolo(page, BENV, 3500)) { volte++; await bottone(page, "Più tardi"); }
     }
     ok("proposta da sola ai primi 3 accessi, non al quarto", volte === 3, "volte " + volte);
     await ctx.close();
-    const n = await nuovaPagina(browser, errori, "mai");
+    const n = await nuovaPagina(browser, errori, "rientro");
     await n.page.goto(SITE);
-    await aspettaTitolo(n.page, "Benvenuto, Custode!", 4000);
-    await bottone(n.page, "Non mostrarla più");
-    await n.page.reload();
-    ok("«Non mostrarla più»: al nuovo accesso non compare", !(await aspettaTitolo(n.page, "Benvenuto, Custode!", 3500)));
+    await aspettaTitolo(n.page, BENV, 6000);
+    await bottone(n.page, "Ho già un account"); await sleep(400);
+    ok("«Ho già un account»: guida chiusa, campo dell'email pronto", (await titolo(n.page)) === "" && await n.page.evaluate(() => document.activeElement.id === "onl-email-login"));
     await n.ctx.close();
   }
 
@@ -152,21 +146,19 @@ try {
   {
     const { ctx, page } = await nuovaPagina(browser, errori, "account");
     await page.goto(SITE);
-    await aspettaTitolo(page, "Benvenuto, Custode!", 6000);
-    await bottone(page, "Iniziamo"); await bottone(page, "Avanti");
-    await aspettaTitolo(page, "La prima partita");
-    await bottone(page, "Gioca la prima partita");
+    await aspettaTitolo(page, BENV, 6000);
+    await bottone(page, "Gioca");
     ok("con la guida: prima partita giocata", await finoAllaFine(page, { v: false }));
-    ok("vinta: «Crea l'account»", await aspettaTitolo(page, "Il tuo premio"));
-    await bottone(page, "Crea l'account");
-    ok("poi l'account, già su «Crea un account»", await aspettaTitolo(page, "Il tuo account") && await evidenzia(page, "#account-guest .auth-tabs") &&
-      await page.evaluate(() => document.getElementById("auth-tab-register").classList.contains("sel")));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-6b-account.png" });
+    await sleep(900); await page.click("#btn-mp-account"); await sleep(1200);
+    ok("«Tieni il premio»: registrazione già aperta", await page.evaluate(() => document.getElementById("auth-tab-register").classList.contains("sel")));
+    const liberi = await page.evaluate(() => ["onl-name", "onl-email", "btn-onl-register"].filter((id) => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== e; }));
+    ok("nome, email e pulsante liberi, nessuno coperto", !liberi.length, liberi.join());
+    ok("il @nome non si chiede", !(await page.locator("#onl-username").count()));
+    await page.screenshot({ path: "/tmp/sb-e2e/tut-6b-account.png" });
     const email = "tut" + run + "@test.local";
-    await page.click("#auth-tab-register");
-    await page.fill("#onl-name", "Tut" + run.slice(-4));
-    await page.fill("#onl-username", "tut" + run);
-    await page.fill("#onl-email", email);
+    // tocchi veri, come sul telefono (fill() scriverebbe anche in un campo coperto)
+    await page.click("#onl-name"); await page.keyboard.type("Tut" + run.slice(-4));
+    await page.click("#onl-email"); await page.keyboard.type(email);
     await page.click("#btn-onl-register");
     let code = null;
     for (let i = 0; i < 30 && !code; i++) {

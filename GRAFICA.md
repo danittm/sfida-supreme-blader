@@ -83,9 +83,8 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   colori con testo bianco: «REGOLA DELLA SETTIMANA · fino a dom», nome con l'icona e una frase. Arancione per Arena stretta,
   viola per Notte lunga, grigio per Muro. Nella settimana normale non c'è. In partita, sotto il tabellone, una pillola
   arancio chiaro con icona e nome (`#duel-regola`).
-- **Prima partita guidata** (cantiere 19/12): fumetto «La prima partita» con «Gioca la prima partita» e «Salta»; a fine partita,
-  sopra le statistiche, la scheda del premio (immagine tonda con alone oro, «IL TUO PREMIO», «Skin «Prima Scintilla»», frase e
-  «Crea l'account e tieni il premio»); da ospite in Home, sopra le schede Accedi/Crea, la scheda «La skin «Prima Scintilla» ti aspetta».
+- **Prima partita guidata** (cantiere 19/12): a fine partita, sopra «Rigioca», la scheda del premio (immagine tonda con alone oro,
+  «IL TUO PREMIO», «Skin «Prima Scintilla»», «Tieni il premio» e la riga «Bastano nome ed email. Niente password.»).
   Immagine: `assets/premio-prima-scintilla.jpg` (la Cometa Pioniere ruotata e virata all'oro).
 - **Abitudini dell'avversario** (cantiere 19/12): scheda bianca (scura nel tema scuro) richiudibile sopra il primo ordine,
   titolo «Abitudini di … · ultime N partite», righe con l'etichetta a sinistra e il valore in grassetto a destra, sotto la frase
@@ -133,7 +132,9 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 - Sotto «⚡ Gioca ora» il riquadro **Percorso del Custode** (solo con l'account e finché non è finito): titolo, barra delle tappe,
   la prossima tappa con le sue stelle e «Tutte le tappe ›». Si apre in un foglio (`#pc-ov`, sopra la barra) con le 6 tappe; quelle
   saltabili hanno «Salta». Oro esplicito `#F5A800` / `#B07A00` (la variabile `--gold` qui risulta blu).
-- Da ospite, sotto «Accedi / Crea un account», il pulsante **«▶ Gioca subito»** con la riga «Senza registrarti: la prima partita, con un premio».
+- Da ospite che ha già giocato: «▶ Nuova partita» (arancione), sotto il riquadro «Il tuo premio è ancora qui» con «Tieni il premio» (nero), poi Accedi / Crea un account.
+- Fine partita sul telefono (30/12): esito, eventuale riquadro del premio, «Rigioca», «Torna alla home», e i numeri nel pulsante «📊 Statistiche della partita» chiuso. Senza account «Rigioca subito» è arancione.
+- Da ospite, sopra «Accedi / Crea un account», il pulsante **«▶ Gioca subito»** con la riga «Senza registrarti: la prima partita, con un premio».
 - Barra in basso per i nuovi: Tornei e Club con lucchetto (`tab-lock`), toccandoli si legge «si sblocca tra N partite».
 - Nel lancio, sotto le 6 frecce, il pulsante a pillola **«Quale freccia conviene?»** (`.ring-aiuto`) apre la guida dei lanci.
 - Nel riquadro del risultato della battle una riga **«Perché: …»** (`.rr-perche`) sotto le barre.
@@ -273,14 +274,15 @@ Non toglierle da una delle due.
   toccare (riquadro chiaro con bordo nel colore d'accento, resto dello schermo scurito) e un
   fumetto spiega cosa fare. Il passo avanza da solo quando l'azione è fatta; i passi già
   fatti (account, Lega, combo valide) si saltano.
-- Percorso: benvenuto → come si vince → account (o «Gioca senza account») → profilo e Lega →
+- Percorso (dal 30/12): benvenuto con «▶ Gioca» → prima partita → account (senza fumetto sopra i campi) → profilo e Lega →
   Combo → Sfide (dalla barra in basso) → contro il computer fino alla fine della partita, oppure
   online fino alla prima sfida inviata → «Sei dentro!».
 - Fumetto: «Guida passo passo» in piccolo, titolo, testo breve, × per chiudere; pulsanti
   «Avanti» nei passi da leggere, «Salta questo passo» in quelli da fare. Sta sotto o sopra
   l'elemento evidenziato; senza elemento sta **in alto** (in basso coprirebbe Salva/Gioca).
   Durante il lancio sta in alto e non blocca i tocchi.
-- Benvenuto e fine al centro, con fondo scuro: «Iniziamo», «Più tardi», «Non mostrarla più».
+- Benvenuto e fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account», «Più tardi»; le altre: «Iniziamo», «Più tardi».
+- Mentre si scrive (registrazione) nessun fumetto: non deve mai coprire un campo.
 - Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o
   rifiutata; si riapre sempre da Home → «Come si gioca» → «Guide passo passo» → «La prima partita».
 - Altre guide, solo da quell'elenco (mai proposte da sole, non toccano il ricordo della prima):

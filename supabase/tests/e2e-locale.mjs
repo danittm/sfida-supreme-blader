@@ -39,7 +39,7 @@ async function registra(browser, nome, user, email, errori) {
   await page.evaluate(({ nome, user, email }) => {
     document.getElementById("auth-tab-register").click();
     document.getElementById("onl-name").value = nome;
-    document.getElementById("onl-username").value = user;
+    // il @nome nasce dal nome da giocatore: qui è lo stesso di `user`
     document.getElementById("onl-email").value = email;
     document.getElementById("btn-onl-register").click();
   }, { nome, user, email });

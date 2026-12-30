@@ -40,7 +40,12 @@ try {
   await p.click("#btn-guest-subito"); d = await nuove(); ok("«Gioca subito»: ha giocato, 1 partita iniziata", d === '{"giocato":1,"iniziate":1}', d);
   ok("la partita guidata arriva in fondo", await finoAllaFine(p)); d = await nuove(); ok("1 partita finita", d === '{"finite":1}', d);
   await p.evaluate(() => document.getElementById("btn-rematch").click()); d = await nuove(); ok("«Rigioca»: un'altra partita, stesso ospite", d === '{"iniziate":1}', d);
-  const s = await stato(p); ok("sul telefono: solo giorno, ora e segni, nessun codice", Object.keys(s).sort().join() === "da,dal,giocato,quando" && !Object.keys(s.da).length, s);
+  // Tornato in un altro giorno, «Tieni il premio», codice chiesto: una volta sola
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("ssb_ospite")); const g = new Date(s.dal + "T12:00:00Z"); g.setUTCDate(g.getUTCDate() - 2); s.dal = g.toISOString().slice(0, 10); localStorage.setItem("ssb_ospite", JSON.stringify(s)); });
+  await p.reload(); await sleep(4000); await tocca(p); await tocca(p); d = await nuove(); ok("riapre in un altro giorno: tornato, una volta", d === '{"tornato":1}', d);
+  await p.click("#btn-guest-premio"); await sleep(600); await p.click("#auth-tab-login"); await p.click("#btn-guest-premio"); d = await nuove(); ok("«Tieni il premio»: contato una volta", d === '{"premio":1}', d);
+  await p.fill("#onl-name", "Prova"); await p.fill("#onl-email", `codice-${Date.now()}@test.local`); await p.click("#btn-onl-register"); await p.waitForSelector("#onl-code-step", { state: "visible" }); d = await nuove(); ok("chiede il codice: contato", d === '{"codice":1}', d);
+  const s = await stato(p); ok("sul telefono: solo giorno, ora e segni, nessun codice", Object.keys(s).sort().join() === "da,dal,fatte,giocato,quando" && !Object.keys(s.da).length, s);
   await entra(p, await utente("Ospite")); d = await nuove(); ok("poi si registra: iscritto dopo aver giocato", d === '{"iscritti_dopo":1}', d);
   await p.reload(); await sleep(3000); await tocca(p); d = await nuove(); ok("da iscritto non conta più", d === "{}", d); await p.context().close();
   // --- Un giocatore che era solo uscito
