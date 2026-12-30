@@ -259,3 +259,10 @@ sito di prima); sito su `main`. Nessuna funzione da ripubblicare. Tornare indiet
 - 17:44: backup `2026-12-30_pre-ospiti-passi_*`. 17:46:32: migrazione applicata, dry-run con quella sola.
 - 17:54:53: sito, commit fac2351 su `cantiere` e `main`. 17:55:47: astrospin.it risponde 4.1.4; pagine identiche a `main`.
 - Non provato online con un telefono vero, per non falsare i conteggi.
+
+### Rete assente durante il rinnovo dell'accesso, 4.1.6 (sì di Daniele del 30/12/2026, 19:58, dalla scheda)
+Segnalazione: su iPhone il codice va rifatto a ogni rientro. Difetto della 4.0.1: un rinnovo fallito per rete (AuthRetryableFetchError, 5xx)
+era trattato come accesso chiuso e faceva uscire. Ora si esce solo se il server rifiuta il rinnovo. Solo sito, tornare indietro: `git revert`.
+Nota: la prova `accesso-locale` rossa dalla 4.1.3 era un difetto della prova (il 401 finto colpiva la chiamata «premi» all'avvio), corretta.
+
+**Esito del 30/12:** prove locali `accesso-locale` 23/0 (nuovo caso D, rete assente), `guide-locale` 31/0. Database e funzioni invariati.
