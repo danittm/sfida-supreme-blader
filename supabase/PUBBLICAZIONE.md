@@ -259,3 +259,6 @@ sito di prima); sito su `main`. Nessuna funzione da ripubblicare. Tornare indiet
 - 17:44: backup `2026-12-30_pre-ospiti-passi_*`. 17:46:32: migrazione applicata, dry-run con quella sola.
 - 17:54:53: sito, commit fac2351 su `cantiere` e `main`. 17:55:47: astrospin.it risponde 4.1.4; pagine identiche a `main`.
 - Non provato online con un telefono vero, per non falsare i conteggi.
+
+### 4.1.5, punti del computer nella prima partita (online dal 30/12/2026 alle 18:25, ok di Daniele delle 18:23)
+Solo sito, commit b109b71 su `cantiere` e `main`. Prove: `prima-battle` 3/0, `tutorial-locale` 40/0. Online identico a `main`. Tornare indietro: `git revert b109b71`.
