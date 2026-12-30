@@ -212,8 +212,8 @@ su sua richiesta; account di prova daniele@test.local ricreato nel cantiere.
 
 **Da fare a mano da Daniele** (servono il pannello o il secondo codice, che Claude non ha; stato sopra):
 - Email del codice in due lingue con il codice su una riga da solo: copia il contenuto di `supabase/templates/codice.html` (senza
-  il commento iniziale) nel pannello di Supabase › Authentication › Emails, nei modelli «Magic link» e «Confirm signup». Non usare
-  `supabase config push`: riscriverebbe anche altre impostazioni dell'accesso.
+  il commento iniziale) nel pannello di Supabase › Authentication › Emails, nei modelli «Magic link» e «Confirm signup». (Superato il 30/12: `config push`
+  con dichiarate solo le voci da cambiare, CLI 3.6.0, lascia intatte le altre; verificato prima e dopo, vedi sotto.)
 - Titolo di beta tester a @gengischad: Regia › Giocatori › gengischad › «Dai il titolo di beta tester».
 
 ### Trasloco su astrospin.it (23/12/2026, anticipato su richiesta di Daniele delle 6:32)
@@ -266,3 +266,11 @@ era trattato come accesso chiuso e faceva uscire. Ora si esce solo se il server 
 Nota: la prova `accesso-locale` rossa dalla 4.1.3 era un difetto della prova (il 401 finto colpiva la chiamata «premi» all'avvio), corretta.
 
 **Esito del 30/12:** prove locali `accesso-locale` 23/0 (nuovo caso D, rete assente), `guide-locale` 31/0. Database e funzioni invariati.
+
+### Email del codice per iPhone (30/12/2026, richiesta di Daniele delle 19:58 «i cambi li devi fare tu»)
+Segnalazione: iPhone non propone più il codice sopra la tastiera (all'inizio sì, con l'email standard di Supabase). Oggetto di «Magic link» e
+«Confirm signup» ora «{{ .Token }} è il tuo codice Astrospin · your code»; testo da `supabase/templates/codice.html` (523705c) con il codice una volta sola.
+Fatto dal Mac con `supabase config push` (CLI 3.6.0) con dichiarate SOLO quelle 4 voci: «4 properties pushed», poi «Nothing to push»; le altre
+impostazioni confrontate prima e dopo sono uguali. Copia dei testi vecchi: `~/SupremeBlader-backup/2026-12-30_pre-email-codice.json`
+(oggetti vecchi: «Il tuo codice di accesso» e «Benvenuto in Astrospin Universe: il tuo codice»). Tornare indietro: ripubblicare quei 4 valori.
+Da provare da Daniele sull'iPhone.
