@@ -51,6 +51,10 @@ async function caso(browser, nome, rinnovo, secondaRisposta) {
     }
     if (p === "/auth/v1/logout") { chiamate.logout++; return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*" } }); }
     if (p === "/functions/v1/gioca") {
+      // Conta solo il salvataggio dell'ordine: all'avvio il gioco chiama
+      // gioca anche per i premi (azione «premi»), e quella deve andare bene.
+      const corpo = JSON.parse(route.request().postData() || "{}");
+      if (corpo.azione !== "ordine") return json(200, {});
       chiamate.gioca++;
       if (chiamate.gioca === 1 || secondaRisposta === 401) return json(401, { error: "login richiesto" });
       return json(200, { riga: duello([[0, 1, 2]]) });
