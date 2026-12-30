@@ -252,3 +252,10 @@ Tornare indietro: ripubblicare `regia` e il sito di prima; la tabella può resta
 ### Chi prova senza account, 4.1.4 (sì di Daniele del 30/12/2026, 17:08 «fai tutto direttamente» e 17:09 «online»)
 Ordine: backup; `20261222000004_via_eta_comune` spostata fuori; `supabase db push` (solo `20261230000000_ospiti_passi`, compatibile con il
 sito di prima); sito su `main`. Nessuna funzione da ripubblicare. Tornare indietro: `git revert` del commit del sito; la migrazione può restare.
+
+**Esito del 30/12:**
+- Prove in una copia locale completa nel cloud, tutte verdi (sicurezza 103, regia 95, ospiti 22, tutorial 39, e2e 48, gioca 30 e le altre schermate). In
+  `accesso-locale` 2 casi rossi (B e C, numero di tentativi) c'erano già identici nella 4.1.3: da rivedere a parte.
+- 17:44: backup `2026-12-30_pre-ospiti-passi_*`. 17:46:32: migrazione applicata, dry-run con quella sola.
+- 17:54:53: sito, commit fac2351 su `cantiere` e `main`. 17:55:47: astrospin.it risponde 4.1.4; pagine identiche a `main`.
+- Non provato online con un telefono vero, per non falsare i conteggi.
