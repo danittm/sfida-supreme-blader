@@ -11285,7 +11285,10 @@
     $("onl-code").value = ""; codicePrima = "";
     onlMsg("onl-code-msg", "", true);
     onlMsg("onl-auth-msg", doneMsg, true);
-    try { $("onl-code").focus(); } catch(e){}
+    // Su telefono niente focus automatico: iPhone evidenzia la casella ma non
+    // apre la tastiera, e il codice dell'email (proposto sopra la tastiera)
+    // non compare. Si tocca la casella e si apre tutto.
+    try { if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) $("onl-code").focus(); } catch(e){}
     return true;
   }
 
