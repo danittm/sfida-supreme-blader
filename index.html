@@ -3892,7 +3892,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.1.4";
+  var APP_VERSION = "4.1.5";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -5113,7 +5113,7 @@
                  note: "Normale: il computer gioca come sempre — lanci variabili, qualche lancio perfetto e tipo scelto con un po' di strategia." },
     difficile: { perfect: 0.46, over: 0.52, lo: 58, hi: 93, strat: 0.90,
                  note: "Difficile: il computer lancia preciso molto più spesso e schiera quasi sempre il tipo che contrasta il tuo." },
-    // Solo nella prima partita guidata: lanci deboli, mai perfetti, tipi a caso; e non può chiudere la partita (vedi showRoundResult)
+    // Solo nella prima partita guidata: lanci deboli, mai perfetti, tipi a caso; e non può chiudere la partita (vedi battlePrima)
     allenamento: { perfect: 0, over: 0.30, lo: 15, hi: 55, strat: 0, note: "" }
   };
   function renderDifficulty(){
@@ -6203,10 +6203,24 @@
               .replace(/\{LT\}/g, animBeyNames[1 - winnerSide] || TYPES[l.type].top);
   }
 
+  /* Prima partita guidata: la battle che darebbe la partita al computer si rigioca di nascosto, con un po' più di fortuna in ballo,
+     finché non la perde (o fa meno punti). Così animazione, «+punti» e tabellone dicono sempre la stessa cosa
+     (prima il computer «vinceva» e restava a 2: segnalato da Daniele il 30/12). */
+  function battlePrima(tira, punti, target){
+    var r = null;
+    for (var i = 0; i < 200; i++){
+      r = tira(i < 20 ? 0 : 0.7);
+      if (r.winnerSide !== 1 || punti + r.finish.pts < target) return r;
+    }
+    r.winnerSide = null; r.finish = null; return r; // mai visto nelle prove: pareggio, si rigioca
+  }
   function computeBattle(){
+    return match.guidata ? battlePrima(calcolaBattle, match.scores[1], match.target) : calcolaBattle(0);
+  }
+  function calcolaBattle(fortunaMin){
     return computeDeckBattle(match.beys[0], match.beys[1],
       match.launches[0].accuracy, match.launches[1].accuracy,
-      match.luck[0], match.luck[1],
+      Math.max(fortunaMin, match.luck[0]), Math.max(fortunaMin, match.luck[1]),
       sidePlayer(0).lega, sidePlayer(1).lega,
       match.launches[0], match.launches[1],
       potereMod(match.beys[0], match.round, match.scores[0], match.scores[1], match.target),
@@ -6244,8 +6258,6 @@
       if (!isTie){
         var ws0 = result.winnerSide;
         match.scores[ws0] += result.finish.pts;
-        // Prima partita guidata: il computer arriva al massimo a un punto dalla fine, la chiude sempre il giocatore
-        if (match.guidata && ws0 === 1) match.scores[1] = Math.min(match.scores[1], match.target - 1);
         if (result.finish.type === "xtreme") match.stats.xtreme++;
         renderScoreboard(ws0);
         if (result.finish.pts >= 2){ fanfare(); buzz([60,40,60,40,140]); }

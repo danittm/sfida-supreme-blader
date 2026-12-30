@@ -158,6 +158,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/abitudini-locale.mjs   # sch
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/splash-locale.mjs   # splash all'ingresso e nome in Home (non serve Supabase)
 python3 supabase/scripts/estrai_motore.py --check
+node supabase/tests/prima-battle.mjs  # prima partita guidata: il computer non chiude mai, punti sempre veri (non serve il database)
 node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/e2e-locale.mjs
