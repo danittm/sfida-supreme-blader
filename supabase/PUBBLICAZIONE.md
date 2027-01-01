@@ -299,3 +299,9 @@ Solo sito: `index.html`, `assets/lingua-en.js`, `wiki.html`. Nessuna migrazione,
 Giro a mano senza errori JavaScript: ospite, iscrizione, partita lampo, duello, torneo (turno 1), club, combo, negozio, Profilo, Assistenza, inglese. Non provato: iPhone vero, notifiche ed email vere.
 **Da correggere dopo (già presenti nella 4.1.8):** nei tornei la scritta di fine partita può dare il punteggio al contrario («Hai vinto tu! 1 – 4»); `gioca` cerca `matches.updated_at`, che non esiste,
 per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e «Missing … XP».
+
+### Tre correzioni, 4.2.1 (pronta, NON online: serve il sì di Daniele)
+Punteggio di fine partita nei tornei, sfide dei bot a chi gioca solo tornei, frasi inglesi con i numeri. Nessuna migrazione; `20261222000004_via_eta_comune.sql` resta fuori.
+Ordine: 1) funzione `gioca` dal Mac (`supabase functions deploy gioca`, dal commit che si pubblica); 2) sito. L'ordine non è critico: sono indipendenti.
+Tornare indietro: ripubblicare `gioca` da f3687fe e `git revert` dei commit dopo f3687fe.
+**Prove sul Mac (02481a8):** `gioca` 30/0, `lampo` 33/0, `bot` 25/0 (con la prova corretta), `rivincita-bot` 20/0, `veto` 20/0, `veto-locale` 11/0, `torneo-locale` 8/0, `tornei-programmati` 56/0, `inglese-locale` 10/0, `club-richieste` 22/0.

@@ -54,9 +54,10 @@ await rest("profiles", { method: "POST", body: JSON.stringify({ id: H2, display_
 const H3 = await creaUtente(`bot-t-${run}@test.local`), H4 = await creaUtente(`bot-u-${run}@test.local`), mese = new Date(Date.now() - 30 * 86400000).toISOString();
 await rest("profiles", { method: "POST", body: JSON.stringify([{ id: H3, display_name: "BT-" + run, username: "bt" + run, deck: DECK, created_at: mese }, { id: H4, display_name: "BU-" + run, username: "bu" + run, deck: DECK, created_at: mese }]) });
 const tor = (await rest("tournaments", { method: "POST", body: JSON.stringify({ code: "B" + run.slice(-5), name: "Bot " + run, organizer: H3, status: "svizzera" }) })).data[0];
-await rest("matches", { method: "POST", body: JSON.stringify([
+const ins0 = await rest("matches", { method: "POST", body: JSON.stringify([
   { tournament_id: tor.id, player_a: H3, phase: "svizzera", round: 1, status: "finito", winner: H3, score_a: 4, score_b: 0, battles: [{ prova: true }] },
-  { tournament_id: tor.id, player_a: H4, phase: "svizzera", round: 1, status: "finito", winner: H4, battles: [] }]) });
+  { tournament_id: tor.id, player_a: H4, phase: "svizzera", round: 1, status: "finito", winner: H4, score_a: 0, score_b: 0, battles: [] }]) });
+if (ins0.status !== 201) ok("partite di torneo di prova create", false, JSON.stringify(ins0.data));
 const ids5 = Array.from({ length: 12 }, (_, i) => "b0700000-0000-4000-8000-0000000000" + String(i + 1).padStart(2, "0")); // i 12 avversari automatici
 const sv = (await rest("sveglia?id=eq.1&select=segreto")).data[0];
 const SEG = "prova-" + run;
