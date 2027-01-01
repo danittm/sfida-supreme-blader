@@ -196,6 +196,10 @@
     .sb-cards,.sb-band,.sb-compact{ transition:none; }
     .sbc-score.pop{ animation:none; }
   }
+  /* Su telefono il nome intero conta più della miniatura: le due trottole sono già sotto l'arena */
+  @media (max-width:480px){ .sbc-combo{ display:none; } .sbc-mid-label{ white-space:normal; max-width:62px; } .scoreboard.collapsed .sb-compact{ padding-left:11px; padding-right:11px; gap:6px; }
+    .sbc-side{ gap:6px; } .sbc-name{ font-size:13.5px; } .sbc-avatar{ flex-basis:28px; width:28px; height:28px; } }
+  @media (max-height:740px){ body:has(#round-result.show) .sb-player .sb-sub, body:has(#round-result.show) .sb-player .sb-combo-parts{ display:none; } }
   @media (max-width:400px){
     .sb-cards{ gap:7px; }
     .sb-band{ margin-top:7px; padding:8px 12px 10px; gap:7px; }
@@ -542,6 +546,8 @@
   .tc-cap .tc-replay{ display:block; font-size:11px; font-weight:800; letter-spacing:1px; color:#FFD60A; margin-bottom:3px; }
   .tc-cap small{ display:block; font-size:11px; font-weight:700; opacity:.7; margin-top:4px; letter-spacing:.3px; }
   canvas#arena{ width:100%; height:auto; display:block; }
+  /* Le trottole in volo (ingresso e uscita dall'arena) passano sopra tutta la schermata */
+  #arena-volo{ position:fixed; inset:0; width:100%; height:100%; z-index:70; pointer-events:none; display:none; }
   /* Chi c'è in campo (4.2): sotto l'arena mentre si combatte, poi lascia il posto alla frase del replay */
   .vs-box{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:460px; margin:14px auto 0; transition:opacity .2s ease; }
   .vs-box.via{ opacity:0; }
@@ -756,6 +762,9 @@
   /* Revisione grafica 17/12: niente doppia navigazione dove c'è la barra, e in partita solo «Indietro» */
   body.has-tabs #screen-deck .nav-bar{ display:none; }
   #screen-order .nav-bar [data-nav-home]{ display:none; }
+  /* Mentre si sceglie l'ordine il tabellone non mostra combo: la prima in gioco non è ancora decisa */
+  body:has(#screen-order.active) .sb-player .sb-sub, body:has(#screen-order.active) .sb-player .sb-combo-parts, body:has(#screen-order.active) .sb-player .sb-type{ display:none; }
+  #screen-order .sec-head h2{ font-size:26px; } #screen-order .order-list{ margin-top:12px; }
   /* «Indietro» in fondo uguale a quello in alto: resta solo quello in alto */
   #btn-quick-back, #btn-cpu-back, #btn-tourney-back, #btn-onl-create-back, #btn-onl-join-back, #btn-onl-mine-back{ display:none; }
   #profile-sections .mode-card.open #prof-sum-push{ display:none; }
@@ -871,14 +880,20 @@
   .part-bars .pb-fill.s{ background:#007AFF; }
   .order-list{ display:flex; flex-direction:column; gap:10px; margin:18px 0 8px; }
   .order-btn{
-    display:grid; grid-template-columns:52px 1fr; gap:12px; align-items:center; width:100%;
+    display:grid; grid-template-columns:68px 1fr 44px; gap:12px; align-items:center; width:100%;
     text-align:left; cursor:pointer; color:var(--ink); background:var(--panel); border:0;
-    border-radius:18px; padding:14px 16px; font-family:inherit; min-height:76px; box-shadow:var(--shadow);
+    border-radius:18px; padding:10px 14px 10px 10px; font-family:inherit; min-height:88px; box-shadow:var(--shadow);
   }
   .order-btn .ord-num{
     width:44px; height:44px; border-radius:50%; background:var(--input); color:var(--muted);
     display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px;
   }
+  .order-btn .lama-thumb.sm{ width:68px; height:68px; margin:0; border-radius:50%; transition:transform .35s cubic-bezier(.16,1,.3,1); }
+  .order-btn.picked{ box-shadow:var(--shadow), inset 0 0 0 2px var(--accent-solid, var(--accent)); }
+  .order-btn.picked .lama-thumb.sm{ transform:rotate(120deg); }
+  .order-btn .ord-tipo{ display:inline-flex; align-items:center; gap:5px; font-weight:700; color:var(--ink); }
+  .order-btn .ord-tipo::before{ content:""; width:9px; height:9px; border-radius:50%; background:var(--t); }
+  @media (prefers-reduced-motion: reduce){ .order-btn .lama-thumb{ transition:none; } }
   .order-btn.picked .ord-num{ background:var(--accent-solid, var(--accent)); color:#fff; }
   .order-btn .ord-name{ font-weight:800; font-size:19px; line-height:1.15; }
   .order-btn .ord-sub{ color:var(--muted); font-size:13px; font-weight:600; margin-top:2px; }
@@ -1572,6 +1587,38 @@
     background:var(--panel); color:var(--ink); border-radius:18px; padding:16px 16px 14px;
     box-shadow:0 12px 34px rgba(0,0,0,.28); border:1px solid var(--line); }
   .tut-box.center{ top:50%; transform:translate(-50%,-50%); }
+  /* Benvenuto: a tutto schermo, due trottole vere che si scontrano, come lo splash da cui si arriva */
+  .tut-eroe{ display:none; }
+  .tut-layer.eroe .tut-eroe{ display:flex; flex-direction:column; align-items:center; position:absolute; inset:0 0 auto; height:calc(100% - 290px); overflow:hidden;
+    padding-top:calc(env(safe-area-inset-top, 0px) + 22px); }
+  .tut-layer.eroe{ background:
+    radial-gradient(1.5px 1.5px at 18% 12%, #fff, transparent), radial-gradient(1px 1px at 72% 8%, #cfe0ff, transparent), radial-gradient(1.5px 1.5px at 88% 31%, #fff, transparent),
+    radial-gradient(1px 1px at 9% 44%, #ffe3c4, transparent), radial-gradient(1px 1px at 55% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 34% 62%, #9fc0ff, transparent), radial-gradient(1px 1px at 92% 66%, #fff, transparent),
+    radial-gradient(90% 46% at 22% 36%, rgba(0,120,255,.34), transparent 70%), radial-gradient(90% 46% at 80% 42%, rgba(255,96,30,.30), transparent 70%), #060913; }
+  .te-nome{ width:min(64vw, 250px, 34vh); height:auto; flex:none; }
+  .te-scena{ position:relative; flex:1; width:100%; max-width:430px; min-height:0; container-type:size; }
+  .te-scena > *{ position:absolute; left:50%; top:50%; --d:min(50cqw, 74cqh); }
+  .te-trottola{ width:var(--d); height:var(--d); margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2); }
+  .te-trottola img{ width:100%; height:100%; border-radius:50%; object-fit:cover; -webkit-mask:radial-gradient(closest-side, #000 90%, transparent); mask:radial-gradient(closest-side, #000 90%, transparent); animation:teGira .7s linear infinite; }
+  .te-a{ --v:-1; filter:drop-shadow(0 0 18px rgba(40,140,255,.75)); } .te-b{ --v:1; filter:drop-shadow(0 0 18px rgba(255,110,40,.75)); } .te-b img{ animation-direction:reverse; }
+  .te-trottola{ transform:translate(calc(var(--v)*50%), calc(var(--v)*6%)); animation:teScontro 2.1s infinite; }
+  .te-urto{ width:calc(var(--d)*.9); height:calc(var(--d)*.9); margin:calc(var(--d)*-.45) 0 0 calc(var(--d)*-.45); opacity:0; animation:teUrto 2.1s infinite;
+    background:radial-gradient(closest-side, #fff, rgba(255,226,150,.85) 16%, rgba(255,150,50,.35) 40%, transparent 72%); }
+  @keyframes teGira{ to{ transform:rotate(360deg); } }
+  @keyframes teScontro{ 0%,100%{ transform:translate(calc(var(--v)*78%), calc(var(--v)*14%)); animation-timing-function:cubic-bezier(.6,0,.9,.4); }
+    45%,49%{ transform:translate(calc(var(--v)*44%), calc(var(--v)*5%)); animation-timing-function:cubic-bezier(.1,.7,.3,1); } }
+  @keyframes teUrto{ 0%,44%{ opacity:0; transform:scale(.3); } 46%{ opacity:1; transform:scale(1); } 64%,100%{ opacity:0; transform:scale(1.5); } }
+  .tut-layer.eroe .tut-box{ top:auto; bottom:0; transform:translateX(-50%); width:min(100vw, 430px); background:none; border:0; box-shadow:none; color:#fff; text-align:center;
+    padding:0 22px calc(env(safe-area-inset-bottom, 0px) + 20px); }
+  .tut-layer.eroe .tut-step{ display:none; } .tut-layer.eroe .tut-title{ font-size:28px; margin:0 0 8px; letter-spacing:-.01em; }
+  .tut-layer.eroe .tut-text{ font-size:16.5px; color:#d5dcec; text-wrap:balance; }
+  .tut-layer.eroe .tut-actions{ margin-top:18px; }
+  .tut-layer.eroe .tut-actions .btn{ min-height:48px; flex:1 1 calc(50% - 4px); padding-left:6px; padding-right:6px; font-size:15.5px; background:rgba(255,255,255,.12); color:#fff; box-shadow:none; }
+  .tut-layer.eroe .tut-actions .btn:first-child{ flex-basis:100%; min-height:60px; font-size:21px; background:linear-gradient(135deg,#FF5A3C,#FF9500); box-shadow:0 8px 28px rgba(255,106,40,.45); }
+  @media (max-width:350px), (max-height:620px){ .tut-layer.eroe .tut-title{ font-size:21px; } .tut-layer.eroe .tut-text{ font-size:15px; } .te-nome{ width:min(50vw, 30vh); }
+    .tut-layer.eroe .tut-eroe{ height:calc(100% - 268px); padding-top:14px; } }
+  .tut-layer.eroe .tut-close{ position:fixed; top:calc(-100vh + 100% + env(safe-area-inset-top, 0px) + 14px); right:14px; background:rgba(255,255,255,.14); color:#fff; }
+  @media (prefers-reduced-motion: reduce){ .te-trottola, .te-trottola img, .te-urto{ animation:none; } }
   .tut-box.passthru{ pointer-events:none; }
   .tut-step{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-right:36px; }
   .tut-title{ font-size:20px; font-weight:800; margin:4px 36px 6px 0; line-height:1.2; }
@@ -4019,6 +4066,7 @@
 </div>
 
 <!-- Lancio: anello che si riempie, con il 3-2-1 al centro (runLaunchRing). -->
+<canvas id="arena-volo" aria-hidden="true"></canvas>
 <div class="ring-ov" id="ring-overlay" aria-hidden="true">
   <div class="ring-box">
     <svg viewBox="0 0 300 300" aria-hidden="true">
@@ -4074,6 +4122,13 @@
 
 <!-- Guida passo passo (tutorial): vedi «GUIDA PASSO PASSO» nello script. -->
 <div class="tut-layer" id="tut-layer">
+  <div class="tut-eroe" aria-hidden="true">
+    <img class="te-nome" src="assets/nome-astrospin.svg" alt="">
+    <div class="te-scena">
+      <div class="te-trottola te-a"><img src="assets/lama-titano.jpg" alt=""></div>
+      <div class="te-trottola te-b"><img src="assets/lama-supernova.jpg" alt=""></div>
+      <div class="te-urto"></div></div>
+  </div>
   <div class="tut-spot" id="tut-spot"></div>
   <div class="tut-box" id="tut-box" role="dialog" aria-live="polite" aria-labelledby="tut-title">
     <button class="tut-close" id="tut-close" type="button" aria-label="Chiudi la guida">×</button>
@@ -4893,18 +4948,23 @@
     renderOrderPicker();
     show("screen-order");
   }
+  // Una combo da mettere in ordine: trottola in grande, nome e tipo, poi i pezzi e i numeri in piccolo
+  function ordineRigaHtml(bey, pos){
+    var st = beyStats(bey);
+    return lamaThumbHtml(bey, true) + "<span><span class=\"ord-name\">" + esc2(comboNome(bey)) + "</span>" +
+      "<span class=\"ord-sub\" style=\"display:block\"><span class=\"ord-tipo\" style=\"--t:" + TYPE_VIS[st.dom].solid + "\">" + PART_TYPE_NAME[st.dom] + "</span> · A" + st.v.a + " D" + st.v.d + " S" + st.v.s + " · " + st.weight + "g</span>" +
+      "<span class=\"ord-sub\" style=\"display:block\">" + esc2(st.name) + "</span></span>" +
+      "<span class=\"ord-num\">" + (pos >= 0 ? (pos + 1) : "·") + "</span>";
+  }
   function renderOrderPicker(){
     var list = $("order-list");
     list.innerHTML = "";
     orderEdit.deck.forEach(function(bey, idx){
-      var st = beyStats(bey);
       var pos = orderEdit.picks.indexOf(idx);
       var b = document.createElement("button");
       b.type = "button";
       b.className = "order-btn" + (pos >= 0 ? " picked" : "");
-      b.innerHTML = "<span class=\"ord-num\">" + (pos >= 0 ? (pos + 1) : "·") + "</span>" +
-        "<span>" + lamaThumbHtml(bey, true) + "<span class=\"ord-name\">" + esc2(comboNome(bey)) + "</span>" +
-        "<span class=\"ord-sub\" style=\"display:block\">" + esc2(st.name) + " · Tipo " + PART_TYPE_NAME[st.dom] + " · A" + st.v.a + " D" + st.v.d + " S" + st.v.s + " · " + st.weight + "g</span></span>";
+      b.innerHTML = ordineRigaHtml(bey, pos);
       b.addEventListener("click", function(){
         var p = orderEdit.picks.indexOf(idx);
         if (p >= 0) orderEdit.picks.splice(p, 1);
@@ -4916,7 +4976,7 @@
     });
     var ocBtn = $("btn-order-confirm");
     ocBtn.disabled = orderEdit.picks.length !== 3;
-    ocBtn.textContent = orderEdit.confirmLabel || "Conferma l'ordine";
+    ocBtn.textContent = orderEdit.picks.length < 3 ? "Tocca le tue 3 trottole" : orderEdit.confirmLabel || "Conferma l'ordine";
   }
   function esc2(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -6081,6 +6141,8 @@
       done();
       return;
     }
+    // Prima partita guidata: l'ordine lo sceglie il gioco, così dal benvenuto si va dritti al lancio (si spiega al Reshuffle)
+    if (match.guidata && group === 0){ match.orders[side][0] = [0, 1, 2]; done(); return; }
     var p = sidePlayer(side);
     var reshuffle = group > 0;
     var passHint = (reshuffle ? "Reshuffle! Dopo 3 battle senza vincitore, " : "Prima della battle 1, ") +
@@ -7495,14 +7557,26 @@
     x.beginPath(); x.arc(CX,CY,ARENA_R,0,Math.PI*2);
     x.fillStyle = "#101f3d"; x.fill();
     x.drawImage(cieloArena(), CX-ARENA_R, CY-ARENA_R, ARENA_R*2, ARENA_R*2);
-    x.lineWidth = 10; x.strokeStyle = "#3a62ad"; x.stroke();
-    [0.78,0.55,0.32].forEach(function(f,i){
+    [0.75,0.52,0.3].forEach(function(f,i){
       x.beginPath(); x.arc(CX,CY,ARENA_R*f,0,Math.PI*2);
-      x.lineWidth = i===1?3:2; x.strokeStyle = "rgba(120,170,255,"+(i===1?0.35:0.18)+")"; x.stroke();
+      x.lineWidth = i===1?3:2; x.strokeStyle = "rgba(140,185,255,"+(i===1?0.34:0.17)+")"; x.stroke();
     });
+    // stella a otto punte al centro
+    x.save(); x.translate(CX,CY); x.beginPath();
+    for (var p=0;p<16;p++){ var pr = p%2 ? 20 : (p%4 ? 52 : 100), pa = p*Math.PI/8; x.lineTo(Math.cos(pa)*pr, Math.sin(pa)*pr); }
+    x.closePath(); x.fillStyle = "rgba(155,205,255,.13)"; x.fill(); x.restore();
+    // conca: la parete scurisce verso il bordo, il bordo è un anello di metallo con la luce in alto
+    var cg = x.createRadialGradient(CX,CY,ARENA_R*0.72,CX,CY,ARENA_R*0.94);
+    cg.addColorStop(0,"rgba(3,7,20,0)"); cg.addColorStop(1,"rgba(3,7,20,.6)");
+    x.beginPath(); x.arc(CX,CY,ARENA_R*0.94,0,Math.PI*2); x.fillStyle = cg; x.fill();
+    var mg = x.createLinearGradient(0,CY-ARENA_R,0,CY+ARENA_R);
+    mg.addColorStop(0,"#9DB7EC"); mg.addColorStop(.28,"#4A659F"); mg.addColorStop(.7,"#22345F"); mg.addColorStop(1,"#5E7DBD");
+    x.lineWidth = ARENA_R*0.065; x.strokeStyle = mg; x.beginPath(); x.arc(CX,CY,ARENA_R*0.967,0,Math.PI*2); x.stroke();
+    x.lineWidth = 2.5; x.strokeStyle = "rgba(215,230,255,.55)"; x.beginPath(); x.arc(CX,CY,ARENA_R*0.998,0,Math.PI*2); x.stroke();
+    x.strokeStyle = "rgba(2,6,18,.75)"; x.beginPath(); x.arc(CX,CY,ARENA_R*0.934,0,Math.PI*2); x.stroke();
     return fondoCv;
   }
-  function drawArena(t){
+  function drawArena(t, luce){
     // Margine extra: durante gli urti l'intera arena viene traslata di
     // qualche pixel (scuotimento) e i bordi devono restare puliti.
     // pulizia senza trasformazioni: con la ripresa drone la scena è ruotata e inclinata
@@ -7511,17 +7585,11 @@
     for (var i=0;i<24;i++){
       var a = (i/24)*Math.PI*2 + t*0.15;
       var x = CX + Math.cos(a)*ARENA_R*0.965, y = CY + Math.sin(a)*ARENA_R*0.965;
-      ctx.beginPath(); ctx.arc(x,y,7,0,Math.PI*2);
-      ctx.fillStyle = i%2 ? "rgba(34,200,242,.85)" : "rgba(255,138,42,.85)";
+      // le luci del bordo si accendono a ogni urto
+      ctx.beginPath(); ctx.arc(x,y,6 + 5*(luce||0),0,Math.PI*2);
+      ctx.fillStyle = i%2 ? "rgba(70,215,255,.95)" : "rgba(255,160,70,.95)";
       ctx.fill();
     }
-    ctx.save();
-    ctx.translate(CX,CY); ctx.globalAlpha = 0.13;
-    ctx.beginPath();
-    ctx.moveTo(-70,55); ctx.quadraticCurveTo(-58,-40,55,-95);
-    ctx.quadraticCurveTo(28,-30,34,55); ctx.quadraticCurveTo(-18,32,-70,55);
-    ctx.closePath(); ctx.fillStyle = "#9beaff"; ctx.fill();
-    ctx.restore();
   }
 
   function drawEmblem(r, type){
@@ -7632,8 +7700,10 @@
     ctx.translate(x,y);
     if (scale !== 1) ctx.scale(scale, scale);
     if (wobAmp > 0.01) ctx.rotate(Math.sin(wobPhase)*0.17*wobAmp);
-    ctx.beginPath(); ctx.ellipse(6,r*0.82,r*0.95,r*0.3,0,0,Math.PI*2);
-    ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fill();
+    if (!fx.volo){
+      ctx.beginPath(); ctx.ellipse(6,r*0.82,r*0.95,r*0.3,0,0,Math.PI*2);
+      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fill();
+    }
     ctx.beginPath(); ctx.arc(0,0,r*1.06,angle,angle+trailLen);
     ctx.lineWidth = r*0.3; ctx.strokeStyle = hexA(trailHex, 0.13);
     ctx.lineCap = "round"; ctx.stroke();
@@ -7723,6 +7793,20 @@
       ctx.fillStyle = p.color; ctx.fill();
     });
     ctx.globalAlpha = 1;
+  }
+
+  /* Coda di cometa: larga e chiara alla testa, sottile e trasparente in fondo */
+  function cometa(x0, y0, x1, y1, largo, col, forza){
+    var dx = x1-x0, dy = y1-y0, l = Math.hypot(dx, dy); if (l < 4) return;
+    var nx = -dy/l, ny = dx/l, a0 = ctx.globalAlpha;
+    ctx.globalAlpha = a0 * forza;
+    [[1, hexA(col, 0.5)], [0.45, "rgba(255,255,255,.75)"]].forEach(function(v){
+      var g = ctx.createLinearGradient(x0, y0, x1, y1), m = largo*v[0];
+      g.addColorStop(0, hexA(col, 0)); g.addColorStop(1, v[1]);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, y0);
+      ctx.lineTo(x1+nx*m, y1+ny*m); ctx.lineTo(x1-nx*m, y1-ny*m); ctx.closePath(); ctx.fill();
+    });
+    ctx.globalAlpha = a0;
   }
 
   /* Onda d'urto: un anello di luce che si allarga dal punto di contatto */
@@ -7869,7 +7953,7 @@
       if ($("vs-box")) $("vs-box").classList.add("via");
       onde = []; fermo = 0;
       fase = "replay"; seg = 0; canvas.classList.add("sorvolo");
-      clashDone = clashDone.map(function(){ return false; }); burstFired = false; xtremeHit = false; flash = null;
+      clashDone = clashDone.map(function(){ return false; }); burstFired = false; xtremeHit = false; flash = null; bordo = false; scie = [[],[]]; voloPulisci();
       particles = []; sparks = [];
       elapsed = segs[0].da * durSec; capMostra(segs[0].testo);
       return true;
@@ -7878,6 +7962,7 @@
     var shakeT = 0, shakeAmp = 0, shakeF = 0;
     var fermo = 0, colpo = 0;   // attimo di fermo sull'urto (secondi veri) e lampo sulle due trottole
     var wobPhaseA = 0, wobPhaseB = 0;
+    var atterrate = false, bordo = false;   // atterraggio fatto, bordo già superato
     var flash = null;          // lampo dell'impatto Xtreme {x, y, k}
     var xtremeHit = false;
     var beyA = match.beys ? match.beys[0] : null;
@@ -7896,21 +7981,83 @@
       return side === loserSide ? base : base * 0.22;
     }
 
+    var ATTERRA = 0.66;              // quota dell'ingresso passata in volo, poi un rimbalzo
+    var MEZZO = ARENA_R * 0.255;     // metà distanza tra le due trottole quando si toccano
+    function ultimo(side){ var a = Math.PI * 4.2 + (side === 0 ? Math.PI : 0), d = reduced ? ARENA_R*0.46 : MEZZO; return { x: CX + Math.cos(a)*d, y: CY + Math.sin(a)*d*0.96 }; }
+    /* Quanto una trottola è sollevata da terra: 0 = a terra. In volo appare più grande (è più vicina a chi guarda). */
+    function quota(side, t){
+      if (reduced) return 0;
+      if (t < 0.16){
+        var k = t/0.16;
+        if (k < ATTERRA) return 1.5 * (1 - Math.pow(k/ATTERRA, 1.7));
+        return 0.16 * Math.sin((k-ATTERRA)/(1-ATTERRA)*Math.PI);
+      }
+      if (side === loserSide && t > 0.82 && (finishType === "over" || finishType === "xtreme")){
+        var q = (t-0.82)/0.18; if (finishType === "xtreme") q = Math.max(0,(q-0.42)/0.58);
+        return 1.7 * Math.min(1, q);
+      }
+      return 0;
+    }
+    /* Scie luminose nel colore dell'elemento: il percorso degli ultimi istanti */
+    var scie = [[],[]];
+    function disegnaScie(pA, pB, sdt, t){
+      ctx.save();
+      [pA,pB].forEach(function(p, i){
+        var v = scie[i];
+        if (quota(i,t) > 0.2){ v.length = 0; return; }
+        // pochi punti bastano: uno ogni 30 millesimi, più la trottola
+        if (sdt > 0 && (!v.length || v[v.length-1].t > 0.03)) v.push({ x:p.x, y:p.y, t:0 });
+        v.forEach(function(q){ q.t += sdt; });
+        while (v.length && v[0].t > 0.26) v.shift();
+        var col = i ? trailB : trailA; if (!col) return;
+        if (!v.length || Math.hypot(p.x-v[0].x, p.y-v[0].y) < 6) return;
+        // Un nastro solo, che si stringe e sfuma verso la coda: senza giunture e con un riempimento per trottola
+        var pt = v.concat([{ x:p.x, y:p.y, t:0 }]), su = [], giu = [];
+        pt.forEach(function(q, j){
+          var d = pt[Math.min(j+1, pt.length-1)], u = pt[Math.max(j-1, 0)], dx = d.x-u.x, dy = d.y-u.y, l = Math.hypot(dx, dy) || 1;
+          var m = ARENA_R*0.18*j/(pt.length-1);
+          su.push([q.x-dy/l*m, q.y+dx/l*m]); giu.unshift([q.x+dy/l*m, q.y-dx/l*m]);
+        });
+        var g = ctx.createLinearGradient(v[0].x, v[0].y, p.x, p.y); g.addColorStop(0, hexA(col, 0)); g.addColorStop(1, hexA(col, 0.55));
+        ctx.fillStyle = g; ctx.beginPath(); su.concat(giu).forEach(function(q, j){ if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill();
+      });
+      ctx.restore();
+    }
+    /* Il foglio sopra tutta la schermata, per le trottole fuori dall'arena: stesse coordinate dell'arena */
+    var volo = $("arena-volo"), vctx = volo ? volo.getContext("2d") : null, voloOn = false;
+    function voloPulisci(){ if (voloOn){ voloOn = false; volo.style.display = "none"; } }
+    function voloInizio(){
+      var rc = canvas.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1);
+      if (!vctx || !rc.width) return false;
+      var w = Math.round(innerWidth*d), h = Math.round(innerHeight*d);
+      if (volo.width !== w || volo.height !== h){ volo.width = w; volo.height = h; }
+      vctx.setTransform(1,0,0,1,0,0); vctx.clearRect(0,0,w,h);
+      var k = rc.width/W*d, m = ctx.getTransform();
+      vctx.setTransform(k,0,0,k,rc.left*d,rc.top*d); vctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);
+      if (!voloOn){ voloOn = true; volo.style.display = "block"; }
+      return true;
+    }
     function posFor(side, t){
       var sideSign = side === 0 ? -1 : 1;
       var isWinner = side === winnerSide;
       var isLoser = side === loserSide;
       var x, y;
       if (t < 0.16){
-        var k = t/0.16, ease = 1-Math.pow(1-k,3);
-        x = CX + sideSign * ARENA_R * (1.25 - 0.85*ease);
-        y = CY + sideSign * ARENA_R * 0.28 * (1-ease);
+        var k = t/0.16;
+        if (reduced){
+          x = CX + sideSign * ARENA_R * (1.25 - 0.79*(1-Math.pow(1-k,3))); y = CY;
+        } else {
+          // Ingresso: chi gioca lancia dal basso, l'avversario dall'alto, da fuori schermo fin dentro l'arena
+          var kv = Math.min(1, k/ATTERRA), ev = 1-Math.pow(1-kv,1.5);
+          x = CX + sideSign * ARENA_R * (0.1 + 0.36*ev) ;
+          y = CY - sideSign * ARENA_R * 2.9 * (1-ev);
+        }
       } else if (t < 0.82){
         var phase = (t-0.16)/0.66;
-        var orbitR = ARENA_R * (0.42 - 0.16*Math.sin(phase*Math.PI));
-        var a = phase * Math.PI * 4.2 + (side === 1 ? Math.PI : 0);
+        var orbitR = ARENA_R * (0.46 - 0.08*Math.sin(phase*Math.PI));
+        var a = phase * Math.PI * 4.2 + (side === 0 ? Math.PI : 0);
         x = CX + Math.cos(a)*orbitR;
-        y = CY + Math.sin(a)*orbitR*0.92;
+        y = CY + Math.sin(a)*orbitR*0.96;
       } else {
         var k2 = Math.min(1,(t-0.82)/0.18), e2 = 1-Math.pow(1-k2,2);
         if (winnerSide === null){
@@ -7940,25 +8087,26 @@
           }
         } else if (isLoser){
           if (finishType === "over"){
-            x = CX + sideSign * ARENA_R * (0.3 + 1.05*e2);
-            y = CY - ARENA_R * 0.55 * Math.sin(e2*Math.PI*0.72);
+            var ko = Math.pow(k2, 1.15);
+            x = CX + sideSign * ARENA_R * (0.3 + (reduced ? 1.05 : 1.0)*ko);
+            y = CY - ARENA_R * (reduced ? 0.4 : 2.3) * ko;
           } else if (finishType === "xtreme"){
             // Resta fermo finché il vincente non lo travolge (k2 0,42,
             // l'istante in cui lo scatto arriva su di lui), poi viene
             // sbalzato fuori con la parabola.
             var kh = Math.max(0,(k2-0.42)/0.58), eh = 1-Math.pow(1-kh,2);
-            x = CX + sideSign * ARENA_R * (0.3 + 1.35*eh);
-            y = CY - ARENA_R * 0.55 * Math.sin(eh*Math.PI*0.72);
+            x = CX + sideSign * ARENA_R * (0.3 + 1.1*eh);
+            y = CY - ARENA_R * (reduced ? 0.4 : 2.4) * eh;
           } else if (finishType === "burst"){
             // resta dov'era a fine orbita: da qui partono i frammenti
-            var oa = Math.PI * 4.2 + (side === 1 ? Math.PI : 0);
-            x = CX + Math.cos(oa) * ARENA_R * 0.42;
-            y = CY + Math.sin(oa) * ARENA_R * 0.42 * 0.92;
+            x = ultimo(side).x; y = ultimo(side).y;
           } else {
             x = CX + sideSign * ARENA_R * (0.3 + 0.42*e2);
             y = CY + ARENA_R * 0.3 * e2;
           }
         }
+        // dal punto dell'ultimo contatto al finale senza stacchi
+        if (!reduced && k2 < 0.24){ var d2 = Math.pow(1-k2/0.24, 2), u = ultimo(side); x += (u.x-x)*d2; y += (u.y-y)*d2; }
       }
       return { x:x, y:y };
     }
@@ -7985,6 +8133,8 @@
       // (t 0,795–0,832) il tempo scorre a un terzo per circa mezzo
       // secondo reale, poi il finale parte a piena velocità.
       var timeScale = (!reduced && decisive && tPrev >= 0.795 && tPrev <= 0.832) ? 0.32 : 1;
+      // L'ingresso si gusta: il volo dura circa 1,2 secondi
+      if (!reduced && fase === "live" && tPrev < 0.16) timeScale = 0.62;
       if (fase === "replay" && segs[seg]) timeScale = Math.min(timeScale, segs[seg].scala);
       var sdt = dt * timeScale;
       // Colpo che si sente: al contatto tutto si ferma per un attimo, poi riparte
@@ -8016,18 +8166,26 @@
       // scattano scintille e scuotimento.
       if (t < 0.82 && !reduced){
         var conv = 0;
-        for (var ci=0; ci<3; ci++){
+        for (var ci=0; ci<4; ci++){
           var infl = 1 - Math.abs(t - clashTimes[ci])/0.05;
           if (infl > conv) conv = infl;
         }
         if (conv > 0){
-          var blend = 0.55 * conv * conv;
+          // si avvicinano fino a toccarsi, mai una dentro l'altra
+          var mezzo = Math.hypot(pA.x-pB.x, pA.y-pB.y)/2, blend = conv * conv * Math.max(0, 1 - MEZZO/mezzo);
           var mx = (pA.x+pB.x)/2, my = (pA.y+pB.y)/2;
           pA.x += (mx-pA.x)*blend; pA.y += (my-pA.y)*blend;
           pB.x += (mx-pB.x)*blend; pB.y += (my-pB.y)*blend;
         }
       }
       var contactX = (pA.x+pB.x)/2, contactY = (pA.y+pB.y)/2;
+      var qA = quota(0, t), qB = quota(1, t);
+      if (!reduced && !atterrate && t >= 0.16*ATTERRA){
+        atterrate = true;
+        [pA,pB].forEach(function(p){ onde.push({ x:p.x, y:p.y, t:0, max:0.5, big:false }); spawnSparks(p.x, p.y, 0.35); });
+        shakeT = 0.28; shakeAmp = 11; colpo = 0.8;
+        tone(120, 0.32, "sine", 0.18, 42); clashSound(false);
+      }
 
       // Scuotimento dell'arena dopo un urto: tutta la scena trasla di
       // qualche pixel con ampiezza che decade in ~0,28 secondi.
@@ -8050,7 +8208,8 @@
         ctx.translate(CX, CY); ctx.scale(zz, zz * (1 - 0.1 * ease)); ctx.translate(-fx, -fy);
       }
 
-      drawArena(t*4);
+      drawArena(t*4, reduced ? 0 : colpo);
+      if (!reduced) disegnaScie(pA, pB, sdt, t);
 
       clashTimes.forEach(function(ct, idx){
         if (!clashDone[idx] && t >= ct){
@@ -8081,29 +8240,59 @@
 
       var rTop = ARENA_R * 0.21;
       var ampScale = reduced ? 0.3 : 1;
-      // Chi vola fuori (Over/Xtreme) si rimpicciolisce lungo la parabola.
+      // Chi vola fuori (Over/Xtreme) viene verso chi guarda ed esce dallo schermo; con «riduci movimento» rimpicciolisce.
       var loserScale = 1;
       if (t > 0.82 && loserSide !== null && (finishType === "over" || finishType === "xtreme")){
         var kk = Math.min(1,(t-0.82)/0.18), fp;
         if (finishType === "over") fp = 1-Math.pow(1-kk,2);
         else { var kh2 = Math.max(0,(kk-0.42)/0.58); fp = 1-Math.pow(1-kh2,2); }
-        loserScale = 1 - 0.32*fp;
+        if (reduced) loserScale = 1 - 0.32*fp;
       }
-      var alphaLoser = ((finishType === "over" || finishType === "xtreme") && t>0.9) ? Math.max(0.25, 1-(t-0.9)*5) : 1;
+      var alphaLoser = ((finishType === "over" || finishType === "xtreme") && t>0.9 && reduced) ? Math.max(0.25, 1-(t-0.9)*5) : 1;
       var fxA = {
         wobAmp: ampScale * Math.min(1, fatA*1.15), wobPhase: wobPhaseA,
         tilt: fatA * ((loserSide===0 && finishType==="spin") ? 1 : 0.55),
         trailColor: trailA, trailLen: 2.1 * (1 - 0.55*fatA),
         lama: beyA && beyA.lama, verso: 1, colpo: colpo, sfoca: reduced ? 0 : Math.min(1, speedA * timeScale / 20),
-        scale: loserSide===0 ? loserScale : 1
+        scale: (loserSide===0 ? loserScale : 1) * (1 + qA), volo: qA > 0
       };
       var fxB = {
         wobAmp: ampScale * Math.min(1, fatB*1.15), wobPhase: wobPhaseB,
         tilt: fatB * ((loserSide===1 && finishType==="spin") ? 1 : 0.55),
         trailColor: trailB, trailLen: 2.1 * (1 - 0.55*fatB),
         lama: beyB && beyB.lama, verso: -1, colpo: colpo, sfoca: reduced ? 0 : Math.min(1, speedB * timeScale / 20),
-        scale: loserSide===1 ? loserScale : 1
+        scale: (loserSide===1 ? loserScale : 1) * (1 + qB), volo: qB > 0
       };
+      /* A terra si disegna nell'arena; in volo sul foglio sopra la schermata, con l'ombra che resta nell'arena */
+      var inVolo = false;
+      function trottola(p, q, ang, pl, alpha, fx){
+        if (q <= 0){ drawTop(p.x, p.y, rTop, ang, pl, 0, alpha, fx); return; }
+        var dist = Math.hypot(p.x-CX, p.y-CY);
+        if (dist < ARENA_R*0.95){
+          ctx.fillStyle = "rgba(0,0,0," + (0.42/(1+q)).toFixed(2) + ")";
+          ctx.beginPath(); ctx.ellipse(p.x + q*40, p.y + rTop*(0.82+q*0.7), rTop*(0.95+q*0.3), rTop*0.3*(1+q*0.3), 0, 0, Math.PI*2); ctx.fill();
+        }
+        if (!inVolo && !voloInizio()) return;
+        inVolo = true;
+        var c0 = ctx; ctx = vctx;
+        try {
+          // striscia di luce dietro la trottola in volo
+          var prima = posFor(pl === sidePlayer(0) ? 0 : 1, Math.max(0, t-0.022)), col = fx.trailColor;
+          if (col){
+            var lx = prima.x-p.x, ly = prima.y-p.y, ln = Math.hypot(lx, ly) || 1, lg = Math.min(ARENA_R*(0.55+q*0.5), ln*2.4);
+            cometa(p.x + lx/ln*lg, p.y + ly/ln*lg, p.x, p.y, rTop*(1.05+q*0.9), col, 0.8);
+          }
+          drawTop(p.x, p.y, rTop, ang, pl, 0, alpha, fx);
+        } finally { ctx = c0; }
+      }
+      // Il bordo dell'arena si accende dove la trottola lo supera
+      if (!reduced && !bordo && t > 0.82 && loserSide !== null && (finishType === "over" || finishType === "xtreme")){
+        var pf = loserSide === 0 ? pA : pB, df = Math.hypot(pf.x-CX, pf.y-CY);
+        if (df > ARENA_R*0.9){
+          bordo = true; var bx = CX + (pf.x-CX)/df*ARENA_R*0.95, by = CY + (pf.y-CY)/df*ARENA_R*0.95;
+          onde.push({ x:bx, y:by, t:0, max:0.5, big:true }); spawnSparks(bx, by, 1.1); shakeT = 0.28; shakeAmp = 14; colpo = 1; soffio();
+        }
+      }
 
       // Xtreme: scia luminosa del vincente durante lo scatto, nel
       // colore del suo elemento, dalla posizione di carica alla trottola.
@@ -8112,21 +8301,7 @@
         var wTrail = winnerSide === 0 ? trailA : trailB;
         var k2d = Math.min(1,(t-0.82)/0.18);
         if (wTrail && k2d > 0.02 && k2d < 0.75){
-          ctx.save();
-          ctx.globalAlpha = 0.5 * (1 - k2d*0.5);
-          ctx.strokeStyle = wTrail; ctx.lineCap = "round";
-          ctx.lineWidth = rTop*1.3;
-          ctx.beginPath();
-          ctx.moveTo(CX + (winnerSide===0?-1:1)*ARENA_R*0.40, CY);
-          ctx.lineTo(wp.x, wp.y);
-          ctx.stroke();
-          ctx.globalAlpha = 0.75 * (1 - k2d*0.5);
-          ctx.lineWidth = rTop*0.5;
-          ctx.beginPath();
-          ctx.moveTo(CX + (winnerSide===0?-1:1)*ARENA_R*0.40, CY);
-          ctx.lineTo(wp.x, wp.y);
-          ctx.stroke();
-          ctx.restore();
+          cometa(CX + (winnerSide===0?-1:1)*ARENA_R*0.44, CY, wp.x, wp.y, rTop*1.1, wTrail, 0.9*(1-k2d*0.6));
         }
       }
 
@@ -8138,7 +8313,7 @@
         }
         drawBurstPieces(pB, angB, sidePlayer(1), trailB, t);
       } else {
-        drawTop(pB.x, pB.y, rTop, angB, sidePlayer(1), 0, loserSide===1 ? alphaLoser : 1, fxB);
+        trottola(pB, qB, angB, sidePlayer(1), loserSide===1 ? alphaLoser : 1, fxB);
       }
       // side 0
       if (loserSide === 0 && finishType === "burst" && t > 0.82){
@@ -8148,7 +8323,7 @@
         }
         drawBurstPieces(pA, angA, sidePlayer(0), trailA, t);
       } else {
-        drawTop(pA.x, pA.y, rTop, angA, sidePlayer(0), 0, loserSide===0 ? alphaLoser : 1, fxA);
+        trottola(pA, qA, angA, sidePlayer(0), loserSide===0 ? alphaLoser : 1, fxA);
       }
 
       // Xtreme: nel momento in cui il vincente travolge il perdente,
@@ -8177,6 +8352,7 @@
         }
       }
 
+      if (!inVolo) voloPulisci();
       drawParticles(sdt);
       if (!reduced){ drawSparks(sdt); drawOnde(dt * Math.max(0.35, timeScale)); }
       ctx.restore();
@@ -8189,7 +8365,7 @@
       // Fine del replay: un ultimo fotogramma dell'arena dritta e intera, con la posizione finale
       if (fase === "replay" && seg >= segs.length){ fase = "fine"; elapsed = durSec; if (reduced) drone = 0; clashDone = clashDone.map(function(){ return true; }); burstFired = true; particles = []; sparks = []; onde = []; requestAnimationFrame(frame); return; }
       if (fase === "replay" || (fase === "live" && t < 1) || (fase === "fine" && drone > 0)){ requestAnimationFrame(frame); }
-      else { canvas.classList.remove("sorvolo"); if (cap) cap.classList.remove("on"); done(); }
+      else { voloPulisci(); canvas.classList.remove("sorvolo"); if (cap) cap.classList.remove("on"); done(); }
     }
     requestAnimationFrame(frame);
   }
@@ -13484,14 +13660,11 @@
       var list = document.createElement("div");
       list.className = "order-list";
       deck.forEach(function(bey, idx){
-        var st = beyStats(bey);
         var pos = picks.indexOf(idx);
         var b = document.createElement("button");
         b.type = "button";
         b.className = "order-btn" + (pos >= 0 ? " picked" : "");
-        b.innerHTML = "<span class=\"ord-num\">" + (pos >= 0 ? (pos + 1) : "·") + "</span>" +
-          "<span>" + lamaThumbHtml(bey, true) + "<span class=\"ord-name\">" + esc(comboNome(bey)) + "</span>" +
-          "<span class=\"ord-sub\" style=\"display:block\">" + esc(st.name) + " · Tipo " + PART_TYPE_NAME[st.dom] + " · A" + st.v.a + " D" + st.v.d + " S" + st.v.s + " · " + st.weight + "g</span></span>";
+        b.innerHTML = ordineRigaHtml(bey, pos);
         b.addEventListener("click", function(){
           var p = picks.indexOf(idx);
           if (p >= 0) picks.splice(p, 1);
@@ -15908,18 +16081,22 @@
     { id: "guidata", center: true, kind: "guidata",
       done: function(){ return tut.branch === "cpu" || tutRing() || tutIn(["screen-order", "screen-battle"]); },
       title: "Benvenuto in Astrospin!",
-      text: "La tua <b>prima partita</b> dura un minuto o due: le trottole sono già pronte e ti guido io. La vinci tu, e c'è un <b>premio</b>." },
-    { id: "ordine", skip: tutCpu, done: function(){ return tutRing() || tutScreen() === "screen-battle"; },
-      target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
-      title: "L'ordine segreto",
-      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>.<br>Vince chi arriva per primo a <b>3 punti</b>." },
+      text: "Lancia la trottola e butta fuori l'avversario. Due minuti, ti guido io: alla fine c'è un <b>premio</b>." },
     { id: "anello", skip: tutCpu, place: "top", passthru: true,
       done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
       title: "Il lancio",
-      text: "1. Scegli la <b>tattica</b> con una freccia.<br>2. Dopo il 3-2-1 l'anello si riempie: <b>tocca lo schermo</b> quando è nel <b>verde</b>! Prima è debole, nel rosso la trottola sbanda." },
+      fase: function(){ return $("ring-overlay").getAttribute("data-fase") === "tattica" ? "t" : "v"; }, // una cosa alla volta
+      text: function(){ return this.fase() === "t" ? "Scegli una <b>freccia</b>: è la tua tattica. Per la prima volta vanno bene tutte."
+        : "Ora <b>tocca lo schermo</b> quando la luce arriva nel <b>verde</b>! Prima è debole, nel rosso la trottola sbanda."; } },
     { id: "scontro", skip: tutCpu, place: "top", kind: "ok", done: function(){ return tutScreen() === "screen-match-end"; },
       title: "Lo scontro",
       text: function(){ return "Guarda la telecronaca: alla fine vedi il colpo finale e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a " + ((match && match.target) || 4) + " punti."; } },
+    // L'ordine si sceglie la prima volta al Reshuffle: il fumetto aspetta nascosto fino a lì
+    { id: "ordine", skip: tutCpu, hidden: function(){ return tutScreen() !== "screen-order"; },
+      done: function(){ return tutScreen() === "screen-match-end" || !!(match && match.orders[0][1]); },
+      target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
+      title: "L'ordine segreto",
+      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>.<br>Vince chi arriva per primo a <b>3 punti</b>." },
     { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
     { id: "premio", kind: "premio", place: "top",
       skip: function(){ return tut.branch !== "cpu" || !primaPartitaStato() || !tutLogged(); }, // senza account basta il riquadro della pagina
@@ -16068,7 +16245,7 @@
     var finita = mode === "done" && tut.on, guida = tut.guida;
     tut.on = false;
     if (tut.timer){ clearInterval(tut.timer); tut.timer = null; }
-    $("tut-layer").classList.remove("show", "modal");
+    $("tut-layer").classList.remove("show", "modal", "eroe");
     if (finita && guida === "giro") pcSegna("panoramica");
     // Con il percorso ancora da finire si torna in Home, sul percorso
     if (finita && (guida === "giro" || (guida === "prima" && tutLogged() && pcDati && !pcFinito()))){
@@ -16141,11 +16318,12 @@
     if (tut.entered !== tut.i){ tut.entered = tut.i; if (st.enter) st.enter(); }
     var layer = $("tut-layer"), spot = $("tut-spot"), box = $("tut-box");
     var el = st.target ? st.target() : null;
-    var key = tut.i + "|" + (el ? (el.id || "t") : "n");
+    var nasc = typeof st.hidden === "function" ? st.hidden() : !!st.hidden;
+    var key = tut.i + "|" + (el ? (el.id || "t") : "n") + (nasc ? "h" : "") + (st.fase ? st.fase() : "");
     if (tut.key !== key){
       tut.key = key;
-      $("tut-step").textContent = st.hidden ? "" : tut.guida === "prima" ? "Guida passo passo" : "Guida · " + TUT_GUIDE[tut.guida].nome;
-      $("tut-title").textContent = st.title || "";
+      $("tut-step").textContent = nasc ? "" : tut.guida === "prima" ? "Guida passo passo" : "Guida · " + TUT_GUIDE[tut.guida].nome;
+      $("tut-title").textContent = nasc ? "" : st.title || "";
       $("tut-text").innerHTML = typeof st.text === "function" ? st.text() : (st.text || "");
       var acts = $("tut-actions");
       acts.innerHTML = "";
@@ -16160,7 +16338,8 @@
       if (el && !tutFixed(el)) try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch(e){}
     }
     layer.classList.toggle("modal", !!st.center);
-    box.style.display = st.hidden ? "none" : "";
+    box.style.display = nasc ? "none" : "";
+    layer.classList.toggle("eroe", st.kind === "guidata");
     box.classList.toggle("passthru", !!st.passthru);
     box.classList.toggle("center", !!st.center);
     if (el && !st.center){

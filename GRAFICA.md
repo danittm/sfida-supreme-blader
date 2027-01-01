@@ -300,7 +300,10 @@ Non toglierle da una delle due.
   «Avanti» nei passi da leggere, «Salta questo passo» in quelli da fare. Sta sotto o sopra
   l'elemento evidenziato; senza elemento sta **in alto** (in basso coprirebbe Salva/Gioca).
   Durante il lancio sta in alto e non blocca i tocchi.
-- Benvenuto e fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account», «Più tardi»; le altre: «Iniziamo», «Più tardi».
+- **Benvenuto a tutto schermo** (1/1/2027, in prova, NON online): spazio scuro, nome del gioco, due Lame vere che si scontrano, titolo, una frase e
+  tre pulsanti; «▶ Gioca» è arancione come «Gioca subito» in Home, gli altri due affiancati e trasparenti. Ferme con «riduci movimento».
+- Il fumetto del lancio dice una cosa alla volta: prima la freccia, poi il tocco nel verde.
+- Fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account», «Più tardi»; le altre: «Iniziamo», «Più tardi».
 - Mentre si scrive (registrazione) nessun fumetto: non deve mai coprire un campo.
 - Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o
   rifiutata; si riapre sempre da Home → «Come si gioca» → «Guide passo passo» → «La prima partita».
@@ -379,6 +382,10 @@ intera con la posizione finale. Con «riduci movimento» niente movimento di cam
   forte mentre l'anello si riempie, con un rombo che sale; con «Perfetto!» due onde verdi; poi scatta verso l'alto. L'esito sta **sotto** l'anello.
 - **Arena:** nebulosa e stelle sul fondo. Le trottole sono le illustrazioni delle Lame, con bordo e alone nel colore del giocatore. Se l'immagine
   manca resta la trottola disegnata. Agli urti: attimo di fermo (0,06 s, 0,12 s il colpo finale), onda di luce, lampo, suono metallico.
+- **Ingresso e uscita:** le trottole arrivano volando da fuori dell'arena (la tua dal basso, l'avversaria dall'alto), grandi perché in alto, e atterrano
+  con onda, scintille e tonfo. Chi viene sbalzato fuori vola oltre il bordo dello schermo. In volo si disegnano su `#arena-volo`, un foglio a tutto
+  schermo che non riceve tocchi e si spegne appena sono a terra. Scia: un nastro solo che sfuma (`disegnaScie`), nel colore dell'elemento.
+- **Tabellone durante la battle:** su telefono nomi interi e niente miniature (le trottole sono già sotto l'arena).
 - **Sotto l'arena** due schede: immagine, giocatore, combo, tipo, «Lancio N%» (★ verde se perfetto). Spariscono quando arriva la frase del replay.
 - **Risultato:** l'arena si toglie, in cima la trottola che ha vinto; «Prossima battle» è l'unico pulsante pieno, «Torna alla home» è grigio.
 - Con «riduci movimento»: trottola ferma nell'anello, niente onde, fermo o scatto. Prova: `supabase/tests/battle-arena-locale.mjs`.
@@ -392,6 +399,9 @@ chi vince in grassetto. Sotto resta la riga di spiegazione del calcolo.
 Titolo 28 px su una riga, schede dei giocatori con le combo su una riga, orologio della partita lampo più basso, sopra il lancio
 solo «Battle N · combo (tipo)», «Lancia la tua combo!» a 26 px con la «i» accanto; se l'avversario ha già lanciato, una pillola
 verde «⚡ L'avversario ha già lanciato» al posto del riquadro.
+
+**Ordine delle combo** (1/1/2027, in prova, NON online): trottola grande (68 px), nome, tipo col pallino e numeri, pezzi sotto, posto 1-2-3 a destra
+(`ordineRigaHtml`, uguale in partita e nei duelli online). Finché non sono scelte tutte il pulsante dice «Tocca le tue 3 trottole» e il tabellone non mostra combo.
 
 **Spiegazioni nella partita**: anche ordine delle combo, lancio, veto, abitudini dell'avversario e orologio della partita lampo
 hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del riquadro che si apre o della riga con l'orologio).

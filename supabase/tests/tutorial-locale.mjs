@@ -82,13 +82,13 @@ try {
     const { ctx, page } = await nuovaPagina(browser, errori, "ospite");
     await page.goto(SITE);
     ok("primo accesso: la guida si apre da sola sul benvenuto", await aspettaTitolo(page, BENV, 6000));
+    ok("benvenuto a tutto schermo con le trottole, pulsanti tutti in vista", await page.evaluate(() => document.getElementById("tut-layer").classList.contains("eroe") && [...document.querySelectorAll("#tut-actions button")].every((b) => b.getBoundingClientRect().bottom <= innerHeight) && document.querySelector(".te-a").getBoundingClientRect().width > 100));
     ok("una sola schermata: Gioca, Ho già un account, Più tardi", await pulsanti(page) === "▶ Gioca|Ho già un account|Più tardi", await pulsanti(page));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-1-benvenuto.png" });
     await bottone(page, "Gioca");
-    ok("combo già pronte: subito l'ordine segreto, lista evidenziata", await aspettaTitolo(page, "L'ordine segreto") && await evidenzia(page, "#order-list"));
-    ok("partita a 3 punti contro il computer", await page.evaluate(() => /Prima partita/.test(document.body.innerText)));
-    for (let i = 0; i < 3; i++) await page.locator("#screen-order .order-btn:not(.picked)").first().click();
-    await page.click("#btn-order-confirm");
+    ok("un tocco e si lancia: niente ordine da scegliere alla prima battle", await aspettaTitolo(page, "Il lancio") && (await scr(page)) !== "screen-order");
+    ok("prima la freccia, una cosa alla volta", /freccia/.test(await page.textContent("#tut-text")) && !/verde/.test(await page.textContent("#tut-text")));
+    ok("partita a 3 punti contro il computer", await page.evaluate(() => /Prima partita/.test(document.body.textContent)));
     ok("lancio: spiegazione in alto sopra l'anello", await aspettaTitolo(page, "Il lancio"));
     await sleep(400);
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-5-lancio.png" });

@@ -178,6 +178,8 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 
 - La guida «La prima partita» ha una sola schermata, «Benvenuto in Astrospin!» (▶ Gioca / Ho già un account / Più tardi; con
   l'account «Salta la partita»; dal 30/12), poi una partita **a 3 punti contro il computer** prima dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
+  In prova dal 1/1/2027 (NON online): le prime 3 battle hanno l'ordine già deciso dal gioco, così da «▶ Gioca» si arriva subito al lancio; l'ordine si
+  sceglie e si spiega al primo Reshuffle, oppure dalla partita dopo.
 - Computer in **allenamento** (`CPU_DIFF.allenamento`, non si sceglie): lanci deboli, mai perfetti, tipi e tattica a caso, e i suoi
   punti si fermano a **target − 1**: la partita la chiude sempre il giocatore. Dal 30/12 (4.1.5) non si tagliano più i punti di una
   battle vinta: la battle che gli darebbe la partita non la vince (`battlePrima` la ricalcola prima di mostrarla).
