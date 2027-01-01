@@ -407,6 +407,10 @@ verde «⚡ L'avversario ha già lanciato» al posto del riquadro.
 hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del riquadro che si apre o della riga con l'orologio).
 Restano scritti solo gli stati («In attesa che…», «Lancio registrato»).
 
+**Fine partita con la trottola che ha vinto** (1/1/2027, in prova, NON online): riquadro scuro `.fine-eroe`, al posto della coppa la Lama del vincitore che
+atterra e gira. Se vinci: raggi dorati, onda, titolo in oro. Se perdi: trottola più piccola, niente raggi, «Ci riprovi?» (o «Per un soffio!» con un punto
+di scarto) e un consiglio preso dalla partita. Stesso riquadro a fine duello e partita di torneo online (`fineScenaOnline`), con i testi di prima.
+
 **Fine partita ridisegnata** (cantiere 19/12, richiesta di Daniele): riquadro compatto «🏆 Duello finito · 4 – 2 / Hai vinto tu! /
 una riga», poi Rivincita e stelle/XP. **Tutte le statistiche** (schede delle battle e grafici) stanno in un solo pulsante chiuso
 «📊 Statistiche della partita · N battle». Ogni battle è una scheda grigia con bordo a sinistra verde (vinta) o rosso (persa):

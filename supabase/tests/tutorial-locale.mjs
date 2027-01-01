@@ -101,6 +101,7 @@ try {
     const fin = (await page.textContent("#match-end-score")).split("–").map((x) => +x.trim());
     ok("la vince il giocatore, il computer resta sotto i 3 punti", fin[0] >= 3 && fin[1] <= 2, fin.join("-"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-4-premio.png" });
+    ok("fine partita: la trottola che ha vinto, «Hai vinto!» e niente coppa", await page.evaluate(() => { const i = document.querySelector("#match-end-scena .lama-thumb"); return !!i && i.naturalWidth > 0 && /Hai vinto!/.test(document.getElementById("match-end-name").textContent) && !document.querySelector("#screen-match-end .trophy") && !!document.querySelector("#match-end-eroe.vinta .fe-raggi"); }));
     ok("a fine partita la skin «Prima Scintilla»", /Prima Scintilla/.test(await page.textContent("#match-end-premio")));
     ok("nessun fumetto della guida davanti", (await titolo(page)) === "");
     ok("«Tieni il premio» e «Rigioca subito» in vista senza scorrere", await vedi(page, "#btn-mp-account") && await vedi(page, "#btn-rematch"));

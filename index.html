@@ -690,6 +690,29 @@
   .final h2{ font-size:clamp(38px,12vw,56px); line-height:1; margin-top:6px; word-break:break-word; }
   .final .champ-sub{ font-size:17px; font-weight:600; color:var(--ink); margin-top:8px; line-height:1.45; }
   .final-score{ font-weight:800; font-size:52px; margin:18px 0 2px; }
+  /* Fine partita: la trottola che ha vinto, su fondo scuro come l'arena. Vittoria con raggi dorati, sconfitta più raccolta */
+  #screen-match-end .final{ padding-top:10px; }
+  .fine-eroe{ --c:#4C8DFF; position:relative; overflow:hidden; border-radius:24px; padding:16px 18px 18px; margin-bottom:12px; color:#fff; text-align:center; border:0;
+    background:#080c18; /* telefoni senza color-mix */
+    background:radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 84% 12%, #cfe0ff, transparent), radial-gradient(1.5px 1.5px at 90% 52%, #fff, transparent), radial-gradient(1px 1px at 7% 60%, #ffe3c4, transparent),
+      radial-gradient(70% 60% at 50% 34%, color-mix(in srgb, var(--c) 38%, transparent), transparent 75%), #080c18; }
+  .fe-scena{ position:relative; height:172px; }
+  .fe-scena > *{ position:absolute; left:50%; top:50%; }
+  .fe-raggi{ width:440px; height:440px; margin:-220px 0 0 -220px; border-radius:50%; animation:teGira 26s linear infinite;
+    background:repeating-conic-gradient(rgba(255,206,84,.30) 0 9deg, transparent 9deg 24deg); -webkit-mask:radial-gradient(closest-side, #000 20%, transparent 82%); mask:radial-gradient(closest-side, #000 20%, transparent 82%); }
+  .fe-onda{ width:156px; height:156px; margin:-78px 0 0 -78px; border-radius:50%; border:3px solid #ffd76a; opacity:0; animation:feOnda .9s .34s ease-out; }
+  .fe-lama{ width:156px; height:156px; margin:-78px 0 0 -78px; border-radius:50%; box-shadow:0 0 0 4px var(--c), 0 0 34px var(--c); overflow:hidden; animation:feArriva .5s cubic-bezier(.3,0,.4,1); }
+  .fe-lama .lama-thumb{ display:block; width:100%; height:100%; margin:0; border-radius:50%; animation:teGira 2.6s linear infinite; }
+  .persa .fe-scena{ height:128px; } .persa .fe-lama{ width:112px; height:112px; margin:-56px 0 0 -56px; }
+  .fine-eroe .over, .fine-eroe .ko{ color:#aebbd6; font-size:14px; font-weight:700; margin-top:8px; }
+  .fine-eroe h2{ color:#fff !important; font-size:clamp(34px,10.5vw,46px); line-height:1.05; margin-top:2px; }
+  .vinta.fine-eroe h2{ background:linear-gradient(180deg,#fff3c9,#ffc93c); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+  .fine-eroe .final-score{ font-size:38px; line-height:1.1; margin:4px 0 0; }
+  .fine-eroe .champ-sub, .fine-eroe .quote{ color:#d5dcec; font-size:15.5px; font-weight:600; margin:6px 0 0; line-height:1.4; text-wrap:balance; }
+  @keyframes feArriva{ 0%{ transform:translateY(-90px) scale(2.1); opacity:0; } 70%{ transform:none; opacity:1; } 82%{ transform:scale(.93,.9); } 100%{ transform:none; } }
+  @keyframes feOnda{ 0%{ opacity:.9; transform:scale(1); } 100%{ opacity:0; transform:scale(2.5); } }
+  @media (max-height:740px){ .fe-scena{ height:118px; } .fe-lama{ width:108px; height:108px; margin:-54px 0 0 -54px; } .fe-onda{ width:108px; height:108px; margin:-54px 0 0 -54px; } .fine-eroe{ padding:10px 14px 14px; } .fine-eroe h2{ font-size:32px; } .fine-eroe .final-score{ font-size:30px; } }
+  @media (prefers-reduced-motion: reduce){ .fe-raggi, .fe-onda, .fe-lama, .fe-lama .lama-thumb{ animation:none; } }
   .final-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 22px; }
   .stat{ background:var(--panel); border-radius:16px; box-shadow:var(--shadow); padding:12px; }
   .stat .n{ font-weight:800; font-size:30px; line-height:1; }
@@ -3028,15 +3051,13 @@
   <!-- FINE MATCH -->
   <section class="screen" id="screen-match-end">
     <div class="final">
-      <svg class="trophy" viewBox="0 0 24 24" fill="none" stroke="#ffd23e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/>
-        <path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/>
-        <path d="M12 7l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 9.1l2-.3L12 7z" fill="#ffd23e" stroke="none"/>
-      </svg>
-      <div class="over" id="match-end-over">Match finito</div>
-      <h2 id="match-end-name">Vincitore</h2>
-      <p class="champ-sub" id="match-end-sub"></p>
-      <div class="final-score" id="match-end-score">4 – 2</div>
+      <div class="fine-eroe" id="match-end-eroe">
+        <div class="fe-scena" id="match-end-scena" aria-hidden="true"></div>
+        <div class="over" id="match-end-over">Match finito</div>
+        <h2 id="match-end-name">Vincitore</h2>
+        <div class="final-score" id="match-end-score">4 – 2</div>
+        <p class="champ-sub" id="match-end-sub"></p>
+      </div>
       <div id="match-end-premio" class="setup-card" style="display:none;text-align:left"></div>
       <button class="btn" id="btn-match-continue" type="button">Continua</button>
       <button class="btn" id="btn-rematch" type="button">Rivincita!</button>
@@ -6649,13 +6670,33 @@
     show("screen-home");
   });
 
+  // Scena della fine partita: la trottola che ha vinto (raggi e onda solo se la vittoria è di chi guarda)
+  function fineScenaHtml(bey, vinta){
+    var l = lamaThumbHtml(bey);
+    return (vinta ? "<div class=\"fe-raggi\"></div><div class=\"fe-onda\"></div>" : "") + (l ? "<div class=\"fe-lama\">" + l + "</div>" : "");
+  }
+  // Partite online: la combo con cui il vincitore ha vinto la sua ultima battle
+  function fineScenaOnline(battles, vincitore, idA, vinta){
+    var l = (battles || []).filter(function(b){ return b.winner === vincitore; }).pop(), bey = null;
+    try { if (l) bey = battleBeysOf(l)[vincitore === idA ? 0 : 1]; } catch(e){}
+    var h = bey ? fineScenaHtml(bey, vinta) : "";
+    return h ? "<div class=\"fe-scena\" aria-hidden=\"true\">" + h + "</div>" : "";
+  }
+  // Dopo una sconfitta col computer: un consiglio vero, preso dalla partita
+  function fineConsiglio(){
+    return !match.stats.perfect[0] ? "Ferma l'anello nel verde: il lancio perfetto dà più forza."
+      : "Cambia l'ordine: Attacco batte Stamina, Stamina batte Difesa, Difesa batte Attacco.";
+  }
   function showMatchEnd(){
     if (match.ospite){ match.ospite = false; ospSegna("finite"); }
     var winnerSide = match.scores[0] >= match.target ? 0 : 1;
     var w = sidePlayer(winnerSide), l = sidePlayer(1 - winnerSide);
     var nameEl = $("match-end-name");
     nameEl.textContent = w.name;
-    nameEl.style.color = pal(w).main;
+    var persa = !!match.vsCpu && winnerSide === 1, eroe = $("match-end-eroe");
+    eroe.className = "fine-eroe " + (persa ? "persa" : "vinta");
+    eroe.style.setProperty("--c", pal(w).main);
+    $("match-end-scena").innerHTML = fineScenaHtml(match.beys && match.beys[winnerSide], !persa);
     $("match-end-over").textContent = match.label + " · Match finito";
     $("match-end-sub").textContent = w.name + " batte " + l.name +
       " e vince il match con le sue combo. " + pick([
@@ -6690,8 +6731,12 @@
     var mp = $("match-end-premio"), attesa = !tutLogged() && match.vsCpu && !match.prova;
     if (match.guidata && winnerSide === 0) primaPartitaSegna();
     attesa = attesa && primaPartitaStato() === "vinta";
-    if (match.vsCpu && !match.prova && winnerSide === 0 && !tutLogged()) nameEl.textContent = "Hai vinto!";
-    $("match-end-sub").style.display = match.guidata || attesa ? "none" : "";
+    if (match.vsCpu && winnerSide === 0) nameEl.textContent = "Hai vinto!";
+    if (persa){
+      nameEl.textContent = match.scores[1] - match.scores[0] <= 1 ? "Per un soffio!" : "Ci riprovi?";
+      $("match-end-sub").textContent = fineConsiglio();
+    }
+    $("match-end-sub").style.display = !persa && match.vsCpu ? "none" : "";
     $("btn-rematch").classList.toggle("rigioca-ospite", attesa);
     if (attesa) $("btn-rematch").textContent = "▶ Rigioca subito";
     if ((match.guidata && winnerSide === 0) || attesa){
@@ -13372,7 +13417,7 @@
     }
     if (m.status === "finito"){
       var iWon = m.winner === sbUser.id;
-      main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
+      main.innerHTML = "<div class=\"rr-banner fine-eroe " + (iWon ? "vinta" : "persa") + "\" style=\"--c:" + (iWon ? "#FFC93C" : "#4C8DFF") + "\">" + fineScenaOnline(battles, m.winner, m.player_a, iWon) +
         "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Partita finita · " + m.score_a + " – " + m.score_b + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(oppRow ? oppRow.display_name : "l'avversario")) + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Il turno dopo parte quando finiscono tutte le partite." : "Bella partita! Segui il resto del torneo dalla sala.") + "</p></div><div id=\"match-punti\"></div>";
       puntiFinePartita($("match-punti"), m.id);
@@ -14419,7 +14464,7 @@
 
     if (d.status === "finito"){
       var iWon = d.winner === sbUser.id;
-      main.innerHTML = "<div class=\"rr-banner\" style=\"border-color:" + (iWon ? "var(--gold)" : "var(--line)") + "\">" +
+      main.innerHTML = "<div class=\"rr-banner fine-eroe " + (iWon ? "vinta" : "persa") + "\" style=\"--c:" + (iWon ? "#FFC93C" : "#4C8DFF") + "\">" + fineScenaOnline(d.battles, d.winner, d.challenger_id, iWon) +
         "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Duello finito · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(opp.name)) + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita?" : "Bella partita! Chiedi la rivincita.") + "</p></div>" +
         "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:10px\">Rivincita</button><div class=\"msg\" id=\"duel-riv-msg\" role=\"status\"></div><div id=\"duel-punti\"></div>";
