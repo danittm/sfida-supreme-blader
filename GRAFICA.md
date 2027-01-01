@@ -219,6 +219,8 @@ Non toglierle da una delle due.
   Sotto, la scheda «Sullo stesso telefono». Chi non ha l'account vede la scelta online / stesso telefono.
 - «Tornei aperti» e la pagina del link (`?torneo=CODICE`) usano la stessa scheda (`torneoScheda`): nome, posti liberi,
   date, «Iscriviti» e sotto «Manda su WhatsApp» e «Copia il link» affiancati (`condividiHtml`, anche nella sala).
+- **Sala del torneo** (4.3.3): «Gioca contro…» sta subito sotto il nome e la fase del torneo, prima del codice, e si vede senza scorrere
+  anche con 16 iscritti. Se la partita è finita o riposi, lo stesso posto lo dice in grigio. Prova: `sala-pulsante-locale.mjs`.
 - L'anteprima del link nelle chat è `assets/anteprima-nome.jpg` (1200×630, scritte al centro; dal 23/12/2026 col nome grafico, si rifà con `strumenti/icona.mjs`). Se cambia l'immagine va cambiato anche il nome del file: WhatsApp ricorda quella vecchia.
 - Dentro «I miei», parte «In corso», se i tornei attivi sono più di uno, ci sono sotto-tab, una per
   torneo, con lo stesso stile visivo; ogni sotto-tab ha la sua sala d'attesa/iscritti e le

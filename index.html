@@ -3372,6 +3372,7 @@
       </div>
     </div>
     <div style="text-align:center"><span class="pill" id="onl-room-status">Iscrizioni aperte</span></div>
+    <button class="btn" id="btn-onl-mymatch" type="button" style="display:none;margin:12px 0 4px">Vai alla tua partita</button>
     <div class="code-big" id="onl-room-code">------</div>
     <p class="hint info-gated">Questo è il codice del torneo: mandalo agli amici (per esempio su WhatsApp) e ognuno entra dal suo telefono.</p>
     <div id="onl-room-share" class="condividi"></div>
@@ -3417,7 +3418,6 @@
       <button class="btn ghost" id="btn-onl-invite-club" type="button" style="display:none">Invita tutti i membri del club</button>
       <button class="btn ghost" id="btn-onl-aperto" type="button" style="display:none"></button>
       <button class="btn ghost" id="btn-onl-delete" type="button" style="display:none">Elimina il torneo</button>
-      <button class="btn" id="btn-onl-mymatch" type="button" style="display:none">Vai alla tua partita</button>
       <button class="btn" id="btn-onl-spectate" type="button" style="display:none">Guarda le partite</button>
       <button class="btn ghost" id="btn-onl-room-standings" type="button">Classifica del torneo</button>
       <button class="btn ghost" id="btn-onl-room-refresh" type="button">Aggiorna</button>
@@ -4178,7 +4178,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.3.2";
+  var APP_VERSION = "4.3.3";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -12822,6 +12822,8 @@
     var myM = onlMyCurrentMatch();
     if (myM && onlT.status !== "finito"){
       myBtn.style.display = "block";
+      // In cima alla sala: acceso solo se c'è da giocare, grigio se riposi o hai finito.
+      myBtn.classList.toggle("ghost", !myM.player_b || myM.status === "finito");
       if (!myM.player_b) myBtn.textContent = "Questo turno riposi: vittoria a tavolino!";
       else if (myM.status === "finito") myBtn.textContent = "La tua partita di questo turno è finita";
       else {
