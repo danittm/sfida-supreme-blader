@@ -16088,9 +16088,12 @@
       fase: function(){ return $("ring-overlay").getAttribute("data-fase") === "tattica" ? "t" : "v"; }, // una cosa alla volta
       text: function(){ return this.fase() === "t" ? "Scegli una <b>freccia</b>: è la tua tattica. Per la prima volta vanno bene tutte."
         : "Ora <b>tocca lo schermo</b> quando la luce arriva nel <b>verde</b>! Prima è debole, nel rosso la trottola sbanda."; } },
-    { id: "scontro", skip: tutCpu, place: "top", kind: "ok", done: function(){ return tutScreen() === "screen-match-end"; },
+    // Aspetta il risultato: durante la battle un fumetto coprirebbe l'arena proprio nel momento più bello
+    { id: "scontro", skip: tutCpu, place: "bottom", passthru: true,
+      hidden: function(){ return !$("round-result").classList.contains("show"); },
+      done: function(){ return tutScreen() === "screen-match-end" || !!(match && match.round > 1); },
       title: "Lo scontro",
-      text: function(){ return "Guarda la telecronaca: alla fine vedi il colpo finale e i punti. Il <b>«(*)»</b> in basso spiega il calcolo. Si gioca battle dopo battle finché qualcuno arriva a " + ((match && match.target) || 4) + " punti."; } },
+      text: function(){ return "Si gioca battle dopo battle: vince chi arriva per primo a <b>" + ((match && match.target) || 4) + " punti</b>."; } },
     // L'ordine si sceglie la prima volta al Reshuffle: il fumetto aspetta nascosto fino a lì
     { id: "ordine", skip: tutCpu, hidden: function(){ return tutScreen() !== "screen-order"; },
       done: function(){ return tutScreen() === "screen-match-end" || !!(match && match.orders[0][1]); },
@@ -16359,6 +16362,7 @@
       if (st.center){ box.style.top = ""; box.style.bottom = ""; }
       // Senza elemento da evidenziare il fumetto sta in alto: in basso
       // coprirebbe i pulsanti delle schermate (Salva, Gioca…)
+      else if (st.place === "bottom"){ box.style.top = "auto"; box.style.bottom = "calc(env(safe-area-inset-bottom, 0px) + 10px)"; }
       else { box.style.top = "10px"; box.style.bottom = "auto"; }
     }
   }

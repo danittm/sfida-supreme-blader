@@ -55,7 +55,7 @@ async function finoAllaFine(page, vistoScontro) {
       tit: document.getElementById("tut-layer").classList.contains("show") ? document.getElementById("tut-title").textContent : "",
     }));
     if (st.s === "screen-match-end") return true;
-    if (st.tit === "Lo scontro") { vistoScontro.v = true; await bottone(page, "Ok, ho capito"); continue; }
+    if (st.tit === "Lo scontro") { if (st.next) vistoScontro.v = true; else vistoScontro.copre = true; }
     if (st.tatt) { await page.click('#ring-tatt button[data-incl="piatto"][data-dir="dritto"]'); continue; }
     if (st.tap) { await sleep(1050); await page.mouse.click(200, 760); await sleep(300); continue; }
     if (st.ring) { await sleep(150); continue; }
@@ -97,7 +97,7 @@ try {
     const visto = { v: false };
     ok("partita contro il computer giocata fino alla fine", await finoAllaFine(page, visto));
     ok("ogni battle vinta sposta il punteggio dei suoi punti", !visto.storto, visto.storto);
-    ok("durante lo scontro la guida spiega la battle", visto.v);
+    ok("la guida spiega i punti col risultato, mai sopra l'arena", visto.v && !visto.copre, visto);
     const fin = (await page.textContent("#match-end-score")).split("–").map((x) => +x.trim());
     ok("la vince il giocatore, il computer resta sotto i 3 punti", fin[0] >= 3 && fin[1] <= 2, fin.join("-"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-4-premio.png" });

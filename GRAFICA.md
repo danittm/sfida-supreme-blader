@@ -302,7 +302,7 @@ Non toglierle da una delle due.
   Durante il lancio sta in alto e non blocca i tocchi.
 - **Benvenuto a tutto schermo** (1/1/2027, in prova, NON online): spazio scuro, nome del gioco, due Lame vere che si scontrano, titolo, una frase e
   tre pulsanti; «▶ Gioca» è arancione come «Gioca subito» in Home, gli altri due affiancati e trasparenti. Ferme con «riduci movimento».
-- Il fumetto del lancio dice una cosa alla volta: prima la freccia, poi il tocco nel verde.
+- Il fumetto del lancio dice una cosa alla volta: prima la freccia, poi il tocco nel verde. Durante la battle nessun fumetto: «Lo scontro» aspetta il risultato, in basso.
 - Fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account», «Più tardi»; le altre: «Iniziamo», «Più tardi».
 - Mentre si scrive (registrazione) nessun fumetto: non deve mai coprire un campo.
 - Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o

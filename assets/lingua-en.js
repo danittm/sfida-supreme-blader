@@ -298,6 +298,7 @@ window.SSB_EN = {
 "quando la luce arriva nel": "when the light reaches the",
 "Ora": "Now",
 "Tocca le tue 3 trottole": "Tap your 3 tops",
+"Si gioca battle dopo battle: vince chi arriva per primo a": "You play battle after battle: the winner is the first to reach",
 "dura un minuto o due: le trottole sono già pronte e ti guido io. La vinci tu, e c'è un": "takes a minute or two: the tops are ready and I'll guide you. You win it, and there's a",
 "▶ Gioca": "▶ Play",
 "Ho già un account": "I already have an account",
