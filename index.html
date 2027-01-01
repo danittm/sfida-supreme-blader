@@ -542,6 +542,28 @@
   .tc-cap .tc-replay{ display:block; font-size:11px; font-weight:800; letter-spacing:1px; color:#FFD60A; margin-bottom:3px; }
   .tc-cap small{ display:block; font-size:11px; font-weight:700; opacity:.7; margin-top:4px; letter-spacing:.3px; }
   canvas#arena{ width:100%; height:auto; display:block; }
+  /* Chi c'è in campo (4.2): sotto l'arena mentre si combatte, poi lascia il posto alla frase del replay */
+  .vs-box{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:460px; margin:14px auto 0; transition:opacity .2s ease; }
+  .vs-box.via{ opacity:0; }
+  .vs-lato{ min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:14px 10px; }
+  .vs-lato .lama-thumb{ width:84px; height:84px; margin:0 0 4px; border-radius:50%; border:3px solid var(--c); }
+  .vs-chi{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:700; color:var(--muted); }
+  .vs-lato b{ font-size:17px; line-height:1.2; }
+  .vs-tipo{ display:inline-flex; align-items:center; gap:5px; font-size:14px; font-weight:600; } .vs-tipo svg{ width:14px; height:14px; }
+  .vs-lancio{ font-size:14px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; } .vs-lancio.perf{ color:#1D7A38; }
+  @media (prefers-color-scheme: dark){ .vs-lancio.perf{ color:#5ED97E; } }
+  /* A battle finita resta solo il risultato: il segnapunti aperto non copre più l'arena */
+  #screen-battle:has(.round-result.show) :is(.arena-box, .vs-box, .battle-head){ display:none; }
+  .rr-eroe .lama-thumb{ display:block; width:132px; height:132px; margin:2px auto 12px; border-radius:50%; border:4px solid var(--c); animation:eroeArriva .6s cubic-bezier(.16,1,.3,1); }
+  @keyframes eroeArriva{ from{ transform:scale(.55) rotate(-200deg); opacity:0; } to{ transform:none; opacity:1; } }
+  /* Schermi bassi: tutto resta in vista senza scorrere */
+  @media (max-height: 740px){
+    .vs-lato{ display:grid; grid-template-columns:48px 1fr; column-gap:10px; row-gap:1px; justify-items:start; align-content:center; text-align:left; padding:10px; }
+    .vs-lato .lama-thumb{ width:48px; height:48px; margin:0; grid-row:1 / span 2; } .vs-lato b{ font-size:15px; }
+    .vs-lato .vs-tipo, .vs-lato .vs-lancio{ grid-column:1 / -1; }
+    .rr-eroe .lama-thumb{ width:72px; height:72px; margin-bottom:6px; } .rr-banner{ padding:10px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce){ .rr-eroe .lama-thumb{ animation:none; } .vs-box{ transition:none; } }
   /* ---------- Telecronaca ---------- */
   .telecronaca{
     margin-top:14px; background:var(--panel); border:1px solid var(--line);
@@ -1425,9 +1447,32 @@
   .ring-ov{
     position:fixed; inset:0; z-index:95; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:28px; padding:20px;
-    background:var(--bg); color:var(--ink);
+    /* Lancio nello spazio (4.2): sempre scuro, anche in tema chiaro, come l'arena che arriva subito dopo */
+    --ink:#fff; --muted:#B4C0DC; --line:rgba(160,190,255,.2); --panel:#18264A; --accent:#8CCBFF; --gold:#FFD60A; --green:#3DE06A; --red:#FF6259;
+    background:#060B1C; color:var(--ink); overflow:hidden;
     opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s ease, visibility .18s ease;
   }
+  .ring-ov::before{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 96px 120px, #BFD6FF, transparent),
+      radial-gradient(1px 1px at 150px 58px, #fff, transparent), radial-gradient(1.5px 1.5px at 176px 168px, #FFE6B8, transparent),
+      radial-gradient(1px 1px at 52px 186px, #9FC2FF, transparent);
+    background-size:200px 200px; opacity:.55; }
+  .ring-ov::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(60% 42% at 50% 44%, var(--lancio-col, #2B6BFF), transparent 72%); opacity:.3; }
+  /* La trottola al centro dell'anello: gira sempre più forte mentre l'anello si riempie, poi parte verso l'arena */
+  .ring-lama{ position:absolute; left:50%; top:50%; width:60%; aspect-ratio:1 / 1; margin:-30% 0 0 -30%; opacity:0; transition:opacity .25s ease; pointer-events:none; }
+  .ring-lama img{ display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; will-change:transform;
+    -webkit-mask-image:radial-gradient(circle, #000 60%, transparent 70%); mask-image:radial-gradient(circle, #000 60%, transparent 70%); }
+  .ring-ov[data-fase="tattica"] .ring-lama{ opacity:.16; }
+  .ring-ov[data-fase="conto"] .ring-lama{ opacity:.42; }
+  .ring-ov[data-fase="lancio"] .ring-lama, .ring-ov[data-fase="fine"] .ring-lama{ opacity:1; }
+  .ring-ov.parte .ring-lama{ animation:lamaParte .42s cubic-bezier(.55,0,.9,.4) forwards; }
+  @keyframes lamaParte{ 0%{ transform:none; } 22%{ transform:translateY(7%) scale(1.06,.94); } 100%{ transform:translateY(-330%) scale(.45); opacity:.2; } }
+  .ring-onda{ position:absolute; inset:8%; border-radius:50%; border:5px solid var(--green); opacity:0; pointer-events:none; }
+  .ring-ov.perfetto .ring-onda{ animation:ringOnda .7s cubic-bezier(.16,1,.3,1); }
+  .ring-ov.perfetto .ring-onda + .ring-onda{ animation-delay:.12s; }
+  @keyframes ringOnda{ 0%{ transform:scale(.72); opacity:.95; } 100%{ transform:scale(1.9); opacity:0; } }
   .ring-ov.show{ opacity:1; visibility:visible; pointer-events:auto; }
   .ring-box{ position:relative; z-index:2; pointer-events:none; width:min(78vw, 320px); aspect-ratio:1 / 1; }
   /* Tattica di lancio: 6 frecce al centro dell'anello (in alto dritto,
@@ -1447,16 +1492,19 @@
   .ring-fill{ fill:none; stroke-width:12; stroke-linecap:round; }
   .ring-knob{ fill:#fff; stroke:rgba(0,0,0,.35); stroke-width:3; }
   .ring-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; pointer-events:none; }
-  .ring-num{ font-weight:800; font-size:clamp(88px, 30vw, 128px); line-height:1; }
+  .ring-num{ font-weight:800; font-size:clamp(88px, 30vw, 128px); line-height:1; text-shadow:0 4px 24px rgba(3,8,24,.85); }
+  /* L'esito sta sotto l'anello: la trottola resta tutta in vista */
+  .ring-esito{ position:absolute; top:100%; left:-12%; right:-12%; padding-top:20px; }
   .ring-num.cd-pop{ animation:cdPop .55s ease; }
-  .ring-res{ font-weight:800; font-size:24px; line-height:1.15; max-width:62%; }
-  .ring-sub{ font-size:15px; font-weight:600; color:var(--muted); }
-  .ring-hint{ min-height:50px; max-width:310px; font-weight:700; font-size:18px; line-height:1.35; text-align:center; }
+  .ring-res{ font-weight:800; font-size:clamp(30px, 9.5vw, 40px); line-height:1.1; letter-spacing:-.02em; }
+  .ring-sub{ font-size:16px; font-weight:600; color:var(--muted); margin-top:4px; }
+  .ring-hint{ position:relative; z-index:2; min-height:50px; max-width:310px; font-weight:700; font-size:18px; line-height:1.35; text-align:center; }
   .ring-tap{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ring-tap:disabled{ cursor:default; }
   @media (prefers-reduced-motion: reduce){
     .ring-ov{ transition:none; }
     .ring-num.cd-pop{ animation:none; }
+    .ring-ov.parte .ring-lama, .ring-ov.perfetto .ring-onda{ animation:none; }
   }
   /* Guida passo passo: fondo scuro solo attorno all'elemento evidenziato
      (riquadro «tut-spot»), fumetto con testo e pulsanti. Non blocca i
@@ -2900,6 +2948,7 @@
       <!-- La frase del replay, sotto l'arena -->
       <div class="tc-cap" id="tc-cap" aria-hidden="true"></div>
     </div>
+    <div class="vs-box" id="vs-box"></div>
 
     <div class="telecronaca" id="tc-box" aria-label="Telecronaca della battle">
       <div class="tc-head"><span class="tc-live"><span class="tc-dot" aria-hidden="true"></span>IN DIRETTA</span><span class="tc-title">Telecronaca</span></div>
@@ -2910,6 +2959,7 @@
 
     <div class="round-result" id="round-result">
       <div class="rr-banner" id="rr-banner">
+        <div class="rr-eroe" id="rr-eroe" aria-hidden="true"></div>
         <div class="ko" id="rr-ko" style="display:none">Colpo finale</div>
         <h2 id="rr-title">Battle finita!</h2>
         <div class="pts" id="rr-pts"></div>
@@ -2917,7 +2967,7 @@
       </div>
       <button class="btn" id="btn-next" type="button">Prossimo round</button>
       <button class="btn" id="btn-online-battle-continue" type="button" style="display:none">Continua</button>
-      <button class="btn" id="btn-battle-home" type="button">Torna alla home</button>
+      <button class="btn ghost" id="btn-battle-home" type="button">Torna alla home</button>
       <div class="rr-details-toggle">
         <button class="rr-star" id="btn-rr-details" type="button" aria-expanded="false" aria-controls="rr-details" aria-label="Mostra o nascondi la spiegazione del calcolo della battle">(*)</button>
       </div>
@@ -3980,6 +4030,8 @@
       </g>
       <circle class="ring-knob" id="ring-knob" cx="150" cy="30" r="16"></circle>
     </svg>
+    <div class="ring-lama" id="ring-lama" aria-hidden="true"></div>
+    <div class="ring-onda" aria-hidden="true"></div><div class="ring-onda" aria-hidden="true"></div>
     <div class="ring-tatt" id="ring-tatt" role="group" aria-label="Tattica di lancio">
       <div class="ring-tatt-lbl">Dritto · verso l'avversario</div>
       <button type="button" data-incl="sx" data-dir="dritto" aria-label="Inclinato a sinistra, dritto">↖</button>
@@ -3993,8 +4045,10 @@
     </div>
     <div class="ring-center" aria-live="polite">
       <div class="ring-num" id="ring-num"></div>
-      <div class="ring-res" id="ring-res"></div>
-      <div class="ring-sub" id="ring-sub"></div>
+      <div class="ring-esito">
+        <div class="ring-res" id="ring-res"></div>
+        <div class="ring-sub" id="ring-sub"></div>
+      </div>
     </div>
   </div>
   <div class="ring-hint" id="ring-hint"></div>
@@ -5072,7 +5126,24 @@
     src.connect(filter); filter.connect(g); g.connect(ctx.destination);
     src.start();
     tone(big ? 220 : 330, dur, "triangle", 0.08, 60);
+    // metallo: due note acute non intonate fra loro, e un colpo basso nell'urto decisivo
+    var k = 0.94 + Math.random() * 0.12;
+    tone(1870 * k, big ? 0.5 : 0.22, "sine", big ? 0.05 : 0.03); tone(2790 * k, big ? 0.38 : 0.16, "sine", big ? 0.035 : 0.02);
+    if (big) tone(95, 0.45, "sine", 0.2, 38);
   }
+  /* Rombo della trottola che carica: sale con l'anello, così il momento del tocco si sente anche a orecchio */
+  function romboLancio(){
+    var ctx = ensureAudio(); if (!ctx) return null;
+    var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = "sawtooth"; o.frequency.value = 70; f.type = "lowpass"; f.frequency.value = 300; g.gain.value = 0.0001;
+    o.connect(f); f.connect(g); g.connect(ctx.destination); o.start();
+    return {
+      su: function(c){ var t = ctx.currentTime; o.frequency.setTargetAtTime(70 + 330 * c * c, t, 0.03); f.frequency.setTargetAtTime(300 + 1500 * c, t, 0.03); g.gain.setTargetAtTime(0.02 + 0.035 * c, t, 0.05); },
+      stop: function(){ var t = ctx.currentTime; g.gain.setTargetAtTime(0.0001, t, 0.03); o.stop(t + 0.25); }
+    };
+  }
+  /* Soffio della trottola che parte verso l'arena */
+  function soffio(){ tone(260, 0.4, "sine", 0.06, 1400); }
   function fanfare(){
     [523,659,784,1047].forEach(function(f,i){
       setTimeout(function(){ tone(f, 0.28, "square", 0.055); }, i*130);
@@ -5852,6 +5923,25 @@
     $("ring-overzone").setAttribute("stroke-dasharray", (0.06 * C).toFixed(1) + " " + C.toFixed(1));
     $("ring-overzone").setAttribute("stroke-dashoffset", (-0.94 * C).toFixed(1));
     fill.style.stroke = opts.color || "var(--accent)";
+    // La trottola che si sta per lanciare, al centro dell'anello
+    var lamaBox = $("ring-lama"), lamaImg = null, giro = 0, rombo = null;
+    ov.classList.remove("parte", "perfetto");
+    ov.style.setProperty("--lancio-col", opts.color || "#2B6BFF");
+    lamaBox.innerHTML = "";
+    var lamaU = opts.bey && opts.bey.lama ? lamaImgUrl(opts.bey.lama) : "";
+    if (lamaU){
+      lamaImg = new Image(); lamaImg.alt = "";
+      lamaImg.onerror = function(){ if (lamaImg){ lamaImg.remove(); lamaImg = null; } };
+      lamaImg.src = lamaU; lamaBox.appendChild(lamaImg);
+    }
+    function fase(f){ ov.setAttribute("data-fase", f); }
+    fase("tattica");
+    function gira(dt){
+      // da un giro lento a oltre tre giri al secondo: la carica si vede e si sente
+      var c = pos / 100; giro += dt * (200 + 1100 * c * c);
+      if (lamaImg && !reduced) lamaImg.style.transform = "rotate(" + giro.toFixed(1) + "deg) scale(" + (0.94 + 0.1 * c).toFixed(3) + ")";
+      if (rombo) rombo.su(c);
+    }
     function disegna(p){
       fill.setAttribute("stroke-dasharray", (p / 100 * C).toFixed(1) + " " + C.toFixed(1));
       var a = p / 100 * 2 * Math.PI - Math.PI / 2;
@@ -5871,7 +5961,7 @@
     pad.querySelectorAll("button").forEach(function(b){
       b.onclick = function(){
         if (stato !== "tattica" || seq !== ringSeq) return;
-        stato = "conto";
+        stato = "conto"; fase("conto");
         tatt = validTattica({ incl: b.getAttribute("data-incl"), dir: b.getAttribute("data-dir") });
         b.classList.add("sel");
         pad.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
@@ -5887,15 +5977,28 @@
 
     function ferma(timedOut){
       if (stato !== "lancio" || seq !== ringSeq) return;
-      stato = "fine";
+      stato = "fine"; fase("fine");
       if (ringAnim) cancelAnimationFrame(ringAnim);
+      if (rombo){ rombo.stop(); rombo = null; }
       tap.disabled = true;
       var r = scoreLaunch(pos);
       r.incl = tatt.incl; r.dir = tatt.dir;
       res.textContent = timedOut ? "Tempo scaduto!" : r.label;
       res.style.color = r.perfect ? "var(--green)" : (r.label === "TROPPO FORTE!" ? "var(--red)" : "var(--gold)");
       sub.textContent = "Potenza " + r.pos + "% · " + tattIcon(tatt) + " " + tattText(tatt);
+      if (r.perfect) ov.classList.add("perfetto");
+      // La trottola continua a girare mentre si legge l'esito, poi scatta verso l'arena
+      if (lamaImg && !reduced){
+        var fl = null, ruota = function(ts){
+          if (stato !== "fine" || seq !== ringSeq || !ov.classList.contains("show")) return;
+          if (fl !== null) gira(Math.min(0.05, (ts - fl) / 1000));
+          fl = ts; requestAnimationFrame(ruota);
+        };
+        requestAnimationFrame(ruota);
+        setTimeout(function(){ if (seq === ringSeq){ ov.classList.add("parte"); soffio(); } }, 960);
+      }
       tone(r.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, r.perfect ? 1320 : 220);
+      if (r.perfect) setTimeout(function(){ tone(1760, 0.35, "sine", 0.045); }, 90);
       buzz(r.perfect ? [40,40,80] : 40);
       if (opts.onStop) opts.onStop(r, !!timedOut);
       setTimeout(function(){
@@ -5914,15 +6017,18 @@
       if (i >= passi.length){
         // Via: spariscono numero e istruzione, resta solo l'anello
         num.textContent = ""; hint.textContent = "";
-        stato = "lancio";
+        stato = "lancio"; fase("lancio");
+        rombo = romboLancio();
         tap.disabled = false;
         try { tap.focus({ preventScroll: true }); } catch(e){}
         var curve = genLaunchCurve(), last = null, t = 0;
         var step = function(ts){
-          if (stato !== "lancio" || seq !== ringSeq) return;
+          if (stato !== "lancio" || seq !== ringSeq){ if (rombo){ rombo.stop(); rombo = null; } return; }
           if (last === null) last = ts;
-          t += Math.min(0.05, (ts - last) / 1000); last = ts;
+          var dt = Math.min(0.05, (ts - last) / 1000);
+          t += dt; last = ts;
           pos = launchPosAt(curve, t);
+          gira(dt);
           if (pos >= 100){ pos = 100; disegna(100); ferma(true); return; }
           disegna(pos);
           ringAnim = requestAnimationFrame(step);
@@ -6053,7 +6159,8 @@
     runLaunchRing({
       color: c.main,
       who: match.vsCpu ? "" : p.name,
-      hint: (match.vsCpu ? "" : p.name + ": ") + "al via il cerchio si riempie e accelera, tocca quando sei nel verde",
+      bey: currentBey(side),
+      hint: (match.vsCpu ? "Al" : p.name + ": al") + " via il cerchio si riempie e accelera, tocca quando sei nel verde",
       onStop: function(result){
         match.launches[side] = result;
         if (result.perfect) match.stats.perfect[side]++;
@@ -6392,6 +6499,12 @@
     animateBattle(result, function(){ showRoundResult(result); });
   }
 
+  /* La trottola che ha vinto la battle, in cima al risultato */
+  function rrEroe(result){
+    var el = $("rr-eroe"), s = result.winnerSide, b = s === null || !match.beys ? null : match.beys[s];
+    el.innerHTML = b ? lamaThumbHtml(b) : "";
+    if (b) el.style.setProperty("--c", pal(sidePlayer(s)).main);
+  }
   function showRoundResult(result){
     var banner = $("rr-banner");
     var isTie = result.winnerSide === null;
@@ -6437,7 +6550,7 @@
           " · Punteggio " + match.scores[0] + " – " + match.scores[1];
       }
 
-      $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result);
+      $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result); rrEroe(result);
       $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
         match.launches[0].accuracy, match.launches[1].accuracy,
         sidePlayer(0).name, sidePlayer(1).name);
@@ -7369,22 +7482,32 @@
   var canvas = $("arena"), ctx = canvas.getContext("2d");
   var W = canvas.width, H = canvas.height, CX = W/2, CY = H/2, ARENA_R = W*0.46;
 
+  /* Parte ferma dell'arena (fondo, cielo, cerchi): disegnata una volta sola, a ogni fotogramma si copia e basta. */
+  var fondoCv = null;
+  function fondoArena(){
+    if (fondoCv) return fondoCv;
+    var x = (fondoCv = document.createElement("canvas")).getContext("2d");
+    fondoCv.width = W; fondoCv.height = H;
+    var g = x.createRadialGradient(CX,CY,ARENA_R*0.2,CX,CY,ARENA_R*1.08);
+    g.addColorStop(0,"#16294d"); g.addColorStop(0.75,"#0d1a33"); g.addColorStop(1,"rgba(13,26,51,0)");
+    x.fillStyle = g;
+    x.beginPath(); x.arc(CX,CY,ARENA_R*1.08,0,Math.PI*2); x.fill();
+    x.beginPath(); x.arc(CX,CY,ARENA_R,0,Math.PI*2);
+    x.fillStyle = "#101f3d"; x.fill();
+    x.drawImage(cieloArena(), CX-ARENA_R, CY-ARENA_R, ARENA_R*2, ARENA_R*2);
+    x.lineWidth = 10; x.strokeStyle = "#3a62ad"; x.stroke();
+    [0.78,0.55,0.32].forEach(function(f,i){
+      x.beginPath(); x.arc(CX,CY,ARENA_R*f,0,Math.PI*2);
+      x.lineWidth = i===1?3:2; x.strokeStyle = "rgba(120,170,255,"+(i===1?0.35:0.18)+")"; x.stroke();
+    });
+    return fondoCv;
+  }
   function drawArena(t){
     // Margine extra: durante gli urti l'intera arena viene traslata di
     // qualche pixel (scuotimento) e i bordi devono restare puliti.
     // pulizia senza trasformazioni: con la ripresa drone la scena è ruotata e inclinata
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); ctx.restore();
-    var g = ctx.createRadialGradient(CX,CY,ARENA_R*0.2,CX,CY,ARENA_R*1.08);
-    g.addColorStop(0,"#16294d"); g.addColorStop(0.75,"#0d1a33"); g.addColorStop(1,"rgba(13,26,51,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(CX,CY,ARENA_R*1.08,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(CX,CY,ARENA_R,0,Math.PI*2);
-    ctx.fillStyle = "#101f3d"; ctx.fill();
-    ctx.lineWidth = 10; ctx.strokeStyle = "#2b4a85"; ctx.stroke();
-    [0.78,0.55,0.32].forEach(function(f,i){
-      ctx.beginPath(); ctx.arc(CX,CY,ARENA_R*f,0,Math.PI*2);
-      ctx.lineWidth = i===1?3:2; ctx.strokeStyle = "rgba(120,170,255,"+(i===1?0.35:0.18)+")"; ctx.stroke();
-    });
+    ctx.drawImage(fondoArena(), 0, 0);
     for (var i=0;i<24;i++){
       var a = (i/24)*Math.PI*2 + t*0.15;
       var x = CX + Math.cos(a)*ARENA_R*0.965, y = CY + Math.sin(a)*ARENA_R*0.965;
@@ -7430,6 +7553,59 @@
     }
   }
 
+  /* Fondo dell'arena: nebulosa e stelle, disegnate una volta sola e poi riusate a ogni fotogramma. */
+  var cieloCv = null;
+  function cieloArena(){
+    if (cieloCv) return cieloCv;
+    var n = 640, c = document.createElement("canvas"), x = c.getContext("2d"), seme = 7;
+    function rnd(){ seme = (seme * 16807) % 2147483647; return seme / 2147483647; }
+    c.width = c.height = n;
+    x.beginPath(); x.arc(n/2, n/2, n/2, 0, Math.PI*2); x.clip();
+    [[.3,.32,.42,"rgba(74,92,214,.42)"],[.72,.62,.44,"rgba(132,58,190,.34)"],[.55,.2,.3,"rgba(24,150,196,.26)"],[.28,.78,.32,"rgba(210,92,70,.16)"]].forEach(function(m){
+      var g = x.createRadialGradient(m[0]*n, m[1]*n, 0, m[0]*n, m[1]*n, m[2]*n);
+      g.addColorStop(0, m[3]); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, n, n);
+    });
+    for (var i=0;i<150;i++){
+      x.globalAlpha = 0.25 + rnd() * 0.6; x.fillStyle = ["#fff","#bcd4ff","#ffe7bd"][i % 3];
+      x.beginPath(); x.arc(rnd()*n, rnd()*n, 0.5 + rnd() * rnd() * 2, 0, Math.PI*2); x.fill();
+    }
+    x.globalAlpha = 1;
+    var v = x.createRadialGradient(n/2, n/2, n*.22, n/2, n/2, n/2);
+    v.addColorStop(0, "rgba(6,12,30,0)"); v.addColorStop(1, "rgba(6,12,30,.62)"); x.fillStyle = v; x.fillRect(0, 0, n, n);
+    cieloCv = c; return c;
+  }
+
+  var aloni = {};
+  function aloneArena(col){
+    if (aloni[col]) return aloni[col];
+    var n = 280, c = aloni[col] = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = c.height = n;
+    var g = x.createRadialGradient(n/2, n/2, n*.287, n/2, n/2, n/2);
+    g.addColorStop(0, hexA(col, 0.75)); g.addColorStop(1, hexA(col, 0)); x.fillStyle = g; x.fillRect(0, 0, n, n);
+    return c;
+  }
+
+  /* Illustrazione della Lama ritagliata tonda e sfumata al bordo, pronta da far girare nell'arena (skin e premi
+     compresi). Finché non è caricata, o se manca, resta la trottola disegnata. */
+  var lameArena = {};
+  function lamaArena(lamaId){
+    if (!lamaId) return null;
+    var u = lamaImgUrl(lamaId); if (!u) return null;
+    if (lameArena[u]) return lameArena[u].cv;
+    var v = lameArena[u] = { cv: null }, im = new Image();
+    im.onload = function(){
+      var n = 300, c = document.createElement("canvas"), x = c.getContext("2d");
+      c.width = c.height = n;
+      x.drawImage(im, im.width*.06, im.height*.06, im.width*.88, im.height*.88, 0, 0, n, n);
+      x.globalCompositeOperation = "destination-in";
+      var g = x.createRadialGradient(n/2, n/2, n*.38, n/2, n/2, n*.5);
+      g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, n, n);
+      v.cv = c;
+    };
+    im.src = u;
+    return null;
+  }
+
   /* Colore esadecimale -> rgba con alfa, per scie e bagliori. */
   function hexA(hex, a){
     var n = parseInt(hex.slice(1), 16);
@@ -7465,6 +7641,26 @@
     ctx.lineWidth = r*0.16; ctx.strokeStyle = hexA(trailHex, 0.38);
     ctx.stroke();
     if (tilt > 0.01) ctx.scale(1, 1 - 0.2*tilt);
+    var arte = fx.lama ? lamaArena(fx.lama) : null;
+    if (arte){
+      // alone nel colore del giocatore: si riconosce sempre di chi è la trottola
+      var R = r * 1.28, al = ctx.globalAlpha;
+      ctx.globalAlpha = al * 0.9;
+      ctx.drawImage(aloneArena(c.main), -R*1.22, -R*1.22, R*2.44, R*2.44);
+      ctx.globalAlpha = al;
+      // due copie in ritardo: la sfocatura del giro, che sparisce quando la trottola rallenta
+      var bl = fx.sfoca || 0;
+      ctx.rotate(angle); ctx.drawImage(arte, -R, -R, R*2, R*2);
+      if (bl > 0.02){
+        ctx.globalAlpha = al * 0.42 * bl; ctx.rotate(-0.2*fx.verso); ctx.drawImage(arte, -R, -R, R*2, R*2);
+        ctx.globalAlpha = al * 0.24 * bl; ctx.rotate(-0.2*fx.verso); ctx.drawImage(arte, -R, -R, R*2, R*2);
+      }
+      ctx.globalAlpha = al;
+      ctx.lineWidth = 5; ctx.strokeStyle = c.main; ctx.beginPath(); ctx.arc(0,0,R*0.97,0,Math.PI*2); ctx.stroke();
+      if (fx.colpo > 0){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = al * 0.55 * fx.colpo; ctx.drawImage(arte, -R, -R, R*2, R*2); ctx.globalCompositeOperation = "source-over"; }
+      ctx.restore();
+      return;
+    }
     ctx.rotate(angle);
     ctx.beginPath();
     var teeth = 12;
@@ -7525,6 +7721,18 @@
       ctx.globalAlpha = Math.max(0, 1 - p.life/p.max);
       ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
       ctx.fillStyle = p.color; ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  /* Onda d'urto: un anello di luce che si allarga dal punto di contatto */
+  var onde = [];
+  function drawOnde(dt){
+    onde = onde.filter(function(o){ return o.t < o.max; });
+    onde.forEach(function(o){
+      o.t += dt; var k = Math.min(1, o.t/o.max), e = 1 - Math.pow(1-k, 3);
+      ctx.globalAlpha = (1-k) * 0.85; ctx.lineWidth = Math.max(1, (o.big ? 20 : 11) * (1-k)); ctx.strokeStyle = o.big ? "#FFE9A6" : "#CFE6FF";
+      ctx.beginPath(); ctx.arc(o.x, o.y, 26 + (o.big ? 330 : 165) * e, 0, Math.PI*2); ctx.stroke();
     });
     ctx.globalAlpha = 1;
   }
@@ -7592,8 +7800,22 @@
     ctx.restore();
   }
 
+  /* Sotto l'arena, mentre si combatte: chi ha schierato cosa e com'è andato il lancio. Lascia il posto alla frase del replay. */
+  function vsBox(){
+    var el = $("vs-box"); if (!el || !match || !match.beys) return;
+    el.innerHTML = [0,1].map(function(s){
+      var b = match.beys[s], st = beyStats(b), l = match.launches && match.launches[s], e = l && typeof l.pos === "number" ? scoreLaunch(l.pos) : null, p = sidePlayer(s), c = pal(p);
+      return "<div class=\"vs-lato\" style=\"--c:" + c.main + "\">" + lamaThumbHtml(b) + "<div class=\"vs-chi\">" + esc2(p.name) + "</div><b>" + esc2(comboNome(b)) + "</b>" +
+        "<span class=\"vs-tipo\">" + sbTypeIconSvg(st.dom) + PART_TYPE_NAME[st.dom] + "</span>" +
+        (e ? "<span class=\"vs-lancio" + (e.perfect ? " perf" : "") + "\">" + (e.perfect ? "★ " : "") + "Lancio " + Math.round(l.pos) + "%</span>" : "") + "</div>";
+    }).join("");
+    el.classList.remove("via");
+  }
+
   function animateBattle(result, done){
-    particles = []; sparks = [];
+    particles = []; sparks = []; onde = [];
+    vsBox();
+    [0,1].forEach(function(s){ if (match.beys && match.beys[s]) lamaArena(match.beys[s].lama); });
     // La battle parte: le schede giocatore collassano nella striscia
     // compatta per dare spazio all'arena, in ogni modalità. Prima un
     // refresh, così la striscia mostra la combo davvero in campo.
@@ -7644,6 +7866,8 @@
         segs.push({ da: da, a: a, testo: testo, scala: Math.min(0.45, dur / tcTempoLettura(testo)) });
       });
       if (!segs.length) return false;
+      if ($("vs-box")) $("vs-box").classList.add("via");
+      onde = []; fermo = 0;
       fase = "replay"; seg = 0; canvas.classList.add("sorvolo");
       clashDone = clashDone.map(function(){ return false; }); burstFired = false; xtremeHit = false; flash = null;
       particles = []; sparks = [];
@@ -7651,7 +7875,8 @@
       return true;
     }
     if (cap){ cap.classList.remove("on"); cap.onclick = function(){ if (fase === "replay") seg = segs.length; }; }
-    var shakeT = 0, shakeAmp = 0;
+    var shakeT = 0, shakeAmp = 0, shakeF = 0;
+    var fermo = 0, colpo = 0;   // attimo di fermo sull'urto (secondi veri) e lampo sulle due trottole
     var wobPhaseA = 0, wobPhaseB = 0;
     var flash = null;          // lampo dell'impatto Xtreme {x, y, k}
     var xtremeHit = false;
@@ -7762,6 +7987,9 @@
       var timeScale = (!reduced && decisive && tPrev >= 0.795 && tPrev <= 0.832) ? 0.32 : 1;
       if (fase === "replay" && segs[seg]) timeScale = Math.min(timeScale, segs[seg].scala);
       var sdt = dt * timeScale;
+      // Colpo che si sente: al contatto tutto si ferma per un attimo, poi riparte
+      if (fermo > 0){ fermo -= dt; sdt = 0; }
+      colpo = Math.max(0, colpo - dt/0.16);
       elapsed += sdt;
       var t = Math.min(1, elapsed/durSec);
 
@@ -7807,7 +8035,8 @@
       if (shakeT > 0){
         shakeT -= dt;
         var sh = shakeAmp * Math.max(0, shakeT/0.28);
-        ctx.translate((Math.random()*2-1)*sh, (Math.random()*2-1)*sh);
+        shakeF += dt;
+        ctx.translate(Math.sin(shakeF*71)*sh, Math.sin(shakeF*97 + 1)*sh);
       }
       // Ripresa del replay (richiesta di Daniele del 19/12): calma, per non togliere l'occhio alla frase. La camera
       // si avvicina piano allo scontro e si inclina appena, senza giri né stacchi tra un momento e l'altro;
@@ -7830,7 +8059,10 @@
           burst(contactX, contactY, big);
           if (!reduced){
             spawnSparks(contactX, contactY, big ? 1 : 0.45 + idx*0.15);
-            shakeT = 0.28; shakeAmp = big ? 15 : 5 + idx*2;
+            shakeT = 0.28; shakeAmp = big ? 18 : 7 + idx*2;
+            onde.push({ x: contactX, y: contactY, t: 0, max: big ? 0.6 : 0.42, big: big });
+            colpo = 1;
+            if (fase === "live") fermo = big ? 0.12 : 0.06;
           }
           clashSound(big);
           buzz(big ? 90 : 35);
@@ -7862,12 +8094,14 @@
         wobAmp: ampScale * Math.min(1, fatA*1.15), wobPhase: wobPhaseA,
         tilt: fatA * ((loserSide===0 && finishType==="spin") ? 1 : 0.55),
         trailColor: trailA, trailLen: 2.1 * (1 - 0.55*fatA),
+        lama: beyA && beyA.lama, verso: 1, colpo: colpo, sfoca: reduced ? 0 : Math.min(1, speedA * timeScale / 20),
         scale: loserSide===0 ? loserScale : 1
       };
       var fxB = {
         wobAmp: ampScale * Math.min(1, fatB*1.15), wobPhase: wobPhaseB,
         tilt: fatB * ((loserSide===1 && finishType==="spin") ? 1 : 0.55),
         trailColor: trailB, trailLen: 2.1 * (1 - 0.55*fatB),
+        lama: beyB && beyB.lama, verso: -1, colpo: colpo, sfoca: reduced ? 0 : Math.min(1, speedB * timeScale / 20),
         scale: loserSide===1 ? loserScale : 1
       };
 
@@ -7944,7 +8178,7 @@
       }
 
       drawParticles(sdt);
-      if (!reduced) drawSparks(sdt);
+      if (!reduced){ drawSparks(sdt); drawOnde(dt * Math.max(0.35, timeScale)); }
       ctx.restore();
 
       if (fase === "live" && t >= 1 && avviaReplay()){ requestAnimationFrame(frame); return; }
@@ -7953,7 +8187,7 @@
         if (seg < segs.length){ elapsed = segs[seg].da * durSec; capMostra(segs[seg].testo); }
       }
       // Fine del replay: un ultimo fotogramma dell'arena dritta e intera, con la posizione finale
-      if (fase === "replay" && seg >= segs.length){ fase = "fine"; elapsed = durSec; if (reduced) drone = 0; clashDone = clashDone.map(function(){ return true; }); burstFired = true; particles = []; sparks = []; requestAnimationFrame(frame); return; }
+      if (fase === "replay" && seg >= segs.length){ fase = "fine"; elapsed = durSec; if (reduced) drone = 0; clashDone = clashDone.map(function(){ return true; }); burstFired = true; particles = []; sparks = []; onde = []; requestAnimationFrame(frame); return; }
       if (fase === "replay" || (fase === "live" && t < 1) || (fase === "fine" && drone > 0)){ requestAnimationFrame(frame); }
       else { canvas.classList.remove("sorvolo"); if (cap) cap.classList.remove("on"); done(); }
     }
@@ -12881,7 +13115,7 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result);
+        $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result); rrEroe(result);
         if (result.cA != null) $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
           match.launches[0].accuracy, match.launches[1].accuracy, sidePlayer(0).name, sidePlayer(1).name);
         else $("rr-explain").textContent = "";
@@ -13114,7 +13348,7 @@
       onlLaunching = true;
       var invio = null;
       runLaunchRing({
-        color: myC.main, online: true,
+        color: myC.main, online: true, bey: myBeyNow,
         onStop: function(result){
           invio = giocaServer("partita", m.id, { azione: "mossa", pos: result.pos, incl: result.incl, dir: result.dir });
         },
@@ -13925,7 +14159,7 @@
           $("rr-pts").textContent = "+" + result.finish.pts + (result.finish.pts === 1 ? " punto" : " punti") +
             " · Punteggio " + battle.score_a + " – " + battle.score_b;
         }
-        $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result);
+        $("breakdown-body").innerHTML = rrBarre(result); $("rr-perche").textContent = rrPerche(result); rrEroe(result);
         if (result.cA != null) $("rr-explain").textContent = battleExplain(result, match.beys[0], match.beys[1],
           match.launches[0].accuracy, match.launches[1].accuracy, sidePlayer(0).name, sidePlayer(1).name);
         else $("rr-explain").textContent = "";
@@ -14185,7 +14419,7 @@
       dLaunching = true;
       var invio = null;
       runLaunchRing({
-        color: myC.main, online: true,
+        color: myC.main, online: true, bey: dBeyNow,
         onStop: function(result){
           invio = giocaServer("duello", d.id, { azione: "mossa", pos: result.pos, incl: result.incl, dir: result.dir });
         },

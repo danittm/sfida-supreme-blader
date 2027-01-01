@@ -1475,7 +1475,7 @@ window.SSB_EN = {
 "aggiunge stelle nei giorni di fila. Ogni": "adds stars on consecutive days. Every",
 "al centro dello schermo per qualche secondo, con il colpo finale: solo dopo il punteggio si aggiorna e la partita continua. Tocca la sovraimpressione per proseguire subito.": "in the middle of the screen for a few seconds, with the finishing hit: only then does the score update and the match continue. Tap the overlay to go on right away.",
 "al massimo una volta ogni 30 giorni": "at most once every 30 days",
-"al via il cerchio si riempie e accelera, tocca quando sei nel verde": "at the start the ring fills and speeds up, tap when you're in the green",
+"Al via il cerchio si riempie e accelera, tocca quando sei nel verde": "At the start the ring fills and speeds up, tap when you're in the green",
 "almeno una avrà il vantaggio. La tua": "at least one will have the advantage. Your",
 "almeno una regione o una provincia": "at least one region or province",
 "aperto a tutti": "open to everyone",

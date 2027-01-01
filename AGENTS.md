@@ -149,6 +149,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/veto-locale.mjs   # veto nel
 node supabase/tests/abitudini.mjs          # abitudini dell'avversario: solo totali, da 5 partite finite
 node supabase/tests/prima-partita.mjs      # premio della prima partita guidata: una volta per account, mai dalle partite
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/cronaca-locale.mjs   # battle a velocità normale, poi replay al rallentatore con le frasi
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/battle-arena-locale.mjs  # trottole vere nel lancio e nell'arena, schede sotto, risultato (non serve Supabase)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/reazioni-locale.mjs  # faccine grandi a tutto schermo
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-compatto-locale.mjs  # «Lancia la combo» senza scorrere (390×844 e 375×667)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/bolle-locale.mjs     # spiegazioni dietro la «i», bolle che si richiudono

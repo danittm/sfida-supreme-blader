@@ -374,6 +374,16 @@ e si inclina appena (10%), senza giri né stacchi tra un momento e l'altro; il p
 L'inquadratura è rotonda (niente bordi dritti). Finito il replay la camera torna indietro in mezzo secondo e l'arena resta dritta e
 intera con la posizione finale. Con «riduci movimento» niente movimento di camera.
 
+**Lancio e battle con le trottole vere** (proposta del 1/1/2027, in prova su un ramo, NON online):
+- **Lancio:** schermata sempre scura con le stelle, anche in tema chiaro. Al centro dell'anello c'è la Lama della combo (skin compresa): gira sempre più
+  forte mentre l'anello si riempie, con un rombo che sale; con «Perfetto!» due onde verdi; poi scatta verso l'alto. L'esito sta **sotto** l'anello.
+- **Arena:** nebulosa e stelle sul fondo. Le trottole sono le illustrazioni delle Lame, con bordo e alone nel colore del giocatore. Se l'immagine
+  manca resta la trottola disegnata. Agli urti: attimo di fermo (0,06 s, 0,12 s il colpo finale), onda di luce, lampo, suono metallico.
+- **Sotto l'arena** due schede: immagine, giocatore, combo, tipo, «Lancio N%» (★ verde se perfetto). Spariscono quando arriva la frase del replay.
+- **Risultato:** l'arena si toglie, in cima la trottola che ha vinto; «Prossima battle» è l'unico pulsante pieno, «Torna alla home» è grigio.
+- Con «riduci movimento»: trottola ferma nell'anello, niente onde, fermo o scatto. Prova: `supabase/tests/battle-arena-locale.mjs`.
+- Parti ferme e aloni si disegnano una volta sola (`fondoArena`, `aloneArena`, `lamaArena`): non ridisegnare sfumature a ogni fotogramma.
+
 **Dettaglio della battle a barre** (il «(*)» sotto il risultato): al posto della tabella, i due giocatori con pallino del loro colore
 e combo su una riga, poi Combo, Lancio e Prestazione come coppie di barre sottili (6 px) nei colori dei due lati, numero a destra,
 chi vince in grassetto. Sotto resta la riga di spiegazione del calcolo.
