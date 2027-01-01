@@ -162,6 +162,7 @@ node supabase/tests/negozio.mjs            # negozio del cielo: saldo, compra so
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/negozio-locale.mjs   # negozio nel sito: saldo, conferma, «È tua»
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/abitudini-locale.mjs   # scheda abitudini sopra l'ordine
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/stelle-home-locale.mjs   # stelle in Home, Profilo e Cielo giuste anche se le tappe del Percorso arrivano tardi (non serve Supabase)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/splash-locale.mjs   # splash all'ingresso e nome in Home (non serve Supabase)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/una-schermata.mjs   # ogni pagina entra in una schermata (iPhone 12 dall'icona)
 python3 supabase/scripts/estrai_motore.py --check

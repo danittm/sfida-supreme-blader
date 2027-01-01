@@ -331,3 +331,8 @@ Rossa `premi-veri` 55/2, per un difetto già presente nella 4.3 (riprodotto su `
 **Esito dell'1/1/2027:** `gioca` versione 14 (`verify_jwt` true) e `regia` versione 13 (`--no-verify-jwt`) online alle 20:06, rifiuti 401/401/403, sveglia delle 20:10 senza errori; poi il sito, unendo la PR #5.
 Funzioni di prima in `~/SupremeBlader-backup/2027-01-01_pre-4.3.1_funzioni`.
 **Da correggere dopo (già presente nella 4.3):** a volte la Home si disegna prima che arrivino le tappe del Percorso del Custode e non si aggiorna: mostra 2-4 stelle in meno. XP e stelle salvate dal server sono giuste.
+
+### Stelle in Home, 4.3.2 (preparata l'1/1/2027, NON online: aspetta il sì di Daniele)
+Le tappe del Percorso del Custode arrivano dal server dopo che Home e Profilo sono già disegnati, e il totale delle stelle non si aggiornava. Ora `pcDisegna` chiama `pcStelleMostra`, che ridisegna il totale in Home, Profilo e Cielo.
+Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Si pubblica unendo la PR; all'uscita mettere la data nelle Novità. Tornare indietro: `git revert`.
+**Prove nel cloud (Supabase finto):** `stelle-home-locale` 6/0 (nuova; sulla 4.3.1 dà 4/2), `accesso-locale` 23/0, `splash-locale` 24/0, motore allineato.
