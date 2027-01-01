@@ -300,7 +300,7 @@ Giro a mano senza errori JavaScript: ospite, iscrizione, partita lampo, duello, 
 **Da correggere dopo (già presenti nella 4.1.8):** nei tornei la scritta di fine partita può dare il punteggio al contrario («Hai vinto tu! 1 – 4»); `gioca` cerca `matches.updated_at`, che non esiste,
 per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e «Missing … XP».
 
-### Tre correzioni, 4.2.1 (pronta, NON online: serve il sì di Daniele)
+### Tre correzioni, 4.2.1 (sì di Daniele dell'1/1/2027, 18:47)
 Punteggio di fine partita nei tornei, sfide dei bot a chi gioca solo tornei, frasi inglesi con i numeri. Nessuna migrazione; `20261222000004_via_eta_comune.sql` resta fuori.
 Ordine: 1) funzione `gioca` dal Mac (`supabase functions deploy gioca`, dal commit che si pubblica); 2) sito. L'ordine non è critico: sono indipendenti.
 Tornare indietro: ripubblicare `gioca` da f3687fe e `git revert` dei commit dopo f3687fe.
