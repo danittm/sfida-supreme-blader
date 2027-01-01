@@ -17,6 +17,23 @@ di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
 Skill per gli agenti in `.claude/skills/`: `first-session` (primi minuti), `signup` (iscrizione), `onboarding` (dopo l'iscrizione), `game-feel` (impatti e movimento), `rifinire-schermate` (critica e rifinitura),
 `web-game-playtest` (partite di prova nel browser). Vengono da progetti esterni: `GRAFICA.md` e questo file hanno la precedenza.
 
+## Chi fa cosa (1/1/2027)
+
+Questo file è il riferimento comune. Nessuno vede le chat degli altri: ciò che non è scritto qui, nei documenti o in una PR, gli altri non lo sanno.
+
+| Chi | Fa | Non fa |
+|---|---|---|
+| **Daniele** | decide le regole, dà il sì a ogni uscita, post e contatto | |
+| **Claude** | codice, logica di gioco, database, documenti, prove, uscite col sì di Daniele | post, messaggi ai club |
+| **Copilot** | su incarico (issue): test e controlli in sola lettura, in una PR in bozza da un ramo `copilot/*` | logica di gioco, Supabase, DNS, impostazioni, unire in `main` |
+| **Leila** | promozione su Instagram e testi, contatti con i club | codice, regole di gioco, date o promesse non confermate |
+
+- **Unire in `main` = pubblicare**: solo col sì di Daniele, per ogni volta. Vale anche per i soli documenti.
+- **Un errore nella logica** trovato da Copilot o da Leila si segnala (issue, oppure a Daniele) con regola attesa e comportamento trovato: lo corregge Claude.
+- **Un ramo per lavoro**, partendo da `main` aggiornato; non si tocca il ramo o la PR di un altro. Il risultato va nella PR o nella issue, non solo nella chat.
+- **Cosa si può annunciare**: solo ciò che è nelle «Novità» di `wiki.html` su `main`.
+- Se due fonti non vanno d'accordo: vale il codice su `main` per come funziona il gioco, e la parola di Daniele per come deve funzionare.
+
 ## Regole di sicurezza (obbligatorie)
 
 1. **Ogni tabella ha RLS attiva** e regole che danno accesso solo a chi è coinvolto.
@@ -179,20 +196,16 @@ Una funzione nuova in `supabase/functions/` la copia locale la vede solo dopo
 Per una regola o tabella nuova aggiungi casi a `supabase/tests/sicurezza.sql`:
 almeno uno "estraneo NON può" e uno "chi partecipa può".
 
-## Stato attuale (23/12/2026)
+## Stato attuale (1/1/2027, sera)
 
-Online dalla notte tra il 22 e il 23/12 la **4.1**: tutta la Fase 2 (lampo, reazioni, club della settimana, regole della settimana,
-veto, abitudini, prima partita guidata, negozio, più Custodi) più Percorso del Custode, sblocchi per i nuovi, rivincita contro i bot,
-guida dei lanci, «prima di andare via» e inglese in prova. Dettagli e passi a mano rimasti a Daniele in `supabase/PUBBLICAZIONE.md`
-(«Uscita della 4.1»). La migrazione `20261222000004_via_eta_comune` non è applicata online. Il dominio astrospin.it si sposta il 30/12.
+- **Online: 4.3.1** su https://astrospin.it (trasloco fatto il 23/12). Contiene la 4.1 (lampo, club, regole della settimana, Percorso del Custode),
+  la 4.2 (trottole vere, prima partita e iscrizione più rapide), i turni da 15 minuti (4.3) e gli XP solo dalle battle vinte (4.3.1).
+- **Pronta, non online:** 4.3.2 (stelle giuste in Home), PR #6.
+- **Torneo di Lancio:** 5 gennaio 2027, ore 21, turni da 15 minuti, già creato. Da quel giorno XP e Stelle contano (`stagione.da`).
+- **Migrazioni online** fino a `20270101190000_turni_brevi`. `20261222000004_via_eta_comune` **non** è applicata: va spostata fuori prima di ogni `db push`.
+- **Test delle regole** scritti da Copilot (PR #4): `node --test tests/regole-gioco.mjs`, da far passare prima di ogni uscita, 12 su 12 sulla 4.3.1. I due rossi sugli XP sono stati corretti nella 4.3.1.
 
-### Stato del 14/12/2026
-
-La correzione di sicurezza è completamente online (parti A e B del database, funzione
-`notify-turn`, sito). Online anche: canali in tempo reale privati, partite decise dal
-server (funzione `gioca` + migrazioni `20261216*`), CSP, tornei programmati e Regia
-(funzioni `torneo` e `regia` + migrazioni `20261217*`). Dettagli in `supabase/PUBBLICAZIONE.md`. Le prossime modifiche al
-database partono da `supabase/migrations/` come descritto sopra.
+Il dettaglio di ogni uscita sta in `supabase/PUBBLICAZIONE.md`. Chi pubblica una versione aggiorna anche questa sezione.
 
 ## Piano delle versioni
 
@@ -200,10 +213,7 @@ Prima di ogni lavoro leggi `PIANO.md`: un aggiornamento al mese, novità nel ram
 
 ## Blocco delle pubblicazioni
 
-**Blocco del 14/12/2026 (chiesto da Daniele, vale per tutta la giornata):** dopo la versione 3.6 non si cambia nulla
-di ciò che è online (sito, database, funzioni), **nemmeno se lo chiede lui**, salvo emergenze estreme: gioco che non si
-apre, dati persi o esposti, problema di sicurezza. Ogni idea o modifica si scrive in `IDEE.md`, «Versione 4.0B», e gli
-si ricorda il blocco. Dal giorno dopo le idee raccolte restano destinate tutte insieme alla **4.0B**.
+**Fino al lancio del 5 gennaio 2027** escono solo correzioni e ciò che Daniele chiede espressamente, sempre col suo sì. Le altre idee si scrivono in `IDEE.md`.
 
 ## Pubblicazione
 

@@ -5,7 +5,7 @@ Per i giocatori le stesse regole sono spiegate in `wiki.html` e `inizia.html`; l
 
 **Regola di lavoro:** chi cambia una logica aggiorna nello stesso lavoro questo file, la Wiki, la guida veloce
 e le prove. Se due posti dicono cose diverse, vale il codice e si corregge il resto.
-Ultimo aggiornamento: 1/1/2027 (versione 4.3).
+Ultimo aggiornamento: 1/1/2027 (versione 4.3.1).
 
 ## 1. Principi
 
@@ -80,7 +80,7 @@ partite salvate, quindi la regola vale anche per quelle già giocate. Prova: `su
 
 ## 4. Riaccendi il cielo (Stelle) e Premi
 
-**In prova nel cantiere (17/12, ramo `claude/project-thread-q0b6k5`), non ancora deciso da Daniele.** Struttura di Leila e Daniele:
+**Online dalla 4.0 (18/12); le Stelle contano dal 5/1/2027.** Struttura di Leila e Daniele:
 due numeri soli. XP e Livello = forza del Custode (sezione 3, invariati). **Stelle** = quanto hai riacceso il cielo: sbloccano i premi.
 Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/annulla_cielo.sql` + sito e funzioni di `cantiere`.
 
@@ -90,7 +90,7 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 | Stessa persona | contano solo le prime **3 partite del giorno** con lo stesso avversario (anti-accordi tra due account) |
 | Tetto | al massimo **6 stelle al giorno** dalle partite |
 | Fiamma 🔥 | giorni di fila con almeno una partita online; la prima partita del giorno dà +1 dal 2° giorno, +2 dal 4°, +3 dal 7° (fuori dal tetto) |
-| Missioni del giorno 🎯 (**in prova, 19/12, ramo `copilot/improve-game-engagement`**) | ogni giorno 3 missioni uguali per tutti, a rotazione su 6 (`CIELO.missioni`): Gioca 2 partite, Vinci 1, Fai almeno 3 punti, Vinci lasciando l'avversario a 1 o meno, Gioca contro 2 Custodi diversi, Vinci 2. **+1 stella** ciascuna, fuori dal tetto (al massimo +3 al giorno). In ogni terna almeno una si fa anche perdendo. Contano solo le partite che danno stelle (non oltre la terza con la stessa persona) |
+| Missioni del giorno 🎯 (online dalla 4.1) | ogni giorno 3 missioni uguali per tutti, a rotazione su 6 (`CIELO.missioni`): Gioca 2 partite, Vinci 1, Fai almeno 3 punti, Vinci lasciando l'avversario a 1 o meno, Gioca contro 2 Custodi diversi, Vinci 2. **+1 stella** ciascuna, fuori dal tetto (al massimo +3 al giorno). In ogni terna almeno una si fa anche perdendo. Contano solo le partite che danno stelle (non oltre la terza con la stessa persona) |
 | Giorno di grazia | un giorno saltato non spegne la Fiamma, al massimo una volta ogni 7 giorni |
 | Computer / stesso telefono | niente Stelle né Fiamma (non arrivano al server) |
 | Capitoli | 1 Ardax 0–50, 2 Petrax 50–105, 3 Eonax 105–160 (`CIELO` in `index.html`; prima 0–40–80–120, alzati il 19/12 per le missioni), poi capitoli stagionali in arrivo |
@@ -335,7 +335,7 @@ La Regia («Oggi» › «Senza account», 7 o 30 giorni) mostra quanti dispositi
 - Sono dispositivi, non persone: Safari e icona sulla Home contano separati, e cancellare i dati del browser fa ripartire il conto.
 - Si comincia dal giorno della pubblicazione: di prima non c'è nulla.
 
-## 9 bis. In prova nel cantiere (19/12, ramo `copilot/improve-game-engagement`, non deciso)
+## 9 bis. Grado, maestria, rivali, festa (online dalla 4.1)
 
 Solo aspetto, calcolato nel sito dalle partite finite (come gli XP); niente database, niente forza, niente premi.
 
