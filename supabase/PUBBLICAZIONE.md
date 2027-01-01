@@ -319,4 +319,4 @@ Per il Torneo di Lancio crearlo dalla Regia con «Invita subito tutti»: chi si 
 **Esito dell'1/1/2027 (ora italiana):** 19:03 backup `~/SupremeBlader-backup/2027-01-01_pre-4.3_*` (schema, dati, funzioni). 19:05 migrazione `20270101190000_turni_brevi`, dry-run con quella sola
 (`20261222000004` sempre non applicata). 19:06 `torneo` versione 6 e `regia` versione 12, senza accesso 401 come prima. 19:16 sito 512a514 su `cantiere` e `main`, online alle 19:17, file identici al commit.
 Il primo invio del sito è fallito per un errore nel comando: per circa 10 minuti server nuovo e sito 4.2.1, compatibili. Non provato online: un torneo vero da 15 minuti e le notifiche sui telefoni.
-Il Torneo di Lancio va creato dalla Regia (serve il secondo codice di Daniele).
+19:23: «Torneo di Lancio» creato da Claude direttamente nel database, su richiesta di Daniele delle 19:21 («Crea tutto tu»), con gli stessi dati che scriverebbe la Regia: codice NVUVCG, 16 posti, 15 minuti, iscrizioni fino al 5/1 20:55, inizio 21:00, 27 inviti (12 a Custodi automatici). Da lì non partono le notifiche sul telefono.
