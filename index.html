@@ -5743,6 +5743,7 @@
     if ((match.guidata || match.veloce) && side === 0){
       var gd = deckStorageGet("ssb_my_deck"), pd = match.veloce && sidePlayer(0).deck;
       sidePlayer(0).deck = (gd && !validateDeck(gd)) ? gd : (pd && !validateDeck(pd)) ? pd : randomDeck();
+      if (!sbUser) deckStorageSet("ssb_deck_ospite", sidePlayer(0).deck); // se poi si iscrive, restano sue
       done(); return;
     }
     var p = sidePlayer(side);
@@ -9301,6 +9302,7 @@
   }
   var myDeck = null; // deck salvato dell'account (profiles.deck + copia locale)
   var onlPendingEmail = "";
+  var iscrizioneOra = false;
   var onlAuthFlow = "login"; // "login" (solo email, account esistente) o "register" (nuovo profilo)
   var onlTid = null, onlT = null, onlPlayers = [], onlMatches = [];
   var onlChannel = null, onlPoll = null, onlReloadTimer = null;
@@ -12033,12 +12035,14 @@
     // Un tentativo fallito non consuma il codice.
     var res = null;
     var otpTypes = ["email", "recovery", "magiclink", "signup"];
+    iscrizioneOra = onlAuthFlow === "register"; // la guida aspetta: dopo l'iscrizione si va in partita, non al profilo
     for (var ti = 0; ti < otpTypes.length; ti++){
       res = await sb.auth.verifyOtp({ email: email, token: code, type: otpTypes[ti] });
       if (!res.error) break;
     }
     btn.disabled = false; btn.textContent = "Entra con il codice"; codiceInCorso = false;
     if (res.error){
+      iscrizioneOra = false;
       onlMsg("onl-code-msg", "Questo codice non va bene: forse hai sbagliato una cifra, oppure è scaduto. Controlla bene e riprova, oppure tocca «Invia un nuovo codice».", false);
       return;
     }
@@ -12047,7 +12051,22 @@
     onlMsg("onl-code-msg", "Codice giusto, sei dentro!", true);
     if (!sbProfile) await ensureSbProfile();
     if (sbProfile) onlGoMenu();
+    if (iscrizioneOra){
+      iscrizioneOra = false;
+      if (sbProfile && !sbProfile.deck) await iscrittoPronto();
+    }
   });
+  /* Appena iscritto (1/1/2027): le combo usate da ospite diventano sue e si va in partita con un tocco.
+     Profilo, Lega e combo si sistemano dopo, dal Percorso in Home. */
+  async function iscrittoPronto(){
+    if (tut.on){ tutStop("later"); var s = tutGet(); s.done = true; tutSet(s); }
+    if (!myDeck || validateDeck(myDeck)){
+      var d = deckStorageGet("ssb_deck_ospite");
+      await saveMyDeck(d && !validateDeck(d) ? d : randomDeck());
+    } else await saveMyDeck(myDeck);
+    // Arrivato da una sfida o da un torneo: ci è già dentro, niente davanti
+    if ($("screen-home").classList.contains("active") && !tut.on) tutStart(false, "pronto");
+  }
 
   $("btn-onl-logout").addEventListener("click", async function(){
     onlLeaveRoom();
@@ -16244,6 +16263,10 @@
     { id: "fine", center: true, kind: "end", title: "Fatto!", text: "Ora sai dove sono le cose. Torno al tuo percorso." }
   ];
   var TUT_GUIDE = {
+    pronto: { nome: "Si gioca", steps: [
+      { id: "pronto", center: true, kind: "pronto", title: "Sei dentro!",
+        text: function(){ return "<b translate=\"no\">" + esc((sbProfile && sbProfile.display_name) || "Custode") + "</b>, le tue 3 trottole sono pronte." + (/^(vinta|presa)$/.test(primaPartitaStato()) ? " Anche la skin <b>«Prima Scintilla»</b> è tua." : ""); } }
+    ] },
     giro: { nome: "Il giro del gioco", steps: TUT_GIRO },
     prima: { nome: "La prima partita", steps: TUT_STEPS },
     combo: { nome: "Le tue combo", steps: [
@@ -16371,6 +16394,9 @@
       if (tutLogged()) b.push(["Salta la partita", "next"]);
       else b.push(["Ho già un account", "accedi"]);
       if (tutLogged()) b.push(["Più tardi", "later"]); // al primo arrivo basta la ×
+    } else if (st.kind === "pronto"){
+      b.push(["⚡ Gioca ora", "lampo", true]);
+      b.push(["Vai in Home", "later"]);
     } else if (st.kind === "ok"){
       b.push(["Ok, ho capito", "next", true]);
     } else if (!st.done){
@@ -16382,7 +16408,7 @@
   }
 
   function tutTick(){
-    if (!tut.on) return;
+    if (!tut.on || iscrizioneOra) return;
     var st;
     var steps = tut.steps || TUT_STEPS;
     while (tut.i < steps.length){
@@ -16416,7 +16442,7 @@
     }
     layer.classList.toggle("modal", !!st.center);
     box.style.display = nasc ? "none" : "";
-    layer.classList.toggle("eroe", st.kind === "guidata");
+    layer.classList.toggle("eroe", st.kind === "guidata" || st.kind === "pronto");
     box.classList.toggle("passthru", !!st.passthru);
     box.classList.toggle("center", !!st.center);
     if (el && !st.center){
@@ -16458,6 +16484,7 @@
       tutStop("later"); setAuthPanel("login");
       try { $("onl-email-login").focus(); } catch(e){}
     }
+    else if (a === "lampo"){ tutStop("later"); ensureAudio(); lampoEntra(); }
     else if (a === "later") tutStop("later");
     else if (a === "never") tutStop("never");
     else if (a === "done") tutStop("done");

@@ -408,7 +408,8 @@ hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del
 Restano scritti solo gli stati («In attesa che…», «Lancio registrato»).
 
 **Iscrizione dentro la fine partita** (1/1/2027, in prova, NON online): nel riquadro del premio c'è la casella dell'email; «Tieni il premio» manda il codice e
-apre la casella delle 6 cifre. Il nome da giocatore è già proposto (`nomeProposto`) con «Cambia» accanto. Nella prima partita, al lancio, parla solo il fumetto.
+apre la casella delle 6 cifre. Il nome da giocatore è già proposto (`nomeProposto`) con «Cambia» accanto.
+Dopo il codice: schermata «Sei dentro!» come il benvenuto, con «⚡ Gioca ora» e «Vai in Home» (`iscrittoPronto`). Nella prima partita, al lancio, parla solo il fumetto.
 
 **Fine partita con la trottola che ha vinto** (1/1/2027, in prova, NON online): riquadro scuro `.fine-eroe`, al posto della coppa la Lama del vincitore che
 atterra e gira. Se vinci: raggi dorati, onda, titolo in oro. Se perdi: trottola più piccola, niente raggi, «Ci riprovi?» (o «Per un soffio!» con un punto

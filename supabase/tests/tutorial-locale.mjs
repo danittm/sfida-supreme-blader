@@ -182,34 +182,25 @@ try {
     }
     await page.fill("#onl-code", code || "");
     await page.click("#btn-onl-verify");
-    ok("dopo l'accesso la guida passa al profilo", await aspettaTitolo(page, "Il tuo profilo", 20000) && await evidenzia(page, "#acct-head"));
-    await sleep(1500);
+    ok("appena iscritto: «Sei dentro!» con «Gioca ora», niente guida davanti", await aspettaTitolo(page, "Sei dentro!", 20000) && await pulsanti(page) === "⚡ Gioca ora|Vai in Home", await pulsanti(page));
+    await sleep(1500); await page.screenshot({ path: "/tmp/sb-e2e/tut-6c-dentro.png" });
     ok("con l'account il premio è suo", (await page.evaluate(() => localStorage.getItem("ssb_prima_partita"))) === "presa");
-    await page.click("#acct-head");
-    ok("Lega: evidenziata la scheda", await aspettaTitolo(page, "Scegli la tua Lega"));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-7-lega.png" });
-    await page.evaluate(() => { const h = document.getElementById("profile-lega").closest(".mode-card").querySelector(".mode-head"); h.click(); });
-    await sleep(500);
-    ok("aperta la scheda, evidenziate le 3 Leghe", await evidenzia(page, "#profile-lega"));
-    await page.click('#profile-lega [data-plega="difesa"]');
-    ok("scelta la Lega: torna alla Home", await aspettaTitolo(page, "Torna alla Home"));
-    await page.click('[data-nav-back="btn-profile-back"]');
-    ok("in Home: «Le mie combo»", await aspettaTitolo(page, "Le tue 3 combo"));
-    await sleep(400);
-    ok("evidenziata la voce Combo della barra", await evidenzia(page, "#tab-combo") && await nonCopre(page, "#tab-combo"));
-    await page.click("#tab-combo");
-    ok("Combo: mostra la Lega già scelta, anche senza combo salvate", /La tua Lega è Petrax · Difesa/.test(await page.textContent("#deck-lega")), await page.textContent("#deck-lega"));
-    ok("editor: costruisci le combo", await aspettaTitolo(page, "Costruisci le combo"));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-8-combo.png" });
-    await page.click("#btn-deck-random");
-    await sleep(500);
-    await page.evaluate(() => { const b = [...document.querySelectorAll("#screen-deck button")].find((x) => /^Salva/.test(x.textContent.trim()) && x.getClientRects().length); b && b.click(); });
-    // Dal 23/12 la guida finisce qui e passa il testimone al Percorso del Custode (Home)
-    ok("combo salvate: «Sei dentro!» e rimando al Percorso", await aspettaTitolo(page, "Sei dentro!", 10000) && /percorso/i.test(await page.textContent("#tut-layer")));
-    await page.evaluate(() => { const b = [...document.querySelectorAll("#tut-layer button")].find((x) => /Vai al percorso|Torna alle guide/.test(x.textContent)); b && b.click(); });
-    await sleep(800);
-    ok("in Home c'è il Percorso con la tappa combo fatta", await page.isVisible("#percorso-home") && /Il tuo percorso/.test(await page.textContent("#percorso-home")) && /[1-6]\/6/.test(await page.textContent("#percorso-home")));
-    await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-9-percorso.png" });
+    const combo = await page.evaluate(() => [localStorage.getItem("ssb_deck_ospite"), localStorage.getItem("ssb_my_deck")].map((x) => (String(x).match(/"lama":"[^"]+"/g) || []).join()));
+    ok("le combo usate da ospite sono nell'account", combo[0].length > 20 && combo[0] === combo[1], combo);
+    await bottone(page, "Gioca ora");
+    ok("un tocco e si cerca l'avversario", await page.waitForFunction(() => /screen-(lampo|online-duel)/.test((document.querySelector(".screen.active") || {}).id), null, { timeout: 8000 }).then(() => true, () => false));
+    await page.waitForFunction(() => document.querySelector("#screen-online-duel.active .order-btn"), null, { timeout: 45000 }).catch(() => {});
+    ok("partita vera trovata: tocca all'ordine, senza passare dalle combo", await page.evaluate(() => !!document.querySelector("#screen-online-duel.active .order-btn")));
+    await page.screenshot({ path: "/tmp/sb-e2e/tut-7-partita.png" });
+    // La guida aperta a mano con l'account passa ancora da profilo e Lega
+    await page.goto(SITE); await sleep(4000);
+    await page.evaluate(() => document.getElementById("btn-tutorial-open").click());
+    await aspettaTitolo(page, BENV); await bottone(page, "Salta la partita");
+    ok("guida riaperta con l'account: profilo evidenziato", await aspettaTitolo(page, "Il tuo profilo", 8000) && await evidenzia(page, "#acct-head"));
+    await page.click("#acct-head"); ok("poi la Lega", await aspettaTitolo(page, "Scegli la tua Lega"));
+    await page.evaluate(() => document.getElementById("profile-lega").closest(".mode-card").querySelector(".mode-head").click()); await sleep(500);
+    await page.click('#profile-lega [data-plega="difesa"]'); ok("scelta la Lega: torna alla Home", await aspettaTitolo(page, "Torna alla Home"));
+    await page.click('[data-nav-back="btn-profile-back"]'); ok("combo già pronte: la guida finisce", await aspettaTitolo(page, "Sei dentro!", 8000));
     await ctx.close();
   }
   ok("nessun errore JavaScript", errori.filter((e) => !/favicon|Failed to load resource/i.test(e)).length === 0, errori.join(" | ").slice(0, 600));

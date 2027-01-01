@@ -189,6 +189,8 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
   account lo può ricevere una volta. Le partite non lo danno mai (`premiMeritati` salta i premi di benvenuto, anche per i pionieri).
 - Senza account, a fine partita c'è solo il riquadro del premio («Tieni il premio») con «Rigioca subito» sotto: nessun fumetto. La guida
   aspetta in silenzio (passo `account`, nascosto) e, entrati con l'account, riprende da profilo, Lega e combo.
+- In prova dal 1/1/2027 (NON online): appena iscritto, le 3 combo usate da ospite si salvano nell'account e «Sei dentro!» porta subito in partita lampo. Profilo,
+  Lega e combo non si chiedono più in fila: restano nel Percorso in Home. Chi arriva da una sfida o da un torneo va dritto lì.
 - Chi ha già giocato la prima partita non riceve più la proposta automatica della guida. «Rigioca» è una partita a 4.
 - Registrazione: solo nome ed email; il @nome nasce provvisorio dal nome e si sceglie dal Profilo.
 - Prove: `supabase/tests/prima-partita.mjs` (server), `tutorial-locale.mjs` (sito), `sicurezza.sql`.
