@@ -200,7 +200,7 @@
   @media (max-width:480px){ .sbc-combo{ display:none; } .sbc-mid-label{ white-space:normal; max-width:62px; } .scoreboard.collapsed .sb-compact{ padding-left:11px; padding-right:11px; gap:6px; }
     .sbc-side{ gap:6px; } .sbc-name{ font-size:13.5px; } .sbc-avatar{ flex-basis:28px; width:28px; height:28px; } }
   @media (max-width:380px){ .sbc-name{ font-size:12.5px; letter-spacing:-.01em; } .sbc-avatar{ flex-basis:24px; width:24px; height:24px; } .sbc-mid-label{ max-width:54px; } }
-  @media (max-height:740px){ body:has(#round-result.show) .sb-player .sb-sub, body:has(#round-result.show) .sb-player .sb-combo-parts{ display:none; } }
+  @media (max-width:480px){ .round-result{ scroll-margin-top:190px; } body:has(#round-result.show) .sb-player .sb-sub, body:has(#round-result.show) .sb-player .sb-combo-parts{ display:none; } }
   @media (max-width:400px){
     .sb-cards{ gap:7px; }
     .sb-band{ margin-top:7px; padding:8px 12px 10px; gap:7px; }
@@ -3066,8 +3066,10 @@
       </div>
       <div id="match-end-premio" class="setup-card" style="display:none;text-align:left"></div>
       <button class="btn" id="btn-match-continue" type="button">Continua</button>
+      <div id="match-end-azioni">
       <button class="btn" id="btn-rematch" type="button">Rivincita!</button>
       <button class="btn ghost" id="btn-match-home" type="button">Torna alla home</button>
+      </div>
       <details class="partita-stat" id="match-end-dettagli" style="text-align:left"><summary><span>📊 Statistiche della partita</span></summary>
       <div class="partita-stat-corpo">
       <div class="final-stats" id="match-end-numeri">
@@ -5356,11 +5358,12 @@
     primaRiscattoInCorso = false;
   }
   // «Tieni il premio»: alla registrazione, con il campo del nome già pronto e niente davanti
-  /* Nome da giocatore già pronto, da cambiare se si vuole: un campo in meno, e nessuno è spinto a scrivere quello vero */
+  /* Nome da giocatore già pronto, da cambiare se si vuole: un campo in meno, e nessuno è spinto a scrivere quello vero.
+     Corto, così si legge intero nel tabellone */
   var nomePronto = "";
   function nomeProposto(){
     var salvato = onlSavedName(); if (salvato) return salvato;
-    if (!nomePronto) nomePronto = pick(["Fulmine", "Cometa", "Vortice", "Meteora", "Nebulosa", "Eclissi", "Pulsar", "Orbita"]) + pick(["Blu", "Viola", "Oro", "Alfa", "Nova", "Zero"]) + (10 + Math.floor(Math.random() * 90));
+    if (!nomePronto) nomePronto = pick(["Vega", "Nova", "Orion", "Lampo", "Astro", "Luna", "Eco", "Zenit", "Sirio", "Atlas", "Lince", "Falco", "Onda", "Drago"]) + (10 + Math.floor(Math.random() * 90));
     return nomePronto;
   }
   // «Tieni il premio» con l'email scritta lì: si va dritti alla casella del codice
@@ -6749,7 +6752,7 @@
       $("btn-match-home").textContent = "Torna alla home";
     }
     /* Chi gioca senza account (30/12/2026): un solo riquadro con il premio, «Rigioca» subito sotto, niente guida davanti.
-       Il pulsante arancione resta uno solo e quello nero è «Tieni il premio». */
+       Il pulsante arancione è «Tieni il premio» (1/1/2027): «Rigioca» e «Home» stanno sotto, grigi e affiancati. */
     var mp = $("match-end-premio"), attesa = !tutLogged() && match.vsCpu && !match.prova;
     if (match.guidata && winnerSide === 0) primaPartitaSegna();
     attesa = attesa && primaPartitaStato() === "vinta";
@@ -6759,16 +6762,17 @@
       $("match-end-sub").textContent = fineConsiglio();
     }
     $("match-end-sub").style.display = !persa && match.vsCpu ? "none" : "";
-    $("btn-rematch").classList.toggle("rigioca-ospite", attesa);
+    $("btn-rematch").classList.toggle("ghost", attesa);
+    $("match-end-azioni").className = attesa ? "due-btn" : "";
     if (attesa) $("btn-rematch").textContent = "▶ Rigioca subito";
     if ((match.guidata && winnerSide === 0) || attesa){
       $("match-end-over").textContent = match.guidata ? "Prima partita" : match.label;
       mp.style.display = "";
       mp.innerHTML = "<div class=\"premio-attesa\"><img src=\"assets/premio-prima-scintilla.jpg\" alt=\"\"><span><small>Il tuo premio</small><b>Skin «Prima Scintilla»</b>" +
-        "<span class=\"hint\" style=\"display:block;text-align:left;margin:2px 0 0\">" + (tutLogged() ? "Solo aspetto, per la Lama Meteora." : "Con l'account la tieni e sfidi giocatori veri.") + "</span></span></div>" +
+        "<span class=\"hint\" style=\"display:block;text-align:left;margin:2px 0 0\">" + (tutLogged() ? "Solo aspetto, per la Lama Meteora." : sfidaLinkLeggi() ? "Con l'account la tieni e accetti la sfida." : "Con l'account la tieni e sfidi giocatori veri.") + "</span></span></div>" +
         (tutLogged() ? "<p class=\"hint\" id=\"mp-testo\" style=\"text-align:left\">La aggiungo ai tuoi premi…</p>"
           : "<input class=\"name-input\" id=\"mp-email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" placeholder=\"La tua email, niente password\" aria-label=\"La tua email\">" +
-            "<button class=\"btn\" id=\"btn-mp-account\" type=\"button\">Tieni il premio</button>" +
+            "<button class=\"btn rigioca-ospite\" id=\"btn-mp-account\" type=\"button\">Tieni il premio</button>" +
             "<p class=\"hint mp-nome\">Ti chiamerai <b id=\"mp-nome\" translate=\"no\">" + esc2(nomeProposto()) + "</b><button type=\"button\" class=\"mp-cambia\" id=\"btn-mp-cambia\">Cambia</button></p>");
       if (tutLogged()) primaPartitaRiscatta();
       else {
@@ -16173,8 +16177,9 @@
     // Una sola schermata, poi si gioca (30/12/2026): le regole si spiegano durante la partita
     { id: "guidata", center: true, kind: "guidata",
       done: function(){ return tut.branch === "cpu" || tutRing() || tutIn(["screen-order", "screen-battle"]); },
-      title: "Benvenuto in Astrospin!",
-      text: "Lancia la trottola e butta fuori l'avversario. Due minuti, ti guido io: alla fine c'è un <b>premio</b>." },
+      // Da un link di sfida si dice subito perché è qui
+      title: function(){ return sfidaLinkLeggi() ? "Ti hanno sfidato!" : "Benvenuto in Astrospin!"; },
+      text: function(){ return sfidaLinkLeggi() ? "Prima una partita di prova: due minuti, ti guido io. Poi entri e accetti la sfida." : "Lancia la trottola e butta fuori l'avversario. Due minuti, ti guido io: alla fine c'è un <b>premio</b>."; } },
     { id: "anello", skip: tutCpu, place: "top", passthru: true,
       done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
       title: "Il lancio",
@@ -16426,7 +16431,7 @@
     if (tut.key !== key){
       tut.key = key;
       $("tut-step").textContent = nasc ? "" : tut.guida === "prima" ? "Guida passo passo" : "Guida · " + TUT_GUIDE[tut.guida].nome;
-      $("tut-title").textContent = nasc ? "" : st.title || "";
+      $("tut-title").textContent = nasc ? "" : (typeof st.title === "function" ? st.title() : st.title) || "";
       $("tut-text").innerHTML = typeof st.text === "function" ? st.text() : (st.text || "");
       var acts = $("tut-actions");
       acts.innerHTML = "";

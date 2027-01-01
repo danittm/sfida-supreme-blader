@@ -152,7 +152,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   la prossima tappa con le sue stelle e «Tutte le tappe ›». Si apre in un foglio (`#pc-ov`, sopra la barra) con le 6 tappe; quelle
   saltabili hanno «Salta». Oro esplicito `#F5A800` / `#B07A00` (la variabile `--gold` qui risulta blu).
 - Da ospite che ha già giocato: «▶ Nuova partita» (arancione), sotto il riquadro «Il tuo premio è ancora qui» con «Tieni il premio» (nero), poi Accedi / Crea un account.
-- Fine partita sul telefono (30/12): esito, eventuale riquadro del premio, «Rigioca», «Torna alla home», e i numeri nel pulsante «📊 Statistiche della partita» chiuso. Senza account «Rigioca subito» è arancione.
+- Fine partita sul telefono (30/12): esito, eventuale riquadro del premio, «Rigioca», «Torna alla home», e i numeri nel pulsante «📊 Statistiche della partita» chiuso. Senza account l'unico pulsante arancione è «Tieni il premio»; «Rigioca subito» e «Torna alla home» stanno sotto, grigi e affiancati (1/1/2027, in prova).
 - Da ospite, sopra «Accedi / Crea un account», il pulsante **«▶ Gioca subito»** con la riga «Senza registrarti: la prima partita, con un premio».
 - Barra in basso per i nuovi: Tornei e Club con lucchetto (`tab-lock`), toccandoli si legge «si sblocca tra N partite».
 - Nel lancio, sotto le 6 frecce, il pulsante a pillola **«Quale freccia conviene?»** (`.ring-aiuto`) apre la guida dei lanci.

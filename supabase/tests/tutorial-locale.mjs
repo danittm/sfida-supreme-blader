@@ -64,6 +64,7 @@ async function finoAllaFine(page, vistoScontro) {
       if (n) { await page.locator("#screen-order .order-btn:not(.picked)").first().click(); continue; }
       await page.click("#btn-order-confirm"); continue;
     }
+    if (st.next && !st.tit && vistoScontro && !vistoScontro.v && !vistoScontro.atteso) { vistoScontro.atteso = true; await sleep(700); continue; } // il fumetto arriva un attimo dopo il risultato
     if (st.next) { const m = await page.evaluate(() => ({ v: document.getElementById("rr-title").textContent, t: document.getElementById("rr-pts").textContent })), n = m.t.match(/\+(\d+).*Punteggio (\d+) – (\d+)/);
       if (n && vistoScontro) { const p = vistoScontro.p || [0, 0], io = +n[2] - p[0], pc = +n[3] - p[1]; if (io + pc !== +n[1] || (io && pc)) vistoScontro.storto = m.v + " " + m.t; vistoScontro.p = [+n[2], +n[3]]; }
       await page.evaluate(() => document.getElementById("btn-next").click()); continue; }
@@ -135,6 +136,14 @@ try {
     ok("si riapre da «Come si gioca»", await aspettaTitolo(page, BENV));
     await page.click("#tut-close");
     ok("× chiude la guida", (await titolo(page)) === "");
+    await ctx.close();
+  }
+
+  // ---------- A bis) arrivo da un link di sfida ----------
+  {
+    const { ctx, page } = await nuovaPagina(browser, errori, "sfidato");
+    await page.goto(SITE + "?sfida=ABCDEF123456");
+    ok("da un link di sfida il benvenuto dice «Ti hanno sfidato!»", await aspettaTitolo(page, "Ti hanno sfidato!", 6000) && await pulsanti(page) === "▶ Gioca|Ho già un account", await titolo(page));
     await ctx.close();
   }
 

@@ -51,6 +51,8 @@ async function registra(browser, nome, user, email, errori) {
   }, code);
   await page.waitForFunction(() => Object.keys(localStorage).some((k) => k.includes("auth-token")), null, { timeout: 15000 });
   await sleep(2500);
+  // appena iscritto: «Sei dentro!», qui si passa in Home
+  await page.locator("#tut-actions button", { hasText: "Vai in Home" }).click({ timeout: 8000 }).catch(() => {});
   return { ctx, page };
 }
 
