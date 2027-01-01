@@ -45,7 +45,7 @@ in quale versione finisce. Non si realizza subito.
 | 1 gennaio | **Turni da 15 minuti** per un torneo in una sera (a Natale, con turni da 24 ore, 7 iscritti e nessuna partita giocata). Versione 4.3, online l'1/1 alle 19:17 col suo sì. Torneo di Lancio creato (codice NVUVCG), 5/1 ore 21. Passi in `supabase/PUBBLICAZIONE.md` |
 | 1 gennaio | Decisione di Daniele: **XP solo dalle battle vinte**. Partita persa: +1 XP per ogni battle vinta, 0 se nessuna; vittorie invariate. Corregge i due test rossi della PR #4. Motore, funzioni `gioca` e `regia`, sito. Versione 4.3.1, sì di Daniele alle 19:32. Esito in `supabase/PUBBLICAZIONE.md` |
 | 1 gennaio | 4.3.2, difetto trovato dalle prove della 4.3.1: la Home poteva mostrare meno stelle (mancavano quelle del Percorso del Custode). Corretto anche il lucchetto che restava su Tornei e Club. Solo sito, online l'1/1/2027 col sì di Daniele delle 20:42 |
-| 1 gennaio | 4.3.3, trovata nell'audit grafico: nella sala del torneo «Gioca contro…» era in fondo, oltre tre schermate più giù con 16 iscritti. Ora è in alto. Solo sito, sì di Daniele alla correzione alle 21:39; NON online, aspetta il suo sì all'uscita |
+| 1 gennaio | 4.3.3, trovata nell'audit grafico: nella sala del torneo «Gioca contro…» era in fondo, oltre tre schermate più giù con 16 iscritti. Ora è in alto. Solo sito, online l'1/1/2027 col sì di Daniele delle 21:54 |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
 
 
