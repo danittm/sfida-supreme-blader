@@ -293,3 +293,9 @@ della regola della settimana («REGOLA · fino a dom»), riprovata nel cloud.
 ### Trottole vere, arrivo e iscrizione, 4.2 (sì di Daniele dell'1/1/2027, 18:20, a prove tutte verdi)
 Solo sito: `index.html`, `assets/lingua-en.js`, `wiki.html`. Nessuna migrazione, nessuna funzione (motore invariato, `estrai_motore.py --check` allineato).
 `20261222000004_via_eta_comune.sql` resta fuori. Tornare indietro: `git revert` dei commit dopo e7af976.
+**Prove sul Mac (versione 4.2):** tutte verdi tranne una: `e2e` 48/0, `tutorial` 45/0, `gioca` 30/0, `lampo` 33/0, `torneo` 8/0, `tornei-programmati` 56/0, `tornei-aperti` 37/0,
+`premi-veri` 57/0, `premi-schermate` 31/0, `percorso` 40/0, `regia` 95/0, `regia-schermate` 75/0, `sicurezza.sql` 103/0, `una-schermata` 37/0, `battle-arena` 30/0 e le altre. L'unica rossa,
+`club-richieste`, è un difetto della prova (cerca «Ospite» tra i primi 10 e nel database locale ce ne sono 11): rossa uguale sulla 4.1.8, 22/0 cercando il nome intero.
+Giro a mano senza errori JavaScript: ospite, iscrizione, partita lampo, duello, torneo (turno 1), club, combo, negozio, Profilo, Assistenza, inglese. Non provato: iPhone vero, notifiche ed email vere.
+**Da correggere dopo (già presenti nella 4.1.8):** nei tornei la scritta di fine partita può dare il punteggio al contrario («Hai vinto tu! 1 – 4»); `gioca` cerca `matches.updated_at`, che non esiste,
+per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e «Missing … XP».

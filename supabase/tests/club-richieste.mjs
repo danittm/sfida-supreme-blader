@@ -38,7 +38,7 @@ try {
   const p = await apriSito(browser, URL_, capo, errori);
   await apriClub(p, c.name);
   await p.evaluate(() => { const m = document.querySelector("#club-grid .mode-card"); if (!m.classList.contains("open")) m.querySelector(".mode-head").click(); });
-  await p.fill("#club-invite-username", ospite.nome.slice(0, 6)); await sleep(1200);
+  await p.fill("#club-invite-username", ospite.nome); await sleep(1200);
   await p.locator(".psearch-item", { hasText: ospite.nome }).first().click();
   await p.click("#btn-club-invite-send"); await sleep(1500);
   const bt = await p.evaluate(() => { const b = document.getElementById("btn-club-invite-send"); return { t: b.textContent, d: b.disabled, m: document.getElementById("club-invite-msg").textContent }; });
