@@ -343,3 +343,8 @@ Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, mot
 **Prove nel cloud (Supabase finto):** `stelle-home-locale` 9/0 (nuova; sulla 4.3.1 dà 6/3), `accesso-locale` 23/0, `splash-locale` 24/0, motore allineato.
 **Prove sul Mac (a6a1a22):** `premi-veri` 57/0, `percorso-locale` 40/0, `stelle-home-locale` 9/0, `e2e` 48/0, `una-schermata` 37/0, `barra-sezioni` 44/0, `tornei-schermate` 15/0, `tornei-aperti` 37/0, `club-settimana-locale` 8/0, `notifiche-locale` 16/0.
 `percorso-locale` e `tornei-aperti` vanno lanciate separate: un torneo aperto a tutti toglie il lucchetto ai nuovi. Non provato: telefoni veri.
+
+### Pulsante della partita in alto nella sala del torneo, 4.3.3 (NON online: aspetta il sì di Daniele all'uscita)
+«Gioca contro…» stava in fondo alla sala: con 16 iscritti a 2673 punti dall'alto, oltre tre schermate. Ora è a 155 punti, sotto nome e fase. Grigio se la partita è finita o si riposa.
+Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Tornare indietro: `git revert`.
+**Prove nel cloud (Supabase finto):** `sala-pulsante-locale` 17/0 (nuova; sulla 4.3.2 dà 12/5).
