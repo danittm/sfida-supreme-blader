@@ -1907,6 +1907,9 @@ window.SSB_EN = {
 "giallo": "yellow"
 };
 window.SSB_EN_REGOLE = [
+  [/(\d+) partite giocate\b/g, "$1 matches played"], [/\b1 partita giocata\b/g, "1 match played"],
+  [/\bMancano (\d+) XP al Livello (\d+)/g, "$1 XP to Level $2"],
+  [/\bMancano (\d+) punti a /g, "$1 points to "], [/\bMancano 1 punto a /g, "1 point to "],
   [/\bLivello (\d+)/g, "Level $1"],
   [/(\d+) stelle\b/g, "$1 stars"], [/\b1 stella\b/g, "1 star"],
   [/(\d+) partite\b/g, "$1 matches"], [/\b1 partita\b/g, "1 match"],

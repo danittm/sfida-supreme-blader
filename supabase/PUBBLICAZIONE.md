@@ -300,11 +300,16 @@ Giro a mano senza errori JavaScript: ospite, iscrizione, partita lampo, duello, 
 **Da correggere dopo (già presenti nella 4.1.8):** nei tornei la scritta di fine partita può dare il punteggio al contrario («Hai vinto tu! 1 – 4»); `gioca` cerca `matches.updated_at`, che non esiste,
 per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e «Missing … XP».
 
-### Turni da 15 minuti per i tornei (1/1/2027, PRONTI SUL RAMO `claude/project-thread-7vgh30`, NON online: serve il sì di Daniele)
+### Tre correzioni, 4.2.1 (sì di Daniele dell'1/1/2027, 18:47)
+Punteggio di fine partita nei tornei, sfide dei bot a chi gioca solo tornei, frasi inglesi con i numeri. Nessuna migrazione; `20261222000004_via_eta_comune.sql` resta fuori.
+Ordine: 1) funzione `gioca` dal Mac (`supabase functions deploy gioca`, dal commit che si pubblica); 2) sito. L'ordine non è critico: sono indipendenti.
+Tornare indietro: ripubblicare `gioca` da f3687fe e `git revert` dei commit dopo f3687fe.
+**Prove sul Mac (02481a8):** `gioca` 30/0, `lampo` 33/0, `bot` 25/0 (con la prova corretta), `rivincita-bot` 20/0, `veto` 20/0, `veto-locale` 11/0, `torneo-locale` 8/0, `tornei-programmati` 56/0, `inglese-locale` 10/0, `club-richieste` 22/0.
+
+### Turni da 15 minuti per i tornei (1/1/2027, versione 4.3, sì di Daniele dell'1/1/2027, 18:56)
 Motivo: il Torneo di Natale (turni da 24 ore) ha avuto 7 iscritti e nessuna partita giocata; serve un torneo che si chiuda in una sera.
 Ordine: 1) migrazione `20270101190000_turni_brevi.sql` (solo aggiunte; prima spostare fuori `20261222000004_via_eta_comune.sql`, poi `--dry-run`);
-2) funzioni `torneo` e `regia`; 3) sito (`index.html`, `assets/regia.js`, `assets/lingua-en.js`, `wiki.html`). Numero di versione e Novità della Wiki
-da aggiungere all'uscita. `gioca` e motore invariati. Tornare indietro: `git revert` e ripubblicare le due funzioni; la colonna può restare.
+2) funzioni `torneo` e `regia`; 3) sito (`index.html`, `assets/regia.js`, `assets/lingua-en.js`, `wiki.html`). `gioca` e motore invariati. Tornare indietro: `git revert` e ripubblicare le due funzioni; la colonna può restare.
 Per il Torneo di Lancio crearlo dalla Regia con «Invita subito tutti»: chi si registra dopo riceve l'invito e trova Tornei già aperto
 (altrimenti la sezione si apre dopo 2 partite online).
 **Prove nel cloud (Supabase locale, funzioni comprese):** `turni-brevi` 18/0 (nuova), `tornei-programmati` 56/0, `tornei-schermate` 15/0, `torneo-locale` 8/0,
