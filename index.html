@@ -15913,6 +15913,7 @@
   }
   function pcDisegna(){
     pcStelleMostra();
+    sbloccoAggiorna(); // Percorso finito = Tornei e Club aperti: via il lucchetto
     var box = $("percorso-home");
     if (!box) return;
     if (!pcDati || pcFinito() || !sbProfile){ box.innerHTML = ""; return; }

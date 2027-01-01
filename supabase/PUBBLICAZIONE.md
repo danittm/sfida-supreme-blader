@@ -334,5 +334,6 @@ Funzioni di prima in `~/SupremeBlader-backup/2027-01-01_pre-4.3.1_funzioni`.
 
 ### Stelle in Home, 4.3.2 (preparata l'1/1/2027, NON online: aspetta il sì di Daniele)
 Le tappe del Percorso del Custode arrivano dal server dopo che Home e Profilo sono già disegnati, e il totale delle stelle non si aggiornava. Ora `pcDisegna` chiama `pcStelleMostra`, che ridisegna il totale in Home, Profilo e Cielo.
+Stessa causa per il lucchetto che restava su Tornei e Club a percorso finito: ora `pcDisegna` chiama anche `sbloccoAggiorna`.
 Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Si pubblica unendo la PR; all'uscita mettere la data nelle Novità. Tornare indietro: `git revert`.
-**Prove nel cloud (Supabase finto):** `stelle-home-locale` 6/0 (nuova; sulla 4.3.1 dà 4/2), `accesso-locale` 23/0, `splash-locale` 24/0, motore allineato.
+**Prove nel cloud (Supabase finto):** `stelle-home-locale` 9/0 (nuova; sulla 4.3.1 dà 6/3), `accesso-locale` 23/0, `splash-locale` 24/0, motore allineato.
