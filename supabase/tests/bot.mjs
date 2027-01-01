@@ -50,6 +50,14 @@ await rest("profiles", { method: "POST", body: JSON.stringify({ id: H, display_n
 const TH = await token(`bot-h-${run}@test.local`);
 const H2 = await creaUtente(`bot-k-${run}@test.local`);
 await rest("profiles", { method: "POST", body: JSON.stringify({ id: H2, display_name: "BK-" + run, username: "bk" + run, deck: DECK }) });
+// H3 e H4: iscritti da un mese, solo partite di torneo; H3 ha giocato, H4 no
+const H3 = await creaUtente(`bot-t-${run}@test.local`), H4 = await creaUtente(`bot-u-${run}@test.local`), mese = new Date(Date.now() - 30 * 86400000).toISOString();
+await rest("profiles", { method: "POST", body: JSON.stringify([{ id: H3, display_name: "BT-" + run, username: "bt" + run, deck: DECK, created_at: mese }, { id: H4, display_name: "BU-" + run, username: "bu" + run, deck: DECK, created_at: mese }]) });
+const tor = (await rest("tournaments", { method: "POST", body: JSON.stringify({ code: "B" + run.slice(-5), name: "Bot " + run, organizer: H3, status: "svizzera" }) })).data[0];
+const ins0 = await rest("matches", { method: "POST", body: JSON.stringify([
+  { tournament_id: tor.id, player_a: H3, phase: "svizzera", round: 1, status: "finito", winner: H3, score_a: 4, score_b: 0, battles: [{ prova: true }] },
+  { tournament_id: tor.id, player_a: H4, phase: "svizzera", round: 1, status: "finito", winner: H4, score_a: 0, score_b: 0, battles: [] }]) });
+if (ins0.status !== 201) ok("partite di torneo di prova create", false, JSON.stringify(ins0.data));
 const ids5 = Array.from({ length: 12 }, (_, i) => "b0700000-0000-4000-8000-0000000000" + String(i + 1).padStart(2, "0")); // i 12 avversari automatici
 const sv = (await rest("sveglia?id=eq.1&select=segreto")).data[0];
 const SEG = "prova-" + run;
@@ -112,6 +120,8 @@ try {
   ok("chi ha appena giocato con un bot non riceve subito un'altra sfida", !(await rest("duels?opponent_id=eq." + H + "&status=eq.pending")).data.length);
   const arrivata = (await rest("duels?opponent_id=eq." + H2 + "&status=eq.pending")).data;
   ok("un bot sfida chi è attivo", s2.status === 200 && arrivata.length === 1 && ids5.includes(arrivata[0].challenger_id), JSON.stringify(s2.data));
+  ok("un bot sfida anche chi gioca solo tornei", (await rest("duels?opponent_id=eq." + H3 + "&status=eq.pending")).data.length === 1);
+  ok("chi è solo iscritto a un torneo, senza giocare, non riceve sfide", !(await rest("duels?opponent_id=eq." + H4)).data.length);
   await sveglia(SEG, { forza: true });
   ok("non più di una sfida dai bot ogni 2 giorni", (await rest("duels?opponent_id=eq." + H2 + "&status=eq.pending")).data.length === 1);
   // Bot contro bot: la sveglia forzata ne crea una, il bot sfidato accetta e si gioca una battle per giro
@@ -129,7 +139,9 @@ try {
   ok("tra bot: la partita arriva alla fine", y.status === "finito" && !!y.winner, y.status);
 } finally {
   await rest(`duels?challenger_id=in.(${ids5})&opponent_id=in.(${ids5})`, { method: "DELETE" });
-  for (const X of [H, H2]) {
+  await rest("matches?tournament_id=eq." + tor.id, { method: "DELETE" });
+  await rest("tournaments?id=eq." + tor.id, { method: "DELETE" });
+  for (const X of [H, H2, H3, H4]) {
     await rest("duels?or=(challenger_id.eq." + X + ",opponent_id.eq." + X + ")", { method: "DELETE" });
     await rest("profiles?id=eq." + X, { method: "DELETE" });
     await fetch(API + "/auth/v1/admin/users/" + X, { method: "DELETE", headers: adminH });

@@ -421,7 +421,8 @@ async function botSveglia(forza = false, subito = false) {
     const sette = new Date(Date.now() - 7 * 86400000).toISOString(), due = new Date(Date.now() - 2 * 86400000).toISOString();
     const [dd, mm, nuovi] = await Promise.all([
       tuttePagine((da) => admin.from("duels").select("id, challenger_id, opponent_id").gte("updated_at", sette).order("id").range(da, da + 999)),
-      tuttePagine((da) => admin.from("matches").select("id, player_a, player_b").gte("updated_at", sette).order("id").range(da, da + 999)),
+      // le partite di torneo non hanno updated_at: conta quando sono nate, e solo se si è giocato davvero
+      tuttePagine((da) => admin.from("matches").select("id, player_a, player_b").gte("created_at", sette).neq("battles", "[]").order("id").range(da, da + 999)),
       admin.from("profiles").select("id").gte("created_at", sette),
     ]);
     const attivi = new Set<string>();

@@ -300,11 +300,20 @@ Giro a mano senza errori JavaScript: ospite, iscrizione, partita lampo, duello, 
 **Da correggere dopo (già presenti nella 4.1.8):** nei tornei la scritta di fine partita può dare il punteggio al contrario («Hai vinto tu! 1 – 4»); `gioca` cerca `matches.updated_at`, che non esiste,
 per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e «Missing … XP».
 
+### Tre correzioni, 4.2.1 (sì di Daniele dell'1/1/2027, 18:47)
+Punteggio di fine partita nei tornei, sfide dei bot a chi gioca solo tornei, frasi inglesi con i numeri. Nessuna migrazione; `20261222000004_via_eta_comune.sql` resta fuori.
+Ordine: 1) funzione `gioca` dal Mac (`supabase functions deploy gioca`, dal commit che si pubblica); 2) sito. L'ordine non è critico: sono indipendenti.
+Tornare indietro: ripubblicare `gioca` da f3687fe e `git revert` dei commit dopo f3687fe.
+**Prove sul Mac (02481a8):** `gioca` 30/0, `lampo` 33/0, `bot` 25/0 (con la prova corretta), `rivincita-bot` 20/0, `veto` 20/0, `veto-locale` 11/0, `torneo-locale` 8/0, `tornei-programmati` 56/0, `inglese-locale` 10/0, `club-richieste` 22/0.
+**Esito dell'1/1/2027:** sito online (ae55a16) e `gioca` versione 13 alle 18:49 (era la 12, copia in `~/SupremeBlader-backup/2027-01-01_pre-4.2.1_gioca`). `verify_jwt` invariato, rifiuti come prima (401/401/403),
+sveglie delle 18:50 e 18:55 senza errori: sparito «matches.updated_at does not exist».
+
 ### XP solo dalle battle vinte (decisione di Daniele dell'1/1/2027, NON online: aspetta il suo ok)
 Ramo `claude/project-thread-pzmhym`, con PR su `main`. Corregge le due discrepanze trovate dai test della PR #4: una partita persa senza battle vinte dava 1 XP (ora 0);
 le battle vinte in una partita persa non contavano (ora **+1 XP ciascuna**; misura confermata da Daniele l'1/1/2027 alle 18:46). Vittorie, tetto di 10 partite, livelli e stelle invariati.
 File: `index.html` e la copia `_shared/motore.js` (`gamesOfPlayer`, `xpDettaglio`), `gioca/index.ts` (legge anche `battles`), Wiki, guida, `LOGICHE.md`. Nessuna migrazione.
 **Ordine di uscita:** funzioni `gioca` e `regia` (usano il motore), poi subito il sito (`main`): unire la PR pubblica il sito. Al momento dell'uscita vanno aggiunti numero di versione e Novità della Wiki.
 Tornare indietro: `git revert` e ripubblicare le due funzioni; nessun dato viene scritto.
+**Prima di uscire** unire il `main` più recente nel ramo: `regia` e `index.html` vecchi cancellerebbero le novità pubblicate dopo.
 **Effetto su chi ha già giocato** (calcolo in sola lettura sui dati online, 1/1/2027): 6 giocatori su 10 scendono di 2-10 XP (esempio 427 → 417), nessuno cambia livello. Dal 5/1 gli XP ripartono comunque da zero.
 **Prove (nel cloud):** `tests/regole-gioco.mjs` della PR #4 12/12 (prima 10/12), `xp-battle` 9/0, `tetto` 6/0, `missioni` 19/0, `tattica` 29/0, `estrai_motore.py --check` allineato. Da far girare sul Mac prima dell'uscita: `premi-veri`, `missioni-locale`, `regia`, `gioca`.
