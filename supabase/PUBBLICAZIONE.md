@@ -336,8 +336,10 @@ Rossa `premi-veri` 55/2, per un difetto già presente nella 4.3 (riprodotto su `
 Funzioni di prima in `~/SupremeBlader-backup/2027-01-01_pre-4.3.1_funzioni`.
 **Da correggere dopo (già presente nella 4.3):** a volte la Home si disegna prima che arrivino le tappe del Percorso del Custode e non si aggiorna: mostra 2-4 stelle in meno. XP e stelle salvate dal server sono giuste.
 
-### Stelle in Home, 4.3.2 (preparata l'1/1/2027, NON online: aspetta il sì di Daniele)
+### Stelle in Home, 4.3.2 (sì di Daniele dell'1/1/2027, 20:42)
 Le tappe del Percorso del Custode arrivano dal server dopo che Home e Profilo sono già disegnati, e il totale delle stelle non si aggiornava. Ora `pcDisegna` chiama `pcStelleMostra`, che ridisegna il totale in Home, Profilo e Cielo.
 Stessa causa per il lucchetto che restava su Tornei e Club a percorso finito: ora `pcDisegna` chiama anche `sbloccoAggiorna`.
-Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Si pubblica unendo la PR; all'uscita mettere la data nelle Novità. Tornare indietro: `git revert`.
+Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Online unendo la PR #6. Tornare indietro: `git revert`.
 **Prove nel cloud (Supabase finto):** `stelle-home-locale` 9/0 (nuova; sulla 4.3.1 dà 6/3), `accesso-locale` 23/0, `splash-locale` 24/0, motore allineato.
+**Prove sul Mac (a6a1a22):** `premi-veri` 57/0, `percorso-locale` 40/0, `stelle-home-locale` 9/0, `e2e` 48/0, `una-schermata` 37/0, `barra-sezioni` 44/0, `tornei-schermate` 15/0, `tornei-aperti` 37/0, `club-settimana-locale` 8/0, `notifiche-locale` 16/0.
+`percorso-locale` e `tornei-aperti` vanno lanciate separate: un torneo aperto a tutti toglie il lucchetto ai nuovi. Non provato: telefoni veri.
