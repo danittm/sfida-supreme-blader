@@ -5,7 +5,7 @@ import { aTavolino, formato, partiteDelTurno, passoDopo } from "./torneo.js";
 import { randomLuck, unwrapDeck, validateDeck } from "./motore.js";
 import { inviaPush, SITO } from "./notifiche.ts";
 
-const ORA = 3600_000;
+const ORA = 3600_000, MINUTO = 60_000;
 const quando = (d: string) => new Date(d).toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const errore = (e: any) => { if (e) throw new Error(e.message); };
 
@@ -25,7 +25,10 @@ async function partite(admin: any, id: string) {
   return data ?? [];
 }
 const delTurno = (t: any, ms: any[]) => ms.filter((m) => m.round === t.current_round && (t.status === "svizzera") === (m.phase === "svizzera"));
-const scadenza = (t: any) => (t.ore_turno ? new Date(Date.now() + t.ore_turno * ORA).toISOString() : null);
+// Turni brevi (minuti_turno, torneo in una sera) oppure a giorni (ore_turno)
+const durata = (t: any) => (t.minuti_turno ? t.minuti_turno * MINUTO : (t.ore_turno ?? 0) * ORA);
+const alle = (d: string) => new Date(d).toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
+const scadenza = (t: any) => (durata(t) ? new Date(Date.now() + durata(t)).toISOString() : null);
 
 // Segna un avviso automatico come mandato; falso se lo era già.
 async function segna(admin: any, t: any, chiave: string) {
@@ -69,7 +72,7 @@ async function avvisaTurno(admin: any, t: any) {
         { onConflict: "match_id,battle_n,profile_id", ignoreDuplicates: true }).select("id");
       if (!data?.length) continue;
       await inviaPush(admin, [io], { title: "È il tuo turno!",
-        body: `${t.name}: tocca a te contro ${nomi.get(altro) ?? "un avversario"}.` + (t.turno_scade ? ` Hai tempo fino al ${quando(t.turno_scade)}.` : ""),
+        body: `${t.name}: tocca a te contro ${nomi.get(altro) ?? "un avversario"}.` + (!t.turno_scade ? "" : t.minuti_turno ? ` Gioca adesso: il turno si chiude alle ${alle(t.turno_scade)}.` : ` Hai tempo fino al ${quando(t.turno_scade)}.`),
         url: `${SITO}?apri=partita&t=${t.id}&id=${m.id}`, tag: `turno-${m.id}-${n}` });
     }
   }
@@ -115,6 +118,10 @@ export async function giro(admin: any, id: string) {
       if (inizio - ora <= 24 * ORA && new Date(t.created_at).getTime() < inizio - 24 * ORA && await segna(admin, t, "domani")) {
         await inviaPush(admin, chi, { title: "Si comincia tra poco!", body: `${t.name} parte il ${quando(t.inizio_il)}. Controlla le tue combo.`, url: SITO + "?apri=tornei", tag: "domani-" + id });
       }
+      // Torneo in una sera: bisogna essere collegati all'inizio, quindi un avviso anche poco prima
+      if (t.minuti_turno && inizio - ora <= 15 * MINUTO && await segna(admin, t, "adesso")) {
+        await inviaPush(admin, chi, { title: "Si comincia alle " + alle(t.inizio_il), body: `${t.name}: apri il gioco, si gioca tutto di seguito con ${t.minuti_turno} minuti a turno.`, url: SITO + "?apri=tornei", tag: "adesso-" + id });
+      }
       return;
     }
 
@@ -146,9 +153,9 @@ export async function giro(admin: any, id: string) {
         continue;
       }
       const chiave = `promemoria_${t.status}_${t.current_round}`;
-      if (scade - ora <= 12 * ORA && await segna(admin, t, chiave)) {
+      if (scade - ora <= (t.minuti_turno ? 5 * MINUTO : 12 * ORA) && await segna(admin, t, chiave)) {
         const manca = aperte.flatMap((m) => [m.move_a ? null : m.player_a, m.move_b ? null : m.player_b]).filter(Boolean) as string[];
-        await inviaPush(admin, manca, { title: "Ultime ore per giocare", body: `${t.name}: il turno si chiude il ${quando(t.turno_scade)}. Se non giochi perdi a tavolino.`, url: SITO + "?apri=tornei", tag: `scade-${id}-${chiave}` });
+        await inviaPush(admin, manca, { title: t.minuti_turno ? "Ultimi minuti per giocare" : "Ultime ore per giocare", body: `${t.name}: il turno si chiude ${t.minuti_turno ? "alle " + alle(t.turno_scade) : "il " + quando(t.turno_scade)}. Se non giochi perdi a tavolino.`, url: SITO + "?apri=tornei", tag: `scade-${id}-${chiave}` });
       }
       return;
     }

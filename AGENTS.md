@@ -124,6 +124,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/lancio-locale.mjs  # anello 
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tutorial-locale.mjs  # guida passo passo (ospite, accessi, account)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/notifiche-locale.mjs  # tocco sulle notifiche (?apri=…) e ordine inviti/crea
 node supabase/tests/tornei-programmati.mjs   # date, posti, club, inviti in blocco, turni e scadenze dal server
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/turni-brevi.mjs   # torneo in una sera: turni da 15 minuti, avvisi, schermate
 node supabase/tests/regia.mjs                # regia: accesso, ogni azione, annullamenti, blocchi, eliminazione
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-schermate.mjs
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/tornei-aperti.mjs

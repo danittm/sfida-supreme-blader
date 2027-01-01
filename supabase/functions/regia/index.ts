@@ -279,14 +279,14 @@ const AZIONI: Record<string, (b: R, io: string) => Promise<R>> = {
   },
   async torneo_crea(b, io) {
     const nome = testo(b.nome, 40) || no("Scrivi il nome del torneo."), posti = [4, 8, 16, 32].includes(b.posti) ? b.posti : no("Scegli i posti.");
-    const ore = [24, 48, 72].includes(b.ore) ? b.ore : null, club = b.club ? uuid(b.club) : null;
+    const minuti = b.minuti === 15 ? 15 : null, ore = !minuti && [24, 48, 72].includes(b.ore) ? b.ore : null, club = b.club ? uuid(b.club) : null;
     let date = {};
     if (b.fino || b.inizio) { const m = controllaDate(b.fino, b.inizio); if (m) no(m); date = { iscrizioni_fino: b.fino, inizio_il: b.inizio }; }
     if (b.gioco) { const u = unwrapDeck((await profilo(io)).deck); if (!u || validateDeck(u)) no("Per giocare anche tu devi prima completare le tue 3 combo."); }
     let t: R = null;
     for (let i = 0; i < 6 && !t; i++) {
       const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => "ABCDEFGHJKLMNPQRSTUVWXYZ"[n % 24]).join("");
-      const { data, error } = await admin.from("tournaments").insert({ code, name: nome, organizer: io, status: "iscrizione", current_round: 0, swiss_rounds: 0, cut_size: 0, max_players: posti, ore_turno: ore, club_id: club, riservato: !!club, ufficiale: true, aperto: !club, invita_nuovi: !!b.invita && !club, ...date }).select().maybeSingle();
+      const { data, error } = await admin.from("tournaments").insert({ code, name: nome, organizer: io, status: "iscrizione", current_round: 0, swiss_rounds: 0, cut_size: 0, max_players: posti, ore_turno: ore, minuti_turno: minuti, club_id: club, riservato: !!club, ufficiale: true, aperto: !club, invita_nuovi: !!b.invita && !club, ...date }).select().maybeSingle();
       if (error && error.code !== "23505") throw new Error(error.message);
       t = data;
     }

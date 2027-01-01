@@ -308,11 +308,20 @@ Tornare indietro: ripubblicare `gioca` da f3687fe e `git revert` dei commit dopo
 **Esito dell'1/1/2027:** sito online (ae55a16) e `gioca` versione 13 alle 18:49 (era la 12, copia in `~/SupremeBlader-backup/2027-01-01_pre-4.2.1_gioca`). `verify_jwt` invariato, rifiuti come prima (401/401/403),
 sveglie delle 18:50 e 18:55 senza errori: sparito «matches.updated_at does not exist».
 
-### XP solo dalle battle vinte (decisione di Daniele dell'1/1/2027, NON online: aspetta il suo ok)
+### Turni da 15 minuti per i tornei (1/1/2027, versione 4.3, sì di Daniele dell'1/1/2027, 18:56)
+Motivo: il Torneo di Natale (turni da 24 ore) ha avuto 7 iscritti e nessuna partita giocata; serve un torneo che si chiuda in una sera.
+Ordine: 1) migrazione `20270101190000_turni_brevi.sql` (solo aggiunte; prima spostare fuori `20261222000004_via_eta_comune.sql`, poi `--dry-run`);
+2) funzioni `torneo` e `regia`; 3) sito (`index.html`, `assets/regia.js`, `assets/lingua-en.js`, `wiki.html`). `gioca` e motore invariati. Tornare indietro: `git revert` e ripubblicare le due funzioni; la colonna può restare.
+Per il Torneo di Lancio crearlo dalla Regia con «Invita subito tutti»: chi si registra dopo riceve l'invito e trova Tornei già aperto
+(altrimenti la sezione si apre dopo 2 partite online).
+**Prove nel cloud (Supabase locale, funzioni comprese):** `turni-brevi` 18/0 (nuova), `tornei-programmati` 56/0, `tornei-schermate` 15/0, `torneo-locale` 8/0,
+`tornei-aperti` 37/0, `regia` 96/0, `regia-schermate` 75/0, `sicurezza.sql` 103/0. Non provato: notifiche vere, iPhone vero, una serata con persone vere.
+
+### XP solo dalle battle vinte, 4.3.1 (sì di Daniele dell'1/1/2027, 19:32, a prove sul Mac tutte verdi)
 Ramo `claude/project-thread-pzmhym`, con PR su `main`. Corregge le due discrepanze trovate dai test della PR #4: una partita persa senza battle vinte dava 1 XP (ora 0);
 le battle vinte in una partita persa non contavano (ora **+1 XP ciascuna**; misura confermata da Daniele l'1/1/2027 alle 18:46). Vittorie, tetto di 10 partite, livelli e stelle invariati.
-File: `index.html` e la copia `_shared/motore.js` (`gamesOfPlayer`, `xpDettaglio`), `gioca/index.ts` (legge anche `battles`), Wiki, guida, `LOGICHE.md`. Nessuna migrazione.
-**Ordine di uscita:** funzioni `gioca` e `regia` (usano il motore), poi subito il sito (`main`): unire la PR pubblica il sito. Al momento dell'uscita vanno aggiunti numero di versione e Novità della Wiki.
+File: `index.html` e la copia `_shared/motore.js` (`gamesOfPlayer`, `xpDettaglio`), `gioca/index.ts` (legge anche `battles`), Wiki, guida, `LOGICHE.md`, testi inglesi in `assets/lingua-en.js`. Nessuna migrazione.
+**Ordine di uscita:** funzioni `gioca` e `regia` (usano il motore), poi subito il sito (`main`): unire la PR pubblica il sito.
 Tornare indietro: `git revert` e ripubblicare le due funzioni; nessun dato viene scritto.
 **Prima di uscire** unire il `main` più recente nel ramo: `regia` e `index.html` vecchi cancellerebbero le novità pubblicate dopo.
 **Effetto su chi ha già giocato** (calcolo in sola lettura sui dati online, 1/1/2027): 6 giocatori su 10 scendono di 2-10 XP (esempio 427 → 417), nessuno cambia livello. Dal 5/1 gli XP ripartono comunque da zero.

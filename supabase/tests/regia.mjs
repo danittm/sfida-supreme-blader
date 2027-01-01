@@ -105,6 +105,7 @@ ok("vittoria in torneo: conta in classifica", (await cl(m1.player_a)) === 1); aw
 // Invito automatico a chi si registra dopo
 const nuovo = async () => { const u = await utente("Nuovo" + codice(), true); u.reg = await post("profiles", { id: u.id, display_name: u.nome }, u.tok); return u; };
 const inviti = async (u) => (await rest(`tournament_invites?invitee_id=eq.${u.id}`, {}, u.tok)).data.filter((i) => i.inviter_id === capo.id); // solo i tornei di questa prova
+{ const q = (await R("torneo_crea", { nome: "Una sera", posti: 8, ore: 0, minuti: 15, fino: tra(5), inizio: tra(6), gioco: false, invita: false })).data.extra; const tt = await torneoDi(q.id); ok("torneo ufficiale in una sera: 15 minuti a turno", tt.minuti_turno === 15 && tt.ore_turno === null, tt); await R("torneo_elimina", { id: q.id }); }
 const crea = async (x) => (await R("torneo_crea", { nome: "Auto", posti: 4, ore: 24, fino: tra(5), inizio: tra(6), gioco: false, invita: true, ...x })).data.extra.id;
 const A1 = await crea(), AClub = await crea({ club: clubC.id }), ASenza = await crea({ invita: false });
 let nu = await nuovo(), iv = await inviti(nu); ok("nuovo iscritto: invito solo al torneo ufficiale aperto a tutti", nu.reg.status === 201 && iv.length === 1 && iv[0].tournament_id === A1 && iv[0].status === "pending", [nu.reg, iv]);
