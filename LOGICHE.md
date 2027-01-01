@@ -5,7 +5,7 @@ Per i giocatori le stesse regole sono spiegate in `wiki.html` e `inizia.html`; l
 
 **Regola di lavoro:** chi cambia una logica aggiorna nello stesso lavoro questo file, la Wiki, la guida veloce
 e le prove. Se due posti dicono cose diverse, vale il codice e si corregge il resto.
-Ultimo aggiornamento: 30/12/2026 (versione 4.1.8).
+Ultimo aggiornamento: 1/1/2027 (versione 4.2).
 
 ## 1. Principi
 
@@ -177,8 +177,8 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 ### 5 quinquies. Prima partita guidata (nel cantiere dal 19/12, sì di Daniele; non online)
 
 - La guida «La prima partita» ha una sola schermata, «Benvenuto in Astrospin!» (▶ Gioca / Ho già un account; con
-  l'account «Salta la partita»; dal 30/12), poi una partita **a 4 punti contro il computer** (era a 3 fino all'1/1/2027: cambiata su segnalazione di Daniele, in prova, NON online) prima dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
-  In prova dal 1/1/2027 (NON online): le prime 3 battle hanno l'ordine già deciso dal gioco, così da «▶ Gioca» si arriva subito al lancio; l'ordine si
+  l'account «Salta la partita»; dal 30/12), poi una partita **a 4 punti contro il computer** (era a 3 fino all'1/1/2027: cambiata su segnalazione di Daniele, 4.2) prima dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
+  Dalla 4.2 (1/1/2027): le prime 3 battle hanno l'ordine già deciso dal gioco, così da «▶ Gioca» si arriva subito al lancio; l'ordine si
   sceglie e si spiega al primo Reshuffle, oppure dalla partita dopo.
 - Computer in **allenamento** (`CPU_DIFF.allenamento`, non si sceglie): lanci deboli, mai perfetti, tipi e tattica a caso, e i suoi
   punti si fermano a **target − 1**: la partita la chiude sempre il giocatore. Dal 30/12 (4.1.5) non si tagliano più i punti di una
@@ -189,7 +189,7 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
   account lo può ricevere una volta. Le partite non lo danno mai (`premiMeritati` salta i premi di benvenuto, anche per i pionieri).
 - Senza account, a fine partita c'è solo il riquadro del premio («Tieni il premio») con «Rigioca subito» sotto: nessun fumetto. La guida
   aspetta in silenzio (passo `account`, nascosto) e, entrati con l'account, riprende da profilo, Lega e combo.
-- In prova dal 1/1/2027 (NON online): appena iscritto, le 3 combo usate da ospite si salvano nell'account e «Sei dentro!» porta subito in partita lampo. Profilo,
+- Dalla 4.2 (1/1/2027): appena iscritto, le 3 combo usate da ospite si salvano nell'account e «Sei dentro!» porta subito in partita lampo. Profilo,
   Lega e combo non si chiedono più in fila: restano nel Percorso in Home. Chi arriva da una sfida o da un torneo va dritto lì.
 - Chi ha già giocato la prima partita non riceve più la proposta automatica della guida. «Rigioca» è una partita a 4.
 - Registrazione: solo nome ed email; il @nome nasce provvisorio dal nome e si sceglie dal Profilo.

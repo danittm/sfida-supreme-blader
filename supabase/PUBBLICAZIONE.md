@@ -289,3 +289,7 @@ funzione. `20261222000004_via_eta_comune.sql` resta fuori. Tornare indietro: `gi
 `torneo-locale` 8/0, `rivincita-bot-locale` 20/0, `reazioni-locale` 13/0, `veto-locale` 9/0, `cronaca-locale` 14/0, `tutorial-locale` 40/0, `barra-sezioni` 44/0.
 Nel cloud anche `accesso-locale` 23/0, `guide-locale` 31/0, `ospiti` 22/0, `tornei-aperti` 37/0. Dopo le prove sul Mac è stata accorciata solo l'etichetta
 della regola della settimana («REGOLA · fino a dom»), riprovata nel cloud.
+
+### Trottole vere, arrivo e iscrizione, 4.2 (sì di Daniele dell'1/1/2027, 18:20, a prove tutte verdi)
+Solo sito: `index.html`, `assets/lingua-en.js`, `wiki.html`. Nessuna migrazione, nessuna funzione (motore invariato, `estrai_motore.py --check` allineato).
+`20261222000004_via_eta_comune.sql` resta fuori. Tornare indietro: `git revert` dei commit dopo e7af976.

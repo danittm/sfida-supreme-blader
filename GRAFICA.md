@@ -152,7 +152,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
   la prossima tappa con le sue stelle e «Tutte le tappe ›». Si apre in un foglio (`#pc-ov`, sopra la barra) con le 6 tappe; quelle
   saltabili hanno «Salta». Oro esplicito `#F5A800` / `#B07A00` (la variabile `--gold` qui risulta blu).
 - Da ospite che ha già giocato: «▶ Nuova partita» (arancione), sotto il riquadro «Il tuo premio è ancora qui» con «Tieni il premio» (nero), poi Accedi / Crea un account.
-- Fine partita sul telefono (30/12): esito, eventuale riquadro del premio, «Rigioca», «Torna alla home», e i numeri nel pulsante «📊 Statistiche della partita» chiuso. Senza account l'unico pulsante arancione è «Tieni il premio»; «Rigioca subito» e «Torna alla home» stanno sotto, grigi e affiancati (1/1/2027, in prova).
+- Fine partita sul telefono (30/12): esito, eventuale riquadro del premio, «Rigioca», «Torna alla home», e i numeri nel pulsante «📊 Statistiche della partita» chiuso. Senza account l'unico pulsante arancione è «Tieni il premio»; «Rigioca subito» e «Torna alla home» stanno sotto, grigi e affiancati (1/1/2027, dalla 4.2).
 - Da ospite, sopra «Accedi / Crea un account», il pulsante **«▶ Gioca subito»** con la riga «Senza registrarti: la prima partita, con un premio».
 - Barra in basso per i nuovi: Tornei e Club con lucchetto (`tab-lock`), toccandoli si legge «si sblocca tra N partite».
 - Nel lancio, sotto le 6 frecce, il pulsante a pillola **«Quale freccia conviene?»** (`.ring-aiuto`) apre la guida dei lanci.
@@ -300,7 +300,7 @@ Non toglierle da una delle due.
   «Avanti» nei passi da leggere, «Salta questo passo» in quelli da fare. Sta sotto o sopra
   l'elemento evidenziato; senza elemento sta **in alto** (in basso coprirebbe Salva/Gioca).
   Durante il lancio sta in alto e non blocca i tocchi.
-- **Benvenuto a tutto schermo** (1/1/2027, in prova, NON online): spazio scuro, nome del gioco, due Lame vere che si scontrano, titolo, una frase e
+- **Benvenuto a tutto schermo** (1/1/2027, dalla 4.2): spazio scuro, nome del gioco, due Lame vere che si scontrano, titolo, una frase e
   due pulsanti: «▶ Gioca», arancione come «Gioca subito» in Home, e «Ho già un account», trasparente. Per rimandare basta la ×. Ferme con «riduci movimento».
 - Il fumetto del lancio dice una cosa alla volta: prima la freccia, poi il tocco nel verde. Durante la battle nessun fumetto: «Lo scontro» aspetta il risultato, in basso.
 - Fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account» (chi ha già l'account trova «Salta la partita» e «Più tardi»); le altre: «Iniziamo», «Più tardi».
@@ -377,7 +377,7 @@ e si inclina appena (10%), senza giri né stacchi tra un momento e l'altro; il p
 L'inquadratura è rotonda (niente bordi dritti). Finito il replay la camera torna indietro in mezzo secondo e l'arena resta dritta e
 intera con la posizione finale. Con «riduci movimento» niente movimento di camera.
 
-**Lancio e battle con le trottole vere** (proposta del 1/1/2027, in prova su un ramo, NON online):
+**Lancio e battle con le trottole vere** (1/1/2027, dalla 4.2):
 - **Lancio:** schermata sempre scura con le stelle, anche in tema chiaro. Al centro dell'anello c'è la Lama della combo (skin compresa): gira sempre più
   forte mentre l'anello si riempie, con un rombo che sale; con «Perfetto!» due onde verdi; poi scatta verso l'alto. L'esito sta **sotto** l'anello.
 - **Arena:** nebulosa e stelle sul fondo. Le trottole sono le illustrazioni delle Lame, con bordo e alone nel colore del giocatore. Se l'immagine
@@ -400,18 +400,18 @@ Titolo 28 px su una riga, schede dei giocatori con le combo su una riga, orologi
 solo «Battle N · combo (tipo)», «Lancia la tua combo!» a 26 px con la «i» accanto; se l'avversario ha già lanciato, una pillola
 verde «⚡ L'avversario ha già lanciato» al posto del riquadro.
 
-**Ordine delle combo** (1/1/2027, in prova, NON online): trottola grande (68 px), nome, tipo col pallino e numeri, pezzi sotto, posto 1-2-3 a destra
+**Ordine delle combo** (1/1/2027, dalla 4.2): trottola grande (68 px), nome, tipo col pallino e numeri, pezzi sotto, posto 1-2-3 a destra
 (`ordineRigaHtml`, uguale in partita e nei duelli online). Finché non sono scelte tutte il pulsante dice «Tocca le tue 3 trottole» e il tabellone non mostra combo.
 
 **Spiegazioni nella partita**: anche ordine delle combo, lancio, veto, abitudini dell'avversario e orologio della partita lampo
 hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del riquadro che si apre o della riga con l'orologio).
 Restano scritti solo gli stati («In attesa che…», «Lancio registrato»).
 
-**Iscrizione dentro la fine partita** (1/1/2027, in prova, NON online): nel riquadro del premio c'è la casella dell'email; «Tieni il premio» manda il codice e
+**Iscrizione dentro la fine partita** (1/1/2027, dalla 4.2): nel riquadro del premio c'è la casella dell'email; «Tieni il premio» manda il codice e
 apre la casella delle 6 cifre. Il nome da giocatore è già proposto (`nomeProposto`) con «Cambia» accanto.
 Dopo il codice: schermata «Sei dentro!» come il benvenuto, con «⚡ Gioca ora» e «Vai in Home» (`iscrittoPronto`). Nella prima partita, al lancio, parla solo il fumetto.
 
-**Fine partita con la trottola che ha vinto** (1/1/2027, in prova, NON online): riquadro scuro `.fine-eroe`, al posto della coppa la Lama del vincitore che
+**Fine partita con la trottola che ha vinto** (1/1/2027, dalla 4.2): riquadro scuro `.fine-eroe`, al posto della coppa la Lama del vincitore che
 atterra e gira. Se vinci: raggi dorati, onda, titolo in oro. Se perdi: trottola più piccola, niente raggi, «Ci riprovi?» (o «Per un soffio!» con un punto
 di scarto) e un consiglio preso dalla partita. Stesso riquadro a fine duello e partita di torneo online (`fineScenaOnline`), con i testi di prima.
 
