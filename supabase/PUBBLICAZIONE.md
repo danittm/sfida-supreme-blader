@@ -302,7 +302,7 @@ per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e 
 
 ### XP solo dalle battle vinte (decisione di Daniele dell'1/1/2027, NON online: aspetta il suo ok)
 Ramo `claude/project-thread-pzmhym`, con PR su `main`. Corregge le due discrepanze trovate dai test della PR #4: una partita persa senza battle vinte dava 1 XP (ora 0);
-le battle vinte in una partita persa non contavano (ora **+1 XP ciascuna**; la misura di 1 XP è una proposta, da confermare con Daniele). Vittorie, tetto di 10 partite, livelli e stelle invariati.
+le battle vinte in una partita persa non contavano (ora **+1 XP ciascuna**; misura confermata da Daniele l'1/1/2027 alle 18:46). Vittorie, tetto di 10 partite, livelli e stelle invariati.
 File: `index.html` e la copia `_shared/motore.js` (`gamesOfPlayer`, `xpDettaglio`), `gioca/index.ts` (legge anche `battles`), Wiki, guida, `LOGICHE.md`. Nessuna migrazione.
 **Ordine di uscita:** funzioni `gioca` e `regia` (usano il motore), poi subito il sito (`main`): unire la PR pubblica il sito. Al momento dell'uscita vanno aggiunti numero di versione e Novità della Wiki.
 Tornare indietro: `git revert` e ripubblicare le due funzioni; nessun dato viene scritto.
