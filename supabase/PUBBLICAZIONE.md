@@ -316,3 +316,7 @@ Per il Torneo di Lancio crearlo dalla Regia con «Invita subito tutti»: chi si 
 (altrimenti la sezione si apre dopo 2 partite online).
 **Prove nel cloud (Supabase locale, funzioni comprese):** `turni-brevi` 18/0 (nuova), `tornei-programmati` 56/0, `tornei-schermate` 15/0, `torneo-locale` 8/0,
 `tornei-aperti` 37/0, `regia` 96/0, `regia-schermate` 75/0, `sicurezza.sql` 103/0. Non provato: notifiche vere, iPhone vero, una serata con persone vere.
+**Esito dell'1/1/2027 (ora italiana):** 19:03 backup `~/SupremeBlader-backup/2027-01-01_pre-4.3_*` (schema, dati, funzioni). 19:05 migrazione `20270101190000_turni_brevi`, dry-run con quella sola
+(`20261222000004` sempre non applicata). 19:06 `torneo` versione 6 e `regia` versione 12, senza accesso 401 come prima. 19:16 sito 512a514 su `cantiere` e `main`, online alle 19:17, file identici al commit.
+Il primo invio del sito è fallito per un errore nel comando: per circa 10 minuti server nuovo e sito 4.2.1, compatibili. Non provato online: un torneo vero da 15 minuti e le notifiche sui telefoni.
+Il Torneo di Lancio va creato dalla Regia (serve il secondo codice di Daniele).
