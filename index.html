@@ -1537,6 +1537,8 @@
   .ring-esito{ position:absolute; top:100%; left:-12%; right:-12%; padding-top:20px; }
   .ring-num.cd-pop{ animation:cdPop .55s ease; }
   .ring-res{ font-weight:800; font-size:clamp(30px, 9.5vw, 40px); line-height:1.1; letter-spacing:-.02em; }
+  /* Prima partita guidata: parla solo il fumetto */
+  .ring-ov.prima[data-fase="tattica"] :is(.ring-sub, #ring-hint), .ring-ov.prima[data-fase="conto"] :is(.ring-sub, #ring-hint){ visibility:hidden; } .ring-ov.prima .ring-aiuto{ display:none; }
   .ring-sub{ font-size:16px; font-weight:600; color:var(--muted); margin-top:4px; }
   .ring-hint{ position:relative; z-index:2; min-height:50px; max-width:310px; font-weight:700; font-size:18px; line-height:1.35; text-align:center; }
   .ring-tap{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
@@ -1601,6 +1603,8 @@
   .guest-subito{ margin:0 0 12px; }
   .btn.rigioca-ospite{ background:linear-gradient(135deg,#FF5A3C,#FF9500); color:#fff; box-shadow:0 6px 18px rgba(255,106,40,.35); }
   #guest-premio .btn, #match-end-premio .btn{ margin-top:12px; }
+  #match-end-premio .name-input{ margin-top:12px; } #match-end-premio .name-input + .btn{ margin-top:8px; }
+  .mp-nome{ margin:8px 0 0; text-align:center; } .mp-cambia{ border:0; background:none; color:var(--accent); font:inherit; font-weight:700; padding:8px 0 8px 8px; cursor:pointer; }
   #match-end-dettagli summary::after{ margin-left:auto; }
   .tut-layer{ position:fixed; inset:0; z-index:120; pointer-events:none; display:none; }
   .tut-layer.show{ display:block; }
@@ -5352,11 +5356,25 @@
     primaRiscattoInCorso = false;
   }
   // «Tieni il premio»: alla registrazione, con il campo del nome già pronto e niente davanti
+  /* Nome da giocatore già pronto, da cambiare se si vuole: un campo in meno, e nessuno è spinto a scrivere quello vero */
+  var nomePronto = "";
+  function nomeProposto(){
+    var salvato = onlSavedName(); if (salvato) return salvato;
+    if (!nomePronto) nomePronto = pick(["Fulmine", "Cometa", "Vortice", "Meteora", "Nebulosa", "Eclissi", "Pulsar", "Orbita"]) + pick(["Blu", "Viola", "Oro", "Alfa", "Nova", "Zero"]) + (10 + Math.floor(Math.random() * 90));
+    return nomePronto;
+  }
+  // «Tieni il premio» con l'email scritta lì: si va dritti alla casella del codice
+  function premioConEmail(){
+    var em = ($("mp-email").value || "").trim();
+    primaPartitaAccount();
+    if (em.indexOf("@") < 1) return;
+    $("onl-email").value = em; $("btn-onl-register").click();
+  }
   function primaPartitaAccount(){
     ospUna("premio");
     show("screen-home");
     setAuthPanel("register");
-    if (!$("onl-name").value) $("onl-name").value = onlSavedName();
+    if (!$("onl-name").value) $("onl-name").value = nomeProposto();
     setTimeout(function(){ try { $("account-guest").querySelector(".auth-tabs").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }, 120);
   }
   $("btn-guest-premio").addEventListener("click", function(){ tone(660, 0.08, "square", 0.04); primaPartitaAccount(); });
@@ -6018,6 +6036,7 @@
       lamaImg.src = lamaU; lamaBox.appendChild(lamaImg);
     }
     function fase(f){ ov.setAttribute("data-fase", f); }
+    ov.classList.toggle("prima", !!(match && match.guidata && tut.on));
     fase("tattica");
     function gira(dt){
       // da un giro lento a oltre tre giri al secondo: la carica si vede e si sente
@@ -6745,12 +6764,18 @@
       $("match-end-over").textContent = match.guidata ? "Prima partita" : match.label;
       mp.style.display = "";
       mp.innerHTML = "<div class=\"premio-attesa\"><img src=\"assets/premio-prima-scintilla.jpg\" alt=\"\"><span><small>Il tuo premio</small><b>Skin «Prima Scintilla»</b>" +
-        "<span class=\"hint\" style=\"display:block;text-align:left;margin:2px 0 0\">Solo aspetto, per la Lama Meteora.</span></span></div>" +
+        "<span class=\"hint\" style=\"display:block;text-align:left;margin:2px 0 0\">" + (tutLogged() ? "Solo aspetto, per la Lama Meteora." : "Con l'account la tieni e sfidi giocatori veri.") + "</span></span></div>" +
         (tutLogged() ? "<p class=\"hint\" id=\"mp-testo\" style=\"text-align:left\">La aggiungo ai tuoi premi…</p>"
-          : "<button class=\"btn\" id=\"btn-mp-account\" type=\"button\">Tieni il premio</button>" +
-            "<p class=\"hint\" style=\"margin:8px 0 0\">Bastano nome ed email. Niente password.</p>");
+          : "<input class=\"name-input\" id=\"mp-email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" placeholder=\"La tua email, niente password\" aria-label=\"La tua email\">" +
+            "<button class=\"btn\" id=\"btn-mp-account\" type=\"button\">Tieni il premio</button>" +
+            "<p class=\"hint mp-nome\">Ti chiamerai <b id=\"mp-nome\" translate=\"no\">" + esc2(nomeProposto()) + "</b><button type=\"button\" class=\"mp-cambia\" id=\"btn-mp-cambia\">Cambia</button></p>");
       if (tutLogged()) primaPartitaRiscatta();
-      else $("btn-mp-account").addEventListener("click", primaPartitaAccount);
+      else {
+        $("btn-mp-account").addEventListener("click", premioConEmail);
+        $("mp-email").addEventListener("focus", function(){ ospUna("premio"); });
+        $("mp-email").addEventListener("keydown", function(e){ if (e.key === "Enter") premioConEmail(); });
+        $("btn-mp-cambia").addEventListener("click", function(){ primaPartitaAccount(); if ($("mp-email").value) $("onl-email").value = $("mp-email").value; $("onl-name").focus(); });
+      }
     } else { mp.style.display = "none"; mp.innerHTML = ""; }
     show("screen-match-end");
     if (!(match.vsCpu && winnerSide === 1)) festa();
@@ -11863,7 +11888,9 @@
     if (rt){ rt.classList.toggle("sel", reg); rt.setAttribute("aria-selected", reg ? "true" : "false"); }
   }
   $("auth-tab-login").addEventListener("click", function(){ setAuthPanel("login"); });
-  $("auth-tab-register").addEventListener("click", function(){ setAuthPanel("register"); });
+  $("auth-tab-register").addEventListener("click", function(){ if (!$("onl-name").value) $("onl-name").value = nomeProposto(); setAuthPanel("register"); });
+  // Toccando il nome proposto si riscrive da capo
+  $("onl-name").addEventListener("focus", function(){ if (this.value && this.value === nomePronto) this.select(); });
   // Porta alla registrazione con l'email già scritta, pronta da completare.
   function goToRegister(email){
     codicePasso(false);
@@ -16343,7 +16370,7 @@
       b.push(["▶ Gioca", "prima", true]);
       if (tutLogged()) b.push(["Salta la partita", "next"]);
       else b.push(["Ho già un account", "accedi"]);
-      b.push(["Più tardi", "later"]);
+      if (tutLogged()) b.push(["Più tardi", "later"]); // al primo arrivo basta la ×
     } else if (st.kind === "ok"){
       b.push(["Ok, ho capito", "next", true]);
     } else if (!st.done){

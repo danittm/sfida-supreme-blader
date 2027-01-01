@@ -301,9 +301,9 @@ Non toglierle da una delle due.
   l'elemento evidenziato; senza elemento sta **in alto** (in basso coprirebbe Salva/Gioca).
   Durante il lancio sta in alto e non blocca i tocchi.
 - **Benvenuto a tutto schermo** (1/1/2027, in prova, NON online): spazio scuro, nome del gioco, due Lame vere che si scontrano, titolo, una frase e
-  tre pulsanti; «▶ Gioca» è arancione come «Gioca subito» in Home, gli altri due affiancati e trasparenti. Ferme con «riduci movimento».
+  due pulsanti: «▶ Gioca», arancione come «Gioca subito» in Home, e «Ho già un account», trasparente. Per rimandare basta la ×. Ferme con «riduci movimento».
 - Il fumetto del lancio dice una cosa alla volta: prima la freccia, poi il tocco nel verde. Durante la battle nessun fumetto: «Lo scontro» aspetta il risultato, in basso.
-- Fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account», «Più tardi»; le altre: «Iniziamo», «Più tardi».
+- Fine al centro, con fondo scuro. Prima guida: «▶ Gioca», «Ho già un account» (chi ha già l'account trova «Salta la partita» e «Più tardi»); le altre: «Iniziamo», «Più tardi».
 - Mentre si scrive (registrazione) nessun fumetto: non deve mai coprire un campo.
 - Si propone da sola ai **primi 3 accessi** sul dispositivo, finché non è completata o
   rifiutata; si riapre sempre da Home → «Come si gioca» → «Guide passo passo» → «La prima partita».
@@ -406,6 +406,9 @@ verde «⚡ L'avversario ha già lanciato» al posto del riquadro.
 **Spiegazioni nella partita**: anche ordine delle combo, lancio, veto, abitudini dell'avversario e orologio della partita lampo
 hanno la loro spiegazione dietro la «i», accanto al titolo (della sezione, del riquadro che si apre o della riga con l'orologio).
 Restano scritti solo gli stati («In attesa che…», «Lancio registrato»).
+
+**Iscrizione dentro la fine partita** (1/1/2027, in prova, NON online): nel riquadro del premio c'è la casella dell'email; «Tieni il premio» manda il codice e
+apre la casella delle 6 cifre. Il nome da giocatore è già proposto (`nomeProposto`) con «Cambia» accanto. Nella prima partita, al lancio, parla solo il fumetto.
 
 **Fine partita con la trottola che ha vinto** (1/1/2027, in prova, NON online): riquadro scuro `.fine-eroe`, al posto della coppa la Lama del vincitore che
 atterra e gira. Se vinci: raggi dorati, onda, titolo in oro. Se perdi: trottola più piccola, niente raggi, «Ci riprovi?» (o «Per un soffio!» con un punto

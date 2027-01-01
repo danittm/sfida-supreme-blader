@@ -176,7 +176,7 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 
 ### 5 quinquies. Prima partita guidata (nel cantiere dal 19/12, sì di Daniele; non online)
 
-- La guida «La prima partita» ha una sola schermata, «Benvenuto in Astrospin!» (▶ Gioca / Ho già un account / Più tardi; con
+- La guida «La prima partita» ha una sola schermata, «Benvenuto in Astrospin!» (▶ Gioca / Ho già un account; con
   l'account «Salta la partita»; dal 30/12), poi una partita **a 3 punti contro il computer** prima dell'account. Combo già pronte (le tue salvate, altrimenti a caso), si va dritti all'ordine.
   In prova dal 1/1/2027 (NON online): le prime 3 battle hanno l'ordine già deciso dal gioco, così da «▶ Gioca» si arriva subito al lancio; l'ordine si
   sceglie e si spiega al primo Reshuffle, oppure dalla partita dopo.

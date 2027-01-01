@@ -14,7 +14,7 @@ Nomi di pezzi, skin e combo: seguono sempre la regola in [`NOMI.md`](NOMI.md).
 Grafica, layout e flussi visivi concordati: vedi [`GRAFICA.md`](GRAFICA.md). Va letto prima
 di toccare l'aspetto del gioco e aggiornato quando una scelta grafica cambia.
 
-Skill per gli agenti in `.claude/skills/`: `game-feel` (impatti e movimento), `rifinire-schermate` (critica e rifinitura),
+Skill per gli agenti in `.claude/skills/`: `first-session` (primi minuti), `signup` (iscrizione), `onboarding` (dopo l'iscrizione), `game-feel` (impatti e movimento), `rifinire-schermate` (critica e rifinitura),
 `web-game-playtest` (partite di prova nel browser). Vengono da progetti esterni: `GRAFICA.md` e questo file hanno la precedenza.
 
 ## Regole di sicurezza (obbligatorie)

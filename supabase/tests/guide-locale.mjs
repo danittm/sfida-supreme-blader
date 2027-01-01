@@ -38,8 +38,8 @@ try {
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|net::/.test(m.text())) errori.push(m.text()); });
   await page.addInitScript(() => { if (!localStorage.getItem("ssb_tutorial")) localStorage.setItem("ssb_tutorial", JSON.stringify({ opens: 1 })); });
   await page.goto(SITE); await sleep(2500);
-  // la prima guida si propone da sola (secondo accesso): la chiudo con «Più tardi»
-  if (await aspetta(page, "Benvenuto in Astrospin!", 2500)) await bottone(page, "Più tardi");
+  // la prima guida si propone da sola (secondo accesso): la chiudo con la ×
+  if (await aspetta(page, "Benvenuto in Astrospin!", 2500)) await page.click("#tut-close");
 
   // ---------- Le tue combo ----------
   ok("in Guide passo passo ci sono cinque guide", (await page.locator("#guide-fold .help-link").count()) === 5);

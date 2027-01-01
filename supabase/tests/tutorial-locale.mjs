@@ -83,7 +83,7 @@ try {
     await page.goto(SITE);
     ok("primo accesso: la guida si apre da sola sul benvenuto", await aspettaTitolo(page, BENV, 6000));
     ok("benvenuto a tutto schermo con le trottole, pulsanti tutti in vista", await page.evaluate(() => document.getElementById("tut-layer").classList.contains("eroe") && [...document.querySelectorAll("#tut-actions button")].every((b) => b.getBoundingClientRect().bottom <= innerHeight) && document.querySelector(".te-a").getBoundingClientRect().width > 100));
-    ok("una sola schermata: Gioca, Ho già un account, Più tardi", await pulsanti(page) === "▶ Gioca|Ho già un account|Più tardi", await pulsanti(page));
+    ok("una sola schermata, due scelte: Gioca e Ho già un account (× per chiudere)", await pulsanti(page) === "▶ Gioca|Ho già un account", await pulsanti(page));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-1-benvenuto.png" });
     await bottone(page, "Gioca");
     ok("un tocco e si lancia: niente ordine da scegliere alla prima battle", await aspettaTitolo(page, "Il lancio") && (await scr(page)) !== "screen-order");
@@ -107,7 +107,17 @@ try {
     ok("«Tieni il premio» e «Rigioca subito» in vista senza scorrere", await vedi(page, "#btn-mp-account") && await vedi(page, "#btn-rematch"));
     ok("statistiche chiuse, in un pulsante", await page.evaluate(() => !document.getElementById("match-end-dettagli").open));
     ok("il premio aspetta sul telefono", (await page.evaluate(() => localStorage.getItem("ssb_prima_partita"))) === "vinta");
-    await page.click("#btn-rematch"); await sleep(600);
+    // Iscrizione da qui: solo l'email, il nome è già proposto
+    const proposto = await page.textContent("#mp-nome");
+    ok("nome da giocatore già proposto, massimo 18 lettere", /^\S{4,18}$/.test(proposto), proposto);
+    let chiesto = null;
+    await page.route("**/auth/v1/otp*", (r) => { chiesto = r.request().postDataJSON(); return r.fulfill({ status: 200, contentType: "application/json", body: "{}", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" } }); });
+    await page.click("#mp-email"); await page.keyboard.type("prova@test.local"); await page.click("#btn-mp-account");
+    await page.waitForSelector("#onl-code-step", { state: "visible", timeout: 8000 }).catch(() => {});
+    ok("scritta l'email si va dritti alla casella del codice", await page.isVisible("#onl-code"));
+    ok("il codice parte per quell'email con il nome proposto", !!chiesto && chiesto.email === "prova@test.local" && chiesto.data.display_name === proposto, chiesto);
+    await page.unroute("**/auth/v1/otp*"); await page.click("#btn-onl-auth-back");
+    await page.evaluate(() => document.getElementById("btn-rematch").click()); await sleep(600);
     ok("«Rigioca subito»: si va dritti all'ordine, combo già pronte", (await scr(page)) === "screen-order" && (await titolo(page)) === "", await scr(page));
     await page.reload(); await sleep(6000);
     ok("riaprendo: il premio è ancora in Home, con «Nuova partita»", await vedi(page, "#btn-guest-premio") && /Nuova partita/.test(await page.textContent("#btn-guest-subito")));
@@ -134,7 +144,7 @@ try {
     let volte = 0;
     for (let i = 0; i < 4; i++) {
       await page.goto(SITE);
-      if (await aspettaTitolo(page, BENV, 3500)) { volte++; await bottone(page, "Più tardi"); }
+      if (await aspettaTitolo(page, BENV, 3500)) { volte++; await page.click("#tut-close"); }
     }
     ok("proposta da sola ai primi 3 accessi, non al quarto", volte === 3, "volte " + volte);
     await ctx.close();

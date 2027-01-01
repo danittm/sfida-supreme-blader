@@ -19,11 +19,9 @@ const entra = async (p, u) => { await p.evaluate(async ({ email, pw, api, anon }
 async function finoAllaFine(p) {
   for (const t0 = Date.now(); Date.now() - t0 < 400000;) {
     const st = await p.evaluate(() => ({ s: (document.querySelector(".screen.active") || {}).id, tatt: document.getElementById("ring-tatt").classList.contains("show") && !document.querySelector("#ring-tatt button[disabled]"),
-      ring: document.getElementById("ring-overlay").classList.contains("show"), tap: !document.getElementById("ring-tap").disabled, next: !!document.getElementById("btn-next").getClientRects().length && document.getElementById("round-result").classList.contains("show"),
-      guida: document.getElementById("tut-layer").classList.contains("show") && document.getElementById("tut-title").textContent === "Lo scontro" }));
+      ring: document.getElementById("ring-overlay").classList.contains("show"), tap: !document.getElementById("ring-tap").disabled, next: !!document.getElementById("btn-next").getClientRects().length && document.getElementById("round-result").classList.contains("show") }));
     if (st.s === "screen-match-end") return true;
-    if (st.guida) await p.locator("#tut-actions button").first().click();
-    else if (st.tatt) await p.click('#ring-tatt button[data-incl="piatto"][data-dir="dritto"]');
+    if (st.tatt) await p.click('#ring-tatt button[data-incl="piatto"][data-dir="dritto"]');
     else if (st.tap) { await sleep(1050); await p.mouse.click(200, 760); }
     else if (st.ring) { /* il lancio sta partendo o finendo */ }
     else if (st.s === "screen-order") { const l = p.locator("#screen-order .order-btn:not(.picked)"); if (await l.count()) await l.first().click(); else await p.click("#btn-order-confirm"); }
