@@ -4178,7 +4178,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.3";
+  var APP_VERSION = "4.3.1";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -7255,8 +7255,9 @@
   /* ---------------- Livello giocatore «XP» ----------------
      Si calcola solo dalle partite VERE registrate nella centrale:
      duelli online finiti e partite di torneo online finite (le righe
-     «riposo» senza avversario non contano). Per partita: +1 XP di
-     partecipazione (massimo 10 al giorno), vittoria +10 XP più il
+     «riposo» senza avversario non contano). Gli XP nascono solo dalle
+     battle vinte: partita persa = +1 XP per ogni battle vinta (0 se
+     nessuna), partita vinta = +1, +10 per la vittoria e il
      bonus schiacciantezza: arrivo a 4 → (4 − punti avversario) × 3,
      arrivo a 7 → (7 − punti avversario) × 2. Livelli non lineari:
      soglia del livello n = round(50 × (n−1)^1,6) XP totali. */
@@ -7285,22 +7286,22 @@
       if (dal && new Date(r.created_at).getTime() < dal) return;
       var iAmA = a === pid;
       games.push({ day: xpDayKey(r.created_at), won: r.winner === pid, target: r.target || 4, opp: (iAmA ? r.score_b : r.score_a) || 0,
-        mine: (iAmA ? r.score_a : r.score_b) || 0, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
+        mine: (iAmA ? r.score_a : r.score_b) || 0, vinte: (r.battles || []).filter(function(b){ return b && b.winner === pid; }).length, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
     }
     (duels || []).forEach(function(d){ metti(d, d.challenger_id, d.opponent_id); });
     (matches || []).forEach(function(m){ metti(m, m.player_a, m.player_b); });
     return games;
   }
-  // Punti di ogni partita: gioca = 1 (solo le prime 10 del giorno), vince = 10, scarto = vittoria netta
+  // Punti di ogni partita: battle = 1 per battle vinta se la partita è persa, 1 fisso se è vinta (solo le prime 10 partite del giorno), vince = 10, scarto = vittoria netta
   function xpDettaglio(games){
     var perDay = {}, XP_TETTO = 10, XP_TETTO_DAL = "2026-12-19";
     return games.slice().sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
       perDay[g.day] = (perDay[g.day] || 0) + 1;
       // Tetto del giorno (scelta di Daniele del 19/12, dal 19/12/2026): oltre le prime XP_TETTO partite del giorno si gioca
-      // quanto si vuole (anche con gli avversari automatici) ma non si guadagnano più XP. Prima di quella data contava solo la partecipazione.
+      // quanto si vuole (anche con gli avversari automatici) ma non si guadagnano più XP. Prima di quella data, oltre il tetto, restavano vittoria e scarto.
       var oltre = perDay[g.day] > XP_TETTO, nuovo = g.day >= XP_TETTO_DAL;
-      var r = { g: g, gioca: oltre ? 0 : 1, vince: g.won && !(oltre && nuovo) ? 10 : 0, scarto: g.won && !(oltre && nuovo) ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0, tetto: oltre && nuovo };
-      r.tot = r.gioca + r.vince + r.scarto;
+      var r = { g: g, battle: oltre ? 0 : g.won ? 1 : g.vinte || 0, vince: g.won && !(oltre && nuovo) ? 10 : 0, scarto: g.won && !(oltre && nuovo) ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0, tetto: oltre && nuovo };
+      r.tot = r.battle + r.vince + r.scarto;
       return r;
     });
   }
@@ -7466,7 +7467,7 @@
       orM.push("player_a.eq." + id, "player_b.eq." + id);
     });
     // Con molti giocatori l'elenco non starebbe in un indirizzo web: si leggono tutte, ma solo le colonne che servono
-    var molti = ids.length > 40, campi = "id, score_a, score_b, target, winner, a_tavolino, created_at, ";
+    var molti = ids.length > 40, campi = "id, score_a, score_b, target, winner, a_tavolino, created_at, battles, ";
     async function leggi(tab, lati, filtro){
       var righe = [], q, r;
       do {
@@ -11081,7 +11082,9 @@
   }
   function puntiPerche(x){
     var v = [];
-    if (x.gioca) v.push("1 per aver giocato"); else v.push("già 10 partite in quel giorno");
+    if (x.tetto) v.push("già 10 partite in quel giorno");
+    else if (x.battle) v.push(x.g.won ? "1 per le battle vinte" : x.battle + (x.battle === 1 ? " per la battle vinta" : " per le battle vinte"));
+    else v.push("nessuna battle vinta");
     if (x.vince) v.push("10 per la vittoria");
     if (x.scarto) v.push(x.scarto + " per lo scarto");
     return v.join(" + ");

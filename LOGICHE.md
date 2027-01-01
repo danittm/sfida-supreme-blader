@@ -57,15 +57,21 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
 
 | Voce | Punti |
 |---|---|
-| Partita giocata | +1 (solo le prime **10 del giorno**) |
+| Partita persa | **+1 per ogni battle vinta** (1-4 con una battle vinta = 1 XP; nessuna battle vinta = **0 XP**), solo nelle prime **10 partite del giorno** |
+| Partita vinta | +1 fisso, più vittoria e scarto qui sotto (invariata) |
 | Vittoria | +10 (dal 19/12/2026 solo nelle prime **10 partite del giorno**, vedi sotto) |
 | Scarto (vittoria netta) | a 4 punti: (4 − punti avversario) × 3 → massimo +12 col 4-0; a 7 punti: (7 − punti avversario) × 2 |
 | Vittoria a tavolino | conta in classifica, **0 XP** |
 
 **Tetto del giorno** (scelta di Daniele del 19/12: «si può giocare sempre, ma dopo un tot non si guadagna più»): dalla
-11ª partita del giorno in poi niente XP (né partecipazione, né vittoria, né scarto); le stelle hanno già il loro tetto
+11ª partita del giorno in poi niente XP (né battle vinte, né vittoria, né scarto); le stelle hanno già il loro tetto
 (6 al giorno, 3 partite con la stessa persona). Vale dalle partite del 19/12/2026 (`XP_TETTO_DAL` in `xpDettaglio`):
 quelle di prima non cambiano. A fine partita, oltre il tetto, il sito lo dice. Prova: `supabase/tests/tetto.mjs`.
+
+**Gli XP nascono solo dalle battle vinte** (decisione di Daniele dell'1/1/2027): prima ogni partita dava +1 anche senza battle
+vinte, e le battle vinte in una partita persa non contavano. Si contano le battle (`battles[].winner`), non i punti: un Xtreme da 3
+punti è una battle. Una partita persa 0-4 occupa comunque uno dei 10 posti del giorno e dà la sua stella. Gli XP si ricalcolano dalle
+partite salvate, quindi la regola vale anche per quelle già giocate. Prova: `supabase/tests/xp-battle.mjs`.
 
 - Livello: soglia del Livello L = `50 × (L − 1)^1,6` XP (L2 50, L3 152, L4 290, L5 459, L10 1.680, L20 5.570). Massimo 200.
 - La Regia può correggere gli XP di un giocatore (`xp_correzioni`).

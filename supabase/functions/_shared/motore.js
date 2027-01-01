@@ -382,7 +382,7 @@ function gamesOfPlayer(duels, matches, pid, da){
       if (dal && new Date(r.created_at).getTime() < dal) return;
       var iAmA = a === pid;
       games.push({ day: xpDayKey(r.created_at), won: r.winner === pid, target: r.target || 4, opp: (iAmA ? r.score_b : r.score_a) || 0,
-        mine: (iAmA ? r.score_a : r.score_b) || 0, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
+        mine: (iAmA ? r.score_a : r.score_b) || 0, vinte: (r.battles || []).filter(function(b){ return b && b.winner === pid; }).length, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
     }
     (duels || []).forEach(function(d){ metti(d, d.challenger_id, d.opponent_id); });
     (matches || []).forEach(function(m){ metti(m, m.player_a, m.player_b); });
@@ -394,10 +394,10 @@ function xpDettaglio(games){
     return games.slice().sort(function(x, y){ return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }).map(function(g){
       perDay[g.day] = (perDay[g.day] || 0) + 1;
       // Tetto del giorno (scelta di Daniele del 19/12, dal 19/12/2026): oltre le prime XP_TETTO partite del giorno si gioca
-      // quanto si vuole (anche con gli avversari automatici) ma non si guadagnano più XP. Prima di quella data contava solo la partecipazione.
+      // quanto si vuole (anche con gli avversari automatici) ma non si guadagnano più XP. Prima di quella data, oltre il tetto, restavano vittoria e scarto.
       var oltre = perDay[g.day] > XP_TETTO, nuovo = g.day >= XP_TETTO_DAL;
-      var r = { g: g, gioca: oltre ? 0 : 1, vince: g.won && !(oltre && nuovo) ? 10 : 0, scarto: g.won && !(oltre && nuovo) ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0, tetto: oltre && nuovo };
-      r.tot = r.gioca + r.vince + r.scarto;
+      var r = { g: g, battle: oltre ? 0 : g.won ? 1 : g.vinte || 0, vince: g.won && !(oltre && nuovo) ? 10 : 0, scarto: g.won && !(oltre && nuovo) ? (g.target >= 7 ? (7 - g.opp) * 2 : (4 - g.opp) * 3) : 0, tetto: oltre && nuovo };
+      r.tot = r.battle + r.vince + r.scarto;
       return r;
     });
   }

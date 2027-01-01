@@ -316,3 +316,18 @@ Per il Torneo di Lancio crearlo dalla Regia con «Invita subito tutti»: chi si 
 (altrimenti la sezione si apre dopo 2 partite online).
 **Prove nel cloud (Supabase locale, funzioni comprese):** `turni-brevi` 18/0 (nuova), `tornei-programmati` 56/0, `tornei-schermate` 15/0, `torneo-locale` 8/0,
 `tornei-aperti` 37/0, `regia` 96/0, `regia-schermate` 75/0, `sicurezza.sql` 103/0. Non provato: notifiche vere, iPhone vero, una serata con persone vere.
+
+### XP solo dalle battle vinte, 4.3.1 (sì di Daniele dell'1/1/2027, 19:32, a prove sul Mac tutte verdi)
+Ramo `claude/project-thread-pzmhym`, con PR su `main`. Corregge le due discrepanze trovate dai test della PR #4: una partita persa senza battle vinte dava 1 XP (ora 0);
+le battle vinte in una partita persa non contavano (ora **+1 XP ciascuna**; misura confermata da Daniele l'1/1/2027 alle 18:46). Vittorie, tetto di 10 partite, livelli e stelle invariati.
+File: `index.html` e la copia `_shared/motore.js` (`gamesOfPlayer`, `xpDettaglio`), `gioca/index.ts` (legge anche `battles`), Wiki, guida, `LOGICHE.md`, testi inglesi in `assets/lingua-en.js`. Nessuna migrazione.
+**Ordine di uscita:** funzioni `gioca` e `regia` (usano il motore), poi subito il sito (`main`): unire la PR pubblica il sito.
+Tornare indietro: `git revert` e ripubblicare le due funzioni; nessun dato viene scritto.
+**Prima di uscire** unire il `main` più recente nel ramo: `regia` e `index.html` vecchi cancellerebbero le novità pubblicate dopo.
+**Effetto su chi ha già giocato** (calcolo in sola lettura sui dati online, 1/1/2027): 6 giocatori su 10 scendono di 2-10 XP (esempio 427 → 417), nessuno cambia livello. Dal 5/1 gli XP ripartono comunque da zero.
+**Prove (nel cloud):** `tests/regole-gioco.mjs` della PR #4 12/12 (prima 10/12), `xp-battle` 9/0, `tetto` 6/0, `missioni` 19/0, `tattica` 29/0, `estrai_motore.py --check` allineato.
+**Prove sul Mac (8f2d3f0):** 57 su 58 verdi, tra cui `gioca` 30/0, `regia` 96/0, `lampo` 33/0, `missioni-locale` 16/0, `turni-brevi` 18/0, `tornei-programmati` 56/0, `e2e` 48/0, `inglese-locale` 10/0, `sicurezza.sql` 103/0.
+Rossa `premi-veri` 55/2, per un difetto già presente nella 4.3 (riprodotto su `main`): vedi sotto. Non provato: telefoni veri, notifiche ed email vere.
+**Esito dell'1/1/2027:** `gioca` versione 14 (`verify_jwt` true) e `regia` versione 13 (`--no-verify-jwt`) online alle 20:06, rifiuti 401/401/403, sveglia delle 20:10 senza errori; poi il sito, unendo la PR #5.
+Funzioni di prima in `~/SupremeBlader-backup/2027-01-01_pre-4.3.1_funzioni`.
+**Da correggere dopo (già presente nella 4.3):** a volte la Home si disegna prima che arrivino le tappe del Percorso del Custode e non si aggiorna: mostra 2-4 stelle in meno. XP e stelle salvate dal server sono giuste.

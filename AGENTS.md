@@ -157,6 +157,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/bolle-locale.mjs     # spieg
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/partita-stat-locale.mjs   # fine partita: statistiche in un pulsante, battle leggibili
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/home-locale.mjs      # Home compatta: Gioca ora in evidenza, sfida un amico
 node supabase/tests/tetto.mjs              # tetto del giorno: dall'11ª partita niente XP (motore)
+node supabase/tests/xp-battle.mjs          # XP solo dalle battle vinte, anche in una partita persa (motore, non serve il database)
 node supabase/tests/negozio.mjs            # negozio del cielo: saldo, compra solo il server, la mappa non cala
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/negozio-locale.mjs   # negozio nel sito: saldo, conferma, «È tua»
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/abitudini-locale.mjs   # scheda abitudini sopra l'ordine
