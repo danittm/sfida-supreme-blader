@@ -325,4 +325,9 @@ File: `index.html` e la copia `_shared/motore.js` (`gamesOfPlayer`, `xpDettaglio
 Tornare indietro: `git revert` e ripubblicare le due funzioni; nessun dato viene scritto.
 **Prima di uscire** unire il `main` più recente nel ramo: `regia` e `index.html` vecchi cancellerebbero le novità pubblicate dopo.
 **Effetto su chi ha già giocato** (calcolo in sola lettura sui dati online, 1/1/2027): 6 giocatori su 10 scendono di 2-10 XP (esempio 427 → 417), nessuno cambia livello. Dal 5/1 gli XP ripartono comunque da zero.
-**Prove (nel cloud):** `tests/regole-gioco.mjs` della PR #4 12/12 (prima 10/12), `xp-battle` 9/0, `tetto` 6/0, `missioni` 19/0, `tattica` 29/0, `estrai_motore.py --check` allineato. Da far girare sul Mac prima dell'uscita: `premi-veri`, `missioni-locale`, `regia`, `gioca`.
+**Prove (nel cloud):** `tests/regole-gioco.mjs` della PR #4 12/12 (prima 10/12), `xp-battle` 9/0, `tetto` 6/0, `missioni` 19/0, `tattica` 29/0, `estrai_motore.py --check` allineato.
+**Prove sul Mac (8f2d3f0):** 57 su 58 verdi, tra cui `gioca` 30/0, `regia` 96/0, `lampo` 33/0, `missioni-locale` 16/0, `turni-brevi` 18/0, `tornei-programmati` 56/0, `e2e` 48/0, `inglese-locale` 10/0, `sicurezza.sql` 103/0.
+Rossa `premi-veri` 55/2, per un difetto già presente nella 4.3 (riprodotto su `main`): vedi sotto. Non provato: telefoni veri, notifiche ed email vere.
+**Esito dell'1/1/2027:** `gioca` versione 14 (`verify_jwt` true) e `regia` versione 13 (`--no-verify-jwt`) online alle 20:06, rifiuti 401/401/403, sveglia delle 20:10 senza errori; poi il sito, unendo la PR #5.
+Funzioni di prima in `~/SupremeBlader-backup/2027-01-01_pre-4.3.1_funzioni`.
+**Da correggere dopo (già presente nella 4.3):** a volte la Home si disegna prima che arrivino le tappe del Percorso del Custode e non si aggiorna: mostra 2-4 stelle in meno. XP e stelle salvate dal server sono giuste.
