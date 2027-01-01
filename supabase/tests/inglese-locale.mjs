@@ -34,6 +34,8 @@ try {
   await sleep(1000);
   const h = await testo(p);
   ok("con ?lang=en la Home del giocatore è in inglese", /Play now/.test(h) && !/Gioca ora/.test(h), h.slice(0, 400));
+  const num = await p.evaluate(() => ["15 partite giocate", "Mancano 114 XP al Livello 5", "Mancano 12 punti a Cometa"].map(window.ssbT).join("|"));
+  ok("frasi con i numeri tutte in inglese", num === "15 matches played|114 XP to Level 5|12 points to Cometa", num);
   await foto(p, "en-2-home");
   await p.click("#tab-combo"); await sleep(1200);
   const c = await testo(p);

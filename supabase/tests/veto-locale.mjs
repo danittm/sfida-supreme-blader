@@ -3,7 +3,7 @@
 // Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/veto-locale.mjs [cartella foto]
 import { createRequire } from "module";
 import { spawn } from "child_process";
-import { ok, fine, rest, post, funzione, utente, sleep, apriSito, run } from "./aiuto.mjs";
+import { patch, ok, fine, rest, post, funzione, utente, sleep, apriSito, run } from "./aiuto.mjs";
 const { chromium } = createRequire(process.env.PW_DIR ? process.env.PW_DIR + "/" : import.meta.url)("playwright");
 const FOTO = process.argv[2], SITO = "http://127.0.0.1:8785/index.html";
 const foto = (p, n) => FOTO ? p.screenshot({ path: FOTO + "/" + n + ".png" }) : null;
@@ -34,6 +34,14 @@ try {
   ok("ordine con 2 combo", (await p.locator("#onl-match-main .order-pick, #onl-match-main [data-idx]").count()) === 2 || /Tocca le tue 2 combo/.test(main), main.slice(0, 300));
   await p.emulateMedia({ colorScheme: "dark" }); await sleep(500);
   await p.evaluate(() => scrollTo(0, 0)); await foto(p, "v2-scoperti-scuro");
+  // Fine partita vista da chi è il secondo giocatore: il proprio punteggio sta davanti
+  await patch("matches?id=eq." + m.id, { status: "finito", winner: b.id, score_a: 2, score_b: 7 });
+  const q = await apriSito(browser, SITO, b, errori);
+  await q.goto(SITO + "?apri=partita&t=" + t.id + "&id=" + m.id); await sleep(3500);
+  const esito = await q.textContent("#onl-match-main .fine-eroe .ko");
+  ok("chi vince da secondo giocatore legge 7 – 2, non 2 – 7", /7 – 2/.test(esito), esito);
+  await p.goto(SITO + "?apri=partita&t=" + t.id + "&id=" + m.id); await sleep(3500);
+  ok("chi perde da primo giocatore legge 2 – 7", /2 – 7/.test(await p.textContent("#onl-match-main .fine-eroe .ko")));
   ok("nessun errore nella pagina", errori.length === 0, errori);
 } finally { server.kill(); await browser.close(); }
 fine();

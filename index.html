@@ -13470,7 +13470,7 @@
     if (m.status === "finito"){
       var iWon = m.winner === sbUser.id;
       main.innerHTML = "<div class=\"rr-banner fine-eroe " + (iWon ? "vinta" : "persa") + "\" style=\"--c:" + (iWon ? "#FFC93C" : "#4C8DFF") + "\">" + fineScenaOnline(battles, m.winner, m.player_a, iWon) +
-        "<div class=\"ko\">" + "Partita finita · " + m.score_a + " – " + m.score_b + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto <span class=\"fe-chi\">" + esc(oppRow ? oppRow.display_name : "l'avversario") + "</span>") + "</h2>" +
+        "<div class=\"ko\">" + "Partita finita · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto <span class=\"fe-chi\">" + esc(oppRow ? oppRow.display_name : "l'avversario") + "</span>") + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Il turno dopo parte quando finiscono tutte le partite." : "Bella partita! Segui il resto del torneo dalla sala.") + "</p></div><div id=\"match-punti\"></div>";
       puntiFinePartita($("match-punti"), m.id);
       return;
