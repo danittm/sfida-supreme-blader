@@ -347,4 +347,5 @@ Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, mot
 ### Pulsante della partita in alto nella sala del torneo, 4.3.3 (NON online: aspetta il sì di Daniele all'uscita)
 «Gioca contro…» stava in fondo alla sala: con 16 iscritti a 2673 punti dall'alto, oltre tre schermate. Ora è a 155 punti, sotto nome e fase. Grigio se la partita è finita o si riposa.
 Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Tornare indietro: `git revert`.
-**Prove nel cloud (Supabase finto):** `sala-pulsante-locale` 17/0 (nuova; sulla 4.3.2 dà 12/5).
+**Prove nel cloud (Supabase finto):** `sala-pulsante-locale` 17/0 (nuova; sulla 4.3.2 dà 12/5), `stelle-home-locale` 9/0, `battle-arena-locale` 30/0, `splash-locale` 24/0, `accesso-locale` 23/0, `regole-gioco` 12/12, motore allineato.
+**Prove sul Mac (eff8d3f):** `sala-pulsante-locale` 17/0, `torneo-locale` 8/0, `turni-brevi` 18/0, `tornei-schermate` 15/0, `tornei-aperti` 37/0, `veto-locale` 11/0, `notifiche-locale` 16/0, `una-schermata` 37/0, `barra-sezioni` 44/0, `inglese-locale` 10/0, `e2e` 48/0. Non provato: telefoni veri.
