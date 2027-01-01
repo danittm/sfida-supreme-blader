@@ -281,7 +281,7 @@ Come si legherebbe a quello che c'è:
 ## 11. Gioco più avvincente (consigli del 19/12/2026)
 
 Daniele ha chiesto consigli guardando ai giochi di maggior successo e poi di provarli nel cantiere.
-**Fatto in prova** (ramo `copilot/improve-game-engagement`, da unire al cantiere e provare; regole in `LOGICHE.md` punti 4 e 9 bis):
+**Fatto, online dalla 4.1** (regole in `LOGICHE.md` punti 4 e 9 bis):
 missioni del giorno con stelle, grado di stagione, maestria delle Lame, rivali, festa dopo la vittoria, «Condividi il risultato».
 
 **Non fatto**, perché serve database o funzioni e va provato sul Mac con la copia locale:

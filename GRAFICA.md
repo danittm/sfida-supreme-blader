@@ -350,10 +350,10 @@ implementa nel gioco vero.
 
 ## Livello, Punti del mese e premi
 
-**In prova nel cantiere (17/12, «Riaccendi il cielo», da decidere):** la barra del Livello torna di **un colore solo** (niente ambra) e sotto c'è
+**«Riaccendi il cielo» (online dalla 4.0, sostituisce quanto segue dove non coincide):** la barra del Livello torna di **un colore solo** (niente ambra) e sotto c'è
 la riga del cielo «⭐ 16 stelle · Cap. 1 Ardax · 🔥 4» con quanto manca al prossimo premio (oro `#FFD60A`). La scheda «Premi» in Home
 diventa **«Il cielo»**: stelle e capitolo, Fiamma, mappa a capitoli con i premi sulla strada, «Tutti insieme» (Torneo della Prima Luce),
-«Come le hai riaccese». La barra in basso resta a 5 voci (una sesta non sta su iPhone piccolo). Se Daniele approva, sostituisce quanto segue.
+«Come le hai riaccese». La barra in basso resta a 5 voci (una sesta non sta su iPhone piccolo).
 
 **Home compatta** (cantiere 19/12, richiesta di Daniele): profilo più piccolo (cerchio 52 px, nome 21 px, senza «Tocca per il
 profilo»), sotto la barra del Livello solo «Mancano N XP al Livello X». Subito dopo il profilo il pulsante **«⚡ Gioca ora»** grande
@@ -427,7 +427,7 @@ per 2,2 s; non bloccano i tocchi.
 immagine tonda, nome, «Skin: cambia solo l'aspetto di …» e a destra il pulsante nero «⭐ prezzo» (grigio e spento se non bastano);
 presa: «È tua» in verde. Conferma con la finestra del sistema prima di spendere.
 
-**In prova nel cantiere (19/12, ramo `copilot/improve-game-engagement`, da decidere):**
+**Missioni, grado, maestria, festa (online dalla 4.1):**
 - sotto la riga del cielo una seconda riga uguale, col pallino nel colore della Lega: «🎯 Missioni di oggi: 1 su 3» e sotto la prossima da fare
   (un tocco apre Il cielo). In «Il cielo», dopo la Fiamma, la scheda «Missioni di oggi» con tre righe (fatta = grigia con ✓);
 - accanto a «Livello N» il **grado di stagione** in piccolo e grigio («🥉 Bronzo»); stessa icona dopo il nome nelle Classifiche;
