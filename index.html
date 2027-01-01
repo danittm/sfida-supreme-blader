@@ -199,6 +199,7 @@
   /* Su telefono il nome intero conta più della miniatura: le due trottole sono già sotto l'arena */
   @media (max-width:480px){ .sbc-combo{ display:none; } .sbc-mid-label{ white-space:normal; max-width:62px; } .scoreboard.collapsed .sb-compact{ padding-left:11px; padding-right:11px; gap:6px; }
     .sbc-side{ gap:6px; } .sbc-name{ font-size:13.5px; } .sbc-avatar{ flex-basis:28px; width:28px; height:28px; } }
+  @media (max-width:380px){ .sbc-name{ font-size:12.5px; letter-spacing:-.01em; } .sbc-avatar{ flex-basis:24px; width:24px; height:24px; } .sbc-mid-label{ max-width:54px; } }
   @media (max-height:740px){ body:has(#round-result.show) .sb-player .sb-sub, body:has(#round-result.show) .sb-player .sb-combo-parts{ display:none; } }
   @media (max-width:400px){
     .sb-cards{ gap:7px; }
@@ -706,6 +707,7 @@
   .persa .fe-scena{ height:128px; } .persa .fe-lama{ width:112px; height:112px; margin:-56px 0 0 -56px; }
   .fine-eroe .over, .fine-eroe .ko{ color:#aebbd6; font-size:14px; font-weight:700; margin-top:8px; }
   .fine-eroe h2{ color:#fff !important; font-size:clamp(34px,10.5vw,46px); line-height:1.05; margin-top:2px; }
+  .fe-chi{ display:inline-block; max-width:100%; overflow-wrap:anywhere; } /* il nome non si spezza sul trattino */
   .vinta.fine-eroe h2{ background:linear-gradient(180deg,#fff3c9,#ffc93c); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
   .fine-eroe .final-score{ font-size:38px; line-height:1.1; margin:4px 0 0; }
   .fine-eroe .champ-sub, .fine-eroe .quote{ color:#d5dcec; font-size:15.5px; font-weight:600; margin:6px 0 0; line-height:1.4; text-wrap:balance; }
@@ -13418,7 +13420,7 @@
     if (m.status === "finito"){
       var iWon = m.winner === sbUser.id;
       main.innerHTML = "<div class=\"rr-banner fine-eroe " + (iWon ? "vinta" : "persa") + "\" style=\"--c:" + (iWon ? "#FFC93C" : "#4C8DFF") + "\">" + fineScenaOnline(battles, m.winner, m.player_a, iWon) +
-        "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Partita finita · " + m.score_a + " – " + m.score_b + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(oppRow ? oppRow.display_name : "l'avversario")) + "</h2>" +
+        "<div class=\"ko\">" + "Partita finita · " + m.score_a + " – " + m.score_b + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto <span class=\"fe-chi\">" + esc(oppRow ? oppRow.display_name : "l'avversario") + "</span>") + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Il turno dopo parte quando finiscono tutte le partite." : "Bella partita! Segui il resto del torneo dalla sala.") + "</p></div><div id=\"match-punti\"></div>";
       puntiFinePartita($("match-punti"), m.id);
       return;
@@ -14465,7 +14467,7 @@
     if (d.status === "finito"){
       var iWon = d.winner === sbUser.id;
       main.innerHTML = "<div class=\"rr-banner fine-eroe " + (iWon ? "vinta" : "persa") + "\" style=\"--c:" + (iWon ? "#FFC93C" : "#4C8DFF") + "\">" + fineScenaOnline(d.battles, d.winner, d.challenger_id, iWon) +
-        "<div class=\"ko\">" + (iWon ? "🏆 " : "") + "Duello finito · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto " + esc(opp.name)) + "</h2>" +
+        "<div class=\"ko\">" + "Duello finito · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto <span class=\"fe-chi\">" + esc(opp.name) + "</span>") + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita?" : "Bella partita! Chiedi la rivincita.") + "</p></div>" +
         "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:10px\">Rivincita</button><div class=\"msg\" id=\"duel-riv-msg\" role=\"status\"></div><div id=\"duel-punti\"></div>";
       puntiFinePartita($("duel-punti"), d.id);
