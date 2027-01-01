@@ -3279,8 +3279,8 @@
         <p class="hint" style="text-align:left;margin-top:8px">Alla data scelta il torneo parte da solo, se ci sono almeno 4 iscritti. Non serve tenere aperto il gioco.</p>
       </div>
       <div class="field-label">Tempo per ogni turno</div>
-      <p class="hint" style="text-align:left;margin-top:8px">Con un limite, chi non gioca in tempo perde a tavolino: così nessuno blocca il torneo.</p>
-      <select class="duel-sel" id="onl-turn" aria-label="Tempo per ogni turno"><option value="">Nessun limite</option><option value="24">1 giorno</option><option value="48">2 giorni</option><option value="72">3 giorni</option></select>
+      <p class="hint" style="text-align:left;margin-top:8px">Con un limite, chi non gioca in tempo perde a tavolino: così nessuno blocca il torneo. Con 15 minuti si gioca tutto in una sera: bisogna essere collegati.</p>
+      <select class="duel-sel" id="onl-turn" aria-label="Tempo per ogni turno"><option value="">Nessun limite</option><option value="m15">15 minuti</option><option value="24">1 giorno</option><option value="48">2 giorni</option><option value="72">3 giorni</option></select>
       <label class="hint" id="onl-inviteall-wrap" style="display:none;text-align:left;margin-top:12px"><input id="onl-inviteall" type="checkbox" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px;accent-color:var(--accent)" />Invita subito tutti i membri del club</label>
       <div class="field-label">Le tue combo</div>
       <p class="hint info-gated" style="text-align:left">Nel torneo giochi con le combo salvate nel tuo account: le confermi all'iscrizione e puoi cambiarle dalla sala finché il torneo non parte.</p>
@@ -11412,6 +11412,11 @@
     if (/(^|\.)github\.io$/.test(h)) return "https://danittm.github.io/sfida-supreme-blader/";
     return location.origin + location.pathname;
   }
+  // Turni brevi (15 minuti, torneo in una sera) oppure a giorni; vuoto = nessun limite
+  function tempoTurno(t){
+    if (t.minuti_turno) return t.minuti_turno + " minuti";
+    return t.ore_turno ? (t.ore_turno / 24) + (t.ore_turno === 24 ? " giorno" : " giorni") : "";
+  }
   function torneoUrl(t){ return sitoBase() + "?torneo=" + encodeURIComponent(t.code); }
   // Pulsanti per mandare il torneo su WhatsApp: solo finché ci si può iscrivere
   // Scheda corta (revisione 17/12): posti e chi può entrare, chi organizza, quando si gioca
@@ -11424,7 +11429,7 @@
       righe.push(t.avvisi && t.avvisi.pochi ? "Non è partito: servono almeno 4 iscritti" : "Si comincia <b>" + esc(dataLunga(t.inizio_il)) + "</b>");
       righe.push(iscrizioniChiuse(t) ? "Iscrizioni chiuse" : "Iscrizioni fino a " + esc(dataLunga(t.iscrizioni_fino)));
     } else righe.push("Parte quando decide l'organizzatore");
-    if (t.ore_turno) righe.push("Tempo per ogni turno: " + (t.ore_turno / 24) + (t.ore_turno === 24 ? " giorno" : " giorni"));
+    if (tempoTurno(t)) righe.push("Tempo per ogni turno: " + tempoTurno(t));
     return righe.join("<br>");
   }
   function condividiHtml(t){
@@ -11432,6 +11437,7 @@
     var righe = ["🏆 Torneo «" + t.name + "» su Astrospin Universe!"];
     if (t.riservato) righe.push("È riservato ai membri del club.");
     if (t.inizio_il) righe.push("📅 Si comincia " + dataLunga(t.inizio_il) + ".", "⏳ Iscrizioni fino a " + dataLunga(t.iscrizioni_fino) + ".");
+    if (t.minuti_turno) righe.push("⚡ Si gioca tutto di seguito: " + t.minuti_turno + " minuti a turno.");
     righe.push("", "Iscriviti qui: " + torneoUrl(t), "", "Hai il gioco nella schermata Home? Aprilo da lì: Tornei, I miei tornei, Entra con un codice: " + t.code);
     return "<a class=\"btn ghost small\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text=" + encodeURIComponent(righe.join("\n")) + "\">Manda su WhatsApp</a>" +
       "<button class=\"btn ghost small\" type=\"button\" data-copia=\"" + esc(torneoUrl(t)) + "\">Copia il link</button>";
@@ -12146,7 +12152,7 @@
       out.push(iscrizioniChiuse(t) ? "Iscrizioni chiuse" : "Iscrizioni fino a <b>" + esc(dataLunga(t.iscrizioni_fino)) + "</b>");
       out.push(t.avvisi && t.avvisi.pochi ? "Non è partito: servono almeno 4 iscritti" : "Si comincia <b>" + esc(dataLunga(t.inizio_il)) + "</b>");
     }
-    if (t.ore_turno && t.status === "iscrizione") out.push("Tempo per ogni turno: " + (t.ore_turno / 24) + (t.ore_turno === 24 ? " giorno" : " giorni"));
+    if (tempoTurno(t) && t.status === "iscrizione") out.push("Tempo per ogni turno: " + tempoTurno(t));
     if (t.turno_scade && (t.status === "svizzera" || t.status === "finale")) out.push("Questo turno si chiude <b>" + esc(dataLunga(t.turno_scade)) + "</b>");
     return out.join("<br>");
   }
@@ -12245,7 +12251,8 @@
     var extra = {};
     if ($("onl-who").value === "tutti") extra.aperto = true;
     else if ($("onl-who").value) extra.club_id = $("onl-who").value;
-    if ($("onl-turn").value) extra.ore_turno = parseInt($("onl-turn").value, 10);
+    if ($("onl-turn").value === "m15") extra.minuti_turno = 15;
+    else if ($("onl-turn").value) extra.ore_turno = parseInt($("onl-turn").value, 10);
     if ($("onl-when").value === "data"){
       var dd = leggiDate("onl-close-at", "onl-start-at");
       if (dd.error){

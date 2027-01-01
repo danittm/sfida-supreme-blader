@@ -235,7 +235,8 @@ Prove: `supabase/tests/lampo.mjs` (server) e `lampo-locale.mjs` (sito).
 - Da **4 a 32** giocatori; parte con almeno 4 iscritti, da solo al completo o alla data scelta.
 - Accesso: invito o codice, aperto a tutti, oppure solo membri del club.
 - Formato **svizzero**; finali a 7 punti.
-- Tempo per turno 1, 2, 3 giorni o senza limite: chi non gioca perde a tavolino (passa chi è avanti nei punti,
+- Tempo per turno **15 minuti** (`minuti_turno`, torneo in una sera; sul ramo di prova dall'1/1/2027, non online), 1, 2, 3 giorni (`ore_turno`) o senza limite. Con 15 minuti: avviso a chi è iscritto nel
+  quarto d'ora prima del via, promemoria negli ultimi 5 minuti del turno, e si va avanti appena finiscono tutte le partite. Durata massima: 75 minuti fino a 8 iscritti, 105 fino a 16, 135 fino a 32: chi non gioca perde a tavolino (passa chi è avanti nei punti,
   poi chi aveva già mosso, poi chi è meglio in classifica).
 - Il giro automatico (pg_cron ogni 5 minuti → `torneo`) fa partire i tornei e chiude i turni scaduti.
 

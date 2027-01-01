@@ -299,3 +299,13 @@ Solo sito: `index.html`, `assets/lingua-en.js`, `wiki.html`. Nessuna migrazione,
 Giro a mano senza errori JavaScript: ospite, iscrizione, partita lampo, duello, torneo (turno 1), club, combo, negozio, Profilo, Assistenza, inglese. Non provato: iPhone vero, notifiche ed email vere.
 **Da correggere dopo (già presenti nella 4.1.8):** nei tornei la scritta di fine partita può dare il punteggio al contrario («Hai vinto tu! 1 – 4»); `gioca` cerca `matches.updated_at`, che non esiste,
 per scegliere chi far sfidare dai bot; in inglese restano «matches giocate» e «Missing … XP».
+
+### Turni da 15 minuti per i tornei (1/1/2027, PRONTI SUL RAMO `claude/project-thread-7vgh30`, NON online: serve il sì di Daniele)
+Motivo: il Torneo di Natale (turni da 24 ore) ha avuto 7 iscritti e nessuna partita giocata; serve un torneo che si chiuda in una sera.
+Ordine: 1) migrazione `20270101190000_turni_brevi.sql` (solo aggiunte; prima spostare fuori `20261222000004_via_eta_comune.sql`, poi `--dry-run`);
+2) funzioni `torneo` e `regia`; 3) sito (`index.html`, `assets/regia.js`, `assets/lingua-en.js`, `wiki.html`). Numero di versione e Novità della Wiki
+da aggiungere all'uscita. `gioca` e motore invariati. Tornare indietro: `git revert` e ripubblicare le due funzioni; la colonna può restare.
+Per il Torneo di Lancio crearlo dalla Regia con «Invita subito tutti»: chi si registra dopo riceve l'invito e trova Tornei già aperto
+(altrimenti la sezione si apre dopo 2 partite online).
+**Prove nel cloud (Supabase locale, funzioni comprese):** `turni-brevi` 18/0 (nuova), `tornei-programmati` 56/0, `tornei-schermate` 15/0, `torneo-locale` 8/0,
+`tornei-aperti` 37/0, `regia` 96/0, `regia-schermate` 75/0, `sicurezza.sql` 103/0. Non provato: notifiche vere, iPhone vero, una serata con persone vere.
