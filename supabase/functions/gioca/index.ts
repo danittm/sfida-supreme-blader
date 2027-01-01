@@ -187,7 +187,7 @@ async function leggiPremi() {
 async function tutteLePartite(tabella: string, a: string, b: string, chi: string) {
   const out: any[] = [];
   for (;;) {
-    const { data, error } = await admin.from(tabella).select(`id, ${a}, ${b}, score_a, score_b, target, winner, a_tavolino, created_at`)
+    const { data, error } = await admin.from(tabella).select(`id, ${a}, ${b}, score_a, score_b, target, winner, a_tavolino, created_at, battles`)
       .eq("status", "finito").or(`${a}.eq.${chi},${b}.eq.${chi}`).order("created_at").order("id").range(out.length, out.length + 999);
     if (error) throw new Error(error.message);
     out.push(...(data ?? []));
