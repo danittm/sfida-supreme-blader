@@ -88,7 +88,7 @@ try {
     await bottone(page, "Gioca");
     ok("un tocco e si lancia: niente ordine da scegliere alla prima battle", await aspettaTitolo(page, "Il lancio") && (await scr(page)) !== "screen-order");
     ok("prima la freccia, una cosa alla volta", /freccia/.test(await page.textContent("#tut-text")) && !/verde/.test(await page.textContent("#tut-text")));
-    ok("partita a 3 punti contro il computer", await page.evaluate(() => /Prima partita/.test(document.body.textContent)));
+    ok("partita a 4 punti contro il computer", await page.evaluate(() => /Prima partita · primo a 4/.test(document.body.textContent)));
     ok("lancio: spiegazione in alto sopra l'anello", await aspettaTitolo(page, "Il lancio"));
     await sleep(400);
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-5-lancio.png" });
@@ -99,7 +99,7 @@ try {
     ok("ogni battle vinta sposta il punteggio dei suoi punti", !visto.storto, visto.storto);
     ok("la guida spiega i punti col risultato, mai sopra l'arena", visto.v && !visto.copre, visto);
     const fin = (await page.textContent("#match-end-score")).split("–").map((x) => +x.trim());
-    ok("la vince il giocatore, il computer resta sotto i 3 punti", fin[0] >= 3 && fin[1] <= 2, fin.join("-"));
+    ok("la vince il giocatore, si arriva a 4 e il computer resta sotto", fin[0] >= 4 && fin[1] <= 3, fin.join("-"));
     await sleep(900); await page.screenshot({ path: "/tmp/sb-e2e/tut-4-premio.png" });
     ok("fine partita: la trottola che ha vinto, «Hai vinto!» e niente coppa", await page.evaluate(() => { const i = document.querySelector("#match-end-scena .lama-thumb"); return !!i && i.naturalWidth > 0 && /Hai vinto!/.test(document.getElementById("match-end-name").textContent) && !document.querySelector("#screen-match-end .trophy") && !!document.querySelector("#match-end-eroe.vinta .fe-raggi"); }));
     ok("a fine partita la skin «Prima Scintilla»", /Prima Scintilla/.test(await page.textContent("#match-end-premio")));

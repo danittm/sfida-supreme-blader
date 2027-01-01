@@ -5319,7 +5319,7 @@
   });
 
   /* ---- Prima partita guidata (LOGICHE 5 quinquies) ----
-     Contro il computer in «allenamento», a 3 punti, combo già pronte. Chi vince ha la skin «Prima Scintilla»:
+     Contro il computer in «allenamento», a 4 punti come tutte, combo già pronte. Chi vince ha la skin «Prima Scintilla»:
      da ospite resta su questo telefono (ssb_prima_partita = "vinta"), con l'account la dà premio_benvenuto(). */
   var guidataProssima = false, veloceProssima = false; // veloce: ospite che rigioca, combo già pronte e computer facile
   function primaPartitaStato(){ try { return localStorage.getItem("ssb_prima_partita") || ""; } catch(e){ return ""; } }
@@ -5330,7 +5330,7 @@
     players = [{ name: name, type: "attacco", color: 0 }, { name: "Computer", type: cpuRandomType(), color: 1 }];
     T = null; guidataProssima = true;
     matchOriginScreen = "screen-home";
-    startMatch(0, 1, 3, "Prima partita", null, true);
+    startMatch(0, 1, 4, "Prima partita", null, true);
   }
   // Senza account, dopo la prima: un'altra partita con un tocco solo
   function avviaVeloce(){
@@ -16192,7 +16192,7 @@
       done: function(){ return tutScreen() === "screen-match-end" || !!(match && match.orders[0][1]); },
       target: function(){ return tutScreen() === "screen-order" ? tutFirst(["#order-list"]) : null; },
       title: "L'ordine segreto",
-      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>.<br>Vince chi arriva per primo a <b>3 punti</b>." },
+      text: "Tocca le 3 combo nell'ordine in cui vuoi lanciarle: vale per 3 battle e l'avversario non lo vede. Poi <b>«Gioca»</b>.<br>Vince chi arriva per primo a <b>4 punti</b>." },
     { id: "attesa", skip: tutCpu, hidden: true, done: function(){ return tutScreen() === "screen-match-end"; } },
     { id: "premio", kind: "premio", place: "top",
       skip: function(){ return tut.branch !== "cpu" || !primaPartitaStato() || !tutLogged(); }, // senza account basta il riquadro della pagina
