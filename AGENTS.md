@@ -203,7 +203,7 @@ almeno uno "estraneo NON può" e uno "chi partecipa può".
 - **Pronta, non online:** 4.3.2 (stelle giuste in Home), PR #6.
 - **Torneo di Lancio:** 5 gennaio 2027, ore 21, turni da 15 minuti, già creato. Da quel giorno XP e Stelle contano (`stagione.da`).
 - **Migrazioni online** fino a `20270101190000_turni_brevi`. `20261222000004_via_eta_comune` **non** è applicata: va spostata fuori prima di ogni `db push`.
-- **Test delle regole di Copilot** (PR #4, non ancora unita): `node --test tests/regole-gioco.mjs`, 12 su 12 sulla 4.3.1. I due rossi sugli XP sono stati corretti nella 4.3.1.
+- **Test delle regole** scritti da Copilot (PR #4): `node --test tests/regole-gioco.mjs`, da far passare prima di ogni uscita, 12 su 12 sulla 4.3.1. I due rossi sugli XP sono stati corretti nella 4.3.1.
 
 Il dettaglio di ogni uscita sta in `supabase/PUBBLICAZIONE.md`. Chi pubblica una versione aggiorna anche questa sezione.
 
