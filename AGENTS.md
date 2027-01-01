@@ -179,6 +179,7 @@ node supabase/tests/negozio.mjs            # negozio del cielo: saldo, compra so
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/negozio-locale.mjs   # negozio nel sito: saldo, conferma, «È tua»
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/abitudini-locale.mjs   # scheda abitudini sopra l'ordine
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/missioni-locale.mjs   # partite vere con @amico: stelle del server = stelle del sito, grado, maestria, rivali, festa
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/stelle-home-locale.mjs   # stelle in Home, Profilo e Cielo giuste anche se le tappe del Percorso arrivano tardi (non serve Supabase)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/splash-locale.mjs   # splash all'ingresso e nome in Home (non serve Supabase)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/una-schermata.mjs   # ogni pagina entra in una schermata (iPhone 12 dall'icona)
 python3 supabase/scripts/estrai_motore.py --check
@@ -198,9 +199,9 @@ almeno uno "estraneo NON può" e uno "chi partecipa può".
 
 ## Stato attuale (1/1/2027, sera)
 
-- **Online: 4.3.1** su https://astrospin.it (trasloco fatto il 23/12). Contiene la 4.1 (lampo, club, regole della settimana, Percorso del Custode),
-  la 4.2 (trottole vere, prima partita e iscrizione più rapide), i turni da 15 minuti (4.3) e gli XP solo dalle battle vinte (4.3.1).
-- **Pronta, non online:** 4.3.2 (stelle giuste in Home), PR #6.
+- **Online: 4.3.2** su https://astrospin.it (trasloco fatto il 23/12). Contiene la 4.1 (lampo, club, regole della settimana, Percorso del Custode),
+  la 4.2 (trottole vere, prima partita e iscrizione più rapide), i turni da 15 minuti (4.3) e gli XP solo dalle battle vinte (4.3.1)
+  e le stelle giuste in Home (4.3.2).
 - **Torneo di Lancio:** 5 gennaio 2027, ore 21, turni da 15 minuti, già creato. Da quel giorno XP e Stelle contano (`stagione.da`).
 - **Migrazioni online** fino a `20270101190000_turni_brevi`. `20261222000004_via_eta_comune` **non** è applicata: va spostata fuori prima di ogni `db push`.
 - **Test delle regole** scritti da Copilot (PR #4): `node --test tests/regole-gioco.mjs`, da far passare prima di ogni uscita, 12 su 12 sulla 4.3.1. I due rossi sugli XP sono stati corretti nella 4.3.1.

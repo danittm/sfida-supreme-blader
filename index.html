@@ -4178,7 +4178,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.3.1";
+  var APP_VERSION = "4.3.2";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -15905,7 +15905,15 @@
       "<span class=\"pc-txt\"><b>" + esc(t.nome) + "</b><small>" + esc(st === "saltata" ? "Saltata: puoi farla quando vuoi" : t.spiega) + "</small></span>" +
       "<span class=\"pc-st\">" + (st === "fatta" ? "+" + s + " ⭐" : "+" + s + " ⭐") + "</span></button>";
   }
+  // Le stelle delle tappe possono arrivare (o cambiare) dopo che la Home è già disegnata: si aggiorna ogni posto che le mostra
+  function pcStelleMostra(){
+    if (!sbUser || !myCareer) return;
+    ["acct-xp", "profile-xp"].forEach(function(id){ var b = $(id); if (b && b.innerHTML) b.innerHTML = xpBlockHtml(myCareer.info, myCareer.agg.played); });
+    if ($("screen-premi").classList.contains("active")) renderPremi(); else premiTesti();
+  }
   function pcDisegna(){
+    pcStelleMostra();
+    sbloccoAggiorna(); // Percorso finito = Tornei e Club aperti: via il lucchetto
     var box = $("percorso-home");
     if (!box) return;
     if (!pcDati || pcFinito() || !sbProfile){ box.innerHTML = ""; return; }
