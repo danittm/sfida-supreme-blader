@@ -26,7 +26,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 
 - **Tutto in `assets/cielo/`**: `cielo.css` (colori, carattere Saira, piastre, pulsanti), `cielo.js` (`window.CUSTODI`) e le figure.
-  Si toglie cancellando le due righe in cima a `index.html`: ogni aggancio nel gioco controlla `window.CUSTODI`.
+  Si toglie cancellando le quattro righe in cima a `index.html`: ogni aggancio nel gioco controlla `window.CUSTODI`.
 - **Un tema solo**, cielo serale blu-viola. `cielo.js` fa valere sempre le regole scure già scritte. La Lega colora accenti e anelli, non lo sfondo.
 - **Arancione solo per l'azione principale**, una per schermata. Secondari blu, angoli tagliati. Barra in basso con targa dorata.
 - **Custodi:** Ardax, Petrax, Eonax, lei e lui (disegni di Daniele). La figura viene dalla Lega del giocatore o, se non l'ha scelta, dal tipo
@@ -34,6 +34,14 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
   esce dal nome, sempre uguale. Rappresenta la Lega, non la persona: nomi e avatar restano.
 - **Lancio:** stesse regole di prima; il Custode sta dietro l'anello e, letto l'esito, scaglia la trottola (0,8 s). Con «riduci movimento» niente scena.
 - **Battle:** sotto l'arena i due Custodi cambiano posa coi colpi, poi lasciano il posto al replay. Nel risultato e a fine partita esulta chi ha vinto.
+- **Scene (`scene.css`, `scene.js`):** dietro il lancio c'è il mondo della Lega. I quattro finali stanno dietro l'annuncio della telecronaca,
+  stessa durata e stesso tocco per saltarli: supernova (Big Bang), orbita in fuga (Fuori orbita), frantumi (Esplosione), ultima orbita (Ultimo giro).
+- **Suoni:** tutti calcolati al momento, nessun file; rispettano «Audio: OFF». Uno nuovo va in `SUONI`.
+- **Premi:** le stelle si accendono una alla volta, poi la barra degli XP, poi il livello. Solo racconto: i conti li fa il gioco.
+- **Torneo:** «Custode contro Custode» prima della partita (2,3 s, un tocco salta, una volta per partita), tabellone che si accende, coppa al campione.
+- **Lega:** si sceglie a tutto schermo; salva solo il pulsante. Durante la guida si sceglie dalla scheda, come prima.
+- **Combo aperta:** Punta, Orbita e Lama si montano nella testata della scheda; si muove solo il pezzo cambiato.
+- **Con «riduci movimento»** le scene sono ferme o non compaiono. Le altezze sono tarate su «Una schermata per pagina».
 
 ## Regole comuni (revisione grafica di Daniele del 17/12)
 

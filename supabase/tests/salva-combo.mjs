@@ -30,7 +30,7 @@ try {
   ok("riaprendo Combo si vedono quelle nuove", await testo() === nuove, (await testo()).replace(/\n+/g, " | ").slice(0, 160));
   await p.evaluate(() => document.getElementById("btn-deck-cancel").click()); await sleep(300);
   await p.evaluate(() => document.querySelector('[data-plega="difesa"]') || document.getElementById("acct-displayname").click()); await sleep(600);
-  await p.evaluate(() => document.querySelector('[data-plega="difesa"]').click()); await sleep(1200);
+  await p.evaluate(() => { document.querySelector('[data-plega="difesa"]').click(); const si = document.getElementById("cu-lega-si"); if (si) si.click(); }); await sleep(1200);
   ok("cambiare Lega non riporta le combo vecchie", await server_() === salvate, await server_());
 
   // Il server rifiuta: il giocatore deve saperlo

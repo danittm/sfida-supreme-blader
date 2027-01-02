@@ -2172,9 +2172,11 @@
   #screen-home #account-logged > .setup-card{ padding:10px 12px; margin:6px 0 8px; } #screen-home .audio-btn{ min-height:34px; padding:6px 12px; }
   #screen-home .acct-user, #screen-home .acct-pioniere:not([hidden]){ display:inline; margin-right:8px; } #screen-home .acct-pioniere{ font-size:12px; white-space:nowrap; }
 </style>
-<!-- «Cielo acceso»: tema e Custodi. Togliendo queste due righe il gioco torna com'era. -->
+<!-- «Cielo acceso»: tema e Custodi. Togliendo queste quattro righe il gioco torna com'era. -->
 <link rel="stylesheet" href="assets/cielo/cielo.css" />
 <script src="assets/cielo/cielo.js"></script>
+<link rel="stylesheet" href="assets/cielo/scene.css" />
+<script src="assets/cielo/scene.js"></script>
 </head>
 <body>
 <!-- Splash all'ingresso. Il nome lo scrive strumenti/nome.mjs: non modificarlo a mano. -->
@@ -4694,6 +4696,7 @@
   var deckEdit = null; // { deck, lega, aperta, pezzo, titleText, legaNav, onSave, onCancel }
   function openDeckBuilder(opts){
     var startDeck = unwrapDeck(opts.deck);
+    if (window.CUSTODI) CUSTODI.smonta();
     deckEdit = {
       deck: startDeck ? cloneDeck(startDeck) : defaultDeck(),
       // Senza combo salvate vale la Lega già scelta nel Profilo
@@ -4786,7 +4789,7 @@
       var lUrl = lamaImgUrl(part.id);
       if (lUrl) leadHtml = "<span class=\"pc-thumbwrap\" aria-hidden=\"true\"><span class=\"pc-icon\">" + (part.icon || "") + "</span>" +
         "<img class=\"pc-thumb\" src=\"" + lUrl + "\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\"></span>";
-    }
+    } else if (window.CUSTODI && CUSTODI.pezzo(kind, part.id)) leadHtml = "<img class=\"cu-pezzo\" src=\"" + CUSTODI.pezzo(kind, part.id) + "\" alt=\"\">";
     return leadHtml;
   }
   var WIZ_KINDS = ["lame", "ratchet", "punte"];
@@ -4857,6 +4860,7 @@
       return "<button type=\"button\" class=\"cc-pz" + (k === kind ? " sel" : "") + "\" data-k=\"" + k + "\" aria-expanded=\"" + (k === kind) + "\"><span class=\"cc-et\">" + PART_KIND_NAME[k] +
         "</span><span class=\"cc-pn" + (p ? "" : " miss") + "\">" + (p ? esc2(nomeBreve(p)) : "Scegli") + "</span></button>";
     }).join("") + "</div>" + (kind ? "<div class=\"cc-riga\" role=\"group\" aria-label=\"" + PART_KIND_NAME[kind] + "\"></div>" + (bey[beyKeyOf(kind)] ? puntiFortiHtml(kind, partById(kind, bey[beyKeyOf(kind)])) : "") + "<p class=\"cc-nota\" role=\"status\"></p>" : "") + tendenzaHtml(bey, st);
+    if (window.CUSTODI) corpo.insertBefore(CUSTODI.monta(idx, [bey.lama, bey.ratchet, bey.punta], img, WIZ_KINDS.map(function(k){ var id = bey[beyKeyOf(k)]; return id ? partById(k, id).icon : ""; }), st && st.dom), corpo.firstChild);
     corpo.querySelectorAll(".cc-pz").forEach(function(b){ b.addEventListener("click", function(){
       var k = b.getAttribute("data-k"); deckEdit.pezzo = k === kind ? null : k;
       renderDeckBuilder(); tone(700, 0.07, "square", 0.04);
@@ -5206,7 +5210,9 @@
     o.connect(g); g.connect(ctx.destination);
     o.start(); o.stop(ctx.currentTime + dur);
   }
+  if (window.CUSTODI) CUSTODI.audio = ensureAudio;
   function clashSound(big){
+    if (window.CUSTODI) return CUSTODI.suono("urto", big);
     var ctx = ensureAudio(); if (!ctx) return;
     var dur = big ? 0.35 : 0.18;
     var buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
@@ -5225,6 +5231,7 @@
   }
   /* Rombo della trottola che carica: sale con l'anello, così il momento del tocco si sente anche a orecchio */
   function romboLancio(){
+    if (window.CUSTODI) return CUSTODI.motore();
     var ctx = ensureAudio(); if (!ctx) return null;
     var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
     o.type = "sawtooth"; o.frequency.value = 70; f.type = "lowpass"; f.frequency.value = 300; g.gain.value = 0.0001;
@@ -5235,8 +5242,9 @@
     };
   }
   /* Soffio della trottola che parte verso l'arena */
-  function soffio(){ tone(260, 0.4, "sine", 0.06, 1400); }
+  function soffio(){ if (window.CUSTODI) return CUSTODI.suono("soffio"); tone(260, 0.4, "sine", 0.06, 1400); }
   function fanfare(){
+    if (window.CUSTODI) return CUSTODI.suono("boato");
     [523,659,784,1047].forEach(function(f,i){
       setTimeout(function(){ tone(f, 0.28, "square", 0.055); }, i*130);
     });
@@ -5713,6 +5721,7 @@
       beys: [null, null]
     };
     match.ospite = !match.prova && ospPartita();
+    if (window.CUSTODI) CUSTODI.scalda();
     provaPremio = null; guidataProssima = false; veloceProssima = false;
     // Nuova partita: niente replay pendente dalla partita prima —
     // il pulsante speaker parte nascosto e il separatore al suo
@@ -6432,6 +6441,7 @@
       ll.appendChild(d);
     });
     var seq = ++tcOvSeq;
+    if (window.CUSTODI) CUSTODI.finale(ov);
     ov.classList.add("show");
     ov.setAttribute("aria-hidden", "false");
     var proceeded = false;
@@ -6510,6 +6520,7 @@
       ll.appendChild(d);
     });
     var seq = ++tcOvSeq;
+    if (window.CUSTODI) CUSTODI.finale(ov);
     ov.classList.add("show");
     ov.setAttribute("aria-hidden", "false");
     var proceeded = false;
@@ -6716,7 +6727,7 @@
   function fineScenaOnline(battles, vincitore, idA, vinta){
     var l = (battles || []).filter(function(b){ return b.winner === vincitore; }).pop(), bey = null;
     try { if (l) bey = battleBeysOf(l)[vincitore === idA ? 0 : 1]; } catch(e){}
-    var h = bey ? fineScenaHtml(bey, vinta) : "";
+    var h = bey ? fineScenaHtml(bey, vinta, vincitore === idA ? 0 : 1) : "";
     return h ? "<div class=\"fe-scena\" aria-hidden=\"true\">" + h + "</div>" : "";
   }
   // Dopo una sconfitta col computer: un consiglio vero, preso dalla partita
@@ -6940,6 +6951,8 @@
     if (m.label) return m.label;
     return T.phase === "swiss" ? ("Turno " + T.round) : T.ko.label;
   }
+  // Giocatore del torneo sullo stesso telefono, per le scene coi Custodi
+  function cuTorneo(i){ var p = players[i]; return { io: false, nome: p.name, lega: p.lega || p.type }; }
   function renderHub(){
     var matches = currentHubMatches();
     if (T.phase === "swiss"){
@@ -6952,7 +6965,8 @@
       $("hub-hint").textContent = "Eliminazione diretta, match a 7 punti: chi perde è fuori. Qui si decide il torneo.";
     }
     var list = $("hub-matches");
-    list.innerHTML = "";
+    list.innerHTML = window.CUSTODI && T.phase !== "swiss" ? CUSTODI.tabellone(matches.map(function(m){
+      return { a: cuTorneo(m.a), b: cuTorneo(m.b), vince: m.done ? (m.winner === m.a ? 0 : 1) : null, terzo: m.label === "Finale 3º posto" }; })) : "";
     matches.forEach(function(m){
       var row = document.createElement("div");
       row.className = "mrow" + (m.done ? " done" : "");
@@ -7006,6 +7020,7 @@
       var label = hubMatchLabel(next);
       tone(660,0.1,"square",0.05);
       matchOriginScreen = "screen-hub";
+      if (window.CUSTODI) CUSTODI.presenta(cuTorneo(next.a), cuTorneo(next.b), label);
       startMatch(next.a, next.b, target, label, function(winnerIdx, sA, sB){
         recordTournamentMatch(next, winnerIdx, sA, sB);
         renderHub();
@@ -7078,8 +7093,10 @@
   });
 
   /* ---------------- Podio ---------------- */
+  function cuCoppa(el, p){ if (!el) return; var d = document.createElement("div"); d.className = "trophy"; d.innerHTML = CUSTODI.coppa(p); CUSTODI.colori(d.firstChild, p.lega); el.replaceWith(d); }
   function showPodium(){
     var first = players[T.podium.first];
+    if (window.CUSTODI) cuCoppa($("screen-podium").querySelector(".trophy"), cuTorneo(T.podium.first));
     var champEl = $("podium-champ");
     champEl.textContent = first.name;
     champEl.style.color = pal(first).main;
@@ -7991,6 +8008,7 @@
   function animateBattle(result, done){
     particles = []; sparks = []; onde = [];
     vsBox();
+    if (window.CUSTODI && match.beys) CUSTODI.prepara(result.finish && result.finish.type, result.winnerSide, match.beys.map(function(b){ return b ? lamaImgUrl(b.lama) : ""; }));
     [0,1].forEach(function(s){ if (match.beys && match.beys[s]) lamaArena(match.beys[s].lama); });
     // La battle parte: le schede giocatore collassano nella striscia
     // compatta per dare spazio all'arena, in ogni modalità. Prima un
@@ -8782,18 +8800,25 @@
         "<span class=\"lega-dot\" aria-hidden=\"true\"></span>" +
         "<span class=\"lega-name\">" + legaNome(k) + "</span>" +
         "<span class=\"lega-riga\">" + LEGA_POPOLO[k].riga + "</span>" +
-        "<span class=\"lega-beats\">Batte " + LEGA_POPOLO[TYPES[k].beats].nome + "</span></button>";
+        "<span class=\"lega-beats\">Batte " + LEGA_POPOLO[TYPES[k].beats].nome + "</span>" + (window.CUSTODI ? CUSTODI.viso(k) : "") + "</button>";
     });
     html += "</div><div class=\"lega-state\">" +
       (cur
-        ? "La tua Lega: <b>" + legaNome(cur) + "</b>. Tocca di nuovo la stessa scheda per tornare neutro."
+        ? "La tua Lega: <b>" + legaNome(cur) + "</b>. " + (window.CUSTODI ? "Tocca una scheda per vedere il Custode, lei o lui, o per lasciarla." : "Tocca di nuovo la stessa scheda per tornare neutro.")
         : "Nessuna Lega scelta: le tue combo sono neutre, nessun bonus né malus.") +
-      "</div>" + (window.CUSTODI && cur ? CUSTODI.scelta(cur) : "");
+      "</div>";
     box.innerHTML = html;
     var cards = box.querySelectorAll(".lega-card");
     for (var i=0;i<cards.length;i++){
-      cards[i].addEventListener("click", async function(){
-        var k = this.getAttribute("data-plega");
+      cards[i].addEventListener("click", function(){
+        var k = this.getAttribute("data-plega"), t = {};
+        // Il Custode a tutto schermo; durante la guida si sceglie subito, come sempre
+        if (!window.CUSTODI || tut.on){ cambia(k); return; }
+        TYPE_KEYS.forEach(function(q){ t[q] = { nome: LEGA_POPOLO[q].nome, tipo: PART_TYPE_NAME[q], riga: LEGA_POPOLO[q].riga, batte: "batte " + LEGA_POPOLO[TYPES[q].beats].nome }; });
+        CUSTODI.legaScena(k, accountLega(), t, cambia);
+      });
+    }
+    async function cambia(k){
         var next = accountLega() === k ? null : k;
         tone(700, 0.07, "square", 0.04);
         if (myDeck){
@@ -8805,7 +8830,6 @@
           onlMsg("lega-msg", next ? "Lega scelta: " + legaNome(next) + ". Verrà salvata insieme alle tue combo appena le costruisci." : "Lega tolta: le tue combo saranno neutre.", true);
         }
         renderProfileLega();
-      });
     }
     applyLegaTheme();
     renderAccountAvatar();
@@ -11082,6 +11106,7 @@
       (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") +
       sali + cieloRigaHtml(c) +
       "<button class=\"btn ghost small\" type=\"button\" style=\"margin-top:10px\" data-condividi=\"" + (x.g.won ? 1 : 0) + "|" + (+x.g.mine || 0) + "|" + (+x.g.opp || 0) + "\">Condividi il risultato</button></div>";
+    if (window.CUSTODI) CUSTODI.premi(box, { stelle: s.tot, totale: c.stelle, xp: x.tot, prima: xpLevelInfo(Math.max(0, myCareer.agg.xp - x.tot)), dopo: myCareer.info });
   }
   function cieloPerche(r){
     var v = [];
@@ -12789,7 +12814,8 @@
     if ((onlT.status === "svizzera" || onlT.status === "finale") && matches.length){
       mwrap.style.display = "block";
       var list = $("onl-room-matches");
-      list.innerHTML = "";
+      list.innerHTML = window.CUSTODI && onlT.status === "finale" ? CUSTODI.tabellone(matches.filter(function(m){ return m.player_b && onlPlayerById(m.player_a) && onlPlayerById(m.player_b); }).map(function(m){
+        return { a: cuOnline(onlPlayerById(m.player_a)), b: cuOnline(onlPlayerById(m.player_b)), vince: m.status === "finito" && m.winner ? (m.winner === m.player_a ? 0 : 1) : null, terzo: m.phase === "terzo" }; })) : "";
       matches.forEach(function(m){
         var row = document.createElement("div");
         var mine = sbUser && (m.player_a === sbUser.id || m.player_b === sbUser.id);
@@ -12861,7 +12887,7 @@
         var first = onlPlayerById(fin.winner);
         var second = onlPlayerById(fin.winner === fin.player_a ? fin.player_b : fin.player_a);
         var third = ter && ter.winner ? onlPlayerById(ter.winner) : null;
-        var html = "<div class=\"final\" style=\"padding-top:10px\"><div class=\"over\">Campione del torneo</div>" +
+        var html = "<div class=\"final\" style=\"padding-top:10px\">" + (window.CUSTODI && first ? "<svg class=\"trophy\" aria-hidden=\"true\"></svg>" : "") + "<div class=\"over\">Campione del torneo</div>" +
           "<h2 style=\"color:" + PALETTE[onlColorOf(fin.winner) % PALETTE.length].main + "\">" + esc(first ? first.display_name : "?") + "</h2>" +
           "<div class=\"podium\">" +
           "<div class=\"pod second\"><div class=\"medal\">2</div><div class=\"pname\">" + esc(second ? second.display_name : "—") + "</div><div class=\"plabel\">Secondo posto</div></div>" +
@@ -12880,12 +12906,17 @@
         var tTopRow = tTopId ? onlPlayerById(tTopId) : null;
         html += tourneyStatsPanelHtml(tPlayed, tFin, tTopRow ? tTopRow.display_name : null, tTopN);
         pod.innerHTML = html;
+        if (window.CUSTODI && first) cuCoppa(pod.querySelector(".trophy"), cuOnline(first));
       }
     }
   }
+  // Giocatore di un torneo online, per le scene coi Custodi
+  function cuOnline(p){ var d = tpDeckOf(p); return { io: !!(sbUser && p.profile_id === sbUser.id), nome: p.display_name, lega: (d && validLega(d.lega)) || validLega(p.bey_type) }; }
   $("btn-onl-mymatch").addEventListener("click", function(){
     var m = onlMyCurrentMatch();
     if (!m) return;
+    var cA = onlPlayerById(m.player_a), cB = onlPlayerById(m.player_b);
+    if (window.CUSTODI && cA && cB && m.status !== "finito" && !(m.battles || []).length) CUSTODI.presenta(cuOnline(cA), cuOnline(cB), onlMatchLabel(m), m.id);
     openOnlineMatch(m.id);
   });
   $("btn-onl-room-deck").addEventListener("click", function(){

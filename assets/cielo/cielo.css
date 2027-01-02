@@ -1,6 +1,6 @@
 /* «Cielo acceso» (proposta scelta da Daniele l'1/1/2027): cielo serale unico, Saira, arancione solo per l'azione principale, Custodi.
    Sta tutto qui: senza questo file e cielo.js il gioco torna com'era. Regole in GRAFICA.md «Cielo acceso». */
-@font-face{ font-family:Saira; src:url(saira.woff2) format("woff2"); font-weight:100 900; font-stretch:50% 125%; font-display:swap; }
+@font-face{ font-family:Saira; src:url(saira.woff2) format("woff2"); font-weight:100 900; font-stretch:50% 125%; font-display:swap; ascent-override:94%; descent-override:26%; line-gap-override:0%; }
 html.cielo{ color-scheme:dark; background:#10174C;
   --bg:#131947; --panel:#1C2461; --panel2:#1C2461; --line:#3F4A9E; --ink:#F6F5FF; --muted:#BFC7F0; --accent:#FFC44D; --gold:#FFC44D; --green:#4FDB8A; --red:#FF7A6E;
   --input:#131947; --btn:linear-gradient(#FFD08A 0 2px,#FFA24F 2px,#FF6B34); --btn-ink:#1B0E33; --btn2:#36429C; --shadow:0 3px 0 #0C1038; --accent-solid:#C2410C;

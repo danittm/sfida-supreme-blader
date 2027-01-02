@@ -1,5 +1,15 @@
 /* Dizionario inglese del gioco (vedi assets/lingua.js). Frasi italiane -> inglesi; nomi di Lame e Punte restano in italiano. */
 window.SSB_EN = {
+"Lei": "Her",
+"Lui": "Him",
+"Entra negli Ardax": "Join the Ardax",
+"Entra negli Petrax": "Join the Petrax",
+"Entra negli Eonax": "Join the Eonax",
+"Lascia la Lega": "Leave the League",
+"Tocca una scheda per vedere il Custode, lei o lui, o per lasciarla.": "Tap a card to see the Guardian, her or him, or to leave it.",
+"Attacco · batte Eonax": "Attack · beats Eonax",
+"Difesa · batte Ardax": "Defense · beats Ardax",
+"Stamina · batte Petrax": "Stamina · beats Petrax",
 ": ti mando un codice e ritrovi tutto com'era.": ": I'll send you a code and you'll find everything as it was.",
 "Cambia email": "Change email",
 "Modifica le combo": "Edit combos",

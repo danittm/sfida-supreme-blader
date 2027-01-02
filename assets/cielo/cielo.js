@@ -31,12 +31,15 @@
   function colori(el, k){ var l = LEGHE[lega(k)]; el.style.setProperty("--cu-a", l.a); el.style.setProperty("--cu-b", l.b); el.style.setProperty("--cu-s", l.s); }
   function fondo(c, posa, classe){ return "<i class=\"" + classe + "\" style=\"background-image:url(" + url(c, posa) + ")\"></i>"; }
 
+  // All'inizio della partita: le tre figure di chi gioca e i mondi, così il lancio è già pronto
+  function scalda(){ Object.keys(LEGHE).forEach(function(k){ pronta(LEGHE[k].f + mio(), ["base"]); new Image().src = CARTELLA + "mondo-" + LEGHE[k].f + ".webp"; }); }
+
   /* ---------- Lancio: il Custode sta dietro l'anello, poi scaglia la trottola ---------- */
   var chi = null;
   function anello(p){
     var ov = $("ring-overlay"), box = $("cu-anello");
     if (!box){ box = document.createElement("div"); box.id = "cu-anello"; ov.insertBefore(box, ov.firstChild); }
-    chi = p; colori(ov, p.lega);
+    chi = p; colori(ov, p.lega); ov.setAttribute("data-mondo", LEGHE[lega(p.lega)].f);
     function disegna(){
       var c = custode(chi); pronta(c, ["lancio", "colpo", "vittoria"]);
       box.innerHTML = fondo(c, "base", "cu-base") + (chi.io ? "<button type=\"button\" id=\"cu-cambia\" aria-label=\"Cambia Custode, lei o lui\"><img src=\"" + url(LEGHE[lega(chi.lega)].f + (mio() === "F" ? "M" : "F"), "viso") + "\" alt=\"\"><span>Cambia</span></button>" : "");
@@ -91,5 +94,5 @@
   });
   function viso(k){ return "<img class=\"cu-viso\" src=\"" + url(LEGHE[lega(k)].f + mio(), "viso") + "\" alt=\"\">"; }
 
-  window.CUSTODI = { anello: anello, lancia: lancia, battle: battle, urto: urto, esito: esito, esulta: esulta, scelta: scelta, viso: viso };
+  window.CUSTODI = { scalda: scalda, figura: custode, colori: colori, mio: mio, scegli: scegli, anello: anello, lancia: lancia, battle: battle, urto: urto, esito: esito, esulta: esulta, scelta: scelta, viso: viso };
 })();
