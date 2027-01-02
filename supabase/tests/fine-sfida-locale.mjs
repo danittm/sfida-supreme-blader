@@ -1,5 +1,5 @@
 // Fine della sfida (richiesta di Daniele del 2/1/2027): le stelle si accendono a tutto schermo, una volta sola, e la pagina
-// finale sta in una schermata. Duelli e partite di torneo. Supabase FINTO: nessun dato vero, non serve la copia locale.
+// finale sta in una schermata, come la scelta dell'ordine. Duelli e partite di torneo. Supabase FINTO: nessun dato vero, non serve la copia locale.
 // Uso: PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/fine-sfida-locale.mjs [cartella foto]
 import { createRequire } from "module";
 import { spawn } from "child_process";
@@ -66,6 +66,13 @@ async function vecchia() {
   const { p } = await apri([duello(true, 0, min(-90))]); await p.waitForSelector(".punti-fine", { timeout: 20000 }); await sleep(2200);
   ok("partita finita da un'ora: niente scena, solo il riquadro", !(await scena(p))); await p.context().close();
 }
+async function ordine(nome, o = {}, extra = {}) {
+  const { p, errori } = await apri([{ ...duello(true), status: "in_corso", winner: null, score_a: 2, score_b: 2, battles: battles(ME), ...extra }], o);
+  await p.waitForSelector("#duel-main .order-btn", { timeout: 20000 }); await sleep(900); const m = await pagina(p); await foto(p, "ordine-" + nome);
+  const tutto = await p.evaluate(() => { const b = [...document.querySelectorAll("#duel-main .btn")].pop().getBoundingClientRect(); return b.bottom <= innerHeight; });
+  ok("ordine " + nome + ": combo e conferma in vista senza scorrere", tutto && m.largo <= 0, m); if (!o.vp) ok("ordine " + nome + ": tutta la pagina in una schermata", m.scorre <= 0, m);
+  ok("ordine " + nome + ": nessun errore JavaScript", !errori.length, errori); await p.context().close();
+}
 async function torneo() {
   const base = { id: "55555555-5555-4555-8555-555555555555", tournament_id: TID, phase: "svizzera", round: 1, player_a: ME, player_b: OPP, target: 4, deck_a: DECK, deck_b: DECK, orders_a: [0, 1, 2], orders_b: [0, 1, 2], created_at: min(-5) };
   let m = { ...base, status: "in_corso", score_a: 2, score_b: 2, winner: null, battles: battles(ME).slice(0, 2) };
@@ -83,5 +90,6 @@ async function torneo() {
 }
 try {
   await Promise.all([sfida("vinta", true), sfida("persa", false), sfida("piccolo", true, { vp: [375, 667] }, 60), sfida("ridotto", true, { ridotto: true }), sfida("inglese", true, { lingua: "en" }), vecchia(), torneo()]);
+  await Promise.all([ordine("duello"), ordine("amico", {}, { lampo: false }), ordine("piccolo", { vp: [375, 667] })]);
 } catch (e) { ok("la prova arriva in fondo", false, e.message.slice(0, 400)); } finally { server.kill(); await browser.close(); }
 console.log(`${pass} passati, ${fail} falliti`); process.exit(fail ? 1 : 0);

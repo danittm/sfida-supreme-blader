@@ -12,7 +12,7 @@ const ids = (day) => M.missioniGiorno(day).map((m) => m.id);
 const tot = (games) => M.cieloStelle(games);
 
 // 1. Tre missioni diverse al giorno, uguali per tutti, e ogni giorno almeno una che si fa anche perdendo
-const giorni = Array.from({ length: 12 }, (_, i) => "2027-01-" + String(5 + i).padStart(2, "0"));
+const giorni = Array.from({ length: 12 }, (_, i) => "2026-12-" + String(15 + i)); // prima della missione del popolo (CIELO.popoloDal), provata in capitana.mjs
 ok("tre missioni diverse ogni giorno", giorni.every((d) => new Set(ids(d)).size === 3));
 ok("stesso giorno, stesse missioni", ids("2027-01-05").join() === ids("2027-01-05").join());
 ok("il giorno dopo cambiano", ids("2027-01-05").join() !== ids("2027-01-06").join());

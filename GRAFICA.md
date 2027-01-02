@@ -83,6 +83,8 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 - **Fine della sfida** (2/1/2027, richiesta di Daniele): duello e partita di torneo finiti stanno in una schermata (`.finita`): figura, esito, «Rivincita»,
   stelle e XP con «Condividi» accanto, reazioni, statistiche chiuse. Spariscono i doppioni: tabellone, regola, «Aggiorna», «Torna ai duelli»
   (c'è «Indietro»). Prova: `supabase/tests/fine-sfida-locale.mjs`.
+- **Scelta dell'ordine online** in una schermata: nomi solo nel tabellone, regola accanto al titolo, combo su tre righe senza andare a capo,
+  niente «Torna ai duelli» in fondo.
 - Le regole CSS stanno in fondo allo stile, sotto `.compatta`: una schermata nuova con la barra in basso deve avere quella classe.
 
 ## Colori e identità visiva

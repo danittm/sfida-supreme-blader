@@ -1771,6 +1771,15 @@
   .punti-fine{ margin-top:12px; } .punti-fine b{ font-size:19px; } .punti-fine p{ margin:6px 0 0; }
   .pf-testa{ display:flex; align-items:center; gap:10px; } .pf-testa b{ flex:1; min-width:0; } .pf-testa .btn{ width:auto; flex:0 0 auto; margin:0; min-height:44px; padding:8px 14px; font-size:15px; }
   /* Partita finita: tutto in una schermata. Punteggio, «Aggiorna» e «Torna» sarebbero doppioni del riquadro e di «Indietro» */
+  /* Partita in corso in una schermata: i nomi stanno solo nel tabellone, la regola accanto al titolo, «Indietro» al posto di «Torna ai duelli» */
+  #btn-duel-arena-back, #btn-onl-match-back, .finita #duel-regola{ display:none; }
+  :is(#screen-online-duel,#screen-online-match):not(.finita) .sec-head{ display:grid; grid-template-columns:1fr auto auto; column-gap:10px; align-items:center; min-height:44px; padding-top:0; padding-bottom:0; }
+  :is(#screen-online-duel,#screen-online-match):not(.finita) .sec-title-row{ grid-column:3; min-height:0; margin:0; } :is(#screen-online-duel,#screen-online-match):not(.finita) .sec-title-row h2{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  :is(#screen-online-duel,#screen-online-match) .info-panel{ grid-column:1/-1; } #duel-regola{ margin:0; } :is(#screen-online-duel,#screen-online-match) .matchup .what{ display:none; }
+  :is(#screen-online-duel,#screen-online-match):not(.finita) :is(.sec-head,.matchup,.partita-stat,.setup-actions){ margin-top:8px; margin-bottom:8px; } :is(#screen-online-duel,#screen-online-match) .setup-actions .btn{ min-height:44px; padding-top:8px; padding-bottom:8px; }
+  :is(#screen-online-duel,#screen-online-match):not(.finita) .setup-actions{ margin-bottom:0; }
+  :is(#screen-online-duel,#screen-online-match) .order-list{ margin:8px 0; gap:8px; } :is(#screen-online-duel,#screen-online-match) .order-btn{ padding:6px 10px; min-height:0; gap:10px; } :is(#screen-online-duel,#screen-online-match) .order-btn .lama-thumb{ width:58px; height:58px; }
+  :is(#screen-online-duel,#screen-online-match) .order-btn > span:not(.ord-num){ min-width:0; flex:1; } :is(#screen-online-duel,#screen-online-match) .ord-sub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
   .finita > :is(#duel-board,#duel-regola,#duel-lampo,#onl-match-board,.setup-actions){ display:none; }
   .finita .sec-head{ padding:4px 2px 6px; } .finita .sec-head h2{ font-size:26px; margin-top:1px; } .finita .info-btn{ width:40px; height:40px; margin-top:0; }
   .finita .fine-eroe{ padding-bottom:12px; margin-bottom:8px; } .finita .fine-eroe .ko{ margin-top:6px; } .finita .fine-eroe h2{ font-size:34px; }
@@ -3758,6 +3767,7 @@
     </div>
     <div class="sec-head">
       <div class="over" id="duel-over">Duello online · 1 contro 1</div>
+    <div id="duel-regola"></div>
       <div class="sec-title-row">
         <h2 id="duel-title">Duello</h2>
         <button class="info-btn" type="button" aria-expanded="false" aria-controls="info-online-duel" aria-label="Spiegazione di questa sezione">i</button>
@@ -3767,7 +3777,6 @@
       </div>
     </div>
     <div id="duel-board"></div>
-    <div id="duel-regola"></div>
     <div id="duel-lampo"></div>
     <div class="msg" id="duel-play-msg" role="status"></div>
     <div id="duel-main"></div>
@@ -8870,7 +8879,7 @@
   }
   /* Cambio di Lega una volta al mese (il limite vero è nel database: trigger lega_mese). Qui si legge solo la
      propria riga, per dirlo prima. Torna la data da cui si può, o "" se si può subito. */
-  var legaUso = null, MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  var legaUso = null;
   async function legaUsoLeggi(){
     if (!sb || !sbUser){ legaUso = null; return; }
     try { var r = await sb.from("lega_cambi").select("profile_id,lega,cambiata_il").eq("profile_id", sbUser.id).maybeSingle(); if (!r.error) legaUso = r.data; } catch(e){}
