@@ -187,6 +187,7 @@ PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/una-schermata.mjs   # ogni p
 python3 supabase/scripts/estrai_motore.py --check
 node supabase/tests/capitana.mjs  # capitana, missione del popolo, equilibrio tra i popoli (non serve il database)
 PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/capitana-locale.mjs  # capitana, storie, tappe e missione nel sito (non serve Supabase)
+PW_DIR=/tmp/sb-e2e/node_modules node supabase/tests/passaggi-locale.mjs  # musica, passaggi fra le sezioni, cambio dei pezzi a tutto schermo (non serve Supabase)
 node supabase/tests/prima-battle.mjs  # prima partita guidata: il computer non chiude mai, punti sempre veri (non serve il database)
 node supabase/tests/missioni.mjs  # missioni del giorno nel motore (non serve il database)
 node supabase/tests/tattica.mjs   # (simulazione casuale: un rosso isolato sul limite di 8 punti va ripetuto)

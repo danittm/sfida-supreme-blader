@@ -26,7 +26,7 @@ Per sicurezza, database e pubblicazione valgono [`AGENTS.md`](AGENTS.md) e
 Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 
 - **Tutto in `assets/cielo/`**: `cielo.css` (colori, carattere Saira, piastre, pulsanti), `cielo.js` (`window.CUSTODI`) e le figure.
-  Si toglie cancellando le quattro righe in cima a `index.html`: ogni aggancio nel gioco controlla `window.CUSTODI`.
+  Si toglie cancellando le sette righe con `assets/cielo/` in cima a `index.html`: ogni aggancio nel gioco controlla `window.CUSTODI`.
 - **Un tema solo**, cielo serale blu-viola. `cielo.js` fa valere sempre le regole scure già scritte. La Lega colora accenti e anelli, non lo sfondo.
 - **Arancione solo per l'azione principale**, una per schermata. Secondari blu, angoli tagliati. Barra in basso con targa dorata.
 - **Custodi:** Ardax, Petrax, Eonax, lei e lui (disegni di Daniele). La figura viene dalla Lega del giocatore o, se non l'ha scelta, dal tipo
@@ -46,6 +46,14 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 - **Disegni dei popoli (Daniele, 2/1/2027):** `popoli.webp` all'ingresso, dietro le trottole che si scontrano; `meta-ardax/petrax/eonax.webp` a tutto schermo appena si entra in un popolo
   (un tocco su «Cominciamo» la chiude) e in cima alla Mappa; `stemma-…webp` accanto al nome del popolo e alla capitana. I visi non vanno mai coperti da testo o trottole.
 - **Lega:** si sceglie a tutto schermo; salva solo il pulsante. Durante la guida si sceglie dalla scheda, come prima.
+- **Musica (`musica.js`, 2/1/2027, richiesta di Daniele):** sottofondo calcolato al momento, nessun file: accordi larghi, un basso, poche note leggere a caso e
+  ogni tanto un giro senza. In partita resta il giro con un battito basso. Parte al primo tocco, si abbassa durante lancio, finali e premi, tace quando il gioco
+  non è davanti. Si spegne con «Musica: ON» in fondo alla Home (`ssb_musica`, resta sul telefono); «Audio: OFF» spegne tutto.
+- **Passaggi fra le sezioni (`passaggi.js`, 2/1/2027, richiesta di Daniele):** Home, Sfide, Tornei, Club, Combo, Profilo, Cielo. Un secondo la prima volta, poi mezzo;
+  un tocco la toglie. La pagina nuova è già pronta sotto. Mai in partita, nelle partite lampo, nella guida, sopra le stelle o con «riduci movimento».
+- **Cambio dei pezzi a tutto schermo (`CUSTODI.officina`, 2/1/2027, richiesta di Daniele):** toccando Lama, Orbita o Punta la scheda prende tutto lo schermo: pezzo scelto
+  grande, gli altri due ai lati, che cosa sale e scende, miniature, «Fatto». Se manca la capitana lo dice in alto. Il salvataggio resta «Salva le combo».
+  Nella guida si cambia dalla scheda, come prima. Prova: `supabase/tests/passaggi-locale.mjs`.
 - **Combo aperta:** Punta, Orbita e Lama si montano nella testata della scheda; si muove solo il pezzo cambiato.
 - **Con «riduci movimento»** le scene sono ferme o non compaiono. Le altezze sono tarate su «Una schermata per pagina».
 

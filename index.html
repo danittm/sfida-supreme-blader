@@ -2201,6 +2201,9 @@
 <script src="assets/cielo/cielo.js"></script>
 <link rel="stylesheet" href="assets/cielo/scene.css" />
 <script src="assets/cielo/scene.js"></script>
+<link rel="stylesheet" href="assets/cielo/passaggi.css" />
+<script src="assets/cielo/passaggi.js"></script>
+<script src="assets/cielo/musica.js"></script>
 </head>
 <body>
 <!-- Splash all'ingresso. Il nome lo scrive strumenti/nome.mjs: non modificarlo a mano. -->
@@ -2589,6 +2592,7 @@
 
     <div class="audio-row">
       <button class="audio-btn" id="btn-audio" type="button" aria-pressed="true">Audio: ON</button>
+      <button class="audio-btn" id="btn-musica" type="button" aria-pressed="true" hidden>Musica: ON</button>
       <p class="app-version"></p>
     </div>
   </section>
@@ -4760,7 +4764,7 @@
   var deckEdit = null; // { deck, lega, aperta, pezzo, titleText, legaNav, onSave, onCancel }
   function openDeckBuilder(opts){
     var startDeck = unwrapDeck(opts.deck);
-    if (window.CUSTODI) CUSTODI.smonta();
+    if (window.CUSTODI){ CUSTODI.smonta(); if (CUSTODI.officinaVia) CUSTODI.officinaVia(); }
     deckEdit = {
       deck: startDeck ? cloneDeck(startDeck) : defaultDeck(),
       // Senza combo salvate vale la Lega già scelta nel Profilo
@@ -4915,7 +4919,11 @@
           (ready ? "" : "<span class=\"ov-state fix\">Da sistemare</span>") + (idx === capIdx ? "<span class=\"cc-cap\">" + (window.CUSTODI ? CUSTODI.stemma(deckEdit.lega) : "★ ") + "Capitana " + LEGA_POPOLO[deckEdit.lega].nome + "</span>" : "") + "</span>" +
         "<span class=\"cc-piu\" aria-hidden=\"true\">" + (aperta ? "−" : "+") + "</span></button>" +
       (aperta ? "<div class=\"cc-corpo\"></div>" : "");
+    // Con la nuova grafica il pezzo si cambia a tutto schermo; nella guida resta la scheda, così le spiegazioni indicano i punti giusti
+    var piena = aperta && !!deckEdit.pezzo && !!(window.CUSTODI && CUSTODI.officina) && !tut.on;
+    function pienaVia(){ deckEdit.pezzo = null; CUSTODI.officinaVia(); renderDeckBuilder(); var t = document.querySelectorAll(".cc-testa")[idx]; if (t) t.focus({ preventScroll: true }); }
     card.querySelector(".cc-testa").addEventListener("click", function(){
+      if (piena){ pienaVia(); return; }
       deckEdit.aperta = aperta ? -1 : idx; deckEdit.pezzo = null;
       renderDeckBuilder(); tone(700, 0.07, "square", 0.04);
       var t = document.querySelectorAll(".cc-testa")[idx]; if (t) t.focus({ preventScroll: true });
@@ -4927,9 +4935,13 @@
       return "<button type=\"button\" class=\"cc-pz" + (k === kind ? " sel" : "") + "\" data-k=\"" + k + "\" aria-expanded=\"" + (k === kind) + "\"><span class=\"cc-et\">" + PART_KIND_NAME[k] +
         "</span><span class=\"cc-pn" + (p ? "" : " miss") + "\">" + (p ? esc2(nomeBreve(p)) : "Scegli") + "</span></button>";
     }).join("") + "</div>" + (kind ? "<div class=\"cc-riga\" role=\"group\" aria-label=\"" + PART_KIND_NAME[kind] + "\"></div>" + (bey[beyKeyOf(kind)] ? puntiFortiHtml(kind, partById(kind, bey[beyKeyOf(kind)])) : "") + "<p class=\"cc-nota\" role=\"status\"></p>" : "") + tendenzaHtml(bey, st);
-    if (window.CUSTODI) corpo.insertBefore(CUSTODI.monta(idx, [bey.lama, bey.ratchet, bey.punta], img, WIZ_KINDS.map(function(k){ var id = bey[beyKeyOf(k)]; return id ? partById(k, id).icon : ""; }), st && st.dom), corpo.firstChild);
+    var pienaCopia = piena ? cloneDeck(deckEdit.deck) : null; if (pienaCopia) pienaCopia.lega = validLega(deckEdit.lega);
+    if (piena) CUSTODI.officina(card, { idx: idx, tipo: kind, ids: [bey.lama, bey.ratchet, bey.punta], pezzi: [img, CUSTODI.pezzo("ratchet", bey.ratchet), CUSTODI.pezzo("punte", bey.punta)],
+      icone: WIZ_KINDS.map(function(k){ var id = bey[beyKeyOf(k)]; return id ? partById(k, id).icon : ""; }), valori: st && st.v, dom: st && st.dom, chiudi: pienaVia,
+      avviso: pienaCopia && capitanaManca(pienaCopia) ? "Manca la capitana " + LEGA_POPOLO[deckEdit.lega].nome : "" });
+    else if (window.CUSTODI) corpo.insertBefore(CUSTODI.monta(idx, [bey.lama, bey.ratchet, bey.punta], img, WIZ_KINDS.map(function(k){ var id = bey[beyKeyOf(k)]; return id ? partById(k, id).icon : ""; }), st && st.dom), corpo.firstChild);
     corpo.querySelectorAll(".cc-pz").forEach(function(b){ b.addEventListener("click", function(){
-      var k = b.getAttribute("data-k"); deckEdit.pezzo = k === kind ? null : k;
+      var k = b.getAttribute("data-k"); deckEdit.pezzo = k === kind && !piena ? null : k;
       renderDeckBuilder(); tone(700, 0.07, "square", 0.04);
       var x = document.querySelector(".cc-riga"), q = x && x.querySelector(".sel"), fz = document.querySelector(".cc-pz[data-k=" + k + "]");
       if (q) x.scrollLeft = q.offsetLeft - x.offsetLeft - 60;
@@ -5252,6 +5264,8 @@
     // esce, così le notifiche «è il tuo turno» tornano a partire.
     try { if (typeof onScreenShownForPresence === "function") onScreenShownForPresence(screenId); } catch(e){}
     tabAggiorna();
+    if (window.CUSTODI && CUSTODI.passaggio) CUSTODI.passaggio(screenId, accountLega(), tut.on);
+    if (window.CUSTODI && CUSTODI.musica) CUSTODI.musica.partita(!!MATCH_SCREENS[screenId]);
     window.scrollTo(0,0);
     if (screenId === "screen-home" && typeof updateAccountView === "function") updateAccountView();
     if (screenId === "screen-home" && typeof pcDisegna === "function"){
@@ -5331,7 +5345,14 @@
     this.textContent = "Audio: " + (audioOn ? "ON" : "OFF");
     this.setAttribute("aria-pressed", audioOn ? "true" : "false");
     if (audioOn) tone(660, 0.12, "square", 0.05);
+    if (window.CUSTODI && CUSTODI.musica) CUSTODI.musica.audio(audioOn);
   });
+  // Musica di sottofondo (assets/cielo/musica.js): la scelta resta su questo telefono
+  if (window.CUSTODI && CUSTODI.musica){
+    var musicaScritta = function(){ var on = CUSTODI.musica.accesa(); $("btn-musica").textContent = "Musica: " + (on ? "ON" : "OFF"); $("btn-musica").setAttribute("aria-pressed", on ? "true" : "false"); };
+    $("btn-musica").hidden = false; musicaScritta();
+    $("btn-musica").addEventListener("click", function(){ CUSTODI.musica.metti(!CUSTODI.musica.accesa()); musicaScritta(); });
+  }
   function buzz(ms){ try{ if (navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 
   /* ---------------- Setup: componenti ---------------- */

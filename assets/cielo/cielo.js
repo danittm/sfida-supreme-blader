@@ -1,5 +1,5 @@
 /* «Cielo acceso»: tema unico serale e Custodi nelle partite. Solo aspetto: non tocca regole, punti né salvataggi online.
-   Si toglie cancellando le due righe con «assets/cielo/» in cima a index.html: tutti gli agganci nel gioco controllano window.CUSTODI. */
+   Si toglie cancellando tutte le righe con «assets/cielo/» in cima a index.html: tutti gli agganci nel gioco controllano window.CUSTODI. */
 (function(){
   "use strict";
   var CARTELLA = "assets/cielo/", $ = function(i){ return document.getElementById(i); };
