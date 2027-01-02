@@ -47,7 +47,7 @@ in quale versione finisce. Non si realizza subito.
 | 1 gennaio | 4.3.2, difetto trovato dalle prove della 4.3.1: la Home poteva mostrare meno stelle (mancavano quelle del Percorso del Custode). Corretto anche il lucchetto che restava su Tornei e Club. Solo sito, online l'1/1/2027 col sì di Daniele delle 20:42 |
 | 1 gennaio | 4.3.3, trovata nell'audit grafico: nella sala del torneo «Gioca contro…» era in fondo, oltre tre schermate più giù con 16 iscritti. Ora è in alto. Solo sito, online l'1/1/2027 col sì di Daniele delle 21:54 |
 | 5 gennaio 2027 | Lancio della 4.0 stabile, XP da zero |
-| 2 gennaio | Richiesta di Daniele: **far contare la scelta della Lega**. Sua scelta: almeno una trottola su tre del proprio popolo, la «capitana». Cambio di Lega una volta al mese (suo sì, 9:54). Proposti da Claude: storiella, obiettivo, missione e nomi delle tappe per ogni popolo. Con la nuova grafica è la **5.0**, sul ramo `claude/project-thread-c9emer`. NON online: serve il suo sì. Passi in `PUBBLICAZIONE.md` |
+| 2 gennaio | Richiesta di Daniele: **far contare la scelta della Lega**. Sua scelta: almeno una trottola su tre del proprio popolo, la «capitana». Cambio di Lega una volta al mese (suo sì, 9:54). Proposti da Claude: storiella, obiettivo, missione e nomi delle tappe per ogni popolo. Con la nuova grafica è la **5.0**, sul ramo `claude/project-thread-c9emer`. NON online: serve il suo sì. Passi in `PUBBLICAZIONE.md` **5.0 ONLINE alle 12:36** col suo sì, insieme a nuova grafica, musica, passaggi e guide dentro il gioco. |
 
 
 ## Dentro la 4.0B

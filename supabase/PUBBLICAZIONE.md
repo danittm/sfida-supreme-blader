@@ -351,6 +351,9 @@ Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, mot
 **Prove sul Mac (eff8d3f):** `sala-pulsante-locale` 17/0, `torneo-locale` 8/0, `turni-brevi` 18/0, `tornei-schermate` 15/0, `tornei-aperti` 37/0, `veto-locale` 11/0, `notifiche-locale` 16/0, `una-schermata` 37/0, `barra-sezioni` 44/0, `inglese-locale` 10/0, `e2e` 48/0. Non provato: telefoni veri.
 
 ### 5.0: nuova grafica, popoli e capitana (ramo `claude/project-thread-c9emer`, sì di Daniele del 2/1/2027, 12:32: «Vai pubblica»)
+**ONLINE dal 2/1/2027, 12:36** (`96df5f9`). Backup `2027-01-02_pre-5.0_schema.sql` e `_dati.sql`; migrazione `20270102100000_lega_mese`; funzioni `gioca` v15, `regia` v14, `torneo` v7; `main` e `cantiere` in avanzamento semplice.
+Controllato dal vivo: versione 5.0, file identici al commit, `lega_cambi` chiusa a chi non ha accesso. Non provata una partita vera online (niente dati finti): la fa Daniele.
+Le prove nel cloud erano tutte verdi; il controllo «1 telefono online» di `sicurezza.sql` è rosso solo su un database già usato dalle altre prove.
 Richieste di Daniele del 2/1/2027: 9:17 far contare la Lega; 9:23 «Almeno una, la capitana»; 9:54 sì al cambio di Lega una volta al mese, e «ora verifico (…) lo caricherei subito». Il via alla pubblicazione lo dà dopo la verifica sul cantiere.
 Il ramo contiene tutta la grafica «Cielo acceso» (`fdbccf7`): escono insieme. Con loro anche le richieste del 2/1: stelle a tutto schermo e fine sfida in una schermata, musica che si spegne, passaggi fra le sezioni, pezzi delle combo a tutto schermo, guide dentro il gioco.
 **Prima di uscire:** controllare che `CIELO.popoloDal` (ora `2027-01-05`) sia **dopo il giorno di uscita**, e la stessa data nella Wiki; poi `estrai_motore.py`. Con un giorno già passato cambierebbero stelle già prese.
