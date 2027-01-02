@@ -2172,6 +2172,9 @@
   #screen-home #account-logged > .setup-card{ padding:10px 12px; margin:6px 0 8px; } #screen-home .audio-btn{ min-height:34px; padding:6px 12px; }
   #screen-home .acct-user, #screen-home .acct-pioniere:not([hidden]){ display:inline; margin-right:8px; } #screen-home .acct-pioniere{ font-size:12px; white-space:nowrap; }
 </style>
+<!-- «Cielo acceso»: tema e Custodi. Togliendo queste due righe il gioco torna com'era. -->
+<link rel="stylesheet" href="assets/cielo/cielo.css" />
+<script src="assets/cielo/cielo.js"></script>
 </head>
 <body>
 <!-- Splash all'ingresso. Il nome lo scrive strumenti/nome.mjs: non modificarlo a mano. -->
@@ -6016,6 +6019,11 @@
      opts.onStop(result, timedOut): subito al tocco (o a fine corsa);
      opts.onClose(result, timedOut): quando l'anello si chiude (~1,4 s dopo). */
   var ringSeq = 0, ringAnim = null;
+  /* Chi è il Custode di un giocatore: la sua Lega o, se non l'ha scelta, il tipo della trottola in campo (assets/cielo/cielo.js) */
+  function cuGiocatore(p, bey){
+    var mio = !p || (match && match.vsCpu ? p === sidePlayer(0) : p.profileId ? !!(sbUser && p.profileId === sbUser.id) : !!(match && p === sidePlayer(0)));
+    return { io: mio, nome: p ? p.name : "", lega: (p && p.lega) || (mio && sbUser && accountLega()) || (bey && bey.lama ? beyStats(bey).dom : null) };
+  }
   function runLaunchRing(opts){
     var ov = $("ring-overlay"), fill = $("ring-fill"), knob = $("ring-knob");
     var num = $("ring-num"), res = $("ring-res"), sub = $("ring-sub"), hint = $("ring-hint"), tap = $("ring-tap");
@@ -6040,6 +6048,7 @@
       lamaImg.src = lamaU; lamaBox.appendChild(lamaImg);
     }
     function fase(f){ ov.setAttribute("data-fase", f); }
+    if (window.CUSTODI) CUSTODI.anello(cuGiocatore(opts.cu, opts.bey));
     ov.classList.toggle("prima", !!(match && match.guidata && tut.on));
     fase("tattica");
     function gira(dt){
@@ -6101,18 +6110,21 @@
           fl = ts; requestAnimationFrame(ruota);
         };
         requestAnimationFrame(ruota);
-        setTimeout(function(){ if (seq === ringSeq){ ov.classList.add("parte"); soffio(); } }, 960);
+        if (!window.CUSTODI) setTimeout(function(){ if (seq === ringSeq){ ov.classList.add("parte"); soffio(); } }, 960);
       }
       tone(r.perfect ? 880 : 440, 0.22, "sawtooth", 0.05, r.perfect ? 1320 : 220);
       if (r.perfect) setTimeout(function(){ tone(1760, 0.35, "sine", 0.045); }, 90);
       buzz(r.perfect ? [40,40,80] : 40);
       if (opts.onStop) opts.onStop(r, !!timedOut);
-      setTimeout(function(){
+      function chiudi(){
         if (seq !== ringSeq) return;
         ov.classList.remove("show");
         ov.setAttribute("aria-hidden", "true");
         if (opts.onClose) opts.onClose(r, !!timedOut);
-      }, 1400);
+      }
+      // Col Custode: letto l'esito, scaglia la trottola e si entra nell'arena
+      if (window.CUSTODI && !reduced) setTimeout(function(){ if (seq === ringSeq){ soffio(); setTimeout(chiudi, CUSTODI.lancia(lamaU)); } }, 1000);
+      else setTimeout(chiudi, 1400);
     }
     tap.onpointerdown = function(e){ if (e && e.preventDefault) e.preventDefault(); ferma(false); };
     tap.onclick = function(){ ferma(false); };
@@ -6267,7 +6279,7 @@
     runLaunchRing({
       color: c.main,
       who: match.vsCpu ? "" : p.name,
-      bey: currentBey(side),
+      bey: currentBey(side), cu: p,
       hint: (match.vsCpu ? "Al" : p.name + ": al") + " via il cerchio si riempie e accelera, tocca quando sei nel verde",
       onStop: function(result){
         match.launches[side] = result;
@@ -6610,7 +6622,7 @@
   /* La trottola che ha vinto la battle, in cima al risultato */
   function rrEroe(result){
     var el = $("rr-eroe"), s = result.winnerSide, b = s === null || !match.beys ? null : match.beys[s];
-    el.innerHTML = b ? lamaThumbHtml(b) : "";
+    el.innerHTML = b ? (window.CUSTODI ? CUSTODI.esulta(cuGiocatore(sidePlayer(s), b), s) : "") + lamaThumbHtml(b) : "";
     if (b) el.style.setProperty("--c", pal(sidePlayer(s)).main);
   }
   function showRoundResult(result){
@@ -6696,9 +6708,9 @@
   });
 
   // Scena della fine partita: la trottola che ha vinto (raggi e onda solo se la vittoria è di chi guarda)
-  function fineScenaHtml(bey, vinta){
+  function fineScenaHtml(bey, vinta, lato){
     var l = lamaThumbHtml(bey);
-    return (vinta ? "<div class=\"fe-raggi\"></div><div class=\"fe-onda\"></div>" : "") + (l ? "<div class=\"fe-lama\">" + l + "</div>" : "");
+    return (vinta ? "<div class=\"fe-raggi\"></div><div class=\"fe-onda\"></div>" : "") + (window.CUSTODI && bey && lato != null ? CUSTODI.esulta({ io: vinta, nome: "", lega: beyStats(bey).dom }, lato) : "") + (l ? "<div class=\"fe-lama\">" + l + "</div>" : "");
   }
   // Partite online: la combo con cui il vincitore ha vinto la sua ultima battle
   function fineScenaOnline(battles, vincitore, idA, vinta){
@@ -6721,7 +6733,7 @@
     var persa = !!match.vsCpu && winnerSide === 1, eroe = $("match-end-eroe");
     eroe.className = "fine-eroe " + (persa ? "persa" : "vinta");
     eroe.style.setProperty("--c", pal(w).main);
-    $("match-end-scena").innerHTML = fineScenaHtml(match.beys && match.beys[winnerSide], !persa);
+    $("match-end-scena").innerHTML = fineScenaHtml(match.beys && match.beys[winnerSide], !persa, winnerSide);
     $("match-end-over").textContent = match.label + " · Match finito";
     $("match-end-sub").textContent = w.name + " batte " + l.name +
       " e vince il match con le sue combo. " + pick([
@@ -7629,11 +7641,12 @@
     var x = (fondoCv = document.createElement("canvas")).getContext("2d");
     fondoCv.width = W; fondoCv.height = H;
     var g = x.createRadialGradient(CX,CY,ARENA_R*0.2,CX,CY,ARENA_R*1.08);
-    g.addColorStop(0,"#16294d"); g.addColorStop(0.75,"#0d1a33"); g.addColorStop(1,"rgba(13,26,51,0)");
+    var cu = !!window.CUSTODI;
+    g.addColorStop(0,cu?"#2A3190":"#16294d"); g.addColorStop(0.75,cu?"#151B57":"#0d1a33"); g.addColorStop(1,cu?"rgba(21,27,87,0)":"rgba(13,26,51,0)");
     x.fillStyle = g;
     x.beginPath(); x.arc(CX,CY,ARENA_R*1.08,0,Math.PI*2); x.fill();
     x.beginPath(); x.arc(CX,CY,ARENA_R,0,Math.PI*2);
-    x.fillStyle = "#101f3d"; x.fill();
+    x.fillStyle = cu ? "#1D2470" : "#101f3d"; x.fill();
     x.drawImage(cieloArena(), CX-ARENA_R, CY-ARENA_R, ARENA_R*2, ARENA_R*2);
     [0.75,0.52,0.3].forEach(function(f,i){
       x.beginPath(); x.arc(CX,CY,ARENA_R*f,0,Math.PI*2);
@@ -7648,7 +7661,7 @@
     cg.addColorStop(0,"rgba(3,7,20,0)"); cg.addColorStop(1,"rgba(3,7,20,.6)");
     x.beginPath(); x.arc(CX,CY,ARENA_R*0.94,0,Math.PI*2); x.fillStyle = cg; x.fill();
     var mg = x.createLinearGradient(0,CY-ARENA_R,0,CY+ARENA_R);
-    mg.addColorStop(0,"#9DB7EC"); mg.addColorStop(.28,"#4A659F"); mg.addColorStop(.7,"#22345F"); mg.addColorStop(1,"#5E7DBD");
+    (cu ? ["#FFE3A3","#D9DEF7","#5B66C9","#FFB45C"] : ["#9DB7EC","#4A659F","#22345F","#5E7DBD"]).forEach(function(k, i){ mg.addColorStop([0,.28,.7,1][i], k); });
     x.lineWidth = ARENA_R*0.065; x.strokeStyle = mg; x.beginPath(); x.arc(CX,CY,ARENA_R*0.967,0,Math.PI*2); x.stroke();
     x.lineWidth = 2.5; x.strokeStyle = "rgba(215,230,255,.55)"; x.beginPath(); x.arc(CX,CY,ARENA_R*0.998,0,Math.PI*2); x.stroke();
     x.strokeStyle = "rgba(2,6,18,.75)"; x.beginPath(); x.arc(CX,CY,ARENA_R*0.934,0,Math.PI*2); x.stroke();
@@ -7971,6 +7984,7 @@
         "<span class=\"vs-tipo\">" + sbTypeIconSvg(st.dom) + PART_TYPE_NAME[st.dom] + "</span>" +
         (e ? "<span class=\"vs-lancio" + (e.perfect ? " perf" : "") + "\">" + (e.perfect ? "★ " : "") + "Lancio " + Math.round(l.pos) + "%</span>" : "") + "</div>";
     }).join("");
+    if (window.CUSTODI) CUSTODI.battle([0,1].map(function(s){ return cuGiocatore(sidePlayer(s), match.beys[s]); }));
     el.classList.remove("via");
   }
 
@@ -8303,6 +8317,7 @@
           }
           clashSound(big);
           buzz(big ? 90 : 35);
+          if (window.CUSTODI && fase === "live") idx === clashTimes.length-1 ? CUSTODI.esito(winnerSide) : CUSTODI.urto();
           if (fase !== "live"){ /* nel replay le frasi le mostra il riquadro in primo piano */ }
           else if (!big && idx < clashTimes.length-1 && linesShown < CLASH_LINES.length){
             leggi(idx, CLASH_LINES[linesShown++]);
@@ -8773,7 +8788,7 @@
       (cur
         ? "La tua Lega: <b>" + legaNome(cur) + "</b>. Tocca di nuovo la stessa scheda per tornare neutro."
         : "Nessuna Lega scelta: le tue combo sono neutre, nessun bonus né malus.") +
-      "</div>";
+      "</div>" + (window.CUSTODI && cur ? CUSTODI.scelta(cur) : "");
     box.innerHTML = html;
     var cards = box.querySelectorAll(".lega-card");
     for (var i=0;i<cards.length;i++){

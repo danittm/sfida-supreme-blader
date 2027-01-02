@@ -1,0 +1,108 @@
+/* «Cielo acceso» (proposta scelta da Daniele l'1/1/2027): cielo serale unico, Saira, arancione solo per l'azione principale, Custodi.
+   Sta tutto qui: senza questo file e cielo.js il gioco torna com'era. Regole in GRAFICA.md «Cielo acceso». */
+@font-face{ font-family:Saira; src:url(saira.woff2) format("woff2"); font-weight:100 900; font-stretch:50% 125%; font-display:swap; }
+html.cielo{ color-scheme:dark; background:#10174C;
+  --bg:#131947; --panel:#1C2461; --panel2:#1C2461; --line:#3F4A9E; --ink:#F6F5FF; --muted:#BFC7F0; --accent:#FFC44D; --gold:#FFC44D; --green:#4FDB8A; --red:#FF7A6E;
+  --input:#131947; --btn:linear-gradient(#FFD08A 0 2px,#FFA24F 2px,#FF6B34); --btn-ink:#1B0E33; --btn2:#36429C; --shadow:0 3px 0 #0C1038; --accent-solid:#C2410C;
+  --taglio:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.cielo body{ background:none; font-family:Saira, -apple-system, system-ui, sans-serif; }
+.cielo body::before{ content:""; position:fixed; inset:0 0 -90px; z-index:-1;
+  background:radial-gradient(1.5px 1.5px at 12% 9%,#fff,transparent),radial-gradient(1px 1px at 78% 6%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 91% 21%,#fff,transparent),radial-gradient(1px 1px at 33% 17%,#ffe3c4,transparent),radial-gradient(1px 1px at 6% 36%,#fff,transparent),radial-gradient(1px 1px at 62% 30%,#cfe0ff,transparent),
+  linear-gradient(#10174C,#232B80 46%,#4E4094 74%,#8E4F80 92%,#B0607F); }
+.cielo body[data-lega="attacco"]{ --accent:#FF9A8F; --gold:#FF9A8F; --accent-solid:#C4302B; --bg:#131947; }
+.cielo body[data-lega="difesa"]{ --accent:#6BE39B; --gold:#6BE39B; --accent-solid:#1B7A48; --bg:#131947; }
+.cielo body[data-lega="resistenza"]{ --accent:#8CC6FF; --gold:#8CC6FF; --accent-solid:#2A62C9; --bg:#131947; }
+.cielo :is(h1,h2,.final-score,.sb-score,.rr-banner h2){ font-stretch:114%; letter-spacing:-.01em; }
+.cielo :is(.sec-head h2){ font-stretch:108%; }
+
+/* Piastre al posto delle schede tonde */
+.cielo :is(.setup-card,.mode-card,.sb-player,.sb-band,.stats-panel,.partita-stat,.pc-home,.xp-block,.mini-fold,.prow,.mrow,.order-btn,.combo-card,.cc,.rr-banner,.vs-lato,.stat,.part-card,.lega-card,.lega-head,.name-input,.duel-sel,.acct-row,.help-link,.msg,.info-panel,.abit,.regola-box,.pc-tappa,.auth-tabs,.auth-tab,.psearch-item,.psearch-selected,.ns-scelta,.pod,.format-info,.deck-box,.push-box,.tc-cap,.tut-box,.ib-riga > p.hint.ib-testo,.pc-card,.subtab,.code-big,.code-input,.bt-row,.sb-compact,.fine-eroe,.nav-btn,.audio-btn,.tc-ov-card){ border-radius:5px; }
+.cielo :is(.setup-card,.sb-player,.sb-band,.order-btn,.prow,.mrow,.combo-card,.sb-compact){ border:1.5px solid var(--line); }
+.cielo .mode-card{ border-width:1.5px; }
+#screen-home.screen.compatta #home-sections > .mode-card{ border-radius:5px !important; }
+.cielo .avatar-circle, .cielo .mini-avatar{ background:#2D3886; color:#fff; }
+
+/* Pulsanti: angoli tagliati, arancione solo il principale */
+.cielo .btn{ border-radius:0; clip-path:var(--taglio); box-shadow:inset 0 -5px 0 rgba(120,30,10,.55); font-stretch:108%; font-weight:800; }
+.cielo .btn.ghost{ background:var(--btn2); color:#fff; box-shadow:inset 0 -4px 0 rgba(8,12,48,.45); font-weight:700; font-stretch:100%; }
+.cielo .btn:active{ transform:translateY(2px); box-shadow:none; }
+.cielo .btn:disabled{ opacity:1; background:#2A3276; color:#AEB6E6; box-shadow:none; }
+.cielo .btn:focus-visible{ outline:0; box-shadow:inset 0 0 0 3px #fff; }
+.cielo :is(.lampo-big,.btn.rigioca-ospite,.tut-layer.eroe .tut-actions .btn:first-child){ background:var(--btn); color:var(--btn-ink); box-shadow:inset 0 -5px 0 rgba(120,30,10,.55); }
+.cielo #screen-home :is(.guest-subito,.lampo-big){ border-radius:0; }
+.cielo .lampo-big :is(.lb-t,.lb-s){ color:var(--btn-ink); opacity:1; }
+/* Accesso in Home: «Gioca subito» è l'unico arancione */
+.cielo #screen-home:has(.guest-subito) :is(#auth-panel-login,#auth-panel-register) .btn:not(.ghost){ background:#3F4CB0; color:#fff; box-shadow:inset 0 -4px 0 rgba(8,12,48,.45); }
+.cielo .regola-box{ color:#1B0E33; background:linear-gradient(#FFD08A,#FF9B52); } .cielo .regola-box.notte, .cielo .regola-box.muro{ color:#fff; }
+.cielo .regola-box.notte{ background:linear-gradient(#5B54C8,#3B3B98); } .cielo .regola-box.muro{ background:linear-gradient(#5F6B8A,#3F4A68); }
+
+/* Barra in basso: la sezione aperta è una targa dorata */
+.cielo .tabbar{ background:#10153F; border-top:1.5px solid var(--line); }
+.cielo .tab.sel{ color:#1B0E33; background:linear-gradient(#FFE3A3,#FFC44D); clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px); }
+.cielo .tab.sel .tab-n{ left:13px; top:1px; }
+.cielo .type-badge.attacco, .cielo .t-attacco{ color:#FF9A8F; } .cielo .type-badge.difesa, .cielo .t-difesa{ color:#6BE39B; } .cielo .type-badge.resistenza, .cielo .t-resistenza{ color:#8CC6FF; }
+.cielo .combo-cover .cc-type .type-badge{ background:#10153F; }
+
+/* ---------- Lancio ---------- */
+.cielo .ring-ov{ --ink:#fff; --muted:#D5DCF7; --line:#4A55AE; --panel:#1E2675; --green:#5BF08A; --gold:#FFC44D; --red:#FF8A80; --accent:#FFD98A;
+  background:radial-gradient(90% 60% at 50% 56%, color-mix(in srgb, var(--cu-b,#5B7BFF) 78%, transparent), transparent 75%), linear-gradient(#141A52, var(--cu-s,#1B1F78) 70%); padding-top:22vh; gap:20px; }
+.cielo .ring-ov::after{ display:none; }
+.cielo .ring-box::before{ content:""; position:absolute; inset:5%; border-radius:50%; background:#0B0F35; opacity:.8; z-index:-1; }
+.cielo .ring-track{ stroke:#3B449C; } .cielo .ring-perfect{ stroke:#2FCB68; stroke-opacity:1; } .cielo .ring-over{ stroke:#E5484D; stroke-opacity:1; }
+.cielo .ring-tatt button:not(.ring-aiuto){ border-radius:4px; border:3px solid #5B66C9; background:#1E2675; } .cielo .ring-tatt button.sel{ border-color:#5BF08A; background:#1F6B4A; }
+.cielo .ring-tatt-lbl{ color:#fff; font-size:12px; text-transform:none; letter-spacing:0; }
+.cielo .ring-num{ font-weight:900; text-shadow:0 5px 0 #0B0F35; } .cielo .ring-res{ font-weight:900; font-stretch:114%; text-shadow:0 3px 0 #0B0F35; } .cielo .ring-sub, .cielo .ring-hint{ color:#fff; text-shadow:0 2px 0 #0B0F35; }
+#cu-anello{ position:absolute; inset:0; pointer-events:none; --w:min(112vw,500px,74vh); -webkit-mask:linear-gradient(#000 40%,transparent 66%); mask:linear-gradient(#000 40%,transparent 66%); }
+.cu-base{ position:absolute; left:50%; top:calc(19vh - var(--w)*.37); width:var(--w); aspect-ratio:3/4; margin-left:calc(var(--w)*-.545); background:center/100% 100% no-repeat; transform-origin:50% 30%; animation:cuRespiro 3.4s ease-in-out infinite; transition:scale 1.5s ease-in; }
+.ring-ov[data-fase="lancio"] .cu-base{ scale:1.07; }
+@keyframes cuRespiro{ 50%{ transform:translateY(3px) scale(1.006); } }
+#cu-cambia{ position:absolute; right:14px; top:max(14px,env(safe-area-inset-top)); width:64px; padding:0; border:0; background:none; color:#fff; font:700 14px Saira,sans-serif; cursor:pointer; visibility:hidden; z-index:5; text-shadow:0 1px 0 #0B0F35; }
+#cu-cambia img{ display:block; width:60px; height:60px; margin:0 auto 3px; border:2px solid #fff; background:var(--cu-b); }
+.ring-ov[data-fase="tattica"]:not(.prima) #cu-cambia{ visibility:visible; pointer-events:auto; }
+.cu-scena{ position:absolute; inset:0; z-index:9; overflow:hidden; pointer-events:none; --w:max(128vw,70vh); background:radial-gradient(75% 60% at 45% 46%, var(--cu-b), var(--cu-s)); animation:cuVia .26s .82s forwards; }
+.cu-raggi{ position:absolute; left:45%; top:46%; width:250vmax; height:250vmax; margin:-125vmax; background:repeating-conic-gradient(var(--cu-a) 0 1.1deg,transparent 1.1deg 8deg,var(--cu-a) 8deg 8.6deg,transparent 8.6deg 13deg); opacity:.55; -webkit-mask:radial-gradient(closest-side,transparent 14%,#000 30%); mask:radial-gradient(closest-side,transparent 14%,#000 30%); animation:cuGiraPoco .18s steps(3) infinite; }
+.cu-figura{ position:absolute; left:70%; top:30%; width:var(--w); aspect-ratio:3/4; margin:calc(var(--w)*-.42) 0 0 calc(var(--w)*-.61); animation:cuEntra .8s cubic-bezier(.1,.9,.3,1) both; }
+.cu-posa{ position:absolute; inset:0; background:center/100% 100% no-repeat; }
+.cu-figura::after{ content:""; position:absolute; left:-60%; right:-60%; top:80%; height:80%; background:linear-gradient(transparent,var(--cu-s) 26%); }
+.cu-sfera{ position:absolute; z-index:2; left:var(--mx); top:var(--my); width:26%; aspect-ratio:1; margin:-13% 0 0 -13%; border-radius:50%; box-shadow:0 0 40px 14px var(--cu-b); animation:cuVola .82s cubic-bezier(.7,0,.9,.5) both; }
+.cu-sfera img{ width:100%; height:100%; border-radius:50%; object-fit:cover; animation:cuGira .22s linear infinite; }
+.cu-lampo{ position:absolute; inset:0; background:var(--cu-a); opacity:0; animation:cuLampo .82s forwards; }
+@keyframes cuEntra{ from{ transform:scale(.84) translateX(-6%); } 30%{ transform:scale(1.01); } to{ transform:scale(1.05); } }
+@keyframes cuVola{ 0%,34%{ transform:none; } 100%{ transform:translate(40%,20%) scale(5.4); } }
+@keyframes cuGira{ to{ transform:rotate(360deg); } } @keyframes cuGiraPoco{ to{ transform:rotate(8deg); } }
+@keyframes cuLampo{ 0%,86%{ opacity:0; } 100%{ opacity:.95; } } @keyframes cuVia{ to{ opacity:0; } }
+
+/* ---------- Battle ---------- */
+.cielo .vs-lato{ position:relative; background:linear-gradient(color-mix(in srgb, var(--cu-b,#5B7BFF) 62%, var(--cu-s,#1C2461)) 20%, color-mix(in srgb, var(--cu-b,#5B7BFF) 20%, var(--cu-s,#1C2461)) 66%); border:1.5px solid var(--cu-a,var(--line)); padding:0 8px 10px; gap:1px; overflow:hidden; }
+.cu-campo{ position:relative; width:calc(100% + 16px); height:clamp(84px,20vh,180px); margin:0 -8px 2px; overflow:hidden; } .cu-campo::after{ content:""; position:absolute; inset:60% 0 0; background:linear-gradient(transparent,color-mix(in srgb, var(--cu-b) 20%, var(--cu-s))); }
+.cu-campo i{ position:absolute; left:50%; width:clamp(150px,31vh,262px); aspect-ratio:3/4; margin-left:calc(clamp(150px,31vh,262px)*-.53); background:center/100% 100% no-repeat; opacity:0; transform-origin:50% 90%; top:-9%; }
+.cu-campo.dx i{ scale:-1 1; margin-left:calc(clamp(150px,31vh,262px)*-.47); }
+.cu-campo i.su{ opacity:1; animation:cuPosa .28s cubic-bezier(.2,1.6,.4,1); }
+@keyframes cuPosa{ from{ transform:scale(1.1,.94); } }
+.cielo .vs-lato .lama-thumb{ position:absolute; left:8px; top:8px; width:44px; height:44px; margin:0; z-index:2; } .cielo .vs-lato:last-child .lama-thumb{ left:auto; right:8px; }
+.cielo .vs-lato > :not(.cu-campo):not(.lama-thumb){ position:relative; z-index:2; }
+.cielo .vs-lato .vs-chi{ color:#fff; } .cielo .vs-lato b{ font-size:16px; } .cielo .vs-tipo, .cielo .vs-lancio{ color:#fff; } .cielo .vs-lancio.perf{ color:#8BFFB0; }
+.cielo .tc-cap{ background:#10153FF2; border:1.5px solid var(--line); }
+.cielo .rr-eroe:has(.cu-esulta), .cielo .fe-scena:has(.cu-esulta){ position:relative; overflow:hidden; }
+.cielo .rr-eroe:has(.cu-esulta){ height:clamp(120px,27vh,230px); margin:-16px -14px 8px; } .cielo .rr-eroe:has(.cu-esulta) .lama-thumb{ position:absolute; right:12px; bottom:0; width:76px; height:76px; margin:0; z-index:2; }
+.cu-esulta{ position:absolute; left:50%; top:0; height:155%; aspect-ratio:3/4; translate:-54% 0; background:center/100% 100% no-repeat; animation:cuEsulta .5s cubic-bezier(.2,1.5,.4,1); }
+@keyframes cuEsulta{ from{ transform:translateY(40%) scale(.9); opacity:0; } }
+.cielo .fine-eroe{ background:radial-gradient(70% 60% at 50% 34%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%), linear-gradient(#1E2675,#10153F); }
+.cielo .fe-scena:has(.cu-esulta){ height:clamp(150px,30vh,250px); margin:-16px -18px 0; }
+.cielo .fe-scena > .cu-esulta{ left:50%; top:0; z-index:1; } .cielo .fe-scena:has(.cu-esulta) .fe-lama{ left:auto; top:auto; right:14px; bottom:8px; width:88px; height:88px; margin:0; z-index:2; }
+
+/* ---------- Scelta del Custode nel Profilo ---------- */
+.cu-scelta{ display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; line-height:1.35; color:var(--muted); text-align:left; }
+.cu-scelta button{ flex:0 0 72px; height:72px; padding:0; border:3px solid var(--line); background:var(--btn2); cursor:pointer; overflow:hidden; } .cu-scelta button[aria-pressed="true"]{ border-color:#FFC44D; } .cu-scelta img{ width:100%; height:100%; display:block; }
+/* ---------- Benvenuto: due Custodi dietro lo scontro ---------- */
+.cielo .tut-layer.eroe{ background:radial-gradient(1.5px 1.5px at 18% 12%,#fff,transparent),radial-gradient(1px 1px at 72% 8%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 88% 31%,#fff,transparent),linear-gradient(#10174C,#2A3190 44%,#5E4BA6 64%,#10153F 84%); }
+.cielo .te-scena::before, .cielo .te-scena::after{ content:""; position:absolute; top:2%; width:68%; aspect-ratio:3/4; background:center/100% 100% no-repeat; -webkit-mask:linear-gradient(#000 62%,transparent 88%); mask:linear-gradient(#000 62%,transparent 88%); }
+.cielo .te-scena::before{ left:-9%; background-image:url(ardaxF-base.webp); } .cielo .te-scena::after{ right:-9%; background-image:url(petraxM-base.webp); scale:-1 1; z-index:-1; }
+.cielo .te-scena > *{ top:74%; --d:min(40cqw,52cqh); z-index:2; }
+@media (prefers-reduced-motion:reduce){ .cu-base, .cu-campo i.su, .cu-esulta{ animation:none; } .cu-base{ transition:none; } }
+@media (max-height:740px){ .cielo .vs-lato{ display:flex; text-align:center; } .cielo .vs-lato .lama-thumb{ width:36px; height:36px; } .cu-campo{ height:92px; } .cu-campo i{ width:156px; margin-left:-83px; top:-6%; } .cu-campo.dx i{ margin-left:-73px; } .cielo .battle-head{ display:none; } .cielo .vs-lato b{ font-size:15px; line-height:1.1; } .cielo .vs-box{ margin-top:8px; } }
+.cielo .ring-ov.prima .cu-base{ top:calc(30vh - var(--w)*.37); } .cielo .ring-ov.prima{ padding-top:28vh; }
+@media (max-width:480px){ .cielo .round-result{ scroll-margin-top:236px; } }
+.cielo .sb-round{ font-stretch:88%; }
+@media (max-width:400px){ .cielo .pip{ width:13px; } }
+.cielo .ring-tatt{ width:57%; gap:5px; } .cielo .ring-tatt-lbl{ font-size:11.5px; white-space:nowrap; }
