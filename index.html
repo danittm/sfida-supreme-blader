@@ -4891,7 +4891,7 @@
           "<span>" + (L ? esc2(L.icon || "") : "?") + "</span>" + (img ? "<img src=\"" + esc(img) + "\" alt=\"\" onerror=\"this.remove()\">" : "") + "</span>" +
         "<span class=\"cc-txt\"><span class=\"cc-nome\">" + esc2(st ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
           (st ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>" : "") +
-          (ready ? "" : "<span class=\"ov-state fix\">Da sistemare</span>") + (idx === capIdx ? "<span class=\"cc-cap\">★ Capitana " + LEGA_POPOLO[deckEdit.lega].nome + "</span>" : "") + "</span>" +
+          (ready ? "" : "<span class=\"ov-state fix\">Da sistemare</span>") + (idx === capIdx ? "<span class=\"cc-cap\">" + (window.CUSTODI ? CUSTODI.stemma(deckEdit.lega) : "★ ") + "Capitana " + LEGA_POPOLO[deckEdit.lega].nome + "</span>" : "") + "</span>" +
         "<span class=\"cc-piu\" aria-hidden=\"true\">" + (aperta ? "−" : "+") + "</span></button>" +
       (aperta ? "<div class=\"cc-corpo\"></div>" : "");
     card.querySelector(".cc-testa").addEventListener("click", function(){
@@ -11290,7 +11290,7 @@
     }
     $("cielo-missioni").innerHTML = missioniHtml() || "<p class=\"stats-empty\">" + (sb && sbUser ? "Carico le missioni…" : "Accedi per vedere le missioni.") + "</p>";
     var html = "", regali = premi.filter(function(r){ return !r.stelle && !r.punti && !r.prezzo && !r.benvenuto; }), benv = premi.filter(function(r){ return r.benvenuto; }), vecchi = premi.filter(function(r){ return !r.stelle && r.punti; }), base = 0;
-    if (accountLega()) html += "<div class=\"cielo-popolo\"><b>" + LEGA_POPOLO[accountLega()].meta + "</b><small>" + LEGA_POPOLO[accountLega()].nome + " · " + LEGA_POPOLO[accountLega()].motto + "</small></div>";
+    if (accountLega()) html += "<div class=\"cielo-popolo\"" + (window.CUSTODI ? " style=\"background-image:url(" + CUSTODI.meta(accountLega()) + ")\"" : "") + "><b>" + LEGA_POPOLO[accountLega()].meta + "</b><small>" + LEGA_POPOLO[accountLega()].nome + " · " + LEGA_POPOLO[accountLega()].motto + "</small></div>";
     CIELO.capitoli.forEach(function(cap, i){
       var da = base, a = base + cap.stelle, qui = premi.filter(function(r){ return r.stelle && r.stelle > da && r.stelle <= a; }).sort(function(x, y){ return x.stelle - y.stelle; });
       var dentro = c ? Math.max(0, Math.min(cap.stelle, c.stelle - da)) : 0, chiuso = c ? c.stelle < da : i > 0;

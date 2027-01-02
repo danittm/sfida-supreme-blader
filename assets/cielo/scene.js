@@ -151,8 +151,19 @@
   /* ================= SCELTA DELLA LEGA =================
      Un Custode a tutto schermo nel suo mondo. Conferma sempre il pulsante: il salvataggio resta quello del gioco. */
   var MONDO = { attacco: "ardax", difesa: "petrax", resistenza: "eonax" }, GIRO = ["attacco", "difesa", "resistenza"];
+  C.stemma = function(k){ return "<img class=\"cu-stemma\" src=\"" + D + "stemma-" + MONDO[k] + ".webp\" alt=\"\">"; };
+  C.meta = function(k){ return D + "meta-" + MONDO[k] + ".webp"; };
+  // Appena entrati in un popolo: il suo obiettivo a tutto schermo, un tocco e via
+  C.metaScena = function(k, t){
+    var prima = document.activeElement, e = nodo("cu-lega cu-meta", "<div class=\"cl-mondo\" style=\"background-image:url(" + C.meta(k) + ")\"></div><div class=\"cl-carta\">" + C.stemma(k) +
+      "<p class=\"cl-tipo\">Ora sei " + esc(t.nome) + "</p><h2>" + esc(t.meta) + "</h2><p class=\"cl-storia\">Ogni stella che riaccendi ti porta più vicino.</p><button type=\"button\" class=\"btn\" id=\"cu-meta-si\">Cominciamo</button></div>");
+    function chiudi(){ document.removeEventListener("keydown", tasti); e.remove(); if (prima && prima.isConnected) prima.focus({ preventScroll: true }); }
+    function tasti(ev){ if (ev.key === "Escape") chiudi(); else if (ev.key === "Tab"){ ev.preventDefault(); $("cu-meta-si").focus(); } }
+    e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-label", t.meta); C.colori(e, k);
+    document.body.appendChild(e); document.addEventListener("keydown", tasti); $("cu-meta-si").onclick = chiudi; $("cu-meta-si").focus({ preventScroll: true });
+  };
   C.legaScena = function(k, mia, testi, conferma){
-    var prima = document.activeElement, e = nodo("cu-lega"); e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-label", "Scegli la tua Lega"); GIRO.forEach(function(q){ carica("mondo-" + MONDO[q]); });
+    var prima = document.activeElement, e = nodo("cu-lega"); e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-label", "Scegli la tua Lega"); GIRO.forEach(function(q){ carica("mondo-" + MONDO[q]); carica("meta-" + MONDO[q]); });
     function chiudi(){ document.removeEventListener("keydown", tasti); e.remove(); if (prima && prima.isConnected) prima.focus({ preventScroll: true }); }
     function tasti(ev){ if (ev.key === "Escape") chiudi(); else if (ev.key === "ArrowRight") gira(1); else if (ev.key === "ArrowLeft") gira(-1); else if (ev.key === "Tab"){ var b = e.querySelectorAll("button"), u = ev.shiftKey ? b[0] : b[b.length-1]; if (document.activeElement === u || !e.contains(document.activeElement)){ ev.preventDefault(); b[ev.shiftKey ? b.length-1 : 0].focus(); } } }
     function gira(n){ k = GIRO[(GIRO.indexOf(k) + n + 3) % 3]; C.suono("clic", 0); disegna(n); }
@@ -160,12 +171,12 @@
       var t = testi[k], g = C.mio(); C.colori(e, k); e.style.setProperty("--da", (n || 0) * 40 + "%");
       e.innerHTML = "<div class=\"cl-mondo\" style=\"background-image:url(" + D + "mondo-" + MONDO[k] + ".webp)\"></div><div class=\"cl-fig\">" + figura(MONDO[k] + g, "base") + "</div>" +
         "<button type=\"button\" class=\"cl-x\" aria-label=\"Chiudi\">✕</button><button type=\"button\" class=\"cl-f sx\" aria-label=\"Lega precedente\">‹</button><button type=\"button\" class=\"cl-f dx\" aria-label=\"Lega successiva\">›</button>" +
-        "<div class=\"cl-carta\"><div class=\"cl-punti\" aria-hidden=\"true\">" + GIRO.map(function(q){ return "<i" + (q === k ? " class=\"su\"" : "") + "></i>"; }).join("") + "</div><h2>" + esc(t.nome) + "</h2><p class=\"cl-tipo\">" + esc(t.tipo) + " · " + esc(t.batte) + "</p><p class=\"cl-motto\">«" + esc(t.motto) + "»</p><p class=\"cl-storia\">" + esc(t.storia) + "</p><div class=\"cl-meta\"><b>" + esc(t.meta) + "</b><span>" + esc(t.missione) + "</span></div>" +
+        "<div class=\"cl-carta\"><div class=\"cl-punti\" aria-hidden=\"true\">" + GIRO.map(function(q){ return "<i" + (q === k ? " class=\"su\"" : "") + "></i>"; }).join("") + "</div><h2>" + C.stemma(k) + esc(t.nome) + "</h2><p class=\"cl-tipo\">" + esc(t.tipo) + " · " + esc(t.batte) + "</p><p class=\"cl-motto\">«" + esc(t.motto) + "»</p><p class=\"cl-storia\">" + esc(t.storia) + "</p><div class=\"cl-meta\"><b>" + esc(t.meta) + "</b><span>" + esc(t.missione) + "</span></div>" +
         "<div class=\"cl-chi\" role=\"group\" aria-label=\"Il tuo Custode\">" + ["F","M"].map(function(q){ return "<button type=\"button\" data-q=\"" + q + "\" aria-pressed=\"" + (q === g) + "\">" + (q === "F" ? "Lei" : "Lui") + "</button>"; }).join("") + "</div>" +
         "<button type=\"button\" class=\"btn" + (k === mia ? " ghost" : "") + "\" id=\"cu-lega-si\">" + (k === mia ? "Lascia la Lega" : (k === "difesa" ? "Entra nei " : "Entra negli ") + esc(t.nome)) + "</button></div>";
       e.querySelector(".cl-x").onclick = chiudi; e.querySelector(".sx").onclick = function(){ gira(-1); }; e.querySelector(".dx").onclick = function(){ gira(1); };
       e.querySelectorAll("[data-q]").forEach(function(b){ b.onclick = function(){ C.scegli(b.getAttribute("data-q")); C.suono("clic", 2); disegna(0); e.querySelector("[data-q=" + C.mio() + "]").focus(); }; });
-      $("cu-lega-si").onclick = function(){ if (k !== mia) C.suono("boato"); chiudi(); conferma(k); };
+      $("cu-lega-si").onclick = function(){ if (k !== mia) C.suono("boato"); chiudi(); conferma(k); if (k !== mia) C.metaScena(k, testi[k]); };
     }
     var x0 = null; e.addEventListener("pointerdown", function(ev){ x0 = ev.clientX; }); e.addEventListener("pointerup", function(ev){ if (x0 !== null && Math.abs(ev.clientX - x0) > 50) gira(ev.clientX < x0 ? 1 : -1); x0 = null; });
     document.body.appendChild(e); disegna(0); document.addEventListener("keydown", tasti); $("cu-lega-si").focus({ preventScroll: true });

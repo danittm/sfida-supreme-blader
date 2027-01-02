@@ -34,6 +34,7 @@ async function apri(lega, combos, { giorno, alto = 797, lingua } = {}) {
     if (u === "/auth/v1/token") return json(SESSIONE);
     if (u === "/rest/v1/profiles") { if (q.method() === "PATCH") { const d = JSON.parse(q.postData()); mandati.push(d); Object.assign(PROFILO, d); } return json(uno ? PROFILO : [PROFILO]); }
     if (u === "/rest/v1/duels") return json(uno ? DUELLO : [DUELLO]);
+    if (u === "/rest/v1/premi") return json([{ id: "x-supernova-natale", tipo: "skin", kind: "lame", base: "squalo", nome: "Supernova Natale", immagine: "assets/premio-supernova-natale.jpg", punti: 50, stelle: 15, stato: "attivo", benvenuto: false, prezzo: null, creato_il: "2026-12-16T00:00:00Z" }]);
     if (u.startsWith("/functions/")) { const c = JSON.parse(q.postData() || "{}"); if (c.azione !== "premi") mandati.push(c); return json({ stato: "attesa", mancano: 10 }); }
     return json(uno ? null : []);
   });
@@ -51,7 +52,7 @@ async function combo() {
   await p.click("#btn-deck-save"); await sleep(300);
   ok("salvare così non fa partire la partita", !mandati.length && await p.evaluate(() => document.getElementById("screen-deck").classList.contains("active")), mandati);
   await p.click("#btn-capitana"); await sleep(300);
-  ok("«Mettila per me»: compare la capitana", /★ Capitana Ardax/.test(await p.textContent("#deck-beys")) && !(await p.locator("#btn-capitana").count()));
+  ok("«Mettila per me»: compare la capitana", /Capitana Ardax/.test(await p.textContent("#deck-beys")) && !(await p.locator("#btn-capitana").count()));
   await foto(p, "2-capitana");
   await p.click("#btn-deck-save"); await sleep(1200);
   await click(p, "#btn-lampo"); await sleep(900);
@@ -73,7 +74,9 @@ async function mappa(lega, nome, tappa, missione) {
   const m = await p.textContent("#cielo-missioni");
   ok(nome + ": tra le missioni c'è la sua", m.includes(missione) && m.includes(nome), m);
   ok(nome + ": missione " + (lega === "attacco" ? "fatta" : "da fare"), await p.evaluate(() => document.querySelectorAll("#cielo-missioni .missione")[2].classList.contains("fatta")) === (lega === "attacco"), m);
-  await foto(p, "3-oggi-" + nome); await click(p, '[data-cielo="mappa"]'); await sleep(300); await foto(p, "4-mappa-" + nome);
+  await foto(p, "3-oggi-" + nome); await click(p, '[data-cielo="mappa"]'); await sleep(500); await foto(p, "4-mappa-" + nome);
+  const mp = await p.evaluate(() => { const e = document.querySelector(".cielo-popolo"); return e ? { t: e.parentElement.textContent, img: /meta-/.test(e.style.backgroundImage), alto: e.getBoundingClientRect().height } : null; });
+  ok(nome + ": in cima alla mappa il suo obiettivo, disegnato, e le tappe del popolo", mp && mp.img && mp.alto > 150 && mp.t.includes(tappa), mp);
   ok(nome + ": nessun errore JavaScript", !errori.length, errori); await p.context().close();
 }
 async function scelta(alto, lingua) {
@@ -87,6 +90,14 @@ async function scelta(alto, lingua) {
     const g = await p.evaluate(() => { const f = document.querySelector(".cl-fig").getBoundingClientRect(), h = document.querySelector(".cl-carta h2").getBoundingClientRect(), b = document.querySelector("#cu-lega-si").getBoundingClientRect(); return { testa: f.top + f.height * .03, mento: f.top + f.height * .28, nome: h.top, basso: b.bottom, alto: innerHeight, largo: document.documentElement.scrollWidth <= innerWidth }; });
     ok(`${eti} ${k}: il volto si vede e tutto sta in una schermata`, g.testa > -10 && g.mento <= g.nome && g.basso <= g.alto && g.largo, g);
     await foto(p, `5-scelta-${eti}-${k}`); await click(p, ".cl-x");
+  }
+  // Si entra: l'obiettivo del popolo a tutto schermo, poi un tocco e si torna al Profilo
+  for (const k of ["attacco", "difesa", "resistenza"]) {
+    await click(p, `[data-plega="${k}"]`); await sleep(500); await click(p, "#cu-lega-si"); await sleep(900);
+    const m = await p.evaluate(() => { const b = document.querySelector("#cu-meta-si"), i = document.querySelector(".cu-meta .cu-stemma"); return { t: (document.querySelector(".cu-meta") || {}).textContent, basso: b && b.getBoundingClientRect().bottom <= innerHeight, stemma: i && i.naturalWidth > 0 }; });
+    ok(`${eti} ${k}: entrati, si vede l'obiettivo`, m.basso && m.stemma && (lingua ? /You are now/ : /Ora sei/).test(m.t), m);
+    await foto(p, `7-obiettivo-${eti}-${k}`); await click(p, "#cu-meta-si"); await sleep(200);
+    ok(`${eti} ${k}: un tocco e si chiude`, !(await p.locator(".cu-lega").count()));
   }
   ok(eti + ": nessun errore JavaScript", !errori.length, errori); await p.context().close();
 }

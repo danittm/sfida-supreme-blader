@@ -94,12 +94,10 @@ html.cielo{ color-scheme:dark; background:#10174C;
 /* ---------- Scelta del Custode nel Profilo ---------- */
 .cu-scelta{ display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; line-height:1.35; color:var(--muted); text-align:left; }
 .cu-scelta button{ flex:0 0 72px; height:72px; padding:0; border:3px solid var(--line); background:var(--btn2); cursor:pointer; overflow:hidden; } .cu-scelta button[aria-pressed="true"]{ border-color:#FFC44D; } .cu-scelta img{ width:100%; height:100%; display:block; }
-/* ---------- Benvenuto: due Custodi dietro lo scontro ---------- */
-.cielo .tut-layer.eroe{ background:radial-gradient(1.5px 1.5px at 18% 12%,#fff,transparent),radial-gradient(1px 1px at 72% 8%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 88% 31%,#fff,transparent),linear-gradient(#10174C,#2A3190 44%,#5E4BA6 64%,#10153F 84%); }
-.cielo .te-scena::before, .cielo .te-scena::after{ content:""; position:absolute; top:2%; width:68%; aspect-ratio:3/4; background:center/100% 100% no-repeat; -webkit-mask:linear-gradient(#000 62%,transparent 88%); mask:linear-gradient(#000 62%,transparent 88%); }
-.cielo .te-scena::before{ left:-9%; background-image:url(ardaxF-base.webp); } .cielo .te-scena::after{ right:-9%; background-image:url(petraxM-base.webp); scale:-1 1; z-index:-1; }
-.cielo .te-scena > *{ top:74%; --d:min(40cqw,52cqh); z-index:2; }
-@media (max-height:700px){ .cielo .te-scena > *{ top:80%; --d:min(34cqw,42cqh); } }
+/* ---------- Benvenuto: i tre popoli dietro lo scontro ---------- */
+.cielo .tut-layer.eroe{ --su:58px; background:linear-gradient(#0A1030 calc(var(--su) + 8px),transparent calc(var(--su) + 90px)),linear-gradient(transparent 44%,#10153F 66%),url(popoli.webp) center var(--su)/max(100%,48vh) auto no-repeat #10153F; }
+.cielo .te-scena > *{ top:77%; --d:min(28cqw,34cqh); z-index:2; }
+@media (max-height:700px){ .cielo .tut-layer.eroe{ --su:28px; } .cielo .te-scena > *{ top:77%; --d:min(26cqw,34cqh); } }
 @media (prefers-reduced-motion:reduce){ .cu-base, .cu-campo i.su, .cu-esulta{ animation:none; } .cu-base{ transition:none; } }
 @media (max-height:740px){ .cielo .vs-lato{ display:flex; text-align:center; } .cielo .vs-lato .lama-thumb{ width:36px; height:36px; } .cu-campo{ height:92px; } .cu-campo i{ width:156px; margin-left:-83px; top:-6%; } .cu-campo.dx i{ margin-left:-73px; } .cielo .battle-head{ display:none; } .cielo .vs-lato b{ font-size:15px; line-height:1.1; } .cielo .vs-box{ margin-top:8px; } }
 .cielo .ring-ov.prima .cu-base{ top:calc(30vh - var(--w)*.37); } .cielo .ring-ov.prima{ padding-top:28vh; }

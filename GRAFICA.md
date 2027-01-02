@@ -41,6 +41,8 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 - **Torneo:** «Custode contro Custode» prima della partita (2,3 s, un tocco salta, una volta per partita), tabellone che si accende, coppa al campione.
 - **Capitana e popoli (2/1/2027):** nella scelta della Lega, sotto la figura: motto, storiella di tre righe e riquadro con obiettivo e missione, tutto in una schermata anche a 375×667
   (il volto non va mai coperto). In Combo la trottola del proprio tipo porta «★ Capitana Ardax» nel colore della Lega; se manca, avviso e «Mettila per me».
+- **Disegni dei popoli (Daniele, 2/1/2027):** `popoli.webp` all'ingresso, dietro le trottole che si scontrano; `meta-ardax/petrax/eonax.webp` a tutto schermo appena si entra in un popolo
+  (un tocco su «Cominciamo» la chiude) e in cima alla Mappa; `stemma-…webp` accanto al nome del popolo e alla capitana. I visi non vanno mai coperti da testo o trottole.
 - **Lega:** si sceglie a tutto schermo; salva solo il pulsante. Durante la guida si sceglie dalla scheda, come prima.
 - **Combo aperta:** Punta, Orbita e Lama si montano nella testata della scheda; si muove solo il pezzo cambiato.
 - **Con «riduci movimento»** le scene sono ferme o non compaiono. Le altezze sono tarate su «Una schermata per pagina».

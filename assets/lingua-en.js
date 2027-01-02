@@ -31,7 +31,7 @@ window.SSB_EN = {
 "Perdi una battle e vinci subito la successiva con una trottola Difesa": "Lose a battle, then win the very next one with a Defense top",
 "Vinci una battle dalla terza in poi con una trottola Stamina": "Win a battle from the third one on with a Stamina top",
 "Scegli la tua Lega nel Profilo: avrai la missione del tuo popolo": "Choose your League in the Profile to get your people's mission",
-"Scegli la tua capitana": "Choose your captain", "★ Capitana Ardax": "★ Ardax captain",
+"Scegli la tua capitana": "Choose your captain", "Capitana Ardax": "Ardax captain", "Ora sei Ardax": "You are now Ardax", "Capitana Petrax": "Petrax captain", "Ora sei Petrax": "You are now Petrax", "Capitana Eonax": "Eonax captain", "Ora sei Eonax": "You are now Eonax", "Ogni stella che riaccendi ti porta più vicino.": "Every star you relight brings you closer.", "Cominciamo": "Let's begin", "★ Capitana Ardax": "★ Ardax captain",
 "★ Capitana Petrax": "★ Petrax captain",
 "★ Capitana Eonax": "★ Eonax captain",
 "Mettila per me": "Do it for me",
