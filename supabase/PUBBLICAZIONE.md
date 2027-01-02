@@ -350,9 +350,9 @@ Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, mot
 **Prove nel cloud (Supabase finto):** `sala-pulsante-locale` 17/0 (nuova; sulla 4.3.2 dà 12/5), `stelle-home-locale` 9/0, `battle-arena-locale` 30/0, `splash-locale` 24/0, `accesso-locale` 23/0, `regole-gioco` 12/12, motore allineato.
 **Prove sul Mac (eff8d3f):** `sala-pulsante-locale` 17/0, `torneo-locale` 8/0, `turni-brevi` 18/0, `tornei-schermate` 15/0, `tornei-aperti` 37/0, `veto-locale` 11/0, `notifiche-locale` 16/0, `una-schermata` 37/0, `barra-sezioni` 44/0, `inglese-locale` 10/0, `e2e` 48/0. Non provato: telefoni veri.
 
-### 5.0: nuova grafica, popoli e capitana (ramo `claude/project-thread-c9emer`, NON online, aspetta il sì di Daniele)
+### 5.0: nuova grafica, popoli e capitana (ramo `claude/project-thread-c9emer`, sì di Daniele del 2/1/2027, 12:32: «Vai pubblica»)
 Richieste di Daniele del 2/1/2027: 9:17 far contare la Lega; 9:23 «Almeno una, la capitana»; 9:54 sì al cambio di Lega una volta al mese, e «ora verifico (…) lo caricherei subito». Il via alla pubblicazione lo dà dopo la verifica sul cantiere.
-Il ramo contiene tutta la grafica «Cielo acceso» (`fdbccf7`): escono insieme.
+Il ramo contiene tutta la grafica «Cielo acceso» (`fdbccf7`): escono insieme. Con loro anche le richieste del 2/1: stelle a tutto schermo e fine sfida in una schermata, musica che si spegne, passaggi fra le sezioni, pezzi delle combo a tutto schermo, guide dentro il gioco.
 **Prima di uscire:** controllare che `CIELO.popoloDal` (ora `2027-01-05`) sia **dopo il giorno di uscita**, e la stessa data nella Wiki; poi `estrai_motore.py`. Con un giorno già passato cambierebbero stelle già prese.
 Mettere la data vera nelle Novità della Wiki. `20261222000004_via_eta_comune.sql` resta fuori.
 **Ordine:** 1) backup; 2) migrazione `20270102100000_lega_mese.sql` (solo aggiunte, `--dry-run` prima); 3) funzioni `gioca`, `regia` (`--no-verify-jwt`) e `torneo`; 4) subito il sito.
