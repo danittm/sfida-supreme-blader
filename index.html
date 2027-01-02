@@ -4188,7 +4188,7 @@
   /* NUMERO DI VERSIONE del gioco: è definito SOLO qui. Per aggiornarlo
      basta cambiare questo valore: compare in fondo alla home e in fondo
      alla schermata Profilo (elementi .app-version). */
-  var APP_VERSION = "4.3.3";
+  var APP_VERSION = "5.0";
   (function(){
     var els = document.querySelectorAll(".app-version");
     var en = window.SSB_LINGUA === "en";
@@ -4744,7 +4744,8 @@
     deckEdit = {
       deck: startDeck ? cloneDeck(startDeck) : defaultDeck(),
       // Senza combo salvate vale la Lega già scelta nel Profilo
-      lega: startDeck ? validLega(startDeck.lega) : accountLega(),
+      // Combo di un torneo preparate prima di cambiare popolo: modificandole prendono la Lega di oggi
+      lega: startDeck && !(opts.obbligo && sbUser) ? validLega(startDeck.lega) : accountLega(),
       aperta: -1, pezzo: null, // scheda aperta e pezzo di cui si vedono le miniature
       titleText: opts.title || "Costruisci le tue combo",
       legaNav: !!opts.legaNav,
@@ -7417,7 +7418,7 @@
     /* Missione del popolo: dal giorno popoloDal prende il posto della terza del giorno. Vale con una trottola del tipo della
        propria Lega; si legge dalle battle salvate (popoloFatta). popoloDal dev'essere DOPO il giorno di uscita: prima di
        quel giorno le stelle già prese non devono cambiare. */
-    popoloDal: "2027-01-11",
+    popoloDal: "2027-01-05",
     popolo: { id: "popolo", testo: "Missione del tuo popolo", chiave: "popolo", su: 1 },
     popoli: { attacco: "Vinci la prima battle con una trottola Attacco", difesa: "Perdi una battle e vinci subito la successiva con una trottola Difesa",
       resistenza: "Vinci una battle dalla terza in poi con una trottola Stamina" },
@@ -8815,7 +8816,7 @@
     if (pu && au) pu.textContent = au.textContent;
     renderProfileUsername();
     renderAvatarPicker();
-    renderProfileLega();
+    renderProfileLega(); legaUsoLeggi();
     renderProfileName();
     renderProfilePlace();
     loadComuni().then(function(){ renderProfilePlace(); });
@@ -8851,6 +8852,19 @@
       else localStorage.removeItem("ssb_pending_lega");
     } catch(e){}
   }
+  /* Cambio di Lega una volta al mese (il limite vero è nel database: trigger lega_mese). Qui si legge solo la
+     propria riga, per dirlo prima. Torna la data da cui si può, o "" se si può subito. */
+  var legaUso = null, MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  async function legaUsoLeggi(){
+    if (!sb || !sbUser){ legaUso = null; return; }
+    try { var r = await sb.from("lega_cambi").select("profile_id,lega,cambiata_il").eq("profile_id", sbUser.id).maybeSingle(); if (!r.error) legaUso = r.data; } catch(e){}
+  }
+  function legaAttesa(k){
+    if (!legaUso || !legaUso.cambiata_il || !sbUser || legaUso.profile_id !== sbUser.id || legaUso.lega === k) return "";
+    var ora = xpDayKey(new Date()).slice(0, 7);
+    return xpDayKey(new Date(legaUso.cambiata_il)).slice(0, 7) === ora ? "1° " + MESI[(+ora.slice(5)) % 12] : "";
+  }
+  function legaNo(k){ return "Questo mese hai già cambiato popolo." + (legaAttesa(k) ? " Potrai farlo dal " + legaAttesa(k) + "." : ""); }
   function accountLega(){
     if (myDeck) return validLega(myDeck.lega);
     return pendingLega();
@@ -8880,7 +8894,7 @@
     html += "</div><div class=\"lega-state\">" +
       (cur
         ? "La tua Lega: <b>" + legaNome(cur) + "</b>. " + (window.CUSTODI ? "Tocca una scheda per vedere il Custode, lei o lui, o per lasciarla." : "Tocca di nuovo la stessa scheda per tornare neutro.")
-        : "Nessuna Lega scelta: le tue combo sono neutre, nessun bonus né malus.") +
+        : "Nessuna Lega scelta: le tue combo sono neutre, nessun bonus né malus.") + "<br><small>Puoi cambiare popolo una volta al mese: le stelle restano tue.</small>" +
       "</div>";
     box.innerHTML = html;
     var cards = box.querySelectorAll(".lega-card");
@@ -8890,15 +8904,23 @@
         // Il Custode a tutto schermo; durante la guida si sceglie subito, come sempre
         if (!window.CUSTODI || tut.on){ cambia(k); return; }
         TYPE_KEYS.forEach(function(q){ t[q] = { nome: LEGA_POPOLO[q].nome, tipo: PART_TYPE_NAME[q], motto: LEGA_POPOLO[q].motto, storia: LEGA_POPOLO[q].storia, meta: LEGA_POPOLO[q].meta, missione: CIELO.popoli[q], batte: "batte " + LEGA_POPOLO[TYPES[q].beats].nome }; });
+        TYPE_KEYS.forEach(function(q){ t[q].attesa = legaAttesa(q); });
         CUSTODI.legaScena(k, accountLega(), t, cambia);
       });
     }
     async function cambia(k){
         var next = accountLega() === k ? null : k;
+        if (next && legaAttesa(next)){ onlMsg("lega-msg", legaNo(next), false); return false; }
         tone(700, 0.07, "square", 0.04);
         if (myDeck){
+          var era = validLega(myDeck.lega);
           myDeck.lega = next;
-          await saveMyDeck(myDeck);
+          var rifiuto = await saveMyDeck(myDeck);
+          await legaUsoLeggi();
+          if (rifiuto === "lega_mese"){
+            myDeck.lega = era; deckStorageSet("ssb_my_deck", myDeck); if (sbProfile) sbProfile.deck = wrapDeck(myDeck); syncMyDeckFromProfile();
+            renderProfileLega(); onlMsg("lega-msg", legaNo(next), false); return false;
+          }
           onlMsg("lega-msg", next ? "Fatto! Ora la tua Lega è " + legaNome(next) + "." + (capitanaManca(myDeck) ? " " + capitanaTesto(next) + " La trovi in Combo." : "") : "Lega tolta: ora le tue combo sono neutre.", true);
         } else {
           setPendingLega(next);
@@ -10187,6 +10209,8 @@
     if (sb && sbUser){
       var err = null;
       try { err = (await sb.from("profiles").update({ deck: wrapDeck(myDeck) }).eq("id", sbUser.id)).error; } catch(e){ err = e; }
+      // Il server ha rifiutato solo la Lega (già cambiata questo mese, magari da un altro telefono)
+      if (err && /lega_mese/.test(err.message || "")) return "lega_mese";
       onlMsg("acct-deck-msg", err ? "Non sono riuscito a salvare le combo. Controlla la connessione, poi apri «Combo» e salva di nuovo." : "", !err);
       if (!err && pcDati && !pcFatta("combo") && myDeck && !validateDeck(myDeck)) pcSegna("combo");
     }

@@ -63,7 +63,9 @@ Motivo: un Ardax poteva giocare con tre trottole Eonax, e scegliere un popolo no
 - **Limite noto:** sfide dirette e tornei sono controllati dal sito, non dal server. Chi aggira il sito gioca con le combo libere di prima, senza altri vantaggi.
 - Nell'editor delle combo si può salvare anche senza (si sta ancora costruendo); «Mettila per me» la mette cambiando meno pezzi possibile.
 - Equilibrio (2.500 partite simulate per coppia): chi ha il tipo favorito vince il 49–56% con 1 su 3, il 60–71% con 2 su 3, il 95–98% con 3 su 3. Per questo è 1.
-- La Lega si cambia quando si vuole, come prima: cambiano capitana, missione e nomi delle tappe; stelle e premi restano.
+- **Cambio di Lega: una volta al mese** (sì di Daniele del 2/1/2027, 9:54), mese di calendario, ora italiana; stelle e premi restano. La prima scelta non conta come cambio, così chi sbaglia può correggere subito.
+  Uscire si può sempre, ma entrare in un popolo diverso conta. Lo decide il database (trigger `lega_mese` su `profiles.deck`, tabella `lega_cambi` leggibile solo dal proprietario); il sito lo dice prima (`legaAttesa`).
+  Chi ha già una Lega la tiene e ha il primo cambio libero.
 - Prove: `capitana.mjs` (motore), `capitana-locale.mjs` (sito).
 
 ## 3. XP e Livello

@@ -356,6 +356,29 @@ insert into esiti (nome, ok) select 'Ospiti: le somme vanno nel giorno giusto, c
   (select string_agg(((now() at time zone 'Europe/Rome')::date - giorno) || ' ' || voce || ' ' || n, ', ' order by giorno, voce) from public.uso_ospiti)
   = '90 entrati 1, 3 codice 1, 3 entrati 1, 3 giocato 1, 3 premio 1, 3 tornato 1, 0 entrati 1, 0 finite 20, 0 iniziate 2';
 
+-- Cambio di Lega una volta al mese (lega_mese): prima scelta libera, un cambio, poi basta fino al mese dopo
+insert into esiti (nome, ok) select 'Lega: il browser non scrive i cambi e legge solo il proprio',
+  not has_table_privilege('authenticated', 'public.lega_cambi', 'insert, update, delete') and not has_table_privilege('anon', 'public.lega_cambi', 'select')
+  and (select relrowsecurity from pg_class where oid = 'public.lega_cambi'::regclass);
+create function pg_temp.lega(l text) returns text language plpgsql as $$ begin
+  update public.profiles set deck = jsonb_build_object('lega', l, 'combos', '[]'::jsonb) where id = 'cccccccc-0000-0000-0000-000000000003'; return 'ok';
+exception when others then return sqlerrm; end $$;
+create temp table lega_prova (k text, v text); grant all on lega_prova to authenticated;
+select set_config('request.jwt.claims', '{"sub":"cccccccc-0000-0000-0000-000000000003","role":"authenticated"}', true) \g /dev/null
+set local role authenticated;
+insert into lega_prova values ('prima', pg_temp.lega('attacco')), ('cambio', pg_temp.lega('difesa')), ('secondo', pg_temp.lega('resistenza')),
+  ('esco', pg_temp.lega(null)), ('giro', pg_temp.lega('attacco')), ('rientro', pg_temp.lega('difesa'));
+insert into lega_prova select 'altri', count(*)::text from public.lega_cambi where profile_id <> 'cccccccc-0000-0000-0000-000000000003';
+reset role;
+update public.lega_cambi set cambiata_il = now() - interval '32 days' where profile_id = 'cccccccc-0000-0000-0000-000000000003';
+set local role authenticated;
+insert into lega_prova values ('mese dopo', pg_temp.lega('attacco'));
+reset role;
+insert into esiti (nome, ok) select 'Lega: prima scelta e primo cambio liberi', (select count(*) from lega_prova where k in ('prima', 'cambio') and v = 'ok') = 2;
+insert into esiti (nome, ok) select 'Lega: il secondo cambio del mese è rifiutato, anche uscendo e rientrando', (select count(*) from lega_prova where k in ('secondo', 'giro') and v = 'lega_mese') = 2;
+insert into esiti (nome, ok) select 'Lega: uscire, tornare nello stesso popolo e cambiare il mese dopo si può', (select count(*) from lega_prova where k in ('esco', 'rientro', 'mese dopo') and v = 'ok') = 3;
+insert into esiti (nome, ok) select 'Lega: i cambi degli altri non si vedono', (select v from lega_prova where k = 'altri') = '0';
+
 \set QUIET off
 select (case when ok then 'PASS ' else 'FAIL ' end) || nome as esito from esiti order by n;
 select count(*) filter (where ok) || ' passati, ' || count(*) filter (where not ok) || ' falliti' as totale from esiti;

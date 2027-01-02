@@ -65,7 +65,7 @@ var CIELO = {
     /* Missione del popolo: dal giorno popoloDal prende il posto della terza del giorno. Vale con una trottola del tipo della
        propria Lega; si legge dalle battle salvate (popoloFatta). popoloDal dev'essere DOPO il giorno di uscita: prima di
        quel giorno le stelle già prese non devono cambiare. */
-    popoloDal: "2027-01-11",
+    popoloDal: "2027-01-05",
     popolo: { id: "popolo", testo: "Missione del tuo popolo", chiave: "popolo", su: 1 },
     popoli: { attacco: "Vinci la prima battle con una trottola Attacco", difesa: "Perdi una battle e vinci subito la successiva con una trottola Difesa",
       resistenza: "Vinci una battle dalla terza in poi con una trottola Stamina" },

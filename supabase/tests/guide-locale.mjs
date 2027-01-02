@@ -39,7 +39,7 @@ try {
   await page.addInitScript(() => { if (!localStorage.getItem("ssb_tutorial")) localStorage.setItem("ssb_tutorial", JSON.stringify({ opens: 1 })); });
   await page.goto(SITE); await sleep(2500);
   // la prima guida si propone da sola (secondo accesso): la chiudo con la ×
-  if (await aspetta(page, "Benvenuto in Astrospin!", 2500)) await page.click("#tut-close");
+  if (await aspetta(page, "Salviamo le stelle", 4000)) await page.click("#tut-close");
 
   // ---------- Le tue combo ----------
   ok("in Guide passo passo ci sono cinque guide", (await page.locator("#guide-fold .help-link").count()) === 5);

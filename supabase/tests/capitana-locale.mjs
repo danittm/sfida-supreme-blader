@@ -17,7 +17,7 @@ const H = { "access-control-allow-origin": "*", "access-control-allow-headers": 
 const server = spawn("python3", ["-m", "http.server", PORTA, "--bind", "127.0.0.1"], { stdio: "ignore" }), browser = await chromium.launch();
 await sleep(800);
 // Una pagina con l'account; giorno = data finta del telefono, per vedere la missione del popolo dopo la partenza
-async function apri(lega, combos, { giorno, alto = 797, lingua } = {}) {
+async function apri(lega, combos, { giorno, alto = 797, lingua, cambio } = {}) {
   const quando = giorno ? Date.parse(giorno + "T12:00:00Z") : Date.now(), mandati = [], errori = [];
   const PROFILO = { id: ME, display_name: "Prova", username: "prova", username_default: false, deck: combos && { combos, lega }, created_at: "2026-12-01T00:00:00Z" };
   const bt = { winner: ME, lega_a: lega, lega_mod_a: 0.04, lega_b: null, lega_mod_b: 0, finish: { type: "xtreme", name: "Big Bang", pts: 3 } };
@@ -32,8 +32,9 @@ async function apri(lega, combos, { giorno, alto = 797, lingua } = {}) {
     if (q.method() === "OPTIONS") return route.fulfill({ status: 200, headers: H });
     if (u === "/auth/v1/user") return json(USER);
     if (u === "/auth/v1/token") return json(SESSIONE);
-    if (u === "/rest/v1/profiles") { if (q.method() === "PATCH") { const d = JSON.parse(q.postData()); mandati.push(d); Object.assign(PROFILO, d); } return json(uno ? PROFILO : [PROFILO]); }
+    if (u === "/rest/v1/profiles") { if (q.method() === "PATCH") { if (cambio && cambio.rifiuta) return route.fulfill({ status: 400, contentType: "application/json", headers: H, body: JSON.stringify({ code: "P0001", message: "lega_mese" }) }); const d = JSON.parse(q.postData()); mandati.push(d); Object.assign(PROFILO, d); } return json(uno ? PROFILO : [PROFILO]); }
     if (u === "/rest/v1/duels") return json(uno ? DUELLO : [DUELLO]);
+    if (u === "/rest/v1/lega_cambi") return json(cambio ? { profile_id: ME, ...cambio } : null);
     if (u === "/rest/v1/premi") return json([{ id: "x-supernova-natale", tipo: "skin", kind: "lame", base: "squalo", nome: "Supernova Natale", immagine: "assets/premio-supernova-natale.jpg", punti: 50, stelle: 15, stato: "attivo", benvenuto: false, prezzo: null, creato_il: "2026-12-16T00:00:00Z" }]);
     if (u.startsWith("/functions/")) { const c = JSON.parse(q.postData() || "{}"); if (c.azione !== "premi") mandati.push(c); return json({ stato: "attesa", mancano: 10 }); }
     return json(uno ? null : []);
@@ -101,6 +102,18 @@ async function scelta(alto, lingua) {
   }
   ok(eti + ": nessun errore JavaScript", !errori.length, errori); await p.context().close();
 }
+async function unaAlMese() {
+  const ora = new Date().toISOString(), { p, mandati, errori } = await apri("difesa", SENZA, { cambio: { lega: "difesa", cambiata_il: ora } });
+  await click(p, "#acct-head"); await sleep(600); await click(p, '[data-plega="attacco"]'); await sleep(600);
+  const b = await p.evaluate(() => { const x = document.querySelector("#cu-lega-si"); return { t: x.textContent, no: x.disabled }; });
+  ok("già cambiata questo mese: il pulsante dice da quando si può", b.no && /Puoi entrare dal 1° \w+/.test(b.t), b);
+  await foto(p, "8-una-al-mese"); await click(p, ".cl-x");
+  ok("e non si manda niente", !mandati.length, mandati); ok("una al mese: nessun errore JavaScript", !errori.length, errori); await p.context().close();
+  const q = await apri("difesa", SENZA, { cambio: { lega: "difesa", cambiata_il: null, rifiuta: true } });
+  await click(q.p, "#acct-head"); await sleep(600); await click(q.p, '[data-plega="attacco"]'); await sleep(500); await click(q.p, "#cu-lega-si"); await sleep(900);
+  const r = await q.p.evaluate(() => ({ t: document.getElementById("lega-msg").textContent, su: document.querySelector('[data-plega="difesa"]').classList.contains("sel"), scena: !!document.querySelector(".cu-meta") }));
+  ok("se rifiuta il server: resta il popolo di prima, con il perché", /già cambiato popolo/.test(r.t) && r.su && !r.scena, r); await q.p.context().close();
+}
 async function ingresso(alto) {
   const p = await (await browser.newContext({ viewport: { width: 390, height: alto }, deviceScaleFactor: FOTO ? 2 : 1 })).newPage();
   await p.route(SB + "/**", (r) => r.fulfill({ status: 200, headers: H, contentType: "application/json", body: "[]" }));
@@ -111,7 +124,7 @@ async function ingresso(alto) {
 }
 try {
   await Promise.all([combo(), senzaLega(), mappa("attacco", "Ardax", "La Scintilla", "Vinci la prima battle"), mappa("difesa", "Petrax", "La Prima Pietra", "vinci subito la successiva")]);
-  await Promise.all([mappa("resistenza", "Eonax", "Il Primo Giro", "dalla terza in poi"), scelta(797), scelta(667), scelta(797, "en"), ingresso(797), ingresso(667)]);
+  await Promise.all([mappa("resistenza", "Eonax", "Il Primo Giro", "dalla terza in poi"), scelta(797), scelta(667), scelta(797, "en"), ingresso(797), ingresso(667), unaAlMese()]);
 } catch (e) { ok("la prova arriva in fondo", false, e.message); } finally { server.kill(); await browser.close(); }
 console.log(`${pass} passati, ${fail} falliti`);
 process.exit(fail ? 1 : 0);
