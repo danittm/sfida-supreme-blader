@@ -39,6 +39,22 @@ try {
     await sleep(4200); await p.evaluate(() => document.getElementById("tab-home").click()); ok(`${largo}: niente passaggio se nessuno ha toccato`, await passa(p) === null);
     ok(`${largo}: nessun errore`, !p.errori.length, p.errori); await p.context().close();
   }
+  // Guide dentro il gioco: nessuna finestra nuova, si torna sempre, e chi ha fatto l'accesso lo tiene (stessa pagina)
+  for (const [largo, alto] of [[390, 797], [375, 667]]) {
+    const g = await apri(alto, largo), F = () => g.frameLocator(".pagina-box iframe"); let finestre = 0; g.context().on("page", () => finestre++); await g.evaluate(() => { window.segno = 1; });
+    const apriGuida = async (s) => { if (!await g.locator(s).isVisible()) await g.evaluate(() => document.querySelector('[data-pagina][href="inizia.html"]').closest(".mode-card").querySelector(".mode-head").click()); await g.click(s); await sleep(700); };
+    const chiusa = () => g.evaluate(() => !document.querySelector(".pagina-box") && window.segno === 1);
+    for (const [s, n] of [['[data-pagina][href="inizia.html"]', "guida"], ['[data-pagina][href="wiki.html"]', "wiki"], ['#screen-home [data-pagina][href="wiki.html#novita"]', "novita"]]) {
+      await apriGuida(s); if (FOTO) await g.screenshot({ path: `${FOTO}/${largo}-${n}.png` });
+      ok(`${largo}: ${n}: «Torna al gioco» in vista, barra sotto libera`, await F().locator(".barra a").isVisible() && await g.evaluate(() => document.querySelector(".pagina-box").getBoundingClientRect().bottom <= document.getElementById("tabbar").getBoundingClientRect().top + 1));
+      const f = g.frames().find((x) => x !== g.mainFrame()); ok(`${largo}: ${n}: non scorre di lato`, await f.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await f.evaluate(() => scrollTo(0, 1e6)); await sleep(200);
+      ok(`${largo}: ${n}: «Torna al gioco» resta in vista in fondo`, await f.evaluate(() => Math.abs(document.querySelector(".barra").getBoundingClientRect().top) < 1)); if (FOTO) await g.screenshot({ path: `${FOTO}/${largo}-${n}-fondo.png` });
+      await F().locator(n === "guida" ? "a.cta" : ".barra a").click(); await sleep(200); ok(`${largo}: ${n}: si torna al gioco senza ricaricarlo`, await chiusa());
+    }
+    await apriGuida('[data-pagina][href="wiki.html"]'); await F().locator("a.cta2").click(); await sleep(500); ok(`${largo}: dalla Wiki alla Guida veloce, sempre dentro`, await F().locator("body.p-guida").count() === 1);
+    await g.click("#tab-sfide"); await sleep(1300); ok(`${largo}: la barra in basso porta via dalla guida`, await chiusa() && await g.evaluate(() => document.querySelector(".screen.active").id !== "screen-home"));
+    ok(`${largo}: nessuna finestra nuova, nessun errore`, !finestre && !g.errori.length, [finestre, g.errori]); await g.context().close();
+  }
   const q = await apri(797, 390, { reducedMotion: "reduce" }); await q.click("#tab-combo"); ok("riduci movimento: nessun passaggio", await passa(q) === null);
 } finally { await browser.close(); server.kill(); }
 console.log(`${pass} PASS, ${fail} FAIL`); process.exit(fail ? 1 : 0);
