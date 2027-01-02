@@ -53,15 +53,22 @@ var POTERI = {
 
 var CIELO = {
     capitoli: [
-      { nome: "Ardax", tipo: "attacco", stelle: 50 },
-      { nome: "Petrax", tipo: "difesa", stelle: 55 },
-      { nome: "Eonax", tipo: "resistenza", stelle: 55 }
+      { nome: "I primi bagliori", stelle: 50 },
+      { nome: "Il cielo si riaccende", stelle: 55 },
+      { nome: "Tutte le stelle", stelle: 55 }
     ],
     tettoGiorno: 6, stessoAvversario: 3, comune: 10000,
     /* Missioni del giorno: ogni giorno 3 di queste, uguali per tutti. Ognuna vale 1 stella, fuori dal tetto.
        Si decidono solo dai risultati (le stesse colonne che legge il server). In ogni terna ce n'è almeno
        una che si fa anche perdendo (posti pari). */
     missioneStelle: 1,
+    /* Missione del popolo: dal giorno popoloDal prende il posto della terza del giorno. Vale con una trottola del tipo della
+       propria Lega; si legge dalle battle salvate (popoloFatta). popoloDal dev'essere DOPO il giorno di uscita: prima di
+       quel giorno le stelle già prese non devono cambiare. */
+    popoloDal: "2027-01-11",
+    popolo: { id: "popolo", testo: "Missione del tuo popolo", chiave: "popolo", su: 1 },
+    popoli: { attacco: "Vinci la prima battle con una trottola Attacco", difesa: "Perdi una battle e vinci subito la successiva con una trottola Difesa",
+      resistenza: "Vinci una battle dalla terza in poi con una trottola Stamina" },
     /* Percorso del Custode (onboarding a tappe, scelta del 22/12): ogni tappa fatta dà qualche stella, una volta per
        account, fuori dal tetto del giorno. Stelle e non XP: gli XP misurano la forza e vengono solo dalle partite vere. */
     percorso: { combo: 2, panoramica: 1, home: 2, notifiche: 2, lanci: 1, partita: 2 },
@@ -226,6 +233,12 @@ function deckProblems(deck){
     return problems;
   }
 
+function capitanaManca(deck){
+    var l = deck && validLega(deck.lega);
+    if (!l || deckProblems(deck).length) return null;
+    return deck.some(function(b){ return beyStats(b).dom === l; }) ? null : l;
+  }
+
 function validateDeck(deck){
     var p = deckProblems(deck);
     return p.length ? p[0] : null;
@@ -382,7 +395,7 @@ function gamesOfPlayer(duels, matches, pid, da){
       if (dal && new Date(r.created_at).getTime() < dal) return;
       var iAmA = a === pid;
       games.push({ day: xpDayKey(r.created_at), won: r.winner === pid, target: r.target || 4, opp: (iAmA ? r.score_b : r.score_a) || 0,
-        mine: (iAmA ? r.score_a : r.score_b) || 0, vinte: (r.battles || []).filter(function(b){ return b && b.winner === pid; }).length, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
+        mine: (iAmA ? r.score_a : r.score_b) || 0, vinte: (r.battles || []).filter(function(b){ return b && b.winner === pid; }).length, popolo: popoloFatta(r.battles, pid, iAmA), at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
     }
     (duels || []).forEach(function(d){ metti(d, d.challenger_id, d.opponent_id); });
     (matches || []).forEach(function(m){ metti(m, m.player_a, m.player_b); });
@@ -414,19 +427,29 @@ function fiammaBonus(n){ return n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0; }
 
 function missioniGiorno(day){
     var n = cieloGiorno(day), m = CIELO.missioni, k = m.length;
-    return [m[n % k], m[(n + 1) % k], m[(n + 3) % k]];
+    // Nelle prime due ce n'è sempre una che si fa anche perdendo: il popolo prende il posto della terza
+    return [m[n % k], m[(n + 1) % k], day >= CIELO.popoloDal ? CIELO.popolo : m[(n + 3) % k]];
   }
 
 function missioniConto(lista){
-    var c = { gioca: 0, vinci: 0, tre: 0, netta: 0, diversi: 0 }, visti = {};
+    var c = { gioca: 0, vinci: 0, tre: 0, netta: 0, diversi: 0, popolo: 0 }, visti = {};
     lista.forEach(function(g){
       c.gioca++;
       if (g.won) c.vinci++;
       if (g.mine >= 3) c.tre++;
       if (g.won && g.opp <= 1) c.netta++;
+      if (g.popolo) c.popolo++;
       if (!visti[g.altro]){ visti[g.altro] = true; c.diversi++; }
     });
     return c;
+  }
+
+function popoloFatta(battles, pid, iAmA){
+    return (battles || []).some(function(b, i, v){
+      if (!b || b.winner !== pid || (iAmA ? b.lega_mod_a : b.lega_mod_b) !== 0.04) return false;
+      var l = iAmA ? b.lega_a : b.lega_b, prima = v[i - 1];
+      return l === "attacco" ? i === 0 : l === "difesa" ? !!(prima && prima.winner && prima.winner !== pid) : l === "resistenza" && i >= 2;
+    });
   }
 
 function missioniStato(games, oraIso){
@@ -543,4 +566,4 @@ function ricalcolaLimiti(){
 var PARTS_BASE = JSON.parse(JSON.stringify(PARTS));
 ricalcolaLimiti();
 
-export { PARTS, TYPES, beyStats, validateDeck, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, percorsoStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi, deckDopoVeto };
+export { PARTS, TYPES, beyStats, validateDeck, capitanaManca, unwrapDeck, computeDeckBattle, onlineBeyForBattle, randomLuck, scoreLaunch, validLega, validTattica, tatticaUrti, tatticaModifier, PARTS_BASE, POTERI, pezzoDaPremio, caricaPezziExtra, potereMod, valoreValido, applicaValori, xpLevelInfo, gamesOfPlayer, xpFromGames, xpDettaglio, premiMeritati, premiDelDeck, CIELO, cieloDettaglio, cieloStelle, percorsoStelle, cieloStato, missioniGiorno, missioniStato, REGOLE, regolaDi, deckDopoVeto };

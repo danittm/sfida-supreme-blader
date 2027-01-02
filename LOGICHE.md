@@ -22,6 +22,7 @@ Ultimo aggiornamento: 1/1/2027 (versione 4.3.1).
 | Deck | 3 combo = Lama + Orbita + Punta; nessun pezzo ripetuto tra le 3. Skin = stessa Lama |
 | Tipi | Attacco batte Stamina, Stamina batte Difesa, Difesa batte Attacco |
 | Lega (Ardax Attacco, Petrax Difesa, Eonax Stamina) | a fine calcolo: +4% stesso tipo, +2% tipo che la Lega batte, −3% tipo che batte la Lega |
+| Capitana (ramo di prova) | chi ha una Lega deve avere **almeno 1 trottola su 3** del tipo della sua Lega; le altre due sono libere. Senza Lega nessun obbligo. Vedi sotto |
 | Ordine | segreto, 3 combo a giro; **Reshuffle** ogni 3 battle se nessuno ha vinto |
 | Lancio | zona verde 78–92%, ottimo verso 85%, oltre 94% sbanda |
 | Tattica | dritto/rovescio × sinistra/piatto/destra: effetto massimo ±5% |
@@ -52,6 +53,18 @@ Codice: `index.html` (calcolo battle) e funzione `gioca` sul server, che decide 
 - Contro il computer e sullo stesso telefono vale la regola della settimana in corso.
 - **Regia**: interruttore «Settimane a regola speciale». Spento, le partite nuove sono normali; quelle iniziate tengono la loro.
 - Prove: `supabase/tests/regole.mjs` (database e `gioca`), `regole-locale.mjs` (sito), `tattica.mjs` (equilibrio).
+
+### La capitana (ramo di prova, scelta di Daniele del 2/1/2027)
+
+Motivo: un Ardax poteva giocare con tre trottole Eonax, e scegliere un popolo non cambiava niente.
+
+- Regola nel motore: `capitanaManca(deck)` dà il tipo che manca, o niente. È **fuori da `validateDeck`** apposta: partite e tornei già iniziati con combo vecchie devono poter finire.
+- Dove vale: prima di ogni partita nel sito (`deckGate`, editor con `obbligo`), e sul server in `lampo_entra` e `rivincita` (`conCapitana` in `gioca`). I Custodi automatici hanno sempre la capitana.
+- **Limite noto:** sfide dirette e tornei sono controllati dal sito, non dal server. Chi aggira il sito gioca con le combo libere di prima, senza altri vantaggi.
+- Nell'editor delle combo si può salvare anche senza (si sta ancora costruendo); «Mettila per me» la mette cambiando meno pezzi possibile.
+- Equilibrio (2.500 partite simulate per coppia): chi ha il tipo favorito vince il 49–56% con 1 su 3, il 60–71% con 2 su 3, il 95–98% con 3 su 3. Per questo è 1.
+- La Lega si cambia quando si vuole, come prima: cambiano capitana, missione e nomi delle tappe; stelle e premi restano.
+- Prove: `capitana.mjs` (motore), `capitana-locale.mjs` (sito).
 
 ## 3. XP e Livello
 
@@ -93,10 +106,14 @@ Prendono il posto dei Punti del mese. Per tornare indietro: `supabase/rollback/a
 | Missioni del giorno 🎯 (online dalla 4.1) | ogni giorno 3 missioni uguali per tutti, a rotazione su 6 (`CIELO.missioni`): Gioca 2 partite, Vinci 1, Fai almeno 3 punti, Vinci lasciando l'avversario a 1 o meno, Gioca contro 2 Custodi diversi, Vinci 2. **+1 stella** ciascuna, fuori dal tetto (al massimo +3 al giorno). In ogni terna almeno una si fa anche perdendo. Contano solo le partite che danno stelle (non oltre la terza con la stessa persona) |
 | Giorno di grazia | un giorno saltato non spegne la Fiamma, al massimo una volta ogni 7 giorni |
 | Computer / stesso telefono | niente Stelle né Fiamma (non arrivano al server) |
-| Capitoli | 1 Ardax 0–50, 2 Petrax 50–105, 3 Eonax 105–160 (`CIELO` in `index.html`; prima 0–40–80–120, alzati il 19/12 per le missioni), poi capitoli stagionali in arrivo |
+| Capitoli, ora «tappe» (ramo di prova) | 3: 0–50, 50–105, 105–160. Uguali per tutti, ma il nome segue la Lega: Ardax La Scintilla, La Prima Fiamma, Il Primo Sole; Petrax La Prima Pietra, Il Muro, Il Baluardo; Eonax Il Primo Giro, L'Orbita, Il Grande Orologio; senza Lega nomi neutri (`LEGA_POPOLO.tappe`, `capNome`). Online fino all'uscita: 1 Ardax, 2 Petrax, 3 Eonax (`CIELO` in `index.html`; prima 0–40–80–120, alzati il 19/12 per le missioni), poi capitoli stagionali in arrivo |
 | Premi sulla mappa | `premi.stelle` = stelle totali: Supernova Natale 15, Vortice 45, Titano Galassia 70, Orbita 7-70 100, Eclissi (Nettuno) 160 (migrazione `20261227000000_soglie_cielo`; prima 35/55/75/120). **Scelta di Daniele del 19/12**: con le missioni il massimo passa da 9 a 12 stelle al giorno e un giocatore da 2 partite al giorno da ~5,6 a ~7,8; le soglie alzate rimettono la mappa a circa 3 settimane |
 | Obiettivo comune | `cielo_comune()` = somma delle stelle di tutti (bot esclusi); a **10.000** il Torneo della Prima Luce (lo crea la Regia) |
 
+- **Missione del popolo** (ramo di prova, scelta proposta da Claude): dal giorno `CIELO.popoloDal` la terza missione del giorno è quella della propria Lega, sempre +1 stella
+  e sempre con una trottola del proprio tipo. Ardax: vinci la prima battle. Petrax: perdi una battle e vinci subito la successiva. Eonax: vinci una battle dalla terza in poi.
+  Simulate: riescono circa nel 27%, 27% e 22% delle partite. Si legge dalle battle salvate (`popoloFatta`: `lega_mod` 0,04), quindi vale la Lega di quando si è giocato.
+  `popoloDal` dev'essere **dopo il giorno di uscita**: le stelle si ricalcolano da zero e quelle già prese non devono cambiare.
 - Missioni: `missioniGiorno`, `missioniStato` (motore, due copie). Si decidono solo dai risultati (le colonne che il server legge già):
   il codice di `gioca` non cambia, ma va **ripubblicata** perché usa il motore. Prova: `node supabase/tests/missioni.mjs`; con partite vere e il sito `supabase/tests/missioni-locale.mjs` (stelle del server = stelle mostrate).
 - Codice: `cieloDettaglio`, `cieloStato`, `premiMeritati` (motore, due copie). Il server (`assegnaPremi` in `gioca`) ricalcola da zero

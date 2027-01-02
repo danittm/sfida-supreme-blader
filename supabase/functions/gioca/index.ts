@@ -22,7 +22,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { inviaPush, SITO } from "../_shared/notifiche.ts";
 import {
-  PARTS, beyStats, applicaValori, caricaPezziExtra, cieloStato, percorsoStelle, computeDeckBattle, deckDopoVeto, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
+  PARTS, beyStats, capitanaManca, applicaValori, caricaPezziExtra, cieloStato, percorsoStelle, computeDeckBattle, deckDopoVeto, gamesOfPlayer, onlineBeyForBattle, potereMod, premiDelDeck, premiMeritati, randomLuck, scoreLaunch, unwrapDeck, validateDeck, validTattica,
 } from "../_shared/motore.js";
 
 const cors = {
@@ -313,11 +313,21 @@ async function botAttivi(): Promise<Set<string>> { return new Set((await botLegh
 const caso = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 function mescola<T>(a: T[]): T[] { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+// La capitana (LOGICHE 2 ter): almeno una trottola del tipo della propria Lega, solo per le partite che iniziano adesso
+// Prima si leggono premi e valori di adesso: una skin vale il tipo della sua Lama, e i valori decidono il tipo di una combo
+async function conCapitana(d: any) {
+  const [premi, { data: v, error }] = await Promise.all([leggiPremi(),
+    admin.from("valori_gioco").select("valori").order("versione", { ascending: false }).limit(1).maybeSingle()]);
+  if (error) throw new Error(error.message);
+  caricaPezziExtra(premi); applicaValori(v?.valori ?? {});
+  const manca = capitanaManca(d);
+  if (manca) throw new Errore(400, `Ti manca la capitana: serve almeno una trottola ${({ attacco: "Attacco", difesa: "Difesa", resistenza: "Stamina" } as Record<string, string>)[manca]}. Sistemala in Combo.`);
+}
 function botDeck(lega: string) {
   for (let t = 0; t < 50; t++) {
     const l = mescola(PARTS.lame.map((x: any) => x.id)), r = mescola(PARTS.ratchet.map((x: any) => x.id)), p = mescola(PARTS.punte.map((x: any) => x.id));
     const combos = [0, 1, 2].map((i) => ({ lama: l[i], ratchet: r[i], punta: p[i] }));
-    if (!validateDeck(combos)) return { combos, lega };
+    if (!validateDeck(combos) && !capitanaManca(Object.assign(combos.slice(), { lega }))) return { combos, lega };
   }
   throw new Error("combo del bot non valide");
 }
@@ -506,6 +516,7 @@ async function lampoDuelloAperto(io: string) {
 async function lampoEntra(io: string, deck: unknown) {
   const d = unwrapDeck(deck);
   if (!d || validateDeck(d)) throw new Errore(400, "Prima prepara le tue 3 combo.");
+  await conCapitana(d);
   await controllaPremi(io, deck);
   for (const cosa of ["gioca", "duelli"]) {
     const { data: perche, error } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: cosa });
@@ -572,6 +583,7 @@ async function rivincita(io: string, id: unknown, deck: unknown) {
   caricaPezziExtra(await leggiPremi()); // una skin conta come la sua Lama anche nei controlli
   const d = unwrapDeck(deck);
   if (!d || validateDeck(d)) throw new Errore(400, "Prima prepara le tue 3 combo.");
+  await conCapitana(d);
   await controllaPremi(io, deck);
   for (const cosa of ["gioca", "duelli"]) {
     const { data: perche, error } = await admin.rpc("blocco_regia", { p_chi: io, p_cosa: cosa });

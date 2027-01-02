@@ -1618,7 +1618,7 @@
   .tut-box.center{ top:50%; transform:translate(-50%,-50%); }
   /* Benvenuto: a tutto schermo, due trottole vere che si scontrano, come lo splash da cui si arriva */
   .tut-eroe{ display:none; }
-  .tut-layer.eroe .tut-eroe{ display:flex; flex-direction:column; align-items:center; position:absolute; inset:0 0 auto; height:calc(100% - 290px); overflow:hidden;
+  .tut-layer.eroe .tut-eroe{ display:flex; flex-direction:column; align-items:center; position:absolute; inset:0 0 auto; height:calc(100% - 306px); overflow:hidden;
     padding-top:calc(env(safe-area-inset-top, 0px) + 22px); }
   .tut-layer.eroe{ background:
     radial-gradient(1.5px 1.5px at 18% 12%, #fff, transparent), radial-gradient(1px 1px at 72% 8%, #cfe0ff, transparent), radial-gradient(1.5px 1.5px at 88% 31%, #fff, transparent),
@@ -1644,6 +1644,7 @@
   .tut-layer.eroe .tut-actions{ margin-top:18px; }
   .tut-layer.eroe .tut-actions .btn{ min-height:48px; flex:1 1 calc(50% - 4px); padding-left:6px; padding-right:6px; font-size:15.5px; background:rgba(255,255,255,.12); color:#fff; box-shadow:none; }
   .tut-layer.eroe .tut-actions .btn:first-child{ flex-basis:100%; min-height:60px; font-size:21px; background:linear-gradient(135deg,#FF5A3C,#FF9500); box-shadow:0 8px 28px rgba(255,106,40,.45); }
+  @media (max-height:700px){ .tut-layer.eroe .tut-title{ font-size:25px; margin-bottom:6px; } .tut-layer.eroe .tut-text{ font-size:15px; } .te-nome{ width:min(50vw, 27vh); } .tut-layer.eroe .tut-eroe{ height:calc(100% - 282px); } }
   @media (max-width:350px), (max-height:620px){ .tut-layer.eroe .tut-title{ font-size:21px; } .tut-layer.eroe .tut-text{ font-size:15px; } .te-nome{ width:min(50vw, 30vh); }
     .tut-layer.eroe .tut-eroe{ height:calc(100% - 268px); padding-top:14px; } }
   .tut-layer.eroe .tut-close{ position:fixed; top:calc(-100vh + 100% + env(safe-area-inset-top, 0px) + 14px); right:14px; background:rgba(255,255,255,.14); color:#fff; }
@@ -1755,6 +1756,9 @@
   .xp-mese{ display:flex; align-items:center; gap:10px; width:100%; min-height:44px; margin-top:8px; padding:6px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
   .xp-mese i{ flex:0 0 12px; height:12px; border-radius:50%; } .xp-mese span:nth-child(2){ flex:1; min-width:0; } .xp-mese b{ font-size:15.5px; } .xp-mese small{ display:block; font-size:13.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
   .pg-riga{ display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--line); } .pg-riga:first-child{ border-top:0; } .pg-riga>span{ flex:1; min-width:0; overflow-wrap:anywhere; } .pg-riga small{ display:block; color:var(--muted); font-size:13.5px; line-height:1.4; } .pg-riga>b{ font-size:18px; white-space:nowrap; }
+  .cielo-popolo{ margin:4px 0 10px; } .cielo-popolo b{ display:block; font-size:20px; line-height:1.15; } .cielo-popolo small{ color:var(--muted); font-size:14px; }
+  .cc-cap{ display:inline-block; margin-left:6px; font-size:13px; font-weight:800; color:var(--accent); white-space:nowrap; }
+  .lega-card .lega-motto{ display:block; font-size:14.5px; font-weight:700; margin-top:3px; }
   .missioni-riga i{ background:var(--accent) !important; }
   .pg-riga.missione.fatta b{ color:var(--muted); }
   .grado-chip{ font-size:14px; font-weight:700; color:var(--muted); margin-left:6px; white-space:nowrap; }
@@ -2513,6 +2517,7 @@
           <div class="fold-body rules-content">
       <ol>
         <li>Ogni giocatore costruisce le sue <b>3 combo</b>: ogni combo è una trottola completa, fatta di <b>Lama + Orbita + Punta</b>, e nessuna parte può ripetersi tra le combo. A ogni sfida puoi cambiare combo.</li>
+        <li>Se hai una <b>Lega</b>, almeno una delle tue 3 trottole è del suo tipo: è la tua <b>capitana</b>. Le altre due le scegli tu.</li>
         <li>Il nome di una combo nasce dai suoi pezzi: prima la <b>Punta</b>, poi la <b>Lama</b>, per esempio <b>Fiamma di Supernova</b>. È uguale per tutti i giocatori, e la combo la riconosci dalla sua scheda con il diagramma Attacco/Difesa/Stamina.</li>
         <li>La tua <b>Lega</b> — <b>Ardax</b> (Attacco), <b>Petrax</b> (Difesa) o <b>Eonax</b> (Stamina) — la scegli nel <b>Profilo</b>, toccando la tua immagine o il tuo nome nella home: è la tua appartenenza da giocatore. La Lega è pubblica e dà un piccolo bonus o malus alle tue combo — <b>+4%</b> se la combo è dello stesso tipo della Lega, <b>+2%</b> se è del tipo che la Lega batte, <b>−3%</b> se è del tipo che batte la Lega — applicato solo alla fine di tutti gli altri calcoli. Senza Lega, nessun bonus né malus.</li>
         <li>Lo scontro scorre a velocità normale; subito dopo i momenti chiave tornano in <b>replay al rallentatore</b>, ognuno con la sua frase sotto l'arena e la camera che si avvicina piano allo scontro. Tocca il replay per saltarlo.</li>
@@ -2634,7 +2639,7 @@
         <span class="mode-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
       <div class="mode-body">
-        <p class="hint info-gated" style="text-align:left">La Lega è la tua appartenenza da giocatore: dà un piccolo bonus o malus alle tue combo, applicato solo alla fine di ogni battle — combo dello stesso tipo della Lega <b>+4%</b>, del tipo che la Lega batte <b>+2%</b>, del tipo che batte la Lega <b>−3%</b>. Si salva insieme alle tue combo.</p>
+        <p class="hint info-gated" style="text-align:left">La Lega è la tua appartenenza da giocatore: dà un piccolo bonus o malus alle tue combo, applicato solo alla fine di ogni battle — combo dello stesso tipo della Lega <b>+4%</b>, del tipo che la Lega batte <b>+2%</b>, del tipo che batte la Lega <b>−3%</b>. Almeno una delle tue 3 trottole dev'essere del tipo della tua Lega: è la tua capitana.</p>
         <div id="profile-lega"></div>
         <div class="msg" id="lega-msg" role="status"></div>
       </div>
@@ -4431,10 +4436,18 @@
      sempre insieme al tipo; trottole e combo restano solo «Attacco»,
      «Difesa» e «Stamina». */
   var LEGA_POPOLO = {
-    attacco:    { nome:"Ardax",  riga:"Nati attorno alle stelle più calde: prima si lanciano, poi pensano." },
-    difesa:     { nome:"Petrax", riga:"Vengono da mondi di roccia: dove si mettono, restano." },
-    resistenza: { nome:"Eonax",  riga:"Vivono nelle nebulose: aspettano che gli altri si stanchino." }
+    attacco: { nome:"Ardax", riga:"Nati attorno alle stelle più calde: prima si lanciano, poi pensano.", motto:"Noi riaccendiamo le stelle",
+      storia:"Quando il nostro sole si spense, ci lanciammo nel buio a cercare l'ultima scintilla. La trovammo ancora calda. Da allora ogni nostro colpo accende qualcosa.",
+      meta:"Riaccendi il Primo Sole", tappe:["La Scintilla", "Il Braciere", "Il Primo Sole"], fiamma:"È il fuoco che porti con te." },
+    difesa: { nome:"Petrax", riga:"Vengono da mondi di roccia: dove si mettono, restano.", motto:"Noi proteggiamo le stelle",
+      storia:"Il Silenzio torna sempre dove è già passato. Una notte arrivò alla nostra ultima stella e ci trovò lì, spalla contro spalla. All'alba brillava ancora.",
+      meta:"Alza il Baluardo", tappe:["La Prima Pietra", "Le Mura", "Il Baluardo"], fiamma:"È il focolare che difendi." },
+    resistenza: { nome:"Eonax", riga:"Vivono nelle nebulose: aspettano che gli altri si stanchino.", motto:"Noi facciamo girare le stelle",
+      storia:"Una stella che smette di girare si spegne. Noi le ascoltiamo da sempre e sentiamo quando una rallenta. Un giro alla volta, la facciamo ripartire.",
+      meta:"Fai ripartire il Grande Orologio", tappe:["Il Primo Giro", "L'Orbita", "Il Grande Orologio"], fiamma:"È il battito che non si ferma." }
   };
+  // Le tappe della mappa nel racconto del proprio popolo; senza Lega, nomi uguali per tutti. Stelle e premi non cambiano.
+  function capNome(i){ var l = accountLega(); return l ? LEGA_POPOLO[l].tappe[i] : CIELO.capitoli[i].nome; }
   function legaNome(k){ return LEGA_POPOLO[k].nome + " · " + PART_TYPE_NAME[k]; }
   function validLega(k){ return (k === "attacco" || k === "difesa" || k === "resistenza") ? k : null; }
   function legaModifier(lega, dom){
@@ -4592,6 +4605,14 @@
     }
     return problems;
   }
+  /* La capitana (LOGICHE 2 ter, scelta di Daniele del 2/1/2027): chi ha una Lega porta almeno una trottola
+     del tipo del suo popolo. Ritorna il tipo che manca, oppure null (anche senza Lega o con combo da finire).
+     NON sta in validateDeck: le partite e i tornei già iniziati con le combo di prima devono poter finire. */
+  function capitanaManca(deck){
+    var l = deck && validLega(deck.lega);
+    if (!l || deckProblems(deck).length) return null;
+    return deck.some(function(b){ return beyStats(b).dom === l; }) ? null : l;
+  }
   function validateDeck(deck){
     var p = deckProblems(deck);
     return p.length ? p[0] : null;
@@ -4615,6 +4636,29 @@
       }
     }
     return 3 - Object.keys(bad).length;
+  }
+  // Pronto per cominciare una partita nuova: combo a posto e capitana presente
+  function deckPronto(deck){ return !!deck && !validateDeck(deck) && !capitanaManca(deck); }
+  function capitanaTesto(l){ return "Ti manca la capitana: serve almeno una trottola " + PART_TYPE_NAME[l] + ", perché sei " + LEGA_POPOLO[l].nome + "."; }
+  /* Mette la capitana cambiando il meno possibile: prima riordina i pezzi che ci sono già, poi (se non basta)
+     porta una Lama del popolo al posto di una delle tre. */
+  function deckConCapitana(deck){
+    var l = capitanaManca(deck), G = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]], best = null;
+    if (!l) return cloneDeck(deck);
+    function prova(d, costo){
+      G.forEach(function(r){ G.forEach(function(p){
+        var n = d.map(function(b, i){ return { lama: b.lama, ratchet: d[r[i]].ratchet, punta: d[p[i]].punta }; });
+        n.lega = deck.lega;
+        var c = costo + n.filter(function(b, i){ return b.ratchet !== d[i].ratchet; }).length + n.filter(function(b, i){ return b.punta !== d[i].punta; }).length;
+        if ((!best || c < best.c) && !capitanaManca(n)) best = { c: c, d: n };
+      }); });
+    }
+    prova(deck, 0);
+    if (!best) PARTS.lame.filter(function(p){ return p.type === l; }).forEach(function(p){
+      if (deck.some(function(b){ return pezzoBase("lame", b.lama) === p.id; })) return;
+      deck.forEach(function(_, i){ var d = cloneDeck(deck); d[i].lama = p.id; prova(d, 1); });
+    });
+    return best ? best.d : cloneDeck(deck);
   }
   function cloneDeck(deck){
     if (!deck) return null;
@@ -4705,6 +4749,7 @@
       titleText: opts.title || "Costruisci le tue combo",
       legaNav: !!opts.legaNav,
       saveLabel: opts.saveLabel || null,
+      obbligo: !!opts.obbligo,
       onSave: opts.onSave || null,
       onCancel: opts.onCancel || null
     };
@@ -4836,6 +4881,7 @@
      miniature da scorrere, con i premi ancora chiusi in fondo. */
   function renderOverviewCard(bey, idx, ready){
     var st = beyComplete(bey) ? beyStats(bey) : null, vis = st ? TYPE_VIS[st.dom] : null, aperta = deckEdit.aperta === idx;
+    var capIdx = deckEdit.lega ? deckEdit.deck.findIndex(function(b){ return beyComplete(b) && beyStats(b).dom === deckEdit.lega; }) : -1;
     var L = bey.lama ? partById("lame", bey.lama) : null, img = bey.lama ? lamaImgUrl(bey.lama) : "";
     var card = document.createElement("div");
     card.className = "ov-combo cc" + (ready ? "" : " fix");
@@ -4845,7 +4891,7 @@
           "<span>" + (L ? esc2(L.icon || "") : "?") + "</span>" + (img ? "<img src=\"" + esc(img) + "\" alt=\"\" onerror=\"this.remove()\">" : "") + "</span>" +
         "<span class=\"cc-txt\"><span class=\"cc-nome\">" + esc2(st ? comboNome(bey) : "Combo " + (idx + 1)) + "</span>" +
           (st ? "<span class=\"type-badge " + st.dom + "\">" + PART_TYPE_NAME[st.dom] + "</span>" : "") +
-          (ready ? "" : "<span class=\"ov-state fix\">Da sistemare</span>") + "</span>" +
+          (ready ? "" : "<span class=\"ov-state fix\">Da sistemare</span>") + (idx === capIdx ? "<span class=\"cc-cap\">★ Capitana " + LEGA_POPOLO[deckEdit.lega].nome + "</span>" : "") + "</span>" +
         "<span class=\"cc-piu\" aria-hidden=\"true\">" + (aperta ? "−" : "+") + "</span></button>" +
       (aperta ? "<div class=\"cc-corpo\"></div>" : "");
     card.querySelector(".cc-testa").addEventListener("click", function(){
@@ -4945,6 +4991,12 @@
         ? "Tutte e 3 le combo sono pronte."
         : readyN + (readyN === 1 ? " combo pronta" : " combo pronte") +
           " · <span class=\"ds-fix\">" + fixN + " da sistemare</span>";
+      var copia = cloneDeck(deckEdit.deck); copia.lega = validLega(deckEdit.lega);
+      var manca = capitanaManca(copia);
+      if (manca){
+        sumEl.innerHTML = "<span class=\"ds-fix\">" + capitanaTesto(manca) + "</span><button class=\"btn ghost small\" type=\"button\" id=\"btn-capitana\" style=\"margin-top:8px\">Mettila per me</button>";
+        $("btn-capitana").addEventListener("click", function(){ deckEdit.deck = deckConCapitana(copia); deckEdit.aperta = -1; deckEdit.pezzo = null; renderDeckBuilder(); tone(700, 0.08, "square", 0.04); });
+      }
     }
   }
   /* Salvataggio del deck dall'editor: sempre possibile, anche con
@@ -4953,16 +5005,20 @@
      della panoramica sia «Salva» del riepilogo guidato. */
   function saveDeckEdit(){
     if (!deckEdit) return;
-    tone(660, 0.12, "square", 0.05);
     var cb = deckEdit.onSave, d = cloneDeck(deckEdit.deck);
     d.lega = validLega(deckEdit.lega);
+    // Quando si sta per giocare la capitana serve; altrove si salva sempre, come le combo da finire
+    var manca = deckEdit.obbligo && capitanaManca(d);
+    if (manca){ onlMsg("deck-msg", capitanaTesto(manca), false); return; }
+    tone(660, 0.12, "square", 0.05);
     deckEdit = null;
     if (cb) cb(d);
   }
   $("btn-deck-save").addEventListener("click", saveDeckEdit);
   $("btn-deck-random").addEventListener("click", function(){
     if (!deckEdit) return;
-    deckEdit.deck = randomDeck();
+    deckEdit.deck = randomDeck(); deckEdit.deck.lega = validLega(deckEdit.lega);
+    deckEdit.deck = deckConCapitana(deckEdit.deck);
     deckEdit.aperta = -1; deckEdit.pezzo = null;
     renderDeckBuilder();
     window.scrollTo(0, 0);
@@ -7315,7 +7371,7 @@
       if (dal && new Date(r.created_at).getTime() < dal) return;
       var iAmA = a === pid;
       games.push({ day: xpDayKey(r.created_at), won: r.winner === pid, target: r.target || 4, opp: (iAmA ? r.score_b : r.score_a) || 0,
-        mine: (iAmA ? r.score_a : r.score_b) || 0, vinte: (r.battles || []).filter(function(b){ return b && b.winner === pid; }).length, at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
+        mine: (iAmA ? r.score_a : r.score_b) || 0, vinte: (r.battles || []).filter(function(b){ return b && b.winner === pid; }).length, popolo: popoloFatta(r.battles, pid, iAmA), at: r.created_at || "", id: r.id, altro: iAmA ? b : a });
     }
     (duels || []).forEach(function(d){ metti(d, d.challenger_id, d.opponent_id); });
     (matches || []).forEach(function(m){ metti(m, m.player_a, m.player_b); });
@@ -7349,15 +7405,22 @@
      I premi stanno sulla mappa: premi.stelle = stelle totali che servono. */
   var CIELO = {
     capitoli: [
-      { nome: "Ardax", tipo: "attacco", stelle: 50 },
-      { nome: "Petrax", tipo: "difesa", stelle: 55 },
-      { nome: "Eonax", tipo: "resistenza", stelle: 55 }
+      { nome: "I primi bagliori", stelle: 50 },
+      { nome: "Il cielo si riaccende", stelle: 55 },
+      { nome: "Tutte le stelle", stelle: 55 }
     ],
     tettoGiorno: 6, stessoAvversario: 3, comune: 10000,
     /* Missioni del giorno: ogni giorno 3 di queste, uguali per tutti. Ognuna vale 1 stella, fuori dal tetto.
        Si decidono solo dai risultati (le stesse colonne che legge il server). In ogni terna ce n'è almeno
        una che si fa anche perdendo (posti pari). */
     missioneStelle: 1,
+    /* Missione del popolo: dal giorno popoloDal prende il posto della terza del giorno. Vale con una trottola del tipo della
+       propria Lega; si legge dalle battle salvate (popoloFatta). popoloDal dev'essere DOPO il giorno di uscita: prima di
+       quel giorno le stelle già prese non devono cambiare. */
+    popoloDal: "2027-01-11",
+    popolo: { id: "popolo", testo: "Missione del tuo popolo", chiave: "popolo", su: 1 },
+    popoli: { attacco: "Vinci la prima battle con una trottola Attacco", difesa: "Perdi una battle e vinci subito la successiva con una trottola Difesa",
+      resistenza: "Vinci una battle dalla terza in poi con una trottola Stamina" },
     /* Percorso del Custode (onboarding a tappe, scelta del 22/12): ogni tappa fatta dà qualche stella, una volta per
        account, fuori dal tetto del giorno. Stelle e non XP: gli XP misurano la forza e vengono solo dalle partite vere. */
     percorso: { combo: 2, panoramica: 1, home: 2, notifiche: 2, lanci: 1, partita: 2 },
@@ -7373,16 +7436,27 @@
   // Le 3 missioni di un giorno (AAAA-MM-GG): girano da sole, uguali per tutti
   function missioniGiorno(day){
     var n = cieloGiorno(day), m = CIELO.missioni, k = m.length;
-    return [m[n % k], m[(n + 1) % k], m[(n + 3) % k]];
+    // Nelle prime due ce n'è sempre una che si fa anche perdendo: il popolo prende il posto della terza
+    return [m[n % k], m[(n + 1) % k], day >= CIELO.popoloDal ? CIELO.popolo : m[(n + 3) % k]];
+  }
+  /* L'impresa del popolo in una partita. lega_mod 0,04 = «trottola del tipo della propria Lega», scritto dal server
+     al momento della battle: così non dipende dai valori dei pezzi di oggi. */
+  function popoloFatta(battles, pid, iAmA){
+    return (battles || []).some(function(b, i, v){
+      if (!b || b.winner !== pid || (iAmA ? b.lega_mod_a : b.lega_mod_b) !== 0.04) return false;
+      var l = iAmA ? b.lega_a : b.lega_b, prima = v[i - 1];
+      return l === "attacco" ? i === 0 : l === "difesa" ? !!(prima && prima.winner && prima.winner !== pid) : l === "resistenza" && i >= 2;
+    });
   }
   // Conti di una giornata, dalle partite che valgono (non oltre la terza con la stessa persona)
   function missioniConto(lista){
-    var c = { gioca: 0, vinci: 0, tre: 0, netta: 0, diversi: 0 }, visti = {};
+    var c = { gioca: 0, vinci: 0, tre: 0, netta: 0, diversi: 0, popolo: 0 }, visti = {};
     lista.forEach(function(g){
       c.gioca++;
       if (g.won) c.vinci++;
       if (g.mine >= 3) c.tre++;
       if (g.won && g.opp <= 1) c.netta++;
+      if (g.popolo) c.popolo++;
       if (!visti[g.altro]){ visti[g.altro] = true; c.diversi++; }
     });
     return c;
@@ -7533,7 +7607,7 @@
   function cieloRigaHtml(c){
     var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
     return "<button type=\"button\" class=\"xp-mese cielo-riga\" data-premi><i aria-hidden=\"true\"></i><span><b>⭐ " + c.stelle + (c.stelle === 1 ? " stella" : " stelle") +
-      " · " + (cap ? "Cap. " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · <span style=\"white-space:nowrap\">🔥 " + c.fiamma + "</span>" : "") + "</b>" +
+      " · " + (cap ? capNome(c.capitolo) : "mappa completa") + (c.fiamma ? " · <span style=\"white-space:nowrap\">🔥 " + c.fiamma + "</span>" : "") + "</b>" +
       (pross ? "<small>" + (pross.stelle - c.stelle === 1 ? (stagioneAttiva() ? "Ne manca " : "Ne mancherebbe ") : (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ")) + (pross.stelle - c.stelle) + " per «" + esc(pross.nome) + "»</small>" : "<small>Guarda il tuo cielo</small>") +
       "</span><span aria-hidden=\"true\">›</span></button>";
   }
@@ -8799,6 +8873,7 @@
       html += "<button type=\"button\" class=\"lega-card " + k + (sel ? " sel" : "") + "\" data-plega=\"" + k + "\" aria-pressed=\"" + (sel ? "true" : "false") + "\">" +
         "<span class=\"lega-dot\" aria-hidden=\"true\"></span>" +
         "<span class=\"lega-name\">" + legaNome(k) + "</span>" +
+        "<span class=\"lega-motto\">" + LEGA_POPOLO[k].motto + "</span>" +
         "<span class=\"lega-riga\">" + LEGA_POPOLO[k].riga + "</span>" +
         "<span class=\"lega-beats\">Batte " + LEGA_POPOLO[TYPES[k].beats].nome + "</span>" + (window.CUSTODI ? CUSTODI.viso(k) : "") + "</button>";
     });
@@ -8814,7 +8889,7 @@
         var k = this.getAttribute("data-plega"), t = {};
         // Il Custode a tutto schermo; durante la guida si sceglie subito, come sempre
         if (!window.CUSTODI || tut.on){ cambia(k); return; }
-        TYPE_KEYS.forEach(function(q){ t[q] = { nome: LEGA_POPOLO[q].nome, tipo: PART_TYPE_NAME[q], riga: LEGA_POPOLO[q].riga, batte: "batte " + LEGA_POPOLO[TYPES[q].beats].nome }; });
+        TYPE_KEYS.forEach(function(q){ t[q] = { nome: LEGA_POPOLO[q].nome, tipo: PART_TYPE_NAME[q], motto: LEGA_POPOLO[q].motto, storia: LEGA_POPOLO[q].storia, meta: LEGA_POPOLO[q].meta, missione: CIELO.popoli[q], batte: "batte " + LEGA_POPOLO[TYPES[q].beats].nome }; });
         CUSTODI.legaScena(k, accountLega(), t, cambia);
       });
     }
@@ -8824,7 +8899,7 @@
         if (myDeck){
           myDeck.lega = next;
           await saveMyDeck(myDeck);
-          onlMsg("lega-msg", next ? "Fatto! Ora la tua Lega è " + legaNome(next) + ": si salva insieme alle tue combo." : "Lega tolta: ora le tue combo sono neutre.", true);
+          onlMsg("lega-msg", next ? "Fatto! Ora la tua Lega è " + legaNome(next) + "." + (capitanaManca(myDeck) ? " " + capitanaTesto(next) + " La trovi in Combo." : "") : "Lega tolta: ora le tue combo sono neutre.", true);
         } else {
           setPendingLega(next);
           onlMsg("lega-msg", next ? "Lega scelta: " + legaNome(next) + ". Verrà salvata insieme alle tue combo appena le costruisci." : "Lega tolta: le tue combo saranno neutre.", true);
@@ -10126,16 +10201,16 @@
      opts: { over, title, hint, back (uscita dall'editor), ready
      (deck diventato completo: si prosegue) } */
   function deckGate(opts){
-    if (myDeck && !validateDeck(myDeck)) return true;
+    if (deckPronto(myDeck)) return true;
     var openFix = function(){
       openDeckBuilder({
         over: opts.over,
-        title: opts.title || "Sistemare le combo",
+        title: capitanaManca(myDeck) ? "Scegli la tua capitana" : opts.title || "Sistemare le combo",
         hint: opts.hint,
-        deck: myDeck,
+        deck: myDeck, obbligo: true,
         onSave: function(d){
           saveMyDeck(d).then(function(){
-            if (myDeck && !validateDeck(myDeck)){
+            if (deckPronto(myDeck)){
               if (opts.ready) opts.ready();
               else if (opts.back) opts.back();
             } else openFix();
@@ -10143,7 +10218,8 @@
         },
         onCancel: function(){ if (opts.back) opts.back(); }
       });
-      onlMsg("deck-msg", "Il tuo deck non è completo: c'è una combo da sistemare. Completala per poter giocare.", false);
+      // Se manca solo la capitana lo dice già il riquadro sotto le combo, con il pulsante che la mette
+      onlMsg("deck-msg", capitanaManca(myDeck) ? "" : "Il tuo deck non è completo: c'è una combo da sistemare. Completala per poter giocare.", false);
     };
     openFix();
     return false;
@@ -10811,19 +10887,20 @@
 
   /* ---------- Missioni del giorno (le regole sono nel motore: missioniStato) ---------- */
   function missioniOra(){ return myCareer && sbUser ? missioniStato(mieiGiochi()) : null; }
+  function missioneTesto(m){ var l = accountLega(); return m.id !== "popolo" ? m.testo : l ? CIELO.popoli[l] : "Scegli la tua Lega nel Profilo: avrai la missione del tuo popolo"; }
   function missioniRigaHtml(){
     var m = missioniOra();
     if (!m) return "";
     var fatte = m.filter(function(x){ return x.fatta; }).length, pross = m.filter(function(x){ return !x.fatta; })[0];
     return "<button type=\"button\" class=\"xp-mese missioni-riga\" data-premi><i aria-hidden=\"true\"></i><span><b>🎯 Missioni di oggi: " + fatte + " su " + m.length + "</b>" +
-      "<small>" + (pross ? esc(pross.testo) + (pross.su > 1 ? " (" + pross.n + " su " + pross.su + ")" : "") + " · +" + CIELO.missioneStelle + " ⭐" : "Tutte fatte: domani ne arrivano altre tre") + "</small>" +
+      "<small>" + (pross ? esc(missioneTesto(pross)) + (pross.su > 1 ? " (" + pross.n + " su " + pross.su + ")" : "") + " · +" + CIELO.missioneStelle + " ⭐" : "Tutte fatte: domani ne arrivano altre tre") + "</small>" +
       "</span><span aria-hidden=\"true\">›</span></button>";
   }
   function missioniHtml(){
     var m = missioniOra();
     if (!m) return "";
     return m.map(function(x){
-      return "<div class=\"pg-riga missione" + (x.fatta ? " fatta" : "") + "\"><span><b>" + (x.fatta ? "✓ " : "") + esc(x.testo) + "</b><small>" +
+      return "<div class=\"pg-riga missione" + (x.fatta ? " fatta" : "") + "\"><span><b>" + (x.fatta ? "✓ " : "") + esc(missioneTesto(x)) + "</b><small>" + (x.id === "popolo" && accountLega() ? LEGA_POPOLO[accountLega()].nome + " · " : "") +
         (x.fatta ? "Fatta" : x.su > 1 ? x.n + " su " + x.su : "Da fare") + "</small></span><b>" + (x.fatta ? "" : "+") + CIELO.missioneStelle + " ⭐</b></div>";
     }).join("");
   }
@@ -10985,7 +11062,7 @@
       .sort(function(a, b){ return a.stelle - b.stelle; })[0];
   }
   function premioRegola(r){
-    if (r.stelle){ var c = cieloCapDi(r.stelle); return "si sblocca a " + r.stelle + " stelle" + (c ? ", capitolo " + (c.i + 1) + " " + c.nome : ""); }
+    if (r.stelle){ var c = cieloCapDi(r.stelle); return "si sblocca a " + r.stelle + " stelle" + (c ? ", tappa «" + capNome(c.i) + "»" : ""); }
     if (r.benvenuto && r.id === "x-nebulosa-aurora") return "lo ricevi finendo il Percorso del Custode in Home (6 tappe)";
     if (r.benvenuto) return "lo ricevi vincendo la prima partita guidata (Home › Come si gioca › Guide passo passo)";
     if (r.prezzo) return "si prende nel negozio del cielo con " + r.prezzo + " stelle (le stelle della mappa non calano)";
@@ -11077,12 +11154,12 @@
   function premiTesti(){
     var n = premiNuovi(), vero = stagioneAttiva(), c = cieloOra(), cap = c && CIELO.capitoli[c.capitolo];
     $("premi-mess").textContent = n.length ? (n.length === 1 ? "Hai sbloccato «" + premioNome(n[0]) + "»!" : "Hai sbloccato " + n.length + " premi!")
-      : c ? "⭐ " + c.stelle + " · " + (cap ? "Capitolo " + (c.capitolo + 1) + " " + cap.nome : "mappa completa") + (c.fiamma ? " · 🔥 " + c.fiamma : "")
+      : c ? "⭐ " + c.stelle + " · " + (cap ? capNome(c.capitolo) : "mappa completa") + (c.fiamma ? " · 🔥 " + c.fiamma : "")
       : "Riaccendi le stelle e sblocca i premi";
     $("card-premi-head").parentNode.classList.toggle("nuovo", n.length > 0);
     $("premi-tag").textContent = vero ? "STAGIONE 1" : "ANTEPRIMA";
     $("premi-spiega").textContent = vero
-      ? "Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa, capitolo dopo capitolo, e i premi che incontri sono tuoi per sempre."
+      ? "Il Grande Silenzio ha spento le stelle. Ogni partita online ne riaccende qualcuna: avanzi sulla mappa, tappa dopo tappa, e i premi che incontri sono tuoi per sempre."
       : "Il Grande Silenzio ha spento le stelle. Dal 5 gennaio ogni partita online ne riaccende qualcuna e i premi sulla mappa si sbloccano davvero. Ora vedi quante ne avresti.";
   }
   document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-premi]")) openPremi(); });
@@ -11115,8 +11192,8 @@
     else { v.push("1 per aver giocato"); if (r.vince) v.push("1 per la vittoria"); else if (r.g.won) v.push("vittoria oltre il tetto di oggi"); }
     if (r.fiamma) v.push("🔥 " + r.fiamma + " per la Fiamma (" + r.serie + " giorni di fila" + (r.grazia ? ", con il giorno di grazia" : "") + ")");
     (r.missioni || []).forEach(function(id){
-      var m = CIELO.missioni.filter(function(x){ return x.id === id; })[0];
-      if (m) v.push("🎯 " + CIELO.missioneStelle + " per la missione «" + m.testo + "»");
+      var m = CIELO.missioni.concat(CIELO.popolo).filter(function(x){ return x.id === id; })[0];
+      if (m) v.push("🎯 " + CIELO.missioneStelle + (id === "popolo" ? " per la missione del tuo popolo" : " per la missione «" + m.testo + "»"));
     });
     return v.join(" + ");
   }
@@ -11200,23 +11277,24 @@
     if (!c){ $("premi-punti").innerHTML = "<p class=\"stats-empty\">" + (sb && sbUser ? "Carico le tue stelle…" : "Accedi per riaccendere il tuo cielo.") + "</p>"; $("cielo-fiamma").innerHTML = ""; }
     else {
       var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
-      $("premi-punti").innerHTML = "<div class=\"xp-top\"><span class=\"xp-level\">" + (cap ? "Capitolo " + (c.capitolo + 1) + " · " + cap.nome : "Mappa completa") + "</span><span class=\"xp-total\">⭐ " + c.stelle + "</span></div>" +
-        (cap ? "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * c.nelCapitolo / c.serve) + "%\"></div></div><div class=\"xp-sub\">" + c.nelCapitolo + " di " + c.serve + " stelle del capitolo" +
+      $("premi-punti").innerHTML = "<div class=\"xp-top\"><span class=\"xp-level\">" + (cap ? "Tappa " + (c.capitolo + 1) + " · " + capNome(c.capitolo) : "Mappa completa") + "</span><span class=\"xp-total\">⭐ " + c.stelle + "</span></div>" +
+        (cap ? "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * c.nelCapitolo / c.serve) + "%\"></div></div><div class=\"xp-sub\">" + c.nelCapitolo + " di " + c.serve + " stelle della tappa" +
           (pross ? " · " + (pross.stelle - c.stelle === 1 ? (vero ? "ne manca " : "ne mancherebbe ") : (vero ? "ne mancano " : "ne mancherebbero ")) + (pross.stelle - c.stelle) + " a «" + esc(pross.nome) + "»" : "") + "</div>"
-          : "<div class=\"xp-sub\">Hai riacceso tutte le stelle dei primi capitoli. I prossimi arrivano presto.</div>");
+          : "<div class=\"xp-sub\">Hai finito le prime tre tappe. Le prossime arrivano presto.</div>");
       var fi = c.fiamma ? (c.oggi ? "Accesa oggi: torna domani per +" + c.prossimo + (c.prossimo === 1 ? " stella" : " stelle")
           : c.grazia ? "Ieri hai saltato: oggi vale il giorno di grazia. Gioca per tenerla accesa (+" + c.prossimo + ")"
           : "Gioca oggi per tenerla accesa: +" + c.prossimo + (c.prossimo === 1 ? " stella" : " stelle"))
         : "Gioca una partita online oggi per accenderla. Ogni giorno di fila dà stelle in più; un giorno saltato a settimana non la spegne.";
       $("cielo-fiamma").innerHTML = "<div class=\"cielo-fiamma" + (c.fiamma ? "" : " spenta") + "\"><span class=\"fi\" aria-hidden=\"true\">🔥</span><span><b>" +
-        (c.fiamma ? "Fiamma: " + c.fiamma + (c.fiamma === 1 ? " giorno" : " giorni di fila") : "Fiamma spenta") + "</b><small>" + fi + "</small></span></div>";
+        (c.fiamma ? "Fiamma: " + c.fiamma + (c.fiamma === 1 ? " giorno" : " giorni di fila") : "Fiamma spenta") + "</b><small>" + (c.fiamma && accountLega() ? LEGA_POPOLO[accountLega()].fiamma + " " : "") + fi + "</small></span></div>";
     }
     $("cielo-missioni").innerHTML = missioniHtml() || "<p class=\"stats-empty\">" + (sb && sbUser ? "Carico le missioni…" : "Accedi per vedere le missioni.") + "</p>";
     var html = "", regali = premi.filter(function(r){ return !r.stelle && !r.punti && !r.prezzo && !r.benvenuto; }), benv = premi.filter(function(r){ return r.benvenuto; }), vecchi = premi.filter(function(r){ return !r.stelle && r.punti; }), base = 0;
+    if (accountLega()) html += "<div class=\"cielo-popolo\"><b>" + LEGA_POPOLO[accountLega()].meta + "</b><small>" + LEGA_POPOLO[accountLega()].nome + " · " + LEGA_POPOLO[accountLega()].motto + "</small></div>";
     CIELO.capitoli.forEach(function(cap, i){
       var da = base, a = base + cap.stelle, qui = premi.filter(function(r){ return r.stelle && r.stelle > da && r.stelle <= a; }).sort(function(x, y){ return x.stelle - y.stelle; });
       var dentro = c ? Math.max(0, Math.min(cap.stelle, c.stelle - da)) : 0, chiuso = c ? c.stelle < da : i > 0;
-      html += "<div class=\"cielo-cap" + (chiuso ? " chiuso" : "") + "\"><div class=\"cielo-cap-head\"><b>" + (c && c.stelle >= a ? "✨ " : "") + "Capitolo " + (i + 1) + " · " + cap.nome + "</b><small>" + da + "–" + a + " ⭐ · " + PART_TYPE_NAME[cap.tipo] + "</small></div>" +
+      html += "<div class=\"cielo-cap" + (chiuso ? " chiuso" : "") + "\"><div class=\"cielo-cap-head\"><b>" + (c && c.stelle >= a ? "✨ " : "") + "Tappa " + (i + 1) + " · " + capNome(i) + "</b><small>" + da + "–" + a + " ⭐</small></div>" +
         "<div class=\"xp-bar\"><div class=\"xp-fill\" style=\"width:" + Math.round(100 * dentro / cap.stelle) + "%\"></div></div>" +
         qui.map(function(r){ return premioRigaHtml(r, c, vero, nuovi); }).join("") + "</div>";
       base = a;
@@ -12926,7 +13004,7 @@
       over: "Torneo online · Sala",
       title: "Le mie combo per questo torneo",
       hint: "Queste sono le combo con cui giochi questo torneo: puoi cambiarle finché il torneo è in iscrizione. Diventano anche le combo salvate del tuo account.",
-      deck: tpDeckOf(myRowHere) || myDeck,
+      deck: tpDeckOf(myRowHere) || myDeck, obbligo: true,
       onSave: async function(d){
         await saveMyDeck(d);
         // Il deck si salva anche se «da sistemare»: il tipo principale
@@ -13569,7 +13647,7 @@
         openDeckBuilder({
           over: "La tua partita",
           title: "Imposta le tue combo",
-          deck: tpDeckOf(meRow) || myDeck,
+          deck: tpDeckOf(meRow) || myDeck, obbligo: true,
           onSave: async function(dd){
             await saveMatchDeckSnapshot(m, iAmA, dd);
             show("screen-online-match");
@@ -14681,7 +14759,7 @@
         openDeckBuilder({
           over: "Duello 1 contro 1",
           title: "Imposta le tue combo",
-          deck: myDeck,
+          deck: myDeck, obbligo: true,
           onSave: async function(dd){
             await saveDuelDeckSnapshot(d, iAmA, dd);
             show("screen-online-duel");
@@ -16244,8 +16322,8 @@
     { id: "guidata", center: true, kind: "guidata",
       done: function(){ return tut.branch === "cpu" || tutRing() || tutIn(["screen-order", "screen-battle"]); },
       // Da un link di sfida si dice subito perché è qui
-      title: function(){ return sfidaLinkLeggi() ? "Ti hanno sfidato!" : "Benvenuto in Astrospin!"; },
-      text: function(){ return sfidaLinkLeggi() ? "Prima una partita di prova: due minuti, ti guido io. Poi entri e accetti la sfida." : "Lancia la trottola e butta fuori l'avversario. Due minuti, ti guido io: alla fine c'è un <b>premio</b>."; } },
+      title: function(){ return sfidaLinkLeggi() ? "Ti hanno sfidato!" : "Salviamo le stelle"; },
+      text: function(){ return sfidaLinkLeggi() ? "Prima una partita di prova: due minuti, ti guido io. Poi entri e accetti la sfida." : "Il <b>Grande Silenzio</b> le sta spegnendo. Tre popoli possono fermarlo, solo insieme: uno le accende, uno le protegge, uno le fa girare. Lancia la prima trottola e vinci un <b>premio</b>."; } },
     { id: "anello", skip: tutCpu, place: "top", passthru: true,
       done: function(){ return tutScreen() === "screen-battle" && !tutRing(); },
       title: "Il lancio",
@@ -16279,7 +16357,7 @@
     { id: "lega", skip: tutNoAccount, done: function(){ return !!accountLega(); },
       target: function(){ return tutFirst(["#profile-lega", tutHead("#profile-lega")]); },
       title: "Scegli la tua Lega",
-      text: "Tre popoli: <b style=\"color:var(--red)\">Ardax</b> (Attacco), <b style=\"color:var(--green)\">Petrax</b> (Difesa) o <b style=\"color:var(--blue, #007AFF)\">Eonax</b> (Stamina). La Lega colora l'app e dà un piccolo bonus alle combo del suo tipo. Apri la scheda e scegline una." },
+      text: "Tre popoli: <b style=\"color:var(--red)\">Ardax</b> (Attacco), <b style=\"color:var(--green)\">Petrax</b> (Difesa) o <b style=\"color:var(--blue, #007AFF)\">Eonax</b> (Stamina). Uno riaccende le stelle, uno le protegge, uno le fa girare. Apri la scheda e scegli il tuo." },
     { id: "home", skip: tutNoAccount, done: function(){ return tutScreen() === "screen-home"; },
       target: function(){ return tutFirst(['[data-nav-back="btn-profile-back"]']); },
       title: "Torna alla Home", text: "Perfetto! Ora torna alla <b>Home</b>." },

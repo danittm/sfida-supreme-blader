@@ -87,7 +87,7 @@ test("deck: salvataggio attivo e dati incompleti conservati", () => {
     $: (id) => elementi[id], document: { createElement: () => ({ style: {} }) },
     tabAggiorna() {}, renderLegaPicker() {}, onlMsg() {}, comboReadyFlags: () => [],
     renderOverviewCard: () => ({}), deckReadyCount: () => 2, tone() {},
-    cloneDeck: (d) => d.map((b) => ({ ...b })), validLega: motore.validLega
+    cloneDeck: (d) => d.map((b) => ({ ...b })), validLega: motore.validLega, capitanaManca: motore.capitanaManca
   };
   vm.createContext(contesto);
   vm.runInContext(estrai("  function renderDeckBuilder(){", '  $("btn-deck-save").addEventListener'), contesto);
@@ -97,6 +97,21 @@ test("deck: salvataggio attivo e dati incompleti conservati", () => {
   assert.equal(salvato[0].punta, null);
   assert.equal(salvato.lega, "attacco");
   assert.ok(motore.validateDeck(salvato));
+});
+
+test("capitana: nell'editor si salva sempre, ma quando si sta per giocare la trottola del proprio popolo serve", () => {
+  const senza = [combo.difesa, combo.resistenza, { lama: "unicorno", ratchet: "5-70", punta: "orb" }];
+  let salvati = 0, messaggio = "";
+  const contesto = { onlMsg: (_id, t) => { messaggio = t; }, tone() {}, validLega: motore.validLega, capitanaManca: motore.capitanaManca,
+    capitanaTesto: (l) => "manca " + l, cloneDeck: (d) => d.map((b) => ({ ...b })) };
+  vm.createContext(contesto);
+  vm.runInContext(estrai("  function saveDeckEdit(){", '  $("btn-deck-save").addEventListener'), contesto);
+  contesto.deckEdit = { deck: senza, lega: "attacco", obbligo: true, onSave: () => salvati++ };
+  contesto.saveDeckEdit();
+  assert.equal(salvati, 0); assert.equal(messaggio, "manca attacco");
+  contesto.deckEdit = { deck: senza, lega: "attacco", onSave: () => salvati++ };
+  contesto.saveDeckEdit();
+  assert.equal(salvati, 1);
 });
 
 test("deck: i dati incompleti vengono salvati nell'account e nel dispositivo", async () => {
@@ -127,7 +142,8 @@ test("deck: all'inizio della partita il deck incompleto blocca la prosecuzione",
   const incompleto = [{ ...combo.attacco, punta: null }, combo.difesa, combo.resistenza];
   let editor, pronti = 0, messaggio = "";
   const contesto = {
-    myDeck: incompleto, validateDeck: motore.validateDeck,
+    myDeck: incompleto, validateDeck: motore.validateDeck, capitanaManca: motore.capitanaManca,
+    deckPronto: (d) => !!d && !motore.validateDeck(d) && !motore.capitanaManca(d),
     openDeckBuilder: (opts) => { editor = opts; },
     onlMsg: (_id, testo) => { messaggio = testo; },
     saveMyDeck: async (d) => { contesto.myDeck = d; }

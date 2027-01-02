@@ -29,7 +29,7 @@ const nonCopre = (page, sel) => page.evaluate((sel) => {
   const a = document.getElementById("tut-box").getBoundingClientRect(), b = document.querySelector(sel).getBoundingClientRect();
   return a.bottom <= b.top || a.top >= b.bottom;
 }, sel);
-const BENV = "Benvenuto in Astrospin!";
+const BENV = "Salviamo le stelle";
 const pulsanti = async (page) => (await page.locator("#tut-actions button").allTextContents()).join("|");
 // Visibile, dentro lo schermo (sopra la barra in basso) e non coperto da altro?
 const vedi = (page, sel) => page.evaluate((sel) => { const e = document.querySelector(sel); if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top >= 0 && r.bottom <= innerHeight && (h === e || e.contains(h)); }, sel);

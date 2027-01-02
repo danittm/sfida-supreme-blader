@@ -349,3 +349,11 @@ Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, mot
 Solo sito (`index.html`, `wiki.html`): nessuna migrazione, nessuna funzione, motore invariato. Online unendo la PR #8. Tornare indietro: `git revert`.
 **Prove nel cloud (Supabase finto):** `sala-pulsante-locale` 17/0 (nuova; sulla 4.3.2 dà 12/5), `stelle-home-locale` 9/0, `battle-arena-locale` 30/0, `splash-locale` 24/0, `accesso-locale` 23/0, `regole-gioco` 12/12, motore allineato.
 **Prove sul Mac (eff8d3f):** `sala-pulsante-locale` 17/0, `torneo-locale` 8/0, `turni-brevi` 18/0, `tornei-schermate` 15/0, `tornei-aperti` 37/0, `veto-locale` 11/0, `notifiche-locale` 16/0, `una-schermata` 37/0, `barra-sezioni` 44/0, `inglese-locale` 10/0, `e2e` 48/0. Non provato: telefoni veri.
+
+### Capitana, storie e missione dei popoli (ramo `claude/project-thread-c9emer`, NON online, aspetta il sì di Daniele)
+Richiesta di Daniele del 2/1/2027, 9:17; sua scelta alle 9:23: almeno una trottola su tre del proprio popolo. Il ramo parte dal restyling (`fdbccf7`): esce **insieme o dopo** quello.
+Nessuna migrazione; `20261222000004_via_eta_comune.sql` resta fuori.
+**Prima di uscire:** controllare che `CIELO.popoloDal` (ora `2027-01-11`) sia **dopo il giorno di uscita**, e la stessa data nella Wiki; poi `estrai_motore.py`. Se fosse un giorno già passato cambierebbero stelle già prese.
+**Ordine:** 1) funzioni `gioca`, `regia` e `torneo` (usano il motore); 2) subito il sito. Tra i due passi, e sui telefoni con la pagina vecchia aperta, chi ha una Lega e nessuna capitana vede il messaggio del server e deve sistemare le combo.
+**Effetto su chi gioca già:** chi ha una Lega e combo senza capitana deve cambiarne una alla prossima partita («Mettila per me» lo fa in un tocco). Partite e tornei iniziati finiscono con le combo di prima.
+Tornare indietro: `git revert` e ripubblicare le tre funzioni. Dopo `popoloDal` il ritorno cambierebbe le stelle prese con la missione del popolo: i premi già sbloccati restano.

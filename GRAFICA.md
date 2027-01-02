@@ -39,6 +39,8 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 - **Suoni:** tutti calcolati al momento, nessun file; rispettano «Audio: OFF». Uno nuovo va in `SUONI`.
 - **Premi:** le stelle si accendono una alla volta, poi la barra degli XP, poi il livello. Solo racconto: i conti li fa il gioco.
 - **Torneo:** «Custode contro Custode» prima della partita (2,3 s, un tocco salta, una volta per partita), tabellone che si accende, coppa al campione.
+- **Capitana e popoli (2/1/2027):** nella scelta della Lega, sotto la figura: motto, storiella di tre righe e riquadro con obiettivo e missione, tutto in una schermata anche a 375×667
+  (il volto non va mai coperto). In Combo la trottola del proprio tipo porta «★ Capitana Ardax» nel colore della Lega; se manca, avviso e «Mettila per me».
 - **Lega:** si sceglie a tutto schermo; salva solo il pulsante. Durante la guida si sceglie dalla scheda, come prima.
 - **Combo aperta:** Punta, Orbita e Lama si montano nella testata della scheda; si muove solo il pezzo cambiato.
 - **Con «riduci movimento»** le scene sono ferme o non compaiono. Le altezze sono tarate su «Una schermata per pagina».

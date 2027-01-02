@@ -99,6 +99,7 @@ html.cielo{ color-scheme:dark; background:#10174C;
 .cielo .te-scena::before, .cielo .te-scena::after{ content:""; position:absolute; top:2%; width:68%; aspect-ratio:3/4; background:center/100% 100% no-repeat; -webkit-mask:linear-gradient(#000 62%,transparent 88%); mask:linear-gradient(#000 62%,transparent 88%); }
 .cielo .te-scena::before{ left:-9%; background-image:url(ardaxF-base.webp); } .cielo .te-scena::after{ right:-9%; background-image:url(petraxM-base.webp); scale:-1 1; z-index:-1; }
 .cielo .te-scena > *{ top:74%; --d:min(40cqw,52cqh); z-index:2; }
+@media (max-height:700px){ .cielo .te-scena > *{ top:80%; --d:min(34cqw,42cqh); } }
 @media (prefers-reduced-motion:reduce){ .cu-base, .cu-campo i.su, .cu-esulta{ animation:none; } .cu-base{ transition:none; } }
 @media (max-height:740px){ .cielo .vs-lato{ display:flex; text-align:center; } .cielo .vs-lato .lama-thumb{ width:36px; height:36px; } .cu-campo{ height:92px; } .cu-campo i{ width:156px; margin-left:-83px; top:-6%; } .cu-campo.dx i{ margin-left:-73px; } .cielo .battle-head{ display:none; } .cielo .vs-lato b{ font-size:15px; line-height:1.1; } .cielo .vs-box{ margin-top:8px; } }
 .cielo .ring-ov.prima .cu-base{ top:calc(30vh - var(--w)*.37); } .cielo .ring-ov.prima{ padding-top:28vh; }

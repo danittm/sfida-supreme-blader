@@ -21,14 +21,14 @@ VARIABILI = ["TYPES", "PARTS", "PARTS_EXTRA", "REGOLE", "POTERI", "CIELO"]
 FUNZIONI = [
     "regolaDi", "regolaMod", "pezzoBase", "partById", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "partDisplayName", "beyStats", "validLega", "legaModifier",
     "validTattica", "tatticaUrti", "tatticaModifier",
-    "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems",
+    "beyComboBase", "comboNorm", "weightNorm", "beyMissing", "deckProblems", "capitanaManca",
     "validateDeck", "cloneDeck", "unwrapDeck", "computeDeckBattle", "deckFinish",
     "onlineBeyForBattle", "deckDopoVeto", "randomLuck", "scoreLaunch",
     "valoreValido", "applicaValori",
     "xpThreshold", "xpLevelInfo", "xpDayKey", "gamesOfPlayer", "xpDettaglio", "xpFromGames",
-    "cieloGiorno", "fiammaBonus", "missioniGiorno", "missioniConto", "missioniStato", "cieloDettaglio", "cieloStelle", "percorsoStelle", "cieloStato", "premiMeritati", "premiDelDeck",
+    "cieloGiorno", "fiammaBonus", "missioniGiorno", "missioniConto", "popoloFatta", "missioniStato", "cieloDettaglio", "cieloStelle", "percorsoStelle", "cieloStato", "premiMeritati", "premiDelDeck",
 ]
-ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "unwrapDeck", "computeDeckBattle",
+ESPORTA = ["PARTS", "TYPES", "beyStats", "validateDeck", "capitanaManca", "unwrapDeck", "computeDeckBattle",
            "onlineBeyForBattle", "randomLuck", "scoreLaunch", "validLega",
            "validTattica", "tatticaUrti", "tatticaModifier",
            "PARTS_BASE", "POTERI", "pezzoDaPremio", "caricaPezziExtra", "potereMod", "valoreValido", "applicaValori", "xpLevelInfo", "gamesOfPlayer", "xpFromGames", "xpDettaglio", "premiMeritati", "premiDelDeck", "CIELO", "cieloDettaglio", "cieloStelle", "percorsoStelle", "cieloStato", "missioniGiorno", "missioniStato", "REGOLE", "regolaDi", "deckDopoVeto"]
