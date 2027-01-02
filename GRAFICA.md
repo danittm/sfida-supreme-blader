@@ -54,6 +54,9 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 - **Cambio dei pezzi a tutto schermo (`CUSTODI.officina`, 2/1/2027, richiesta di Daniele):** toccando Lama, Orbita o Punta la scheda prende tutto lo schermo: pezzo scelto
   grande, gli altri due ai lati, che cosa sale e scende, miniature, «Fatto». Se manca la capitana lo dice in alto. Il salvataggio resta «Salva le combo».
   Nella guida si cambia dalla scheda, come prima. Prova: `supabase/tests/passaggi-locale.mjs`.
+- **Guida veloce, Wiki, Privacy (`pagine.css`, 2/1/2027, segnalazione di Daniele):** stessa grafica del gioco e barra fissa «Torna al gioco». Dal gioco si aprono dentro
+  (`paginaApri`, link con `data-pagina`), con la barra delle sezioni sotto: mai in una finestra nuova, perché dall'icona dell'iPhone lì l'accesso non c'è.
+  I link al gioco in queste pagine sono relativi (`./`), così dal cantiere non si finisce sul sito online.
 - **Combo aperta:** Punta, Orbita e Lama si montano nella testata della scheda; si muove solo il pezzo cambiato.
 - **Con «riduci movimento»** le scene sono ferme o non compaiono. Le altezze sono tarate su «Una schermata per pagina».
 

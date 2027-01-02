@@ -1,0 +1,19 @@
+/* Guida veloce, Wiki e Privacy con la grafica del gioco («Cielo acceso», GRAFICA.md). Solo aspetto: testi e struttura stanno nelle pagine. */
+@font-face{ font-family:Saira; src:url(saira.woff2) format("woff2"); font-weight:100 900; font-stretch:50% 125%; font-display:swap; }
+:root{ color-scheme:dark; --bg:#131947; --card:#1C2461; --text:#F6F5FF; --muted:#BFC7F0; --border:#3F4A9E; --accent:#FFC44D; }
+html{ background:#10174C; scroll-padding-top:70px; }
+body{ background:linear-gradient(#10174C,#232B80 46%,#4E4094 78%,#6B4A8C) fixed; font-family:Saira,-apple-system,system-ui,sans-serif; color:var(--text); padding:0 14px 40px; }
+/* Sempre in vista: da qui si torna al gioco */
+.barra{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; margin:0 -14px; padding:8px 14px; padding-top:max(8px,env(safe-area-inset-top)); background:#10153F; border-bottom:1.5px solid var(--border); }
+.barra a{ display:flex; align-items:center; min-height:44px; padding:0 16px 2px 12px; background:#36429C; color:#fff; font-weight:800; font-size:16px; text-decoration:none; white-space:nowrap; clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px); } .barra span{ margin-left:auto; color:var(--muted); font-weight:700; font-size:15px; }
+header{ position:relative; margin:0 -14px 6px; padding:min(46vw,250px) 18px 14px; text-align:left; }
+.p-privacy header{ padding-top:22px; }
+header::before{ content:""; position:absolute; inset:0; background:center 22%/cover no-repeat; -webkit-mask-image:linear-gradient(#000 45%,transparent 96%); mask-image:linear-gradient(#000 45%,transparent 96%); } .p-guida header::before{ background-image:url(popoli.webp); } .p-wiki header::before{ background-image:url(arena-finale.webp); } .p-privacy header::before{ display:none; } header > *{ position:relative; } header .logo{ display:none; }
+h1{ font-size:clamp(28px,8.6vw,40px); line-height:1.02; font-weight:900; font-stretch:112%; text-shadow:0 3px 0 #0B0F35; text-wrap:balance; } header p{ color:#E4E8FF; font-size:16px; line-height:1.35; }
+h2,.step h2{ font-size:21px; line-height:1.15; font-weight:800; font-stretch:106%; } h3{ font-size:17px; font-weight:800; color:#FFE3A3; } p,li,.step p,.step .list li{ font-size:16px; }
+.step,.tip,section,nav{ border-radius:5px; border:1.5px solid var(--border); background:var(--card); }
+.num{ border-radius:0; background:linear-gradient(#FFE3A3,#FFC44D); color:#1B0E33; font-weight:900; clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px); }
+.cta{ background:linear-gradient(#FFD08A 0 2px,#FFA24F 2px,#FF6B34); color:#1B0E33; font-weight:800; font-size:20px; font-stretch:108%; border-radius:0; box-shadow:inset 0 -5px 0 rgba(120,30,10,.55); clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.cta2{ min-height:44px; } nav b,th{ text-transform:none; letter-spacing:0; font-size:15px; } nav li a{ display:inline-block; padding:5px 0; font-size:16px; } section a{ color:var(--accent); }
+.tag,.warn{ background:var(--bg); border-radius:4px; } footer{ color:#E4E8FF; font-size:14px; } footer a{ display:inline-block; padding:12px 4px; font-weight:700; }
+a:focus-visible{ outline:3px solid #fff; outline-offset:2px; } .barra a:focus-visible{ outline-offset:-4px; }
