@@ -1769,6 +1769,17 @@
   @keyframes festa-giu{ from{ transform:translateY(0) rotate(0deg); opacity:1; } to{ transform:translateY(105vh) rotate(300deg); opacity:.2; } }
   @media (prefers-reduced-motion: reduce){ .festa{ display:none; } }
   .punti-fine{ margin-top:12px; } .punti-fine b{ font-size:19px; } .punti-fine p{ margin:6px 0 0; }
+  .pf-testa{ display:flex; align-items:center; gap:10px; } .pf-testa b{ flex:1; min-width:0; } .pf-testa .btn{ width:auto; flex:0 0 auto; margin:0; min-height:44px; padding:8px 14px; font-size:15px; }
+  /* Partita finita: tutto in una schermata. Punteggio, «Aggiorna» e «Torna» sarebbero doppioni del riquadro e di «Indietro» */
+  .finita > :is(#duel-board,#duel-regola,#duel-lampo,#onl-match-board,.setup-actions){ display:none; }
+  .finita .sec-head{ padding:4px 2px 6px; } .finita .sec-head h2{ font-size:26px; margin-top:1px; } .finita .info-btn{ width:40px; height:40px; margin-top:0; }
+  .finita .fine-eroe{ padding-bottom:12px; margin-bottom:8px; } .finita .fine-eroe .ko{ margin-top:6px; } .finita .fine-eroe h2{ font-size:34px; }
+  .finita #btn-duel-rematch{ margin-top:0 !important; min-height:54px; padding:12px 16px; }
+  .finita .punti-fine{ margin:8px 0; padding:10px 14px; } .finita .punti-fine .hint{ text-align:left; margin:2px 0 0; font-size:13.5px; line-height:1.3; } .finita .punti-fine .xp-mese{ margin-top:6px; }
+  .finita .fine-eroe .fe-scena{ height:min(21vh,200px) !important; } .finita .persa.fine-eroe h2{ font-size:28px; } .finita #duel-main .quote{ display:none; }
+  .finita .punti-fine .xp-mese{ min-height:40px; } .finita .punti-fine .xp-mese b{ font-size:15px; }
+  @media (max-height:740px){ .finita .fine-eroe .fe-scena{ height:20vh !important; } .finita .punti-fine .hint{ display:none; } .finita .fine-eroe h2{ font-size:28px; } .finita .persa.fine-eroe h2{ font-size:24px; } }
+  .finita #duel-reazioni .reaz-riga{ margin:8px 0; padding:5px 10px; } .finita .partita-stat{ margin:8px 0 0; } .finita .partita-stat summary{ padding:10px 16px; }
   .xp-sub{ color:var(--muted); font-size:13.5px; font-weight:600; margin-top:5px; line-height:1.4; }
   .sb-xp{
     display:inline-flex; align-items:center; gap:5px; font-weight:800; font-size:11.5px; line-height:1;
@@ -7605,11 +7616,16 @@
       "<div class=\"xp-bar\" role=\"img\" aria-label=\"" + info.xp + " XP\"><div class=\"xp-fill\" style=\"width:" + info.pct + "%\"></div></div>" +
       "<div class=\"xp-sub\">" + sub + "</div>" + (c ? cieloRigaHtml(c) + missioniRigaHtml() : "") + "</div>";
   }
+  // Quanto manca al prossimo premio, in parole ("" se non ce ne sono)
+  function cieloProssimo(c){
+    var pross = premioProssimo(c.stelle), n = pross && pross.stelle - c.stelle;
+    return pross ? (n === 1 ? (stagioneAttiva() ? "Ne manca " : "Ne mancherebbe ") : (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ")) + n + " per «" + pross.nome + "»" : "";
+  }
   function cieloRigaHtml(c){
-    var cap = CIELO.capitoli[c.capitolo], pross = premioProssimo(c.stelle);
+    var cap = CIELO.capitoli[c.capitolo], pross = cieloProssimo(c);
     return "<button type=\"button\" class=\"xp-mese cielo-riga\" data-premi><i aria-hidden=\"true\"></i><span><b>⭐ " + c.stelle + (c.stelle === 1 ? " stella" : " stelle") +
       " · " + (cap ? capNome(c.capitolo) : "mappa completa") + (c.fiamma ? " · <span style=\"white-space:nowrap\">🔥 " + c.fiamma + "</span>" : "") + "</b>" +
-      (pross ? "<small>" + (pross.stelle - c.stelle === 1 ? (stagioneAttiva() ? "Ne manca " : "Ne mancherebbe ") : (stagioneAttiva() ? "Ne mancano " : "Ne mancherebbero ")) + (pross.stelle - c.stelle) + " per «" + esc(pross.nome) + "»</small>" : "<small>Guarda il tuo cielo</small>") +
+      "<small>" + (esc(pross) || "Guarda il tuo cielo") + "</small>" +
       "</span><span aria-hidden=\"true\">›</span></button>";
   }
 
@@ -11189,7 +11205,7 @@
   document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-premi]")) openPremi(); });
   /* A fine partita online: punti guadagnati e quanto manca. Il server ha già
      deciso gli sblocchi, qui si rileggono. */
-  async function puntiFinePartita(box, id){
+  async function puntiFinePartita(box, id, quando){
     if (!box || !sbUser) return;
     var nuova = !myCareer || !myCareer.duels.concat(myCareer.matches).some(function(x){ return x.id === id; });
     if (nuova){ await caricaPremi(true); await loadMyCareer(); }
@@ -11202,13 +11218,29 @@
     var sali = (lv > lvPrima ? "<p><b>⬆️ Sei salito al Livello " + lv + "!</b></p>" : "") +
       (gr.i > grPrima.i ? "<p><b>" + gr.icona + " Nuovo grado di stagione: " + gr.nome + "!</b></p>" : "");
     if (nuova && x.g.won){ festa(); }
-    box.innerHTML = "<div class=\"setup-card punti-fine\"><b>+" + s.tot + (s.tot === 1 ? " stella" : " stelle") + " · +" + x.tot + " XP</b><p class=\"hint\" style=\"text-align:left\">" + esc(cieloPerche(s)) +
-      (x.tetto ? ". Oggi hai già giocato 10 partite: puoi continuare quanto vuoi, ma fino a domani non danno più XP" : "") + "</p>" +
-      (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") +
-      sali + cieloRigaHtml(c) +
-      "<button class=\"btn ghost small\" type=\"button\" style=\"margin-top:10px\" data-condividi=\"" + (x.g.won ? 1 : 0) + "|" + (+x.g.mine || 0) + "|" + (+x.g.opp || 0) + "\">Condividi il risultato</button></div>";
-    if (window.CUSTODI) CUSTODI.premi(box, { stelle: s.tot, totale: c.stelle, xp: x.tot, prima: xpLevelInfo(Math.max(0, myCareer.agg.xp - x.tot)), dopo: myCareer.info });
+    var perche = cieloPerche(s) + (x.tetto ? ". Oggi hai già giocato 10 partite: puoi continuare quanto vuoi, ma fino a domani non danno più XP" : ""),
+      titolo = "+" + s.tot + (s.tot === 1 ? " stella" : " stelle") + " · +" + x.tot + " XP",
+      novita = (nuovi.length ? "<p><b>🎁 Hai sbloccato " + nuovi.map(function(i){ return "«" + esc(premioNome(i)) + "»"; }).join(", ") + "!</b></p>" : "") + sali;
+    box.innerHTML = "<div class=\"setup-card punti-fine\"><div class=\"pf-testa\"><b>" + titolo + "</b>" +
+      "<button class=\"btn ghost small\" type=\"button\" aria-label=\"Condividi il risultato\" data-condividi=\"" + (x.g.won ? 1 : 0) + "|" + (+x.g.mine || 0) + "|" + (+x.g.opp || 0) + "\">Condividi</button></div>" +
+      "<p class=\"hint\">" + esc(perche) + "</p>" + novita + cieloRigaHtml(c) + "</div>";
+    stelleScena(box, id, quando, { stelle: s.tot, totale: c.stelle, xp: x.tot, prima: xpLevelInfo(Math.max(0, myCareer.agg.xp - x.tot)), dopo: myCareer.info,
+      vinta: x.g.won, titolo: s.tot ? titolo : "+" + x.tot + " XP", perche: perche, novita: novita, prossimo: cieloProssimo(c) });
   }
+  /* Le stelle appena riaccese, a tutto schermo (richiesta di Daniele del 2/1/2027): una volta sola per partita,
+     solo se è appena finita, dopo un attimo in cui si vede chi ha vinto. Riaprendo la partita resta il riquadro. */
+  function stelleScena(box, id, quando, d){
+    if (!window.CUSTODI || !(d.stelle || d.xp || d.novita) || !(Date.now() - Date.parse(quando) < 10 * 60000)) return;
+    var viste = []; try { viste = JSON.parse(localStorage.getItem("ssb_stelle_viste")) || []; } catch(e){}
+    if (stelleViste[id] || viste.indexOf(id) >= 0) return;
+    setTimeout(function(){
+      if (stelleViste[id] || !box.isConnected || !box.offsetParent) return; // ridisegnata o già altrove
+      stelleViste[id] = 1;
+      try { localStorage.setItem("ssb_stelle_viste", JSON.stringify(viste.concat(id).slice(-30))); } catch(e){}
+      CUSTODI.premi(d);
+    }, 1200);
+  }
+  var stelleViste = {};
   function cieloPerche(r){
     var v = [];
     if (r.stessa) v.push("già 3 partite oggi con questa persona: niente stelle");
@@ -13573,6 +13605,7 @@
     ordineInCorso = false;
     onlRenderedKey = statoPartitaKey(m);
     var main = $("onl-match-main");
+    $("screen-online-match").classList.remove("finita");
     $("onl-match-stats").innerHTML = "";
     if (!m || !onlT){
       $("onl-match-title").textContent = "Partita non trovata";
@@ -13632,7 +13665,8 @@
       main.innerHTML = "<div class=\"rr-banner fine-eroe " + (iWon ? "vinta" : "persa") + "\" style=\"--c:" + (iWon ? "#FFC93C" : "#4C8DFF") + "\">" + fineScenaOnline(battles, m.winner, m.player_a, iWon) +
         "<div class=\"ko\">" + "Partita finita · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto <span class=\"fe-chi\">" + esc(oppRow ? oppRow.display_name : "l'avversario") + "</span>") + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Il turno dopo parte quando finiscono tutte le partite." : "Bella partita! Segui il resto del torneo dalla sala.") + "</p></div><div id=\"match-punti\"></div>";
-      puntiFinePartita($("match-punti"), m.id);
+      $("screen-online-match").classList.add("finita");
+      puntiFinePartita($("match-punti"), m.id, (battles[battles.length - 1] || {}).quando); // le partite di torneo non hanno l'ora di fine
       return;
     }
 
@@ -14623,6 +14657,7 @@
     var d = duelCurrent;
     ordineInCorso = false;
     duelRenderedKey = statoPartitaKey(d);
+    $("screen-online-duel").classList.remove("finita");
     lampoTempoDisegna();
     reazDisegna();
     var rgBox = $("duel-regola"), rg = REGOLE[regolaDi(d.regola)];
@@ -14680,7 +14715,8 @@
         "<div class=\"ko\">" + "Duello finito · " + myScore + " – " + opScore + "</div><h2>" + (iWon ? "Hai vinto tu!" : "Ha vinto <span class=\"fe-chi\">" + esc(opp.name) + "</span>") + "</h2>" +
         "<p class=\"quote\">" + (iWon ? "Grande, Custode! Vuoi la rivincita?" : "Bella partita! Chiedi la rivincita.") + "</p></div>" +
         "<button class=\"btn\" id=\"btn-duel-rematch\" type=\"button\" style=\"margin-top:10px\">Rivincita</button><div class=\"msg\" id=\"duel-riv-msg\" role=\"status\"></div><div id=\"duel-punti\"></div>";
-      puntiFinePartita($("duel-punti"), d.id);
+      $("screen-online-duel").classList.add("finita");
+      puntiFinePartita($("duel-punti"), d.id, d.updated_at);
       viaArmato = true;
       if (pcDati && !pcFatta("partita")) pcSegna("partita");
       var rb = $("btn-duel-rematch");

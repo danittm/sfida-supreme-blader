@@ -71,7 +71,10 @@ try {
   await sleep(300); await foto(p, "04-fine-duello-festa");
   ok("festa: stelle che cadono", await p.evaluate(() => !!document.querySelector(".festa")) === vinta);
   const fine1 = await p.textContent("#duel-punti"); console.log("fine duello:", fine1);
-  ok("pulsante «Condividi il risultato»", /Condividi il risultato/.test(fine1));
+  ok("pulsante «Condividi»", /Condividi/.test(fine1));
+  // Le stelle a tutto schermo: un tocco salta alla fine, il successivo chiude
+  await p.waitForSelector(".cu-stelle", { timeout: 5000 }).catch(() => {}); await foto(p, "04b-stelle");
+  for (let i = 0; i < 2 && await p.isVisible("#cu-stelle-si"); i++) { await p.click("#cu-stelle-si"); await sleep(200); }
   // Condividi: l'immagine è pronta prima del tocco e la condivisione parte subito (su iPhone un'attesa la blocca)
   await sleep(1200);
   await p.evaluate(() => { window.__sh = null; navigator.share = (d) => { window.__sh = d; return Promise.resolve(); }; navigator.canShare = () => true; });

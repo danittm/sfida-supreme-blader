@@ -95,32 +95,41 @@
   };
 
   /* ================= PREMI UNO ALLA VOLTA =================
-     Le stelle partono dalla riga e accendono il cielo, poi sale la barra degli XP, poi il livello. d = { stelle, totale, xp, prima, dopo, perche } */
-  C.premi = function(box, d){
-    var carta = box.querySelector(".punti-fine"), riga = carta && carta.querySelector("b"); if (!riga) return;
-    var POSTI = [[8,66],[20,34],[31,58],[43,24],[54,50],[66,28],[76,60],[88,36],[95,70],[60,78],[38,82],[14,86]], n = Math.min(d.stelle, 8), gia = Math.min(4, Math.max(0, d.totale - d.stelle)), linee = "", su = d.dopo.level > d.prima.level;
-    var e = nodo("cu-premi"); e.setAttribute("aria-hidden", "true");
-    for (var i=0;i<12;i++) e.appendChild(stella(i));
-    function stella(i){ var s = document.createElement("i"); s.className = "cp-s" + (i < gia ? " su" : ""); s.style.left = POSTI[i][0] + "%"; s.style.top = POSTI[i][1] + "%"; s.textContent = "★"; return s; }
+     A tutto schermo, a fine partita: le stelle salgono e accendono il cielo, poi la barra degli XP, poi il livello. Un tocco salta
+     alla fine, il successivo chiude. d = { stelle, totale, xp, prima, dopo, vinta, titolo, perche, novita (html già pulito), prossimo } */
+  C.premi = function(d){
+    var vecchia = document.querySelector(".cu-stelle"); if (vecchia) return;
+    var POSTI = [[8,66],[20,34],[31,58],[43,24],[54,50],[66,28],[76,60],[88,36],[95,70],[60,78],[38,82],[14,86]], n = Math.min(d.stelle, 8), gia = Math.min(4, Math.max(0, d.totale - d.stelle)), linee = "", cielo = "", su = d.dopo.level > d.prima.level, timer = [], finito = false, i;
     for (i=1;i<12;i++) linee += "<line x1=\"" + POSTI[i-1][0] + "\" y1=\"" + POSTI[i-1][1] + "\" x2=\"" + POSTI[i][0] + "\" y2=\"" + POSTI[i][1] + "\"" + (i < gia ? " class=\"su\"" : "") + "/>";
-    e.insertAdjacentHTML("afterbegin", "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\">" + linee + "</svg>");
-    var x = nodo("cu-xp", "<span class=\"cx-l\">Liv. " + d.prima.level + "</span><span class=\"cx-b\"><i style=\"width:" + d.prima.pct + "%\"></i></span><span class=\"cx-n\">+0 XP</span>"); x.setAttribute("aria-hidden", "true");
-    carta.insertBefore(e, carta.firstChild); carta.insertBefore(x, riga.nextSibling);
-    var st = e.querySelectorAll(".cp-s"), li = e.querySelectorAll("line"), barra = x.querySelector(".cx-b i"), num = x.querySelector(".cx-n"), et = x.querySelector(".cx-l");
+    for (i=0;i<12;i++) cielo += "<i class=\"cp-s" + (i < gia ? " su" : "") + "\" style=\"left:" + POSTI[i][0] + "%;top:" + POSTI[i][1] + "%\">★</i>";
+    var prima = document.activeElement, e = nodo("cu-stelle", "<div class=\"cu-premi\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\">" + linee + "</svg>" + cielo + "</div>" +
+      "<div class=\"ct-carta\"><p class=\"ct-esito\">" + (d.vinta ? "Hai vinto!" : "Bella partita!") + "</p><h2>" + esc(d.titolo) + "</h2>" +
+      "<div class=\"cu-xp\" aria-hidden=\"true\"><span class=\"cx-l\">Liv. " + d.prima.level + "</span><span class=\"cx-b\"><i style=\"width:" + d.prima.pct + "%\"></i></span><span class=\"cx-n\">+0 XP</span></div>" +
+      "<p class=\"ct-perche\">" + esc(d.perche) + "</p><div class=\"ct-novita\">" + (d.novita || "") + "</div><p class=\"ct-tot\"><b>⭐ " + d.totale + (d.totale === 1 ? " stella" : " stelle") + "</b>" + (d.prossimo ? "<span>" + esc(d.prossimo) + "</span>" : "") + "</p>" +
+      "<button type=\"button\" class=\"btn\" id=\"cu-stelle-si\">Continua</button></div>");
+    e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-label", d.titolo);
+    var c = e.querySelector(".cu-premi"), x = e.querySelector(".cu-xp"), st = e.querySelectorAll(".cp-s"), li = e.querySelectorAll("line"), barra = x.querySelector(".cx-b i"), num = x.querySelector(".cx-n"), et = x.querySelector(".cx-l");
+    function dopo(f, ms){ timer.push(setTimeout(f, ms)); }
     function accendi(k){ st[gia + k].classList.add("su", "ora"); if (gia + k) li[gia + k - 1].classList.add("su"); }
-    function fine(){ barra.style.width = d.dopo.pct + "%"; et.textContent = "Liv. " + d.dopo.level; num.textContent = "+" + d.xp + " XP"; }
-    if (fermo()){ for (i=0;i<n;i++) accendi(i); fine(); return; }
-    var t = 350, vivo = function(){ return e.isConnected; };
+    function barraPiena(){ barra.style.width = d.dopo.pct + "%"; et.textContent = "Liv. " + d.dopo.level; num.textContent = "+" + d.xp + " XP"; if (su) x.classList.add("salito"); }
+    function fine(){ if (finito) return; finito = true; timer.forEach(clearTimeout); c.querySelectorAll(".cp-vola").forEach(function(v){ v.remove(); }); for (var k=0;k<n;k++) accendi(k); barraPiena(); e.classList.add("finito"); }
+    function chiudi(){ timer.forEach(clearTimeout); finito = true; document.removeEventListener("keydown", tasti); e.remove(); if (prima && prima.isConnected) prima.focus({ preventScroll: true }); }
+    function avanti(){ if (finito) chiudi(); else fine(); }
+    function tasti(ev){ if (ev.key === "Escape") chiudi(); else if (ev.key === "Tab"){ ev.preventDefault(); $("cu-stelle-si").focus(); } }
+    document.body.appendChild(e); document.addEventListener("keydown", tasti); e.onclick = avanti; $("cu-stelle-si").focus({ preventScroll: true });
+    if (fermo()){ fine(); return; }
+    var t = 500;
     for (i=0;i<n;i++) (function(k){
-      setTimeout(function(){ if (!vivo()) return; var v = document.createElement("i"); v.className = "cp-vola"; v.textContent = "★"; v.style.setProperty("--x", POSTI[gia + k][0] + "%"); v.style.setProperty("--y", POSTI[gia + k][1] + "%"); e.appendChild(v);
-        setTimeout(function(){ v.remove(); if (vivo()){ accendi(k); C.suono("stella", k); } }, 480); }, t + k*420);
+      dopo(function(){ var v = document.createElement("i"); v.className = "cp-vola"; v.textContent = "★"; v.style.setProperty("--x", POSTI[gia + k][0] + "%"); v.style.setProperty("--y", POSTI[gia + k][1] + "%"); c.appendChild(v);
+        dopo(function(){ v.remove(); accendi(k); C.suono("stella", k); }, 480); }, t + k*420);
     })(i);
     t += n*420 + 300;
-    setTimeout(function(){ if (!vivo()) return;
+    dopo(function(){
       barra.style.width = (su ? 100 : d.dopo.pct) + "%"; var t0 = performance.now();
-      (function conta(ora){ var q = Math.min(1, (ora - t0) / 750); num.textContent = "+" + Math.round(d.xp * q) + " XP"; if (q < 1 && vivo()) requestAnimationFrame(conta); })(t0);
-      if (su) setTimeout(function(){ if (!vivo()) return; C.suono("livello"); x.classList.add("salito"); barra.style.transition = "none"; barra.style.width = "0"; void barra.offsetWidth; barra.style.transition = ""; fine(); }, 850);
+      (function conta(ora){ if (finito) return; var q = Math.max(0, Math.min(1, (ora - t0) / 750)); num.textContent = "+" + Math.round(d.xp * q) + " XP"; if (q < 1) requestAnimationFrame(conta); })(t0);
+      if (su) dopo(function(){ C.suono("livello"); barra.style.transition = "none"; barra.style.width = "0"; void barra.offsetWidth; barra.style.transition = ""; barraPiena(); }, 850);
     }, t);
+    dopo(fine, t + (su ? 1700 : 850));
   };
 
   /* ================= TORNEO ================= */

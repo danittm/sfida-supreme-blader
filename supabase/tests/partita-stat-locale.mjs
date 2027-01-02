@@ -30,12 +30,13 @@ try {
   ok("niente pannello dei grafici fuori dal pulsante", (await p.locator("#duel-stats .stats-panel").count()) === 0);
   ok("dentro lo schermo", await p.evaluate(() => document.documentElement.scrollWidth <= 375));
   await foto(p, "s1-fine");
+  if (await p.isVisible("#cu-stelle-si")) { await p.click("#cu-stelle-si"); if (await p.isVisible("#cu-stelle-si")) await p.click("#cu-stelle-si"); } // le stelle a tutto schermo: un tocco salta, uno chiude
   await p.click("details.partita-stat[data-stat] summary"); await sleep(500);
   ok("aperto: 4 schede delle battle e i grafici", (await p.locator(".bt-row").count()) === 4 && (await p.locator("details.partita-stat[data-stat] .stats-panel").count()) === 1);
   ok("scheda leggibile: esito su una riga, combo sotto", await p.evaluate(() => { const r = document.querySelector(".bt-row"), t = r.querySelector(".bt-top span"); return t.getBoundingClientRect().height < 40 && /Vinta da/.test(t.textContent) && r.querySelectorAll(".bt-c").length === 2; }));
   ok("colori: vinte verdi, perse rosse", (await p.locator(".bt-row.vinta").count()) === 2 && (await p.locator(".bt-row.persa").count()) === 2);
   await p.locator("details.partita-stat[data-stat]").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -40)); await foto(p, "s2-battle");
-  await p.click("#btn-duel-arena-refresh"); await sleep(2000);
+  await p.evaluate(() => document.getElementById("btn-duel-arena-refresh").click()); await sleep(2000);
   ok("resta aperto dopo un aggiornamento", await p.evaluate(() => document.querySelector("details.partita-stat[data-stat]").open));
   await p.emulateMedia({ colorScheme: "dark" }); await sleep(300); await foto(p, "s3-scuro");
   ok("nessun errore nella pagina", errori.length === 0, errori);

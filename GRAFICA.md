@@ -37,7 +37,9 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
 - **Scene (`scene.css`, `scene.js`):** dietro il lancio c'è il mondo della Lega. I quattro finali stanno dietro l'annuncio della telecronaca,
   stessa durata e stesso tocco per saltarli: supernova (Big Bang), orbita in fuga (Fuori orbita), frantumi (Esplosione), ultima orbita (Ultimo giro).
 - **Suoni:** tutti calcolati al momento, nessun file; rispettano «Audio: OFF». Uno nuovo va in `SUONI`.
-- **Premi:** le stelle si accendono una alla volta, poi la barra degli XP, poi il livello. Solo racconto: i conti li fa il gioco.
+- **Premi (2/1/2027, richiesta di Daniele):** a fine sfida o partita di torneo le stelle si accendono **a tutto schermo** (`CUSTODI.premi`, `.cu-stelle`),
+  circa un secondo dopo «Hai vinto tu!»: una alla volta, poi la barra degli XP, poi il livello e i premi nuovi. Un tocco salta alla fine, il
+  successivo chiude. Una volta sola per partita e solo se è finita da meno di 10 minuti (`ssb_stelle_viste`). Anche se si perde, se ci sono stelle o XP.
 - **Torneo:** «Custode contro Custode» prima della partita (2,3 s, un tocco salta, una volta per partita), tabellone che si accende, coppa al campione.
 - **Capitana e popoli (2/1/2027):** nella scelta della Lega, sotto la figura: motto, storiella di tre righe e riquadro con obiettivo e missione, tutto in una schermata anche a 375×667
   (il volto non va mai coperto). In Combo la trottola del proprio tipo porta «★ Capitana Ardax» nel colore della Lega; se manca, avviso e «Mettila per me».
@@ -78,6 +80,9 @@ Dove questa sezione e quelle sotto non vanno d'accordo, vale questa.
   la spiegazione della regola della settimana sta dietro la «i». Pallino rosso su «Il cielo» quando c'è un premio nuovo.
 - **Il cielo in 4 pillole:** Oggi · Mappa · Negozio · Le mie stelle (`data-cielo`). «Tutti insieme» sta sotto la Mappa.
 - **Combo:** mentre si sceglie un pezzo restano in vista solo la combo aperta e «Salva».
+- **Fine della sfida** (2/1/2027, richiesta di Daniele): duello e partita di torneo finiti stanno in una schermata (`.finita`): figura, esito, «Rivincita»,
+  stelle e XP con «Condividi» accanto, reazioni, statistiche chiuse. Spariscono i doppioni: tabellone, regola, «Aggiorna», «Torna ai duelli»
+  (c'è «Indietro»). Prova: `supabase/tests/fine-sfida-locale.mjs`.
 - Le regole CSS stanno in fondo allo stile, sotto `.compatta`: una schermata nuova con la barra in basso deve avere quella classe.
 
 ## Colori e identità visiva

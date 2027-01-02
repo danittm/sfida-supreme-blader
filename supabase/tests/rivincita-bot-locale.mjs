@@ -28,6 +28,9 @@ async function rivincitaDa(id) {
   const p = await apriSito(browser, SITO, a, errori);
   await p.goto(SITO + "?apri=duello&id=" + id); await sleep(3000);
   await p.waitForSelector("#btn-duel-rematch", { timeout: 15000 }).catch(() => {});
+  // Le stelle a tutto schermo: un tocco salta alla fine, il successivo chiude
+  await p.waitForSelector(".cu-stelle", { timeout: 4000 }).catch(() => {});
+  for (let i = 0; i < 2 && await p.isVisible("#cu-stelle-si"); i++) { await p.click("#cu-stelle-si"); await sleep(200); }
   return p;
 }
 try {
